@@ -56,3 +56,18 @@ Take row edges 01,02,03,04,12,15 and column edges 05,13,14,23,25,34. The corresp
 3 3 3 -5 3 -5
 ```
 Its exact determinant is 65536, as independently checked by integer arithmetic. Therefore the residual always has balanced flattening rank at least six, for arbitrary signed and unequal pair weights. This proves that even ordinary nonsymmetric terms cannot complete these fixed fifteen pair directions with five or fewer additional terms. It closes the entire fixed-direction family; the unrestricted 20-term radial quartic problem is still open.
+
+## Difference-root A5 family: exact completion number six
+
+On the same hyperplane H, the fifteen fixed directions e_i−e_j give a distinct signed 21-power construction. Expanding yields Σ_{i<j}(x_i−x_j)^4=5p₄−4Σ_{i≠j}x_i³x_j+6Σ_{i<j}x_i²x_j²=6p₄+3p₂². Hence p₂²=(1/3)Σ_{i<j}(x_i−x_j)^4−2p₄. Six additional coordinate powers suffice.
+
+They are also necessary, even with arbitrary real unequal weights on the fixed fifteen roots and arbitrary ordinary product completions. Let Q have the fifteen columns (e_i−e_j)⊗² on Sym²(H). Their Gram matrix has diagonal4, incident-edge entries1 and disjoint entries0. Its inverse has respective entries13/36,−2/36,1/36, as direct multiplication verifies. The complete graph Laplacian gives Q⁻¹I_H=1/6·1. The congruent radial flattening Q⁻¹ A Q⁻ᵀ has fixed off-diagonal entries −1/36 on incident edges, +1/36 on disjoint. Subtracting weighted root fourth powers changes only its diagonal. Select disjoint row indices 01,02,04,05,12,13 and column indices 03,14,15,23,24,34. The corresponding minor scaled by36 is
+```
+-1 -1 -1  1  1  1
+-1  1  1 -1 -1  1
+-1 -1  1  1 -1 -1
+-1  1 -1  1  1  1
+ 1 -1 -1 -1 -1  1
+-1 -1 -1 -1  1 -1
+```
+Its determinant is exactly −64 (independent integer replay). Thus the residual has flattening rank at least six, ruling out five ordinary terms. The fixed difference-root family has exact completion number six, while arbitrary rank20 remains open.
