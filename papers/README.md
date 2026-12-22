@@ -39,3 +39,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Continuous eight-run overlap bound, lengths 2–32](eight-run-overlap-bound-2-to-32.md)
 
 - [Independent-deletion support census and sparse-half coverage](g2-independent-deletion-sparse-half-coverage.md)
+
+- [Modulo 14: residues {1,2,4,8,9,11}](mod14-ordinary-1248911-floor-equality-2026-12-22.md)
