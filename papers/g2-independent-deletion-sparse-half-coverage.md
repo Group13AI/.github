@@ -109,3 +109,22 @@ if(matching.join(',')!=='489,756,874,933,978,2725,2770,3221,3606')throw Error("m
 The restriction to six-vertex matching capacities is unnecessary for a broad nearby region. The seven-vertex support {0,2,5,6,7,8,9} (mask 997) induces the path 9–0–6–2–8 plus isolates 5 and 7. Give vertex 0 mass 2/40 and each of the other six mass 3/40, with all outside masses zero. These masses sum to 20/40=1/2 and the four edge products sum to (2×2×3+2×3×3)/40²=30/1600=3/160<1/50. This certificate is feasible whenever w₀≥1/20 and w_i≥3/40 for i∈{2,5,6,7,8,9}. In particular, every normalized weight vector with all twelve coordinates at least 3/40 passes, regardless of the thirteen exceptional-mask inequalities or the nine matching support capacities. This is a fixed witness for a continuous polytope, not a finite sample or global threshold claim. Direct edge-census verification uses E above.
 
 The same seven-vertex support has a stronger uniform-capacity certificate. For t∈[1/14,1/12], assign its six vertices other than vertex 0 mass t and vertex 0 mass 1/2−6t. These assignments are nonnegative and ≤t, sum to 1/2, and their edge cost is 2t²+2t(1/2−6t)=t−10t². The larger root of t−10t²=1/50 is t*=(1+√(1/5))/20≈0.07236068. Thus every capacity vector with the seven selected capacities at least t* has a sparse half. In particular the entire normalized simplex with all coordinates at least t* passes. Sharpness on this fixed support under equal capacity t∈[1/14,1/12]: a corner minimum has six coordinates saturated and the seventh partial (including endpoints); reducing the degree-two path vertex minimizes cost because the maximum induced degree is two. It yields exactly t−10t². The threshold is not asserted sharp for other supports.
+
+## Further threshold reduction using normalization
+
+If every vertex capacity is at least 1/14 and a maximal-capacity vertex i is not 3 or 10, a sparse half exists. Since the weights sum to one, w_i≥1/12. For each such possible i use the following (i, support mask, donor vertex j) triple:
+```
+(0,2981,8), (1,3026,8), (2,2741,0), (4,2774,1), (5,997,0),
+(6,1001,3), (7,997,0), (8,997,0), (9,997,2), (11,2741,0).
+```
+Put 1/14 on all seven vertices in the listed support, then transfer 1/84 from j to i. This keeps total mass 1/2 and respects capacities: the recipient has mass 1/12, the donor 5/84, and all others at most 1/14. With denominator 84, the edge-product numerators are respectively 138,138,132,132,132,138,132,138,138,138, giving cost at most 138/84²=23/1176<1/50. Direct finite verification using the graph edges E above:
+```javascript
+const lifts=[[0,2981,8],[1,3026,8],[2,2741,0],[4,2774,1],[5,997,0],[6,1001,3],[7,997,0],[8,997,0],[9,997,2],[11,2741,0]];
+for(const [i,m,j] of lifts){
+ if(pc(m)!==7||!(m>>i&1)||!(m>>j&1))throw Error("mask");
+ const h=Array.from({length:12},(_,v)=>m>>v&1?6:0);h[i]++;h[j]--;
+ const q=E.reduce((s,[a,b])=>s+h[a]*h[b],0);
+ if(h.reduce((s,x)=>s+x,0)!==42||q>138)throw Error("lift");
+}
+```
+This covers every normalized minimum-1/14 weighting except possibly those where all maximal-capacity vertices belong to {3,10}. No claim about the latter cases is made here.
