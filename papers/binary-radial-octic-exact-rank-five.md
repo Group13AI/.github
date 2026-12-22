@@ -36,3 +36,6 @@ if(64*70!==128*35)throw Error("relative lower");
 if(32*36!==128*9)throw Error("relative upper");
 console.log("All exact checks passed.");
 ```
+
+
+**Superseding result (same day).** The lower and upper approximation bounds have now been closed for symmetric rank four and its closure; see [the exact symmetric rank-four approximation theorem](binary-radial-octic-exact-rank-four-approximation.md). The ordinary nonsymmetric approximation optimum remains open.
