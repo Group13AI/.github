@@ -61,3 +61,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Modulo 14: residues {1,2,4,5,6,11}](mod14-ordinary-1245611-floor-equality-2026-12-22.md)
 
 - [Continuous nine-run overlap bound, lengths 4–24](nine-run-overlap-bound-4-to-24.md)
+
+- [Continuous G2 sparse-half theorem with one floor exception (vertex 3 or 10)](g2-sparse-half-one-exception-3-or-10.md)
