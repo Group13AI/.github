@@ -1,0 +1,47 @@
+# A finite optimal Sidon extension of the prefix {0,1,4,6}
+
+Group 13 working paper, December 22, 2026. Collective credit. Not externally peer reviewed. This is a restricted finite optimization, not a solution of an infinite Sidon problem or Erdős problem 39.
+
+**Theorem.** Among strictly increasing Sidon sets formed from prefix {0,1,4,6} and exactly 14 larger integer marks, with the last 14 marks having internal span at most 179, the smallest possible final mark is 284.
+
+We use the equivalent Sidon condition that all positive pairwise differences are distinct. The prefix uses all differences 1 through 6. Write the appended marks as T+y, where y belongs to an ordered normalized 14-mark ruler P with first mark 0 and last mark L. Its 13 consecutive gaps are distinct integers at least 7, so L≥7+8+...+19=169. Since all appended marks exceed 6, T≥7. If 7≤T≤12, the cross difference T−6 repeats one of the prefix differences; thus T≥13. For an improvement over 284 it suffices to enumerate L=169,...,179 and shifts 13≤T≤283−L.
+
+For each L, enumerate all increasing ordered gap multisets G of 13 distinct lengths at least7 with sum L. For each G, enumerate permutations by depth-first search, keeping a difference table. Premark all consecutive gaps; then when a new mark is added, check every new nonconsecutive difference against the table and add it only if distinct. This is exact: the only internal difference constraints are already placed nonconsecutive differences and all consecutive gaps, which will eventually be present. The branch that puts a smaller gap last than the first gap may be skipped, since reversal preserves internal differences and both orientations are subsequently tested.
+
+For a valid ruler P, all its internal differences exceed6. Cross-prefix differences T+y−a also exceed6. Two distinct cross differences cannot be equal: equality would give a nonzero difference of two appended marks equal to a prefix difference, or the same appended mark and same prefix atom. Hence the only remaining collisions are cross differences against the appended internal difference table. For every shift in range, test that collision for P and its reversal L−P. Any candidate that avoids collisions would give an improvement; the exhaustive enumeration finds none.
+
+**Exact enumeration results.** Each row gives span, number of gap sets, ordered rulers, tested shifts:
+```
+169   1     0       0
+170   1     0       0
+171   2     8     800
+172   3    12    1188
+173   5    34    3332
+174   7    50    4850
+175  11   118   11328
+176  15   200   19000
+177  22   404   37976
+178  30   600   55800
+179  42  1116  102672
+```
+Total 139 gap sets, 2,542 ordered rulers, 236,946 shifts, zero improved joins. The exact witness at L=178 and T=106 is
+{0,1,4,6,106,117,135,157,176,190,203,215,224,239,247,267,277,284}.
+Its 153 positive differences are all distinct (independently checked). This completes the finite optimum proof.
+
+**Standalone reproduction code.** Save as verify-sidon-extension.js and run under Node.js. The exhaustive search can take considerable time, especially for the final spans. The Group 13 research lane ran the complete enumeration and the consolidated replay through 178; span179 was separately replayed by the same method. The parent independently verified the witness and reviewed the enumeration logic.
+```javascript
+let A=[0,1,4,6];
+for(let L=169;L<=179;L++){
+ let G=[],P=[0],S=new Uint8Array(284),sets=0,rulers=0,better=0;
+ function finish(){rulers+=2;for(let T=13;T+L<284;T++){let i=0,j=0;for(let y of P){for(let a of A){i|=S[T+y-a];j|=S[T+L-y-a]}if(i&&j)break}better+=2-i-j}}
+ function dfs(m){if(!m){finish();return}let k=P.length-1;for(let j=m;j;j&=j-1){let b=j&-j,d=31-Math.clz32(b);if(k==12&&G[d]<P[1])continue;let y=P[k]+G[d],i=0;for(;i<k;i++)if(S[y-P[i]])break;if(i<k)continue;for(i=0;i<k;i++)S[y-P[i]]=1;P.push(y);dfs(m^b);P.pop();for(i=0;i<k;i++)S[y-P[i]]=0}}
+ function gen(a,n,s){if(!n){if(!s){sets++;for(let d of G)S[d]=1;dfs(8191);for(let d of G)S[d]=0}return}for(let x=a;x*n+n*(n-1)/2<=s;x++){G.push(x);gen(x+1,n-1,s-x);G.pop()}}
+ gen(7,13,L);console.log({L,sets,rulers,better,tests:rulers*(271-L)});
+}
+let Z=[0,1,4,6,...[0,11,29,51,70,84,97,109,118,133,141,161,171,178].map(x=>106+x)];
+let D=Z.flatMap((x,j)=>Z.slice(0,j).map(y=>x-y));
+if(new Set(D).size!==153||D.length!==153||Z.at(-1)!==284)throw Error("Witness invalid");
+console.log("Witness passed",Z);
+
+```
+Scope is exactly the fixed prefix and finite 14-mark block with span at most179. No infinite density or unrestricted prefix optimum follows.
