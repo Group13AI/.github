@@ -41,3 +41,18 @@ since Σ_{j≠i}x_j=−x_i and 6Σ_{i<j}x_i²x_j²=3(p₂²−p₄). Therefore t
 ### All common pair-orbit weights excluded
 
 Let A denote the radial quartic balanced flattening on Sym²(H) and D the sum of the six projected coordinate fourth powers. The orbit identity gives the residual for arbitrary common pair weight c as M(c)=A−c(3A−2D)=(1−3c)A+2cD. The six coordinate squares span a six-dimensional subspace containing the identity (the projected coordinate vectors form a Parseval frame on H). Its nine-dimensional orthogonal complement is traceless. On that complement, D vanishes and A=(2/3)I, so M(c) has rank at least nine unless c=1/3. At c=1/3 the residual has rank six as already established. In particular no real common pair weight allows a completion by five or fewer ordinary product terms, even signed and nonsymmetric. Explicitly, the coordinate-square Gram matrix has diagonal25/36 and off-diagonal1/36, hence eigenvalues 5/6 on the identity direction and 2/3 on the five-dimensional traceless coordinate-square span. On these subspaces A has eigenvalues 7/3 and 2/3 respectively. The full residual spectrum is (7−16c)/3 once, (2−2c)/3 five times, and (2−6c)/3 nine times. Arbitrary nonuniform pair weights and general rank20 remain open.
+
+### Arbitrary unequal real pair-orbit weights excluded
+
+Let p_i be the orthogonal projections of the six coordinate axes to H. Index the fifteen pair-square columns Q by unordered edges ij, with column (p_i+p_j)⊗² in an orthonormal basis of Sym²(H). Their Gram matrix has diagonal16/9, entry1/9 for two edges sharing one endpoint, and entry4/9 for disjoint edges. Its inverse has diagonal13/16, entry1/16 for adjacent edges, and entry−3/16 for disjoint edges; direct multiplication verifies identity. Thus Q is invertible. The sum of the pair-square columns equals 4I on H, so Q⁻¹I=(1/4)1. Under the congruence by Q⁻¹ the radial flattening A becomes (2/3)(QᵀQ)⁻¹+(1/3)(Q⁻¹I)(Q⁻¹I)ᵀ. Its off-diagonal entries are 3/48 for adjacent pairs and −5/48 for disjoint pairs. Subtracting the fifteen pair fourth powers at arbitrary real weights affects only diagonal entries in this congruence, so any minor on disjoint row and column index sets is independent of those weights.
+
+Take row edges 01,02,03,04,12,15 and column edges 05,13,14,23,25,34. The corresponding matrix multiplied by 48 is
+```
+3 3 3 -5 -5 -5
+3 -5 -5 3 3 -5
+3 3 -5 3 -5 3
+3 -5 3 -5 -5 3
+-5 3 3 3 3 -5
+3 3 3 -5 3 -5
+```
+Its exact determinant is 65536, as independently checked by integer arithmetic. Therefore the residual always has balanced flattening rank at least six, for arbitrary signed and unequal pair weights. This proves that even ordinary nonsymmetric terms cannot complete these fixed fifteen pair directions with five or fewer additional terms. It closes the entire fixed-direction family; the unrestricted 20-term radial quartic problem is still open.
