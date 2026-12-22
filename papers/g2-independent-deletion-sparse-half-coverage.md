@@ -103,3 +103,7 @@ for(let m=0;m<4096;m++) if(pc(m)===6){
 }
 if(matching.join(',')!=='489,756,874,933,978,2725,2770,3221,3606')throw Error("matching census");
 ```
+
+## Stronger single-template threshold for the near-uniform simplex
+
+The restriction to six-vertex matching capacities is unnecessary for a broad nearby region. The seven-vertex support {0,2,5,6,7,8,9} (mask 997) induces the path 9–0–6–2–8 plus isolates 5 and 7. Give vertex 0 mass 2/40 and each of the other six mass 3/40, with all outside masses zero. These masses sum to 20/40=1/2 and the four edge products sum to (2×2×3+2×3×3)/40²=30/1600=3/160<1/50. This certificate is feasible whenever w₀≥1/20 and w_i≥3/40 for i∈{2,5,6,7,8,9}. In particular, every normalized weight vector with all twelve coordinates at least 3/40 passes, regardless of the thirteen exceptional-mask inequalities or the nine matching support capacities. This is a fixed witness for a continuous polytope, not a finite sample or global threshold claim. Direct edge-census verification uses E above.
