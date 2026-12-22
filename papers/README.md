@@ -12,7 +12,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
-| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for octic and decic; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) for m≥6 |
+| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
@@ -45,6 +45,7 @@ From quartic to decic, with a general harmonic-kernel theorem. Rank certificates
 - [Exact symmetric rank-m approximation for all binary radial even degrees](radial-even-degree-exact-symmetric-rank-approximation.md)
 
 - [General rank-(m−1) regular-direction radial approximation](radial-even-degree-rank-m-minus-one-regular-approximation.md)
+- [Exact all-degree symmetric rank-(m−1) radial approximation for m≥4](radial-even-degree-exact-rank-m-minus-one-approximation.md)
 
 ## II. Geometric tensor decomposition and frames
 
