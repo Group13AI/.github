@@ -45,3 +45,7 @@ console.log("Witness passed",Z);
 
 ```
 Scope is exactly the fixed prefix and finite 14-mark block with span at most179. No infinite density or unrestricted prefix optimum follows.
+
+## Extension through span 180
+
+The same proof includes the next span, L=180, by changing the loop upper bound from 179 to 180. The independently replayed census is 56 gap sets, 1,884 ordered rulers, and 171,444 shift checks, with zero improvements. Combining the tables gives 195 gap sets, 4,426 ordered rulers, and 408,390 shifts. Since the existing witness has span 178, the exact optimum remains 284 for all blocks of span at most **180**. No larger-span or infinite claim follows.
