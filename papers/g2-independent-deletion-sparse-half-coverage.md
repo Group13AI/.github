@@ -1,0 +1,70 @@
+# Independent-deletion support census and exact sparse-half coverage on a twelve-vertex graph
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. This is an exact support-family result related to Erdős problem 128, not a solution of the general problem.
+
+## Graph and result
+
+Let G have vertices 0,...,11. Vertices 0,...,4 form a 5-cycle, vertex 5+i is adjacent to outer vertices i±1 mod 5, apex 10 is adjacent to all shadows 5,...,9, and vertex 11 is adjacent to 3,5,6,8. For a support S, call S qualifying when there is an independent subset I⊆S such that G[S\I] consists of isolates and complete bipartite components.
+
+**Exact census.** Of all 4096 supports including the empty set, 3993 qualify (3992 nonempty). The 103 nonqualifying supports have cardinality counts 11 of size 8, 38 of size 9, 41 of size 10, 12 of size 11, and one of size 12. All supports with at most seven vertices qualify. The inclusion-minimal nonqualifying masks, with bit i representing vertex i, are:
+```
+1023, 1399, 1470, 1723, 1743, 1885, 2175, 2423, 3310, 3502, 3705, 3831, 3929
+```
+Qualification is hereditary: restrict the independent deleting set and each bipartite component to the smaller induced graph.
+
+## Exact optimizer on a qualifying support
+
+For nonnegative capacities w totaling 1, a sparse half minimizes Σ_{uv∈E}h_uh_v subject to 0≤h≤w and Σ h=1/2. On any fixed support some minimum has at most one partially filled coordinate: along a move transferring mass between two partial vertices, the objective is concave (quadratic coefficient −1 if adjacent and zero otherwise), so an endpoint eliminates one partial coordinate without increasing cost.
+
+Fix a qualifying S and an independent deletion I. Enumerate choices of full and empty coordinates in I; additionally allow one coordinate in I to be partial. If none is partial, the residual problem on S\I is the exact [priced-refill optimization](priced-complete-bipartite-refill.md), with prices given by adjacency to the saturated part of I. If the partial coordinate lies in I, fix its mass first. For rational w, a common denominator can be doubled so both capacities and 1/2 are integers on the scaled grid. At a corner, the partial mass is then on this grid because all other masses are at bounds. Enumerating its possible grid values covers every corner; because I is independent, this contributes only linear adjacency prices to the residual problem. Apply the same priced-refill algorithm with its target mass adjusted. Every branch is feasible when its capacity condition holds, and some branch contains an optimal corner. Thus the minimum over branches equals the unrestricted optimum on S. This is a possibly pseudopolynomial reduction for rational capacities, not a polynomial-time algorithm claim.
+
+## A conditional exact coverage theorem
+
+For each of the thirteen minimal nonqualifying sets T whose vertices all have positive capacities, suppose
+```
+sum(w_i : i in T) − max(w_i : i in T) >= 1/2.
+```
+Then the optimum over qualifying supports equals the unrestricted optimum on G. Indeed, suppose a corner half with positive support P contains T. If its single partial vertex j lies in T, all other members of T are saturated, of combined mass at least 1/2, and the positive mass at j makes the total exceed 1/2. If the partial vertex is elsewhere or absent, every member of T is saturated and their total exceeds 1/2 since max(w_i)>0. Both are impossible. Because every nonqualifying support contains a minimal nonqualifying set, P must qualify. Applying the corner lemma to a global minimum proves the result. This also holds directly whenever at most seven capacities are positive, or the sum of the seven smallest positive capacities is at least 1/2 (with at least eight positive capacities).
+
+These conditions certify that the restricted optimizer captures an exact optimum, not that the optimum is below 1/50. They are sufficient, not necessary.
+
+## Reproduction verifier
+
+```javascript
+const E=[];
+for(let i=0;i<5;i++)E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8])E.push([11,i]);
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const bit=n=>31-Math.clz32(n&-n),pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
+let kb=Array(4096).fill(false),ind=Array(4096).fill(false),good=Array(4096).fill(false);
+for(let m=0;m<4096;m++){
+ ind[m]=!E.some(([a,b])=>(m>>a&1)&&(m>>b&1));
+ let rem=m,ok=true;
+ while(rem){
+  let a=bit(rem),left=1<<a,right=0,Q=[a];
+  for(let i=0;i<Q.length;i++){
+   let v=Q[i],b=1<<v,n=adj[v]&m;
+   if(n&(left&b?left:right)){ok=false;break}
+   let ns=n&~(left|right);
+   if(left&b)right|=ns;else left|=ns;
+   for(let j=ns;j;j&=j-1)Q.push(bit(j));
+  }
+  if(!ok)break;
+  for(let j=left;j;j&=j-1)if((adj[bit(j)]&m)!==right)ok=false;
+  for(let j=right;j;j&=j-1)if((adj[bit(j)]&m)!==left)ok=false;
+  rem&=~(left|right)
+ }
+ kb[m]=ok;
+}
+let bad={},minbad=[];
+for(let m=0;m<4096;m++){
+ let s=m;
+ while(true){if(ind[s]&&kb[m^s]){good[m]=true;break}if(!s)break;s=(s-1)&m}
+ if(!good[m]){
+  bad[pc(m)]=(bad[pc(m)]??0)+1;
+  if(Array.from({length:12},(_,i)=>i).every(i=>!(m>>i&1)||good[m^(1<<i)]))minbad.push(m);
+ }
+}
+if(good.filter(Boolean).length!==3993 || JSON.stringify(bad)!=='{"8":11,"9":38,"10":41,"11":12,"12":1}' || minbad.join(',')!=='1023,1399,1470,1723,1743,1885,2175,2423,3310,3502,3705,3831,3929')throw Error("unexpected census");
+console.log({qualifying:good.filter(Boolean).length,bad,minbad});
+```
