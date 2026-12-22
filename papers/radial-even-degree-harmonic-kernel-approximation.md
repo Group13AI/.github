@@ -31,3 +31,6 @@ for(let m=2;m<=20;m++){
 }
 console.log("Exact relative-error identities passed.");
 ```
+
+
+**Superseding result.** The harmonic-kernel restriction has now been removed for every positive integer m in [the general exact symmetric rank-m approximation theorem](radial-even-degree-exact-symmetric-rank-approximation.md), using a kernel split and uniform product bounds. The ordinary nonsymmetric approximation question remains separate.
