@@ -12,7 +12,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
-| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank three for octic; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) for m≥5 |
+| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for octic and decic; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) for m≥6 |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
@@ -38,6 +38,7 @@ From quartic to decic, with a general harmonic-kernel theorem. Rank certificates
 - [Exact rank of the binary radial octic and bounded rank-four approximation](binary-radial-octic-exact-rank-five.md)
 - [Exact best real symmetric rank-three approximation of the binary radial octic](binary-radial-octic-exact-rank-three-approximation.md)
 - [Exact best real symmetric rank-four approximation of the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
+- [Exact best real symmetric rank-four approximation of the binary radial decic](binary-radial-decic-exact-rank-four-approximation.md)
 - [Exact best real symmetric rank-five approximation of the binary radial decic](binary-radial-decic-exact-rank-five-approximation.md)
 - [A general radial even-degree symmetric approximation construction and harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
 
