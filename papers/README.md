@@ -37,3 +37,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Angle-free mass restrictions for five planar frame vectors](five-planar-frame-mass-restrictions.md)
 
 - [Continuous eight-run overlap bound, lengths 2–32](eight-run-overlap-bound-2-to-32.md)
+
+- [Independent-deletion support census and sparse-half coverage](g2-independent-deletion-sparse-half-coverage.md)
