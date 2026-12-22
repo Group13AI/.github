@@ -55,3 +55,33 @@ console.log({checked,terms:20});
 ```
 
 Independent replay verified all 70 coefficients. The balanced flattening has rank15, giving the elementary lower bound15 for ordinary or symmetric rank and border rank. A sharper lower bound or a construction using fewer than20 terms remains to be determined; no equality claim is made here.
+
+## Improved positive 19-term decomposition by varying reflected heights
+
+The upper bound improves further within a deformable reflection family. Let d₁=2/3 and d₂=d₃=d₄=2/5. Then
+$$
+(\|x\|^2+z^2)^2=\frac1{24}\sum_{\varepsilon_1=1}(\varepsilon\cdot x)^4+\frac4{15}\sum_{i=2}^4x_i^4+\sum_{i=1}^4\frac{d_i}{2}\left[(x_i+z/\sqrt{3d_i})^4+(x_i-z/\sqrt{3d_i})^4\right],
+$$
+where the first sum is over the same eight sign lines as above. There are eight cube terms, three axes and eight mixed terms; every coefficient is positive. The mixed pair at i contributes exactly d_i x_i⁴+2x_i²z²+(1/(9d_i))z⁴. Summing the z coefficients gives 1/6+3·5/18=1. The tangential pure coefficients are 1/3+2/3=1 for the first axis and 1/3+2/5+4/15=1 for the other three. All tangential cross coefficients are two, as before. Thus the displayed identity is exact and establishes ordinary and symmetric real rank and border rank at most **19**. It improves this collection's previous explicitly verified bound of 20, not a proof of minimum 19 or literature priority.
+
+### Exact coefficient replay (19 terms)
+
+The scaled denominator is 360. Pair terms are combined algebraically to remove radicals before computing. All 70 degree-four monomials are checked.
+
+```javascript
+const N=5,M=new Map();
+function add(v,c){for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)for(let l=0;l<N;l++){
+ const exp=Array(N).fill(0);for(const z of [i,j,k,l])exp[z]++;
+ const key=exp.join(",");M.set(key,(M.get(key)||0)+c*v[i]*v[j]*v[k]*v[l]);}}
+function inc(exp,c){const key=exp.join(",");M.set(key,(M.get(key)||0)+c)}
+for(let m=0;m<8;m++)add([1,...Array.from({length:3},(_,i)=>m>>i&1?1:-1),0],15);
+for(let i=1;i<4;i++)add(Array.from({length:5},(_,j)=>i===j?1:0),96);
+for(let i=0;i<4;i++){
+ const v=Array(5).fill(0);v[i]=4;inc(v,i===0?240:144);
+ v[i]=2;v[4]=2;inc(v,720);v[i]=0;v[4]=4;inc(v,i===0?60:100);
+}
+let n=0;function en(i,left,x){if(i===4){x[i]=left;const v=x.every(t=>t%2===0)?x.includes(4)?360:720:0;
+ if((M.get(x.join(","))||0)!==v)throw Error(x);n++;return;}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,x)}}
+en(0,4,Array(5).fill(0));if(n!==70)throw Error("census");console.log({checked:n,terms:19});
+```
+Independent replay verified all70 coefficients. The unrestricted minimum remains open in this collection.
