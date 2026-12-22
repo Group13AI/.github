@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.0655; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Residue 7 cases |
+| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Eleven remaining maximal residue 7 supports |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -113,6 +113,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo 14: residues {1,3,4,5,8,12}](mod14-ordinary-1345812-floor-equality-2026-12-22.md)
 
 - [Full modulo-14 ordinary theorem (all balanced multisets without residue 7)](mod14-all-ordinary-residue-types-floor-equality.md)
+
+- [Modulo 14 with residue 7: support {1,6,9,10,11,12,7}](mod14-singleton7-169101112-floor-equality.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
