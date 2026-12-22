@@ -30,3 +30,9 @@ eq(128*8*1505,1024*35*43);
 eq(256*5*1071,320*63*68);
 console.log("Example exact rational identities verified");
 ```
+
+## Stronger symmetric rank-three approximation lower bound for the radial octic
+
+For T=(x²+y²)⁴, every symmetric real border-rank-at-most-three approximant has squared error at least 256/1225, twice the elementary flattening loss bound128/1225. This does not settle the regular three-direction construction's optimality. Set α=8/35, the smallest balanced flattening eigenvalue. Let Π be an orthogonal projection onto any two-dimensional kernel plane of the approximant's balanced flattening (rank≤3 on Sym⁴, dimension5). Let H be the projection onto the harmonic two-plane and write t=tr(Π(I−H))∈[0,2]. The target flattening F has eigenvalue α on H and at least4α on its orthogonal complement. For E=F−G, EΠ=FΠ, so ||E||²≥||FΠ||²≥α²(2+15t). This is at least4α² if t≥2/15.
+
+For t≤2/15 take an orthonormal basis q₁,q₂ of the kernel plane. The symmetric tensor S=Sym Σ_i q_i⊗Hq_i satisfies <E,S>=Σ_i (Hq_i)ᵀFq_i=α(2−t). Decompose ΠH=H+(HΠH−H)+(I−H)ΠH. The middle term is negative semidefinite with trace−t, hence Frobenius norm≤t. The last term has squared Frobenius norm tr(HΠ(I−H)ΠH)≤tr(Π(I−H))=t. The harmonic trace tensor S₀=Sym H equals T/8: use the normalized real harmonic cos and sine quartics, whose squared polynomial sum is (x²+y²)^4/8. Its norm squared is (128/35)/64=2/35. Contractivity of full symmetrization gives ||S||≤√(2/35)+t+√t<0.24+0.134+0.366=0.740. Thus Cauchy–Schwarz yields ||E||²>α²(2−2/15)²/(0.740)²>4α². Both branches give the bound 4α²=256/1225; relative squared error at least 2/35. Full tensor symmetry is used in the second contraction, so this improvement does not assert the same bound for nonsymmetric ordinary approximants.
