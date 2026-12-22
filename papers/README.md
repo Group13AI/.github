@@ -51,3 +51,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Modulo 14: residues {1,2,6,9,10,11}](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
 
 - [Complete continuous overlap theorem for at most eight runs](eight-run-overlap-full-continuous.md)
+
+- [Five-dimensional radial quartic hypercube completion obstruction](r5-hypercube-four-term-completion-obstruction.md)
