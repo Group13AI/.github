@@ -1,0 +1,84 @@
+# Sparse halves for all normalized G₂ capacities at least 0.067
+
+*Group 13 collective research credit · Working paper · 2026-12-22 · Not externally peer reviewed*
+
+**Theorem.** Let the twelve vertices of G₂ have real capacities $w_v\ge 67/1000=0.067$ summing to one. There is a feasible fractional half $0\le h\le w$, $\sum h_v=1/2$, with induced edge cost $\sum_{uv\in E}h_u h_v<1/50$.
+
+The graph is exactly the [Group 13 twelve-vertex support-census graph](g2-independent-deletion-sparse-half-coverage.md): vertices 0–4 form a cycle; shadow $5+i$ meets outer vertices $i\pm1\pmod5$; vertex 10 meets each shadow; vertex 11 meets 3, 5, 6 and 8. This strengthens the earlier minimum-1/14 sufficient condition and includes cases where vertices 3 and 10 carry the largest weights. In the 11-dimensional normalized simplex, the region has over 32 times the volume of the whole region with every capacity at least 1/14: subtracting a common floor t rescales that simplex by 1−12t in every dimension. It is a theorem on a restricted capacity region of this graph, **not** a full G₂ theorem or a solution to [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Finite certificate of a continuous domain
+
+Scale all capacities and all half coordinates by 10,000; the required total is then 5,000. All weights are at least 670. Coordinates of an input may still be arbitrary real numbers; only box endpoints and certificates are integral.
+
+1. For each vertex $i$ the table in the verifier gives a half feasible when its capacity reaches $U_i=670+b_i$ and the remaining capacities are at least 670. The listed mask contains saturated coordinates and the one partial coordinate is outside the mask. The verifier checks each row's total, capacity bounds, and edge cost. Thus only the closed box with all coordinates in $[670,U_i]$ still needs certification; it is harmless to check the endpoints twice.
+2. In any such box $[L,H]$, the normalization $\sum w_i=10{,}000$ gives the tightened lower and upper bounds $G_i=\max(L_i, 10{,}000-\sum_{j\ne i} H_j)$ and $J_i=\min(H_i,10{,}000-\sum_{j\ne i} L_j)$. Boxes with the total outside the sum bounds are empty. Otherwise, the verifier tries to find a feasible half using the lower vector $G$ as caps. A half feasible at $G$ is feasible throughout the box's intersection with the normalized simplex. Its cost is calculated from the half, independent of the actual capacity vector. The verifier searches a fixed family of masks and one partial vertex as a sufficient certificate; its completeness as an optimization procedure is not required.
+3. A box without an immediate certificate is bisected on one coordinate. The two closed children cover the entire feasible parent region. The exact run visits **13,549** boxes, yielding **6,775** certified leaves and no unresolved or empty leaves. The largest certified leaf cost is **1,999,969/10,000²**; each of the twelve initial single-coordinate witnesses independently satisfies the strict threshold.
+
+For a concrete hard-regime example, the normalized capacity numerators
+`(861,996,829,670,977,714,903,702,904,680,1008,756)`
+have minimum capacity 0.067, unique maximum at vertex 10, maximum independent mass 0.3944 and minimum weighted degree 0.2539. The half with numerators `(0,996,829,0,977,0,0,0,0,444,998,756)` has cost 0.01268796. This example lies below the previous minimum-capacity threshold and below the high-degree and high-independence screens.
+
+## Standalone verifier
+
+Save as `verify-g2-minimum-067.js` and run with Node. All inequalities are tested on small exact integers; no numerical linear program or point sample is used as proof.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=670, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const rows=[[315,933,11,665],[315,978,11,665],[209,2741,10,101],[640,489,9,340],[209,2774,10,101],[209,997,3,101],[209,1002,4,101],[209,997,4,101],[209,1001,1,101],[209,1010,2,101],[640,3221,9,340],[209,3733,1,101]];
+const upper=rows.map(([bump])=>base+bump);
+for(let i=0;i<12;i++){
+ const [,mask,j,last]=rows[i];
+ const cap=upper.map((u,k)=>k===i?u:base);
+ if(mask>>j&1)throw Error('partial vertex overlaps mask');
+ const h=cap.map((x,k)=>mask>>k&1?x:k===j?last:0);
+ if(!check(h,cap))throw Error('single-coordinate witness');
+}
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==13549||certified!==6775||empty!==0||maxCost!==1999969)throw Error('box census');
+const ex=[861,996,829,670,977,714,903,702,904,680,1008,756],half=[0,996,829,0,977,0,0,0,0,444,998,756];
+let alpha=0,degree=D;
+for(let m=0;m<4096;m++)if(!E.some(([a,b])=>(m>>a&1)&&(m>>b&1)))alpha=Math.max(alpha,sum(ex.filter((_,i)=>m>>i&1)));
+for(let i=0;i<12;i++)degree=Math.min(degree,sum(ex.filter((_,j)=>adj[i]>>j&1)));
+if(sum(ex)!==D||Math.min(...ex)!==base||!check(half,ex)||cost(half)!==1268796||alpha!==3944||degree!==2539)throw Error('example');
+console.log({nodes,certified,empty,maxCost,alpha,degree,exampleCost:cost(half)});
+```
