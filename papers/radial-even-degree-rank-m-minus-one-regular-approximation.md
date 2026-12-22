@@ -40,3 +40,9 @@ For t≤2/15 take an orthonormal basis q₁,q₂ of the kernel plane. The symmet
 ### Sharper harmonic mixed-block estimate
 
 In the complex normalized degree-four monomial basis, H has indices0,4 and the complementary space indices1,2,3. Under symmetrized multiplication each mixed tensor basis product maps to a distinct degree-eight index j or 4+j for j=1,2,3. Its squared scaling is C(4,j)/C(8,j) or C(4,j)/C(8,4+j), at most1/2. Hence the symmetrized mixed block of (I−H)ΠH has norm at most √(t/2), rather than √t; this is a bound on the whole mixed block by orthogonality of distinct monomial indices. For t≤1/5, the prior trace test satisfies ||S||≤√(2/35)+t+√(t/2)<0.24+0.2+0.317=0.757, and numerator≥1.8α, yielding squared error greater than5α². For t≥1/5 the flattening estimate gives at least (2+15t)α²≥5α². Thus the symmetric rank-three squared error is at least **320/1225**, corresponding to relative squared error at least1/14. The regular construction remains at relative squared8/43, so equality is not asserted.
+
+### Further improvement using the full kernel-plane block
+
+For the same octic setup let F=α(I+L) on Sym⁴, with L supported on H^⊥ and L≥3I there. The self-adjoint kernel-plane bound gives
+||E||²/α²≥2+2tr(ΠL)+2||LΠ||²−||ΠLΠ||².
+Since ||Π restricted to H^⊥||₂²≤tr(Π(I−H))=t, we have ||ΠLΠ||²≤t||LΠ||². For 0.18≤t≤0.3 this yields at least 2+6t+9t(2−t)≥6. For t≥0.3 the simpler flattening inequality ≥2+15t proves at least6. For t≤0.18 the preceding harmonic trace estimate with √(t/2) mixed bound gives ||S||<0.24+0.18+0.3=0.72, while pairing≥1.82α. Its squared ratio exceeds6α². Consequently the symmetric rank-three octic squared error is at least **384/1225**, or relative squared error at least3/35. The upper bound8/43 in relative squared error remains the regular-direction construction, not a matching global certificate.
