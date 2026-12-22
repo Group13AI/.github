@@ -73,3 +73,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Exact global symmetric rank-four approximation to the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
 
 - [Modulo 14: residues {1,2,4,6,9,11}](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
+
+- [General even radial approximation and exact harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
