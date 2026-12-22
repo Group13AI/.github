@@ -6,7 +6,7 @@ Group 13 collective research credit. Working paper, December 22, 2026. Part I of
 $$
 \frac{4m}{\binom{2m}{m}+4m}.
 $$
-This is the exact optimum when the directions are fixed to m−1 equally spaced projective axes. **Update:** the m=4 symmetric case is now globally solved in the [exact rank-three radial octic paper](binary-radial-octic-exact-rank-three-approximation.md). The general unrestricted problem is not settled. This differs from the [solved rank-m problem](radial-even-degree-exact-symmetric-rank-approximation.md).
+This is the exact optimum when the directions are fixed to m−1 equally spaced projective axes. **Update:** the m=4 symmetric case is now globally solved in the [exact rank-three radial octic paper](binary-radial-octic-exact-rank-three-approximation.md). The m=5 symmetric case is likewise solved in the [exact rank-four radial decic paper](binary-radial-decic-exact-rank-four-approximation.md). The general unrestricted problem is not settled. This differs from the [solved rank-m problem](radial-even-degree-exact-symmetric-rank-approximation.md).
 
 ## Proof
 
