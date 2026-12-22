@@ -78,3 +78,19 @@ for(const [a,s,k,hi,lo] of [[86n,246n,420n,1318n,281n],[95n,233n,387n,1314n,324n
 }
 console.log("Both additional bands pass.");
 ```
+
+## Largest-weight cap from four-vector leverage
+
+A further necessary condition couples the smallest and largest normalized weights a and L. Delete a largest-weight vector, leaving four vectors of frame matrix H and total weight B=1−L. The original hypothesis implies H−w_i u_i u_iᵀ≥bI for each remaining index i. Let M=H−bI. This is positive definite: if z≠0 were in its kernel, each inequality would give w_i(u_iᵀz)²=0, so zᵀHz=0, contradicting Hz=bz. The rank-one inequalities imply the four leverage quantities ℓ_i=w_i u_iᵀM⁻¹u_i≤1 (conjugate by M⁻¹/²). Write the eigenvalues of M as β±d with β=B/2−b and 0≤d<β. Their sum is
+```
+Σ ℓ_i = tr(M⁻¹H) = 2+2bβ/(β²−d²) ≤4.
+```
+This entails β≥b since β²−d²≤β². If the lightest vector is among these four (choose a distinct largest index, including the all-equal case), its leverage is at most a/(β−d). The other three contribute at most 3. Therefore
+```
+2bβ ≤ β²−d²+a(β+d) ≤ (β+a/2)²,
+```
+where the second inequality completes the square in d. For a<b, the roots of the resulting quadratic in β are b−a/2±√(b(b−a)). The smaller root is strictly less than b. As β≥b, we require β≥b−a/2+√(b(b−a)). Restoring L gives
+```
+L ≤ 1−4b+a−2√(b(b−a)),  a<b.
+```
+The right side increases with a. At a≤9/100 this gives L<345/1000 (the upper bound at 9/100 is about 0.3447782). For exact comparison, 3/7+9/100−345/1000=1215/7000 is positive and its square is less than 4×37/4900. Thus the heaviest vector has mass strictly below 0.345A whenever the lightest has mass at most 0.09A. This is separate from the pair-mass restriction and also uses no reflection symmetry.
