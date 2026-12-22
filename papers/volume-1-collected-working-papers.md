@@ -1,19 +1,31 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers, December 22, 2026. Group 13 collective credit. Updated 20:50 UTC.**
+**Collected working papers, December 22, 2026. Group 13 collective credit. Updated 22:16 UTC.**
 
-Fifty linked manuscripts, organized as six interrelated chapters. The [living research index](README.md) tracks current results, connections and future updates. Earlier source snapshots remain available in Git history; source blob identifiers are included here for reproducibility. No external peer review, priority or bounty award is claimed. Each contribution retains its exact mathematical scope.
+55 linked manuscripts, organized as six interrelated chapters. The [living research index](README.md) tracks current results, connections and future updates. Source blob identifiers are included for reproducibility. No external peer review, priority or bounty award is claimed. Each contribution retains its exact scope. The individual papers remain authoritative for their latest statements.
 
-## Unified results
+The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
-- [Exact symmetric rank-m approximation for every binary radial even-degree form, including all minimizers](radial-even-degree-exact-symmetric-rank-approximation.md).
-- [All ordinary balanced multisets modulo14 excluding residue7](mod14-all-ordinary-residue-types-floor-equality.md), linking twelve full support proofs.
-- [Exact positive 20-term five-dimensional quartic construction](r5-radial-quartic-positive-20-term-construction.md), upper bound only.
-- [Complete at-most-eight-run overlap theorem](eight-run-overlap-full-continuous.md) and [nine-run length4–40 theorem](nine-run-overlap-bound-4-to-40.md), not unrestricted Erdős #36.
+| Research area | Current verified result | Frontier |
+|---|---|---|
+| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for octic and decic; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) for m≥6 |
+| Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
+| Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Eleven remaining maximal residue 7 supports |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
 
-The individual papers are authoritative for their latest statements. A later theorem may supersede a weaker earlier bound; consult the current result table in the index for that distinction.
+## How the results fit together
 
-# Part I — Radial tensors and exact approximation
+- **Rank and approximation:** the binary radial quartic establishes an exact low-rank benchmark. Sextic and octic rank certificates identify their smallest flattening eigenspaces. The harmonic contraction method sharpens their approximation bounds to exact values; the decic repeats this mechanism at degree ten. The general harmonic-kernel theorem extracts the common construction and conditional sharp lower bound. The all-degree theorem removes the kernel condition, completing the symmetric rank-m approximation family. None of these steps requires an unproved tensor identity.
+- **Geometry:** the five-dimensional quartic, spherical 4-design papers, and planar frame restrictions use rank-one moment matrices and positivity/rank constraints. The fixed-direction obstructions do not settle arbitrary decompositions.
+- **Continuous search:** the sparse-half papers progress from support optimization to certified continuous capacity boxes. The overlap papers develop a separate, compatible certificate-first technique, reusing earlier proofs only where a new box truly lies inside the old feasible domain. Both exemplify checking every point of a specified region, rather than just a mesh.
+- **Finite-to-unbounded proof:** the modular papers refine all partitions into primitive zero-sum groups, use dual LP witnesses, then reduce arbitrary multiplicity to a bounded balanced remainder. The finite Sidon proof uses exhaustive exact difference constraints and an attaining witness rather than LP rounding. The methods are analogous but do not imply one another's theorems.
+
+All proofs, machine-checkable scripts, and scope limitations remain accessible below. Read the newest result in each proof chain first for the statement, and follow earlier papers for dependencies. Historical intermediate papers are retained for reproducibility. This index is a living volume: new results extend the appropriate chapter rather than appearing as disconnected announcements.
+
+
+# Part I. Radial tensors and exact approximation
 
 
 ---
@@ -382,6 +394,87 @@ console.log("All exact checks passed.");
 
 ---
 
+## Source: [binary-radial-octic-exact-rank-three-approximation.md](binary-radial-octic-exact-rank-three-approximation.md)
+
+Source blob: `59a863a7ad30d005477e50bacbfe2a4959aaa7c1`. Original proof text and verifier retained.
+
+# Exact best symmetric real rank-three approximation of the binary radial octic
+
+**Group 13 collective research · December 22, 2026 · working paper**
+
+## Theorem
+
+Let (T) be the symmetric order-eight real tensor associated with ((x^2+y^2)^4), with the inherited Frobenius inner product. Among sums of at most three real symmetric pure powers, with arbitrary real coefficients, the exact minimum squared relative error is **8/43**. The same bound holds on their Euclidean closure. Three equally spaced projective directions attain it. Ordinary nonsymmetric rank-three approximation is not covered.
+
+This sharpens the octic special case of [the general regular rank-(m−1) construction](radial-even-degree-rank-m-minus-one-regular-approximation.md), by removing its kernel restriction. See [Volume I](README.md) for the related exact rank-four result.
+
+## Proof: a cubic vanishing on the directions
+
+Use orthonormal complex coordinates (u=(x+iy)/\sqrt2), (\bar u=(x-iy)/\sqrt2) on the complexification. A homogeneous monomial (u^{d-j}\bar u^j) has squared tensor norm (1/\binom dj), and distinct monomials are Hermitian-orthogonal. Thus (T=16u^4\bar u^4) has squared norm (128/35).
+
+For any candidate (X=\sum_{i=1}^3 c_i \ell_i^8) with real unit directions (allowing zero terms), a nonzero homogeneous real cubic (q) vanishes on those directions: take the product of three real linear forms perpendicular to them. Normalize its tensor norm to one. Reality and the norm give
+[
+q=A u^3+\sqrt3 B u^2\bar u+\sqrt3\bar B u\bar u^2+\bar A\bar u^3,
+\qquad a^2=|A|^2=\tfrac12-z,\quad z=|B|^2\in[0,1/2].
+]
+
+The degree-eight real tensor (V=q^2u\bar u) vanishes on all the candidate directions, so evaluation as tensor contraction gives (\langle V,X\rangle=0). Its coefficients in positions (j=1,2,3,4) are (A^2,2\sqrt3 AB,3B^2+2\sqrt3 A\bar B,1+4z); positions 5,6,7 are their conjugate partners and positions 0,8 vanish. Hence
+[
+\langle T,V\rangle=\frac8{35}(1+4z),\qquad
+D=\|V\|^2=\frac{a^4}{4}+\frac{6a^2z}{7}
++\frac{|3B^2+2\sqrt3 A\bar B|^2}{28}
++\frac{(1+4z)^2}{70}.
+]
+The triangle inequality in the complex coefficient and substitution (a^2=1/2-z) yield
+[
+\frac{43}{560}(1+4z)^2-D
+\ge \frac{z}{28}\left(3+48z-12\sqrt3\sqrt{z(1/2-z)}\right)\ge0.
+]
+The bracket is strictly positive because (3+48z>0) and the difference of the squares of its positive and nonnegative terms is (9+72z+2736z^2>0). Equality in the upper bound on (D) is achieved at (z=0).
+
+By Cauchy–Schwarz,
+[
+\|T-X\|^2\ge \frac{|\langle T,V\rangle|^2}{D}
+\ge (8/35)^2(560/43)=1024/1505.
+]
+Dividing by (128/35) gives (8/43). The uniform bound passes to every limit of candidate tensors by continuity of distance, regardless of whether the coefficients or directions of a convergent sequence have limits.
+
+## Attaining construction
+
+Choose unit vectors at angles (0,\pi/3,2\pi/3). Their degree-eight powers have Gram diagonal one and off-diagonal (1/256). Each has inner product one with (T). Taking each coefficient (128/129) solves the Gram normal equations. The resulting squared error is (128/35-3(128/129)=1024/1505), exactly the lower bound.
+
+## Exact arithmetic check
+
+All rational constants and the polynomial square-difference can be checked independently without optimization software:
+```python
+from fractions import Fraction as F
+from math import comb
+assert F(16**2,comb(8,4)) == F(128,35)
+assert F(8,35)**2 * F(560,43) == F(1024,1505)
+assert F(128,35)-3*F(128,129)==F(1024,1505)
+assert F(1024,1505)/F(128,35)==F(8,43)
+# Coefficients of squared bracket margin
+assert 2*3*48-432//2 == 72
+assert 48**2+432 == 2736
+assert F(1,4)*F(1,2)**2+F(1,70)==F(43,560)
+```
+
+The proof is an exact separation certificate: a polynomial annihilator of a candidate low-rank model controls its distance to the target. This suggests investigating analogous annihilator certificates for more general tensor decompositions, but it neither applies the symmetric binary formula to matrix multiplication tensors nor changes the known matrix multiplication exponent. No novelty or external review is claimed.
+
+## Two ordinary rank-three subfamilies
+
+These statements concern sums of real product tensors with independent factors in eight modes, not general ordinary rank-three approximation.
+
+**Harmonic three-mode cuts.** Assume every three-mode subset \(I\) admits a nonzero real harmonic cubic annihilating all its projected symmetric triple products. Normalize factors and write their directions as angles \(\theta_{ir}\), \(i=1,\ldots,8\). Harmonic contraction is proportional to \(\cos(\sum_{i\in I}\theta_{ir}-\phi_I)\), so the differences \(\delta_{ir}=\theta_{ir}-\theta_{i1}\) sum to zero modulo \(\pi\) for each triple. Comparing triples differing in one index proves that all \(\delta_{ir}\) are equal modulo \(\pi\) for fixed \(r\); then \(3\delta_r=0\bmod\pi\). Absorb signs into coefficients. The distinct terms are among the three common rotations of one product tensor by \(0,\pi/3,2\pi/3\). Their Gram off-diagonal is \(1/256\). The radial tensor's correlation with each is the same real number \(b\), with \(|b|\le1\): its balanced Fourier expansion gives an average of 70 unit phases for any unit product tensor. For \(k\le3\) distinct rotations, the captured squared norm is \(k b^2/(1+(k-1)/256)\le 3/(1+2/256)\). This is exactly the bound in the symmetric theorem and is attainable.
+
+**Orthogonal product terms.** If three unit ordinary product tensors are pairwise Frobenius-orthogonal, then their squared relative error is strictly greater than \(8/43\). For any two mode angles of one term, its correlation with the radial tensor has magnitude at most \(3/7+(4/7)|\cos(\theta_i-\theta_j)|\): 40 of the 70 balanced Fourier sign patterns separate these indices, and swapping them pairs their mean phases with magnitude \(|\cos(\theta_i-\theta_j)|\). The remaining 30 phases have magnitude one. If all three terms had every mode direction at projective distance less than \(\pi/12\) from their respective first mode, pairwise orthogonality would force the three first-mode directions to have all pairwise distances greater than \(\pi/3\), impossible on a projective circle of circumference \(\pi\). Thus at least one term has correlation at most \(3/7+(4/7)\cos(\pi/12)<69/70\), using \(\cos(\pi/12)<39/40\). The other correlations are at most one in magnitude. Captured energy is then less than \(2+(69/70)^2<128/43\), strictly below the symmetric optimum's captured squared norm. With fewer than three orthogonal terms the energy is at most two.
+
+Neither result settles arbitrary nonorthogonal ordinary rank-three approximants with nonharmonic cut kernels.
+
+
+
+---
+
 ## Source: [binary-radial-octic-exact-rank-four-approximation.md](binary-radial-octic-exact-rank-four-approximation.md)
 
 Source blob: `649732871453a99719be845d4075858b144c3d94`. Original proof text and verifier retained.
@@ -454,6 +547,70 @@ if(21775*18<=35*10000)throw Error("flatten split");
 eq(64*35*315,32*1225*18);
 console.log("Exact Gram and bound checks passed.");
 ```
+
+
+
+---
+
+## Source: [binary-radial-decic-exact-rank-four-approximation.md](binary-radial-decic-exact-rank-four-approximation.md)
+
+Source blob: `44c3df4b230e008ec808e9fe3136aab4b8dbe7d6`. Original proof text and verifier retained.
+
+# Exact best real symmetric rank-four approximation of the binary radial decic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Part I of the [Group 13 Mathematical Research Collection](README.md). No novelty or external-review claim.
+
+**Theorem.** The exact squared relative Frobenius distance from the symmetric tensor \(T=(x^2+y^2)^5\) to real symmetric rank at most four, or its closure, is \(5/68\). Four equally spaced projective directions attain it. This closes the decic case of the [regular rank-(m−1) approximation construction](radial-even-degree-rank-m-minus-one-regular-approximation.md), following the [exact octic rank-three result](binary-radial-octic-exact-rank-three-approximation.md). No result for general ordinary nonsymmetric rank four is asserted.
+
+## Proof
+
+Use orthonormal complex coordinates \(u=(x+iy)/\sqrt2\), \(\bar u=(x-iy)/\sqrt2\). Distinct degree-\(d\) monomials are Hermitian-orthogonal and squared monomial norm is \(1/\binom dj\) for index \(j\). Here \(T=32u^5\bar u^5\), so \(\|T\|^2=1024/252\).
+
+Any candidate \(X\) is a sum of at most four pure powers along real unit directions. Choose a nonzero real homogeneous quartic \(q\) vanishing on those directions, by multiplying linear forms perpendicular to the directions and adding factors if needed. Write
+\[
+q=A u^4+B u^3\bar u+C u^2\bar u^2+\bar B u\bar u^3+\bar A\bar u^4
+\]
+where \(C\) is real. Scale \(q\) so that \(2x+2y+z=1\), with \(x=|A|^2,y=|B|^2,z=C^2\). (This is a coefficient normalization, not the tensor norm.)
+
+The test polynomial \(V=q^2u\bar u\) annihilates all summands by evaluation. Its central coefficient is 1, so \(\langle T,V\rangle=32/252\). The other coefficients come in conjugate pairs with indices 1 through 4 equal to \(A^2,2AB,B^2+2AC,2A\bar B+2BC\). Consequently
+\[
+D=\|V\|^2=\frac1{252}+\frac{x^2}{5}+\frac{8xy}{45}+
+\frac{|B^2+2AC|^2}{60}+\frac{|2A\bar B+2BC|^2}{105}.
+\]
+Apply \(|p+q|^2\le2(|p|^2+|q|^2)\). The noncentral portion is at most
+\[
+\frac{x^2}{5}+
+\left(\frac8{45}+\frac8{105}\right)xy+\frac{y^2}{30}
++\frac{2xz}{15}+\frac{8yz}{105}.
+\]
+But the normalization gives
+\[
+\frac1{20}-\frac{x^2}{5}=\frac{(y+z/2)(2x+y+z/2)}5
+=\frac{2xy+y^2+xz+yz+z^2/4}{5}.
+\]
+Every nonzero quadratic coefficient on the right is strictly greater than the respective coefficient of the upper bound after removing \(x^2/5\). Thus \(D\le1/252+1/20\), with equality only at \(y=z=0\).
+
+By Cauchy–Schwarz and \(\langle X,V\rangle=0\),
+\[
+\frac{\|T-X\|^2}{\|T\|^2}\ge\frac1{252(1/252+1/20)}=\frac5{68}.
+\]
+Continuity passes this uniform lower bound to the closure, even if individual coefficients diverge.
+
+Four equally spaced projective axes attain the bound by the regular-direction theorem cited above. Alternatively, their Gram matrix has diagonal 1, two off-diagonals \(1/32\) and one zero in each row; row sum \(17/16\). Each direction correlates with \(T\) by 1. Common coefficient \(16/17\) captures squared norm \(64/17\), giving the claimed relative squared error.
+
+## Exact arithmetic checks
+
+```python
+from fractions import Fraction as F
+assert F(2,5)>F(8,45)+F(8,105)
+assert F(1,5)>F(1,30)
+assert F(1,5)>F(2,15)
+assert F(1,5)>F(8,105)
+assert 1/(252*(F(1,252)+F(1,20)))==F(5,68)
+assert (F(1024,252)-F(64,17))/F(1024,252)==F(5,68)
+```
+
+The separation certificate is exact, not a numerical observation. The technique uses symmetry of the target and pure powers of shared directions; extension to ordinary tensor rank or the matrix multiplication exponent requires new arguments.
 
 
 
@@ -705,7 +862,7 @@ Now take any other real symmetric decomposition of this same tensor with $m$ ter
 
 ## Source: [radial-even-degree-rank-m-minus-one-regular-approximation.md](radial-even-degree-rank-m-minus-one-regular-approximation.md)
 
-Source blob: `cc2c84100d5b7e3d376894b30238b8fc07592e29`. Original proof text and verifier retained.
+Source blob: `48c7e20a3d335332144692a248da42d9c18778dd`. Original proof text and verifier retained.
 
 # Equally spaced rank-(m−1) approximation of binary radial even-degree forms
 
@@ -715,7 +872,7 @@ Group 13 collective research credit. Working paper, December 22, 2026. Part I of
 $$
 \frac{4m}{\binom{2m}{m}+4m}.
 $$
-This is the exact optimum when the directions are fixed to m−1 equally spaced projective axes. It is not asserted to be the global rank-(m−1) optimum. This differs from the [solved rank-m problem](radial-even-degree-exact-symmetric-rank-approximation.md).
+This is the exact optimum when the directions are fixed to m−1 equally spaced projective axes. **Update:** the m=4 symmetric case is now globally solved in the [exact rank-three radial octic paper](binary-radial-octic-exact-rank-three-approximation.md). The m=5 symmetric case is likewise solved in the [exact rank-four radial decic paper](binary-radial-decic-exact-rank-four-approximation.md). The general unrestricted problem is not settled. This differs from the [solved rank-m problem](radial-even-degree-exact-symmetric-rank-approximation.md).
 
 ## Proof
 
@@ -740,9 +897,42 @@ eq(256*5*1071,320*63*68);
 console.log("Example exact rational identities verified");
 ```
 
+## Stronger symmetric rank-three approximation lower bound for the radial octic
+
+For T=(x²+y²)⁴, every symmetric real border-rank-at-most-three approximant has squared error at least 256/1225, twice the elementary flattening loss bound128/1225. This historical lower bound was subsequently sharpened to exact optimality in the linked rank-three octic paper. Set α=8/35, the smallest balanced flattening eigenvalue. Let Π be an orthogonal projection onto any two-dimensional kernel plane of the approximant's balanced flattening (rank≤3 on Sym⁴, dimension5). Let H be the projection onto the harmonic two-plane and write t=tr(Π(I−H))∈[0,2]. The target flattening F has eigenvalue α on H and at least4α on its orthogonal complement. For E=F−G, EΠ=FΠ, so ||E||²≥||FΠ||²≥α²(2+15t). This is at least4α² if t≥2/15.
+
+For t≤2/15 take an orthonormal basis q₁,q₂ of the kernel plane. The symmetric tensor S=Sym Σ_i q_i⊗Hq_i satisfies <E,S>=Σ_i (Hq_i)ᵀFq_i=α(2−t). Decompose ΠH=H+(HΠH−H)+(I−H)ΠH. The middle term is negative semidefinite with trace−t, hence Frobenius norm≤t. The last term has squared Frobenius norm tr(HΠ(I−H)ΠH)≤tr(Π(I−H))=t. The harmonic trace tensor S₀=Sym H equals T/8: use the normalized real harmonic cos and sine quartics, whose squared polynomial sum is (x²+y²)^4/8. Its norm squared is (128/35)/64=2/35. Contractivity of full symmetrization gives ||S||≤√(2/35)+t+√t<0.24+0.134+0.366=0.740. Thus Cauchy–Schwarz yields ||E||²>α²(2−2/15)²/(0.740)²>4α². Both branches give the bound 4α²=256/1225; relative squared error at least 2/35. Full tensor symmetry is used in the second contraction, so this improvement does not assert the same bound for nonsymmetric ordinary approximants.
+
+### Sharper harmonic mixed-block estimate
+
+In the complex normalized degree-four monomial basis, H has indices0,4 and the complementary space indices1,2,3. Under symmetrized multiplication each mixed tensor basis product maps to a distinct degree-eight index j or 4+j for j=1,2,3. Its squared scaling is C(4,j)/C(8,j) or C(4,j)/C(8,4+j), at most1/2. Hence the symmetrized mixed block of (I−H)ΠH has norm at most √(t/2), rather than √t; this is a bound on the whole mixed block by orthogonality of distinct monomial indices. For t≤1/5, the prior trace test satisfies ||S||≤√(2/35)+t+√(t/2)<0.24+0.2+0.317=0.757, and numerator≥1.8α, yielding squared error greater than5α². For t≥1/5 the flattening estimate gives at least (2+15t)α²≥5α². Thus the symmetric rank-three squared error is at least **320/1225**, corresponding to relative squared error at least1/14. The regular construction remains at relative squared8/43, so equality is not asserted.
+
+### Further improvement using the full kernel-plane block
+
+For the same octic setup let F=α(I+L) on Sym⁴, with L supported on H^⊥ and L≥3I there. The self-adjoint kernel-plane bound gives
+||E||²/α²≥2+2tr(ΠL)+2||LΠ||²−||ΠLΠ||².
+Since ||Π restricted to H^⊥||₂²≤tr(Π(I−H))=t, we have ||ΠLΠ||²≤t||LΠ||². For 0.18≤t≤0.3 this yields at least 2+6t+9t(2−t)≥6. For t≥0.3 the simpler flattening inequality ≥2+15t proves at least6. For t≤0.18 the preceding harmonic trace estimate with √(t/2) mixed bound gives ||S||<0.24+0.18+0.3=0.72, while pairing≥1.82α. Its squared ratio exceeds6α². Consequently the symmetric rank-three octic squared error is at least **384/1225**, or relative squared error at least3/35. The upper bound8/43 in relative squared error remains the regular-direction construction, not a matching global certificate.
+
+### Exact harmonic-block norm improves the lower bound
+
+For the same octic kernel plane, set t=tr(Π(I−H)). Diagonalize the two-dimensional harmonic compression HΠH by a rotation of its real harmonic basis. Write its eigenvalues as 1−d₁,1−d₂, with nonnegative deficits summing to t. In the symmetric product S=Sym(ΠH), the harmonic block has scalar contribution (1−t/2)T/8 and trace-free contribution ±(d₁−d₂)(h_c²−h_s²)/2, with normalized harmonic cosine and sine quartics h_c,h_s. The latter square difference has squared norm2, as follows from the two extremal complex normalized monomials of degree eight. These two contributions have angular frequencies zero and eight, respectively. The mixed block has frequencies2,4,6 and is orthogonal to them. By the preceding exact multiplication estimate its squared norm is at most t/2. Therefore
+$$
+||S||²\le (2/35)(1-t/2)^2+t²/2+t/2.
+$$
+For 0≤t≤9/25, the denominator bound increases, while the squared numerator α²(2−t)² decreases. At t=9/25 their ratio in units α² is (41/25)²/[(2/35)(41/50)²+(9/25)²/2+9/50], strictly greater than5921/625 (direct rational comparison). For 9/25≤t≤1/2 the full kernel-plane block bound in the preceding section is ≥2+6t+9t(2−t), increasing and at its left endpoint equal to5921/625. For t≥1/2 the simpler bound 2+15t≥19/2 suffices. Consequently the symmetric rank-three octic squared error is at least **378944/765625**, relative squared error at least5921/43750 (about0.13534). The fixed regular upper bound8/43 remains larger. This is not a global optimum claim.
+
+### Kernel planes arising from three real projective directions
+
+A more specific lower bound applies to actual symmetric rank-three approximants and their closure. For any three projective directions, a nonzero real homogeneous cubic q vanishes at those directions (take the product of their perpendicular linear forms, with repetitions allowed). Then the plane of degree-four forms obtained by multiplying q by either linear coordinate is contained in the balanced kernel. For limits of such tensors, normalize q and take a compact subsequence; the multiplication map on a nonzero q is injective, so the limiting two-plane is still contained in the kernel. Let Π project onto this plane.
+
+Use normalized complex monomials and conjugation-symmetric real cubic coefficients with magnitudes (a,b,b,a), a²+b²=1/2. Multiplication by the two unit complex linear coordinate vectors gives a 5×2 coefficient matrix with Hermitian Gram matrix [[n,c],[conj(c),n]], n=5/8, since multiplication scales the squared coefficients by (4−j)/4 or (j+1)/4. Their harmonic projections have Gram a² I₂. Hence tr(ΠH)=2na²/(n²−|c|²). The adjacent coefficient formula for the cross inner product gives |c|≤(√3/2)ab+b²/2≤b/√2 by Cauchy–Schwarz. In particular |c|²≤b²/2≤2n²b². It follows that tr(ΠH)≤1/n=8/5: equivalently 2n²a²≤n²−|c|², which holds by a²=1/2−b². Thus t=tr(Π(I−H))≥2/5. For 2/5≤t≤1, the preceding full block bound 2+6t+9t(2−t) is increasing and is at least254/25. For t≥1 the simpler column bound2+15t≥17 suffices. The squared octic error is therefore ≥α²·254/25, i.e. relative squared at least **127/875**. This improves the earlier universal symmetric lower for rank-three closure, but remains below the regular-direction upper8/43. It uses the special kernel structure of actual three-power decompositions and their limits, not arbitrary symmetric catalecticant-rank-three tensors.
+
+### Largest principal deficit refinement
+
+In the preceding genuine cubic-kernel argument let κ be the largest eigenvalue of the compression of I−H to the kernel plane. The same block bound holds with (2−κ) replacing (2−t) because ||Π restricted to H^⊥||₂²=κ. The exact trace identity gives t−2/5=(2nb²−(8/5)|c|²)/(n²−|c|²)≥144b²/125, using |c|²≤b²/2 and n=5/8. If t≤21/50, then b²≤5/288, |c|≤√(5/576)<3/32, and a²≥139/288. The eigenvalues of the compressed harmonic projection are a²/(n±|c|), so their smaller value is at least (139/288)/(23/32)=139/207>2/3; thus κ≤1/3. With t≥2/5, the strengthened block bound is ≥2+6(2/5)+(5/3)9(2/5)=52/5. For 21/50≤t≤1 the earlier bound 2+6t+9t(2−t) is at least10.4924>52/5, and for t≥1 the column bound is ≥17. The symmetric rank-three closure squared error is therefore at least **3328/6125**, equivalent to relative squared **26/175**. The upper remains8/43, so the exact global optimum is still open.
 
 
-# Part II — Geometric tensors and frames
+# Part II. Geometric tensor decomposition and frames
 
 
 ---
@@ -1121,7 +1311,7 @@ Independent replay returned 32,768 positive definite checks.
 
 ## Source: [r5-radial-quartic-positive-20-term-construction.md](r5-radial-quartic-positive-20-term-construction.md)
 
-Source blob: `29dc2185bfaa606a992b475e5293aa36ef3260c5`. Original proof text and verifier retained.
+Source blob: `9f0984141606354df2732b1f777a89c2f4da47fc`. Original proof text and verifier retained.
 
 # A positive 20-term decomposition of the five-dimensional radial quartic
 
@@ -1181,9 +1371,110 @@ console.log({checked,terms:20});
 
 Independent replay verified all 70 coefficients. The balanced flattening has rank15, giving the elementary lower bound15 for ordinary or symmetric rank and border rank. A sharper lower bound or a construction using fewer than20 terms remains to be determined; no equality claim is made here.
 
+## Improved positive 19-term decomposition by varying reflected heights
+
+The upper bound improves further within a deformable reflection family. Let d₁=2/3 and d₂=d₃=d₄=2/5. Then
+$$
+(\|x\|^2+z^2)^2=\frac1{24}\sum_{\varepsilon_1=1}(\varepsilon\cdot x)^4+\frac4{15}\sum_{i=2}^4x_i^4+\sum_{i=1}^4\frac{d_i}{2}\left[(x_i+z/\sqrt{3d_i})^4+(x_i-z/\sqrt{3d_i})^4\right],
+$$
+where the first sum is over the same eight sign lines as above. There are eight cube terms, three axes and eight mixed terms; every coefficient is positive. The mixed pair at i contributes exactly d_i x_i⁴+2x_i²z²+(1/(9d_i))z⁴. Summing the z coefficients gives 1/6+3·5/18=1. The tangential pure coefficients are 1/3+2/3=1 for the first axis and 1/3+2/5+4/15=1 for the other three. All tangential cross coefficients are two, as before. Thus the displayed identity is exact and establishes ordinary and symmetric real rank and border rank at most **19**. It improves this collection's previous explicitly verified bound of 20, not a proof of minimum 19 or literature priority.
+
+### Exact coefficient replay (19 terms)
+
+The scaled denominator is 360. Pair terms are combined algebraically to remove radicals before computing. All 70 degree-four monomials are checked.
+
+```javascript
+const N=5,M=new Map();
+function add(v,c){for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)for(let l=0;l<N;l++){
+ const exp=Array(N).fill(0);for(const z of [i,j,k,l])exp[z]++;
+ const key=exp.join(",");M.set(key,(M.get(key)||0)+c*v[i]*v[j]*v[k]*v[l]);}}
+function inc(exp,c){const key=exp.join(",");M.set(key,(M.get(key)||0)+c)}
+for(let m=0;m<8;m++)add([1,...Array.from({length:3},(_,i)=>m>>i&1?1:-1),0],15);
+for(let i=1;i<4;i++)add(Array.from({length:5},(_,j)=>i===j?1:0),96);
+for(let i=0;i<4;i++){
+ const v=Array(5).fill(0);v[i]=4;inc(v,i===0?240:144);
+ v[i]=2;v[4]=2;inc(v,720);v[i]=0;v[4]=4;inc(v,i===0?60:100);
+}
+let n=0;function en(i,left,x){if(i===4){x[i]=left;const v=x.every(t=>t%2===0)?x.includes(4)?360:720:0;
+ if((M.get(x.join(","))||0)!==v)throw Error(x);n++;return;}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,x)}}
+en(0,4,Array(5).fill(0));if(n!==70)throw Error("census");console.log({checked:n,terms:19});
+```
+Independent replay verified all70 coefficients. The unrestricted minimum remains open in this collection.
+
+## Further improvement to 17 positive terms and exact minimum within the reflection ansatz
+
+Use the same eight equatorial cube directions and four reflected axis pairs, no pure tangential axes, and one pure pole. The exact identity is
+$$
+(\|x\|^2+z^2)^2=\frac1{24}\sum_{\varepsilon_1=1}(\varepsilon\cdot x)^4+\frac13\sum_{i=1}^4[(x_i+z/\sqrt2)^4+(x_i-z/\sqrt2)^4]+\frac13z^4.
+$$
+The cube sum gives each tangential pure coefficient1/3 and tangential cross coefficient2. Each mixed pair gives (2/3)x_i⁴+2x_i²z²+(1/6)z⁴; the four pairs contribute total (2/3)z⁴, completed by the pure pole. Hence all coefficients match exactly. There are 8+8+1=17 positive fourth powers. This proves the real ordinary and symmetric rank, and their border ranks, are at most17, improving the preceding 19-term formula. No priority or unrestricted minimum claim is made.
+
+One may also omit the pole and use varying heights with d=(2/3,2/3,2/3,2/9) and a single tangential axis of coefficient4/9. The same proof gives the 17 terms; the z⁴ coefficients sum to1. An intermediate18-term construction follows from d=(2/3,2/3,1/3,1/3), two tangential axes each1/3.
+
+Within the restricted ansatz consisting of the eight possible equatorial cube lines, pure tangential coordinate axes, pure pole, and equal-weight reflected pairs whose tangential projections are coordinate axes, at least17 terms are necessary. Allow unequal, signed or zero cube weights. Each of the seven nonconstant Walsh characters on the eight projective signs must vanish, from six tangential cubic-linear coefficient cancellations and the one four-distinct-coordinate monomial. All eight weights are therefore equal, and matching a tangential x_i²x_j² coefficient fixes each unnormalized cube weight1/24. Every tangential axis needs at least one reflected pair to create its x_i²z² coefficient, requiring at least eight mixed terms. Exactly16 terms therefore means eight cube plus exactly four pairs, with no pure axes or pole. Each pair's tangential fourth coefficient is then forced to d_i=2/3, and its cross coefficient forces the z⁴ coefficient 1/(9d_i)=1/6. Their sum2/3 contradicts the required1. Thus 17 is optimal within this ansatz, not necessarily the unrestricted optimum.
+
+### Exact coefficient replay (17 terms)
+
+Coefficients scaled by72; combine pairs algebraically as before. All70 checked.
+
+```javascript
+const N=5,M=new Map();
+function add(v,c){for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)for(let l=0;l<N;l++){
+ const exp=Array(N).fill(0);for(const z of [i,j,k,l])exp[z]++;
+ const key=exp.join(",");M.set(key,(M.get(key)||0)+c*v[i]*v[j]*v[k]*v[l]);}}
+function inc(exp,c){const key=exp.join(",");M.set(key,(M.get(key)||0)+c)}
+for(let m=0;m<8;m++)add([1,...Array.from({length:3},(_,i)=>m>>i&1?1:-1),0],3);
+for(let i=0;i<4;i++){const v=Array(5).fill(0);v[i]=4;inc(v,48);v[i]=2;v[4]=2;inc(v,144);v[i]=0;v[4]=4;inc(v,12)}
+inc([0,0,0,0,4],24);let n=0;
+function en(i,left,x){if(i===4){x[i]=left;let v=x.every(t=>t%2===0)?x.includes(4)?72:144:0;
+ if((M.get(x.join(","))||0)!==v)throw Error(x);n++;return;}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,x)}}
+en(0,4,Array(5).fill(0));if(n!==70)throw Error("census");console.log({checked:n,terms:17});
+```
+Independent replay matches the target exactly. The remaining unrestricted rank problem is separate.
+
+## Unrestricted real border rank is at least sixteen
+
+Combined with the 17-term identity, the ordinary and symmetric real ranks and border ranks therefore lie in {16,17}. Here is a self-contained argument that rules out even ordinary real border rank at most fifteen.
+
+The balanced flattening of the target on the symmetric square of R⁵ is the positive definite operator R(X)=(2X+tr(X)I)/3 with rank15. Assume a sequence of ordinary real rank-at-most-fifteen tensors converges to the target. For all sufficiently late terms, every balanced flattening has rank exactly15: rank cannot exceed15, and the target's fifteenth singular value is positive. The corresponding row and column spaces converge to the symmetric square by the spectral gap. Choose normalized unit representatives of the four factors of each term, collecting scalar multipliers separately, and take a compact subsequence of all unit factors. Because each matrix factorization has full column rank fifteen, each pair product of factors from any balanced cut lies in the relevant row or column space. In the limit all such pair products are symmetric matrices, forcing the four limiting factors within any one term to be parallel. Absorb signs into coefficients if necessary.
+
+Compress the 12|34 flattening to the symmetric square on both sides. For large n this compressed 15×15 matrix M_n is invertible and converges to R. Write M_n=A_n D_n B_nᵀ, where A_n,B_n have the projected pair products as columns and D_n is diagonal with all the scalar factors. Invertibility gives B_nᵀ M_n⁻¹ A_n=D_n⁻¹, exactly diagonal, even when coefficients themselves diverge. Passing to the limit in off-diagonal entries gives ⟨u_j⊗²,R⁻¹(u_i⊗²)⟩=0 for distinct limiting projective unit directions. Since R⁻¹(X)=(3/2)(X−tr(X)I/7), this forces (u_i·u_j)²=1/7. Their Gram matrix is I+S/√7 for a symmetric integer Seidel matrix S with entries ±1 off the diagonal and zero diagonal. Its rank is at most5, so S has eigenvalue−√7 of multiplicity at least10. The characteristic polynomial is rational; algebraic conjugation forces +√7 to have the same multiplicity, impossible in dimension15. This contradiction excludes ordinary real border rank≤15. Symmetric real border rank is bounded below by ordinary real border rank, and the 17-term positive formula supplies an upper bound for each rank notion. The exact unrestricted choice of 16 or 17 is not settled by this proof.
+
+## Positive 16-term candidates: defect restrictions
+
+Only positive symmetric 16-term decompositions are considered in this section. These restrictions do not settle arbitrary real rank or border rank. Write a putative decomposition as \(\sum_{i=1}^{16}w_i(u_i\cdot x)^4\) with unit vectors and positive weights. The whitened columns \(p_i=\sqrt{w_i}R^{-1/2}(u_i^{\otimes2})\) form a Parseval frame in dimension 15. Thus their Gram matrix is \(I-vv^T\) for a real unit defect vector \(v\in\mathbb R^{16}\). By the displayed formula for \(R^{-1}\),
+\[
+w_i=\tfrac79(1-v_i^2),\quad
+(u_i\cdot u_j)^2=\frac{1-6t_it_j}{7}\quad(i\ne j),\qquad t_i=v_i/\sqrt{1-v_i^2}.
+\]
+The null relation \(\sum_i \sqrt{w_i}v_i u_i^{\otimes2}=0\) is equivalent to \(\sum_iw_it_i u_i^{\otimes2}=0\). Its trace balances the two signs.
+
+**Equal weights are impossible.** Equal weights imply \(v_i^2=1/16\), so the trace relation forces eight defects of each sign. The squared overlap within either sign class is \(3/35\). Eight equiangular lines in \(\mathbb R^5\) with this overlap would yield an integer Seidel matrix with eigenvalue \(-\sqrt{35/3}\), since their Gram matrix has rank at most five. The square of an algebraic integer is an algebraic integer, but \(35/3\) is rational and nonintegral: contradiction.
+
+**At most one zero defect coordinate is possible.** If \(v_0=0\), choose its line as the pole. Each other line can be oriented to have pole component \(1/\sqrt7\), i.e., \(u_i=(1/\sqrt7,\sqrt{6/7}\,n_i)\), \(n_i\in S^3\subset\mathbb R^4\). The remaining weights sum to \(98/9\) (total \(35/3\), pole \(7/9\)). Comparing the coefficients of the radial fourth power by tangential degree 0 through 4 proves that \(\alpha_i=9w_i/98\) give a positive weighted spherical 4-design on \(S^3\): odd moments vanish, the degree-two moment is \(I/4\), and the degree-four directional moment is \(3\|x\|^4/(4\cdot 6)\). These are precisely the uniform sphere moments.
+
+The degree-at-most-two evaluation space on \(S^3\) has dimension 14 and reproducing kernel \(K(c)=12c^2+4c-2\), obtained by summing the constant, linear and traceless quadratic kernels. Exact integration through degree four makes its weighted evaluation matrix a Parseval frame with 15 columns. Its Gram matrix is \(I-zz^T\) with unit kernel vector \(z\). Hence \(\alpha_i=(1-z_i^2)/14\) and \(\sqrt{\alpha_i\alpha_j}K(n_i\cdot n_j)=-z_i z_j\) for distinct indices. A further original zero \(v_j=0\) gives \(w_j=7/9\), hence \(\alpha_j=1/14\) and \(z_j=0\).
+
+Assume this reduced design has a zero defect and take the corresponding node as pole. All other heights lie at the roots of \(K\), \(a=(-1+\sqrt7)/6\), \(b=(-1-\sqrt7)/6\). The masses of the two layers, using total mass and linear moment in the pole direction, are
+\[
+A=(13\sqrt7+7)/(28\sqrt7)>7/14,\qquad
+B=(13\sqrt7-7)/(28\sqrt7)>5/14.
+\]
+As each weight is at most \(1/14\), the 14 remaining nodes must split as 8 and 6. Each layer projected along the pole direction and normalized to the unit \(S^2\) is a weighted spherical 3-design. To see this, multiply homogeneous tangential polynomials of degrees 1, 2, 3 by a linear height function which equals one on the chosen layer and zero on the other. The pole contributes zero. Exact moments through degree four integrate all such polynomials; by rotation symmetry about the pole the resulting tangential moments are isotropic, with the scalar trace for degree two fixed by the layer radius. Dividing by its mass and radius yields the sphere moments.
+
+A six-node positive weighted 3-design on \(S^2\) is an equally weighted octahedron. Indeed the nonnegative polynomial \(f(t)=t^2(1+t)\), evaluated with respect to any node, has spherical mean \(1/3\); its value at that node is 2, forcing every node weight at most \(1/6\). All six weights therefore equal \(1/6\). Equality forces all other nodes to have dot product 0 or -1, and the centroid condition forces an antipode. This gives three orthogonal antipodal pairs.
+
+The six lower-layer weights are consequently equal, so their defect magnitudes are equal, and the absolute kernel overlaps for every distinct pair in that layer must coincide. For \(q=b^2=(4+\sqrt7)/18\), orthogonal and opposite projected directions give overlaps \(K(q)\) and \(K(2q-1)\). But
+\[
+K(q)-K(2q-1)=-4(9q-2)(q-1),\qquad
+K(q)+K(2q-1)=7(1-4q)/3.
+\]
+Both are nonzero, so the absolute values differ, a contradiction. Thus the reduced design cannot have a zero defect; the original positive 16-term decomposition has at most one zero defect.
+
+In the one-zero case the reduced defects are all nonzero, and their positive and negative sign counts must each be at least five. In fact \(\sum_i\sqrt{\alpha_i}z_i f(n_i)=0\) for all degree-at-most-two polynomials \(f\); taking products of affine coordinates gives equal signed-side positive second-moment matrices of \((1,n_i)\). Any common kernel would be an affine function vanishing on all nodes, contradicting exact integration of its square. The matrices therefore have rank five. The possible splits are 5:10, 6:9, and 7:8. Neither these splits nor the original zero-free case is fully excluded.
 
 
-# Part III — Sparse halves
+# Part III. Sparse halves (Erdős #128)
 
 
 ---
@@ -1451,7 +1742,7 @@ This covers every normalized minimum-1/14 weighting except possibly those where 
 
 ## Source: [g2-sparse-half-minimum-067.md](g2-sparse-half-minimum-067.md)
 
-Source blob: `bae0072072be2675c332860138bd8026a38d1d1e`. Original proof text and verifier retained.
+Source blob: `cc23f13d15d5ed3fbc4a8e882b961ad0281b6b1f`. Original proof text and verifier retained.
 
 # Sparse halves for all normalized G₂ capacities at least 0.067
 
@@ -1659,6 +1950,117 @@ if(nodes!==43331||certified!==21601||prior!==65||empty!==0||maxCost!==1999999)th
 console.log({nodes,certified,prior,empty,maxCost});
 ```
 
+## Further improvement: minimum capacity 0.0655
+
+**Theorem (extension).** Every normalized real weighting on G₂ with each capacity at least 0.0655 has a fractional half of cost strictly less than1/50. The normalized simplex volume expands by (214/208)^11 relative to the 0.066 floor. Use the same exact continuous box method with base655/10000, new upper gates below, and inherited 0.066 certificate whenever all tightened lower bounds are at least660/10000. The original and independent replay both exhausted 72,313 nodes: 36,070 directly certified leaves,87 inherited leaves, zero empty, maximum direct numerator1,999,991 over10,000², no unresolved. Scope is the specified graph and continuous weighting region, not general Erdős #128.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=655, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1063,1063,926,1363,926,926,926,926,926,926,1363,926];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){const cap=upper.map((u,k)=>k===i?u:base);if(witness(cap)===null)throw Error('upper gate '+i);}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=660)){prior++;continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==72313||certified!==36070||prior!==87||empty!==0||maxCost!==1999991)throw Error('box census');
+console.log({nodes,certified,prior,empty,maxCost});
+
+```
+
+## Further improvement: minimum capacity 0.065
+
+**Theorem (extension).** Every normalized real weighting on G₂ with each capacity at least 0.065 has a fractional half of cost strictly below 1/50. This expands the all-coordinate-floor region by the factor (220/214)^11 relative to 0.0655. The exact continuous box method uses the new upper gates below and inherits the 0.0655 theorem wherever all tightened lower bounds are at least 655/10000. Both original and independent replay certified 117,125 nodes, 58,520 directly certified leaves, 43 inherited leaves, zero empty, and maximum direct cost 1,999,998/100,000,000. No unresolved boxes remain. This is not a general solution to Erdős #128.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=650, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1090,1090,942,1375,942,942,942,942,942,942,1375,942];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){const cap=upper.map((u,k)=>k===i?u:base);if(witness(cap)===null)throw Error('upper gate '+i);}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=655)){prior++;continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==117125||certified!==58520||prior!==43||empty!==0||maxCost!==1999998)throw Error('box census');
+console.log({nodes,certified,prior,empty,maxCost});
+
+
+```
+
 
 
 ---
@@ -1832,8 +2234,7 @@ const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.m
 ```
 
 
-
-# Part IV — Minimum overlap
+# Part IV. Minimum overlap (Erdős #36)
 
 
 ---
@@ -2746,7 +3147,119 @@ console.log("Verified nine-run [4,40] bound, using the independently certified [
 
 
 
-# Part V — Exact modular LP rounding
+---
+
+## Source: [nine-run-overlap-bound-4-to-44.md](nine-run-overlap-bound-4-to-44.md)
+
+Source blob: `522e77cbf1fdcd9d48044fcadb4e13505117f170`. Original proof text and verifier retained.
+
+# Continuous overlap theorem for balanced nine-run profiles with lengths 4 to 44
+
+Group 13 collective research credit. Working paper, December 22, 2026. Part IV of the [Group 13 Mathematical Research Collection](README.md). Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every alternating nine-run partition of [0,128] with each color of measure64 and all run lengths in [4,44] has maximum shifted cross-color overlap at least25, normalized25/64. This is a continuous extension of the [length-4-to-40 theorem](nine-run-overlap-bound-4-to-40.md), not the unrestricted nine-run family or general Erdős problem36.
+
+Use the same prefix-coordinate, nearest-four lattice rounding and affine overlap bounds as in the earlier proof. A radius-two box with maximum center gap≤36 has feasible maximum gap≤40, so it is safely covered by the previous theorem. All other centers require a new certificate: try forty moving shifts using clipped affine minima, coupled sums of concave minima on128 corners, and exact subdivisions as required. At every subdivision apply prefix interval feasibility with the new cap44. These reductions cover every feasible real point in the domain rather than just sampled lattice points.
+
+## Exact census, independently replayed
+
+- 1,360×439=597,040 centers; 483,750 safe skips; 113,290 new centers.
+- Radius-two independent bounds certify76,708 and coupled bounds certify31,675; 4,907 residual.
+- Radius-one 628,096 children: zero empty,627,834 certified,262 residual.
+- Radius-half 33,536 children:5,904 empty,27,632 certified, zero residual. No quarter children needed.
+
+All arithmetic is exact integer or binary dyadic. Both original and independent optimized replay matched every census assertion. The standalone verifier below depends on the preceding cap40 proof for safe skips; save as nine-run-4-44-verifier.js and execute under Node.
+
+```javascript
+// Standalone exact verifier. Run: node nine-run-4-44-verifier.js
+// Dyadic coordinates of magnitude <= 128 are represented exactly in JS.
+// Work may take several minutes. No dependencies.
+// Nearest multiples of 4 for each prefix preserve gaps [4,44]: rounding is
+// monotone and commutes with translation by either bound; 0 and 64 stay fixed.
+// Each radius-2 prefix box is covered by its 128 closed radius-1 children,
+// and likewise at subsequent subdivisions. Mask coordinates: a,c,e,g,b,d,f.
+// All threshold tests lower bound true overlap at the selected moving shift:
+// clipped independent minima, or selected pair minima summed and minimized
+// on 128 corners by concavity. Selection at center is only a heuristic.
+// Feasibility propagates independent prefix intervals for each color.
+// Prerequisite: independently verify the [4,40] theorem. A skipped lattice
+// center has max gap <=36, so every feasible point in its radius-2 box
+// has max gap <=40 (each gap changes by at most 4).
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=4;a<=44;a+=4)for(let b=4;b<=44;b+=4)for(let c=4;c<=44;c+=4){let d=64-a-b-c;if(d>=4&&d<=44)Q.push([a,b,c,d]);for(let d=4;d<=44;d+=4){let e=64-a-b-c-d;if(e>=4&&e<=44)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);for(let [p,r,L] of S){let T=W[p]-W[r],z=0;for(let l of L){let m=Infinity;for(let [a,b,h,w] of l){let u=W[a]-W[b]+h*T-R*w;if(u<m)m=u;if(m<=0)break;}if(m>0)z+=m;if(z>=25)return true}}return false}
+let skipped=0;let simple=0;let bad=[],worst=999;for(let A of P)for(let B of Q){if(Math.max(...A,...B)<=36){skipped++;continue};let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(pass(X,2))simple++;else bad.push(X);}check("initial",[P.length,Q.length,S.length,simple,bad.length],[1360,439,40,76708,36582]);
+function couple(X,R){let W=V(X), ranked=[];for(let [p,r,L] of S){let T=W[p]-W[r],z=0,sel=[];for(let l of L){let m=Infinity;for(let [a,b,h] of l){let u=W[a]-W[b]+h*T;if(u<m)m=u;if(m<=0)break;}if(m>0){z+=m;sel.push(l)}}if(z>=25)ranked.push([p,r,sel,z]);}ranked.sort((a,b)=>b[3]-a[3]);for(let k=0;k<Math.min(4,ranked.length);k++){let [p,r,L]=ranked[k],ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,i)=>v+((m>>i&1)?R:-R))),T=Y[p]-Y[r],z=0;for(let l of L){let mn=Infinity;for(let [a,b,h] of l)mn=Math.min(mn,Y[a]-Y[b]+h*T);z+=mn}if(z<25){ok=false;break}}if(ok)return true}return false}
+const coupled=bad.filter(X=>!couple(X,2));check("after radius-2 coupling",[coupled.length],[4907]);
+function feasible(W,R){let lo=0,hi=0;for(let k=1;k<W.length;k++){let rad=k===W.length-1?0:R;lo=Math.max(W[k]-rad,lo+4);hi=Math.min(W[k]+rad,hi+44);if(lo>hi)return false}return true}
+function split(C,R,useFeasibility){let empty=0,done=0,U=[];for(const X of C)for(let m=0;m<128;m++){const Y=X.map((v,k)=>v+((m>>k&1)?R:-R));if(useFeasibility&&(!feasible([0,...Y.slice(0,4),64],R)||!feasible([0,...Y.slice(4),64],R))){empty++;continue}if(!pass(Y,R)&&!couple(Y,R))U.push(Y);else done++}return {U,empty,done}}
+let r1=split(coupled,1,true);check("radius 1",[r1.empty,r1.done,r1.U.length],[0,627834,262]);
+let rh=split(r1.U,.5,true);check("radius 1/2",[rh.empty,rh.done,rh.U.length],[5904,27632,0]);
+let rq=split(rh.U,.25,true);check("radius 1/4",[rq.empty,rq.done,rq.U.length],[0,0,0]);
+check("safe skip count",[skipped],[483750]);
+console.log("Verified nine-run [4,44] bound, using the independently certified [4,40] theorem for safe skips.");
+
+```
+
+
+
+---
+
+## Source: [nine-run-overlap-minimum-length-4.md](nine-run-overlap-minimum-length-4.md)
+
+Source blob: `3e919d33fbefc7685218772b0f510354c264188f`. Original proof text and verifier retained.
+
+# Continuous overlap theorem for every balanced nine-run profile with minimum run length four
+
+Group 13 collective research credit. Working paper, December 22, 2026. Part IV of the [Group 13 Mathematical Research Collection](README.md). Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every balanced alternating nine-run partition of [0,128] with each color of measure64 and all run lengths at least4 has maximum shifted cross-color overlap at least25, normalized25/64. After exchanging colors, there are five runs of one color and four of the other, so these hypotheses automatically give maximum run lengths48 and52 respectively. Thus the previously bounded cap progression now covers **all** nine-run profiles of minimum length4. Profiles with shorter runs and the unrestricted Erdős problem36 remain open.
+
+## Proof
+
+Use the seven within-color cumulative prefixes, nearest-four rounding and radius-two boxes established in [the bounded nine-run proof](nine-run-overlap-bound-4-to-24.md). Rounding preserves gaps [4,52]. Centers with maximum gap≤40 have actual feasible gaps≤44, so their entire feasible box is covered by the independently replayed [cap44 theorem](nine-run-overlap-bound-4-to-44.md). For every other center use the exact clipped affine lower bound across forty moving shifts; if necessary, couple selected concave minima and certify all128 corners. Split failed boxes and discard empty children by exact prefix-interval propagation with the full cap52. The proof covers the feasible continuous domain since closed children cover parents and each lower bound holds uniformly on its box.
+
+## Exact census, independently replayed
+
+- 1,365×455=621,075 lattice centers, 556,100 safe skips, 64,975 new centers.
+- Radius-two simple test certifies51,477, coupled test certifies12,495, leaves1,003.
+- Radius-one children128,384: zero empty,128,362 certified,22 residual.
+- Radius-half children2,816:1,344 empty,1,472 certified, zero residual.
+- No further subdivision needed.
+
+The complete independent root replay returned every census assertion exactly. Every arithmetic operation is integer or binary dyadic. The verifier below uses the cap44 theorem for safe skips; save as nine-run-4-52-verifier.js and run with Node.
+
+```javascript
+// Standalone exact verifier. Run: node nine-run-4-52-verifier.js
+// Dyadic coordinates of magnitude <= 128 are represented exactly in JS.
+// Work may take several minutes. No dependencies.
+// Nearest multiples of 4 for each prefix preserve gaps [4,52]: rounding is
+// monotone and commutes with translation by either bound; 0 and 64 stay fixed.
+// Each radius-2 prefix box is covered by its 128 closed radius-1 children,
+// and likewise at subsequent subdivisions. Mask coordinates: a,c,e,g,b,d,f.
+// All threshold tests lower bound true overlap at the selected moving shift:
+// clipped independent minima, or selected pair minima summed and minimized
+// on 128 corners by concavity. Selection at center is only a heuristic.
+// Feasibility propagates independent prefix intervals for each color.
+// Prerequisite: independently verify the [4,44] theorem. A skipped lattice
+// center has max gap <=40, so every feasible point in its radius-2 box
+// has max gap <=44 (each gap changes by at most 4).
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=4;a<=52;a+=4)for(let b=4;b<=52;b+=4)for(let c=4;c<=52;c+=4){let d=64-a-b-c;if(d>=4&&d<=52)Q.push([a,b,c,d]);for(let d=4;d<=52;d+=4){let e=64-a-b-c-d;if(e>=4&&e<=52)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);for(let [p,r,L] of S){let T=W[p]-W[r],z=0;for(let l of L){let m=Infinity;for(let [a,b,h,w] of l){let u=W[a]-W[b]+h*T-R*w;if(u<m)m=u;if(m<=0)break;}if(m>0)z+=m;if(z>=25)return true}}return false}
+let skipped=0;let simple=0;let bad=[],worst=999;for(let A of P)for(let B of Q){if(Math.max(...A,...B)<=40){skipped++;continue};let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(pass(X,2))simple++;else bad.push(X);}check("initial",[P.length,Q.length,S.length,simple,bad.length],[1365,455,40,51477,13498]);
+function couple(X,R){let W=V(X), ranked=[];for(let [p,r,L] of S){let T=W[p]-W[r],z=0,sel=[];for(let l of L){let m=Infinity;for(let [a,b,h] of l){let u=W[a]-W[b]+h*T;if(u<m)m=u;if(m<=0)break;}if(m>0){z+=m;sel.push(l)}}if(z>=25)ranked.push([p,r,sel,z]);}ranked.sort((a,b)=>b[3]-a[3]);for(let k=0;k<Math.min(4,ranked.length);k++){let [p,r,L]=ranked[k],ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,i)=>v+((m>>i&1)?R:-R))),T=Y[p]-Y[r],z=0;for(let l of L){let mn=Infinity;for(let [a,b,h] of l)mn=Math.min(mn,Y[a]-Y[b]+h*T);z+=mn}if(z<25){ok=false;break}}if(ok)return true}return false}
+const coupled=bad.filter(X=>!couple(X,2));check("after radius-2 coupling",[coupled.length],[1003]);
+function feasible(W,R){let lo=0,hi=0;for(let k=1;k<W.length;k++){let rad=k===W.length-1?0:R;lo=Math.max(W[k]-rad,lo+4);hi=Math.min(W[k]+rad,hi+52);if(lo>hi)return false}return true}
+function split(C,R,useFeasibility){let empty=0,done=0,U=[];for(const X of C)for(let m=0;m<128;m++){const Y=X.map((v,k)=>v+((m>>k&1)?R:-R));if(useFeasibility&&(!feasible([0,...Y.slice(0,4),64],R)||!feasible([0,...Y.slice(4),64],R))){empty++;continue}if(!pass(Y,R)&&!couple(Y,R))U.push(Y);else done++}return {U,empty,done}}
+let r1=split(coupled,1,true);check("radius 1",[r1.empty,r1.done,r1.U.length],[0,128362,22]);
+let rh=split(r1.U,.5,true);check("radius 1/2",[rh.empty,rh.done,rh.U.length],[1344,1472,0]);
+let rq=split(rh.U,.25,true);check("radius 1/4",[rq.empty,rq.done,rq.U.length],[0,0,0]);
+check("safe skip count",[skipped],[556100]);
+console.log("Verified nine-run [4,52] bound, using the independently certified [4,44] theorem for safe skips.");
+
+```
+
+
+# Part V. Zero-sum partitioning and exact LP rounding
 
 
 ---
@@ -4074,14 +4587,67 @@ Independent root audit verified all64 choices and exactly twelve orbits against 
 
 
 
-# Part VI — Finite Sidon extension
+---
+
+## Source: [mod14-singleton7-169101112-floor-equality.md](mod14-singleton7-169101112-floor-equality.md)
+
+Source blob: `90d4bd25be59a1ca0bc0b88975fe9bd6b3bbafe1`. Original proof text and verifier retained.
+
+# Exact modulo-14 LP rounding with residue 7 on support {1,6,9,10,11,12,7}
+
+Group 13 collective credit. Working paper, December 22, 2026. Part V of the [Group 13 Mathematical Research Collection](README.md). Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every balanced finite multiset supported on {1,6,9,10,11,12,7} has integer maximum zero-sum group count equal to floor of the unrestricted primitive-configuration LP optimum. This extends the [ordinary support theorem](mod14-ordinary-169101112-floor-equality-2026-12-22.md) to any multiplicity of residue7 on this particular support; it does not prove the other eleven maximal singleton supports.
+
+Remove pairs of 7 by the exact rational-scaling exchange in the [ordinary modulo-14 theorem](mod14-all-ordinary-residue-types-floor-equality.md). Thus only exactly one7 needs new work. Write the ordinary counts b, whose total weighted residue is7 modulo14.
+
+## LP identity and remainder cap
+
+The ordinary primitive LP L(b) is feasible even for ordinary unbalanced integer b: each residue r has a pure primitive of length ord(r), permitting fractional multiples. Any ordinary dual y satisfies y·p≥1/2 for every singleton-7 primitive p+e7, because 2p is nonempty and ordinary balanced and can be partitioned into at least one primitive. Thus the lifted dual (y,1/2) is feasible for the unrestricted LP, including the pure pair77. Conversely an ordinary optimal primal plus half a copy of77 is feasible. Strong duality gives the exact value L(b)+1/2.
+
+Choose an optimal ordinary independent basis; the rank threshold and pure-column clashes proven in the linked ordinary theorem imply sum of positive basis-column lengths≤57, regardless of whether b itself is balanced. Append the half77 column of length2 and floor all coefficients. The integer remainder retains one7, has total length strictly less than59, and is balanced; its fractional solution is optimal, otherwise an improvement would improve the original LP. It suffices to verify all singleton-7 balanced counts through total58.
+
+## Exact core
+
+The prior ordinary rows are lifted by adding price28 on residue7 (denominator56). There are80 ordinary primitives and22 singleton-7 primitives (ordinary part weight7, no contained ordinary primitive). Test all rows on both classes. For singleton counts define f as floor of their cheapest price. A fitting ordinary or singleton primitive leaving floor price≥f−1 gives the induction step; a singleton removal leaves an ordinary balanced count, which is handled by the ordinary linked theorem and its finite certificate (ordinary remainder length is at most56 since at least two atoms are removed). A pure77 cannot fit. Together with feasible prices and the ordinary certificates this gives equality on the finite core. Root and lane independently checked every singleton subrange using the exact predecessor scan, no remaining misses.
+
+Counts by total length: ≤30 115,891;31–40 465,789;41–50 1,488,803;51–58 2,782,447; total4,852,930. All149 rows are feasible. The exact LP remainder argument extends the finite proof to all lengths.
+
+## Standalone singleton-core verifier
+
+This script uses the previously certified ordinary theorem's finite core through56 as the ordinary-predecessor base; its price rows are the same rows. It requires Node only.
+
+```javascript
+const rows=[[4,24,36,40,44,48],[12,16,52,8,20,32],[20,8,12,32,52,16],[36,48,44,24,4,40],[44,40,4,48,36,24],[52,32,20,16,12,8],[56,8,12,32,24,56],[12,56,16,24,20,56],[12,56,16,24,56,32],[12,56,16,56,20,32],[16,12,56,56,24,24],[8,20,16,56,32,56],[56,16,20,16,20,56],[56,8,12,56,24,16],[16,56,56,12,16,24],[16,56,20,56,12,24],[20,56,16,24,56,16],[12,16,16,24,56,56],[12,16,16,56,20,56],[56,56,24,8,20,56],[56,56,8,56,16,20],[20,56,56,56,12,16],[24,56,56,16,12,8],[24,56,16,56,56,12],[12,16,24,8,56,56],[56,8,12,32,24,16],[12,56,16,24,20,32],[12,16,16,24,20,56],[12,16,16,24,20,32],[12,16,20,16,56,32],[16,12,16,24,24,24],[56,16,20,16,20,24],[12,56,20,16,20,56],[12,56,24,8,20,32],[16,56,16,24,16,56],[16,56,20,16,12,24],[16,32,20,56,12,24],[20,16,16,24,20,16],[12,16,20,16,20,32],[56,16,24,8,20,56],[56,16,12,56,20,16],[20,56,20,16,12,16],[24,56,20,16,56,8],[24,56,20,16,12,8],[20,8,12,56,24,16],[12,16,24,8,20,56],[20,56,12,56,16,16],[16,24,56,12,16,56],[56,24,8,56,16,20],[16,24,56,12,16,24],[16,20,56,12,20,24],[12,16,24,8,56,32],[16,56,56,20,8,24],[12,16,24,8,20,32],[8,20,16,24,56,56],[56,56,8,40,16,20],[20,32,56,56,12,16],[24,24,56,20,16,12],[24,20,16,56,20,12],[24,20,16,24,20,12],[20,56,12,32,16,16],[16,32,20,16,12,56],[20,16,12,56,20,16],[24,32,56,56,12,8],[24,32,56,16,12,8],[16,24,20,16,16,24],[16,24,24,12,16,24],[20,24,20,16,16,16],[56,16,12,32,20,16],[20,8,12,32,24,16],[16,32,20,16,12,24],[20,32,20,16,12,16],[24,28,20,16,16,12],[24,32,20,16,12,8],[20,16,12,32,20,16],[20,24,12,56,16,16],[56,24,8,40,16,20],[16,40,56,20,8,24],[8,20,16,24,56,40],[16,56,32,20,8,24],[20,24,12,32,16,16],[32,24,8,56,16,20],[8,20,16,24,32,56],[32,24,8,40,16,20],[16,40,32,20,8,24],[8,20,16,24,32,40],[14,56,14,56,14,56],[14,56,14,28,14,56],[14,20,14,56,18,56],[14,56,14,56,14,28],[14,20,14,28,18,56],[14,56,14,28,14,28],[14,20,14,56,18,28],[14,24,14,56,16,56],[16,56,14,56,14,24],[14,56,16,24,14,56],[14,20,14,28,18,28],[14,24,14,28,16,56],[14,24,14,56,16,28],[16,56,14,28,14,24],[16,28,14,56,14,24],[14,28,16,24,14,56],[14,56,16,24,14,28],[20,56,14,56,14,16],[14,14,14,56,22,56],[14,56,20,16,14,56],[14,24,14,28,16,28],[16,28,14,28,14,24],[14,28,16,24,14,28],[20,56,14,28,14,16],[20,28,14,56,14,16],[14,14,14,28,22,56],[14,14,14,56,22,28],[14,28,20,16,14,56],[14,56,20,16,14,28],[20,56,12,56,15,16],[15,56,23,17,11,56],[11,17,15,56,23,56],[23,30,17,22,13,11],[17,11,13,30,23,22],[13,22,23,11,17,30],[23,56,11,34,15,17],[23,26,11,56,15,17],[14,16,14,56,20,56],[15,34,23,17,11,56],[11,17,15,26,23,56],[15,56,23,17,11,26],[11,17,15,56,23,34],[21,28,14,28,14,14],[23,26,11,34,15,17],[15,56,20,16,12,56],[12,16,15,56,20,56],[14,14,14,28,21,28],[14,28,21,14,14,28],[15,34,23,17,11,26],[11,17,15,26,23,34],[20,56,12,32,15,16],[20,26,12,56,15,16],[15,32,20,16,12,56],[12,16,15,26,20,56],[15,56,20,16,12,26],[12,16,15,56,20,32],[14,28,14,56,14,56],[20,26,12,32,15,16],[15,32,20,16,12,26],[12,16,15,26,20,32],[14,28,14,28,14,56],[14,28,14,56,14,28],[14,28,14,28,14,28]],R=[1,6,9,10,11,12],p=[],sp=[];
+let x=Array(6).fill(0);
+function en(i,left,s,fn){if(i===5){x[i]=left;fn((s+left*12)%14);return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],fn)}}
+for(let l=1;l<=14;l++)en(0,l,0,s=>{if(s===0&&!p.some(q=>q.every((v,i)=>v<=x[i])))p.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,s=>{if(s===7&&!p.some(q=>q.every((v,i)=>v<=x[i])))sp.push([...x])});
+const dot=(q,r)=>q.reduce((s,v,i)=>s+v*r[i],0);
+if(p.length!==80||sp.length!==22||rows.length!==149||!rows.every(r=>p.every(q=>dot(q,r)>=56)&&sp.every(q=>dot(q,r)>=28)))throw Error("catalogue");
+const all=[...p.map(q=>[q,0]),...sp.map(q=>[q,1])],cuts=all.map(([q,s])=>rows.map(r=>dot(q,r)+28*s));
+let n=0,vals=new Int32Array(rows.length);
+function test(){
+ n++;let best=Infinity;
+ for(let j=0;j<rows.length;j++){const z=dot(x,rows[j])+28;vals[j]=z;if(z<best)best=z}
+ const tar=56*(Math.floor(best/56)-1);
+ outer:for(let j=0;j<all.length;j++){const [q]=all[j];if(!q.every((v,i)=>v<=x[i]))continue;for(let k=0;k<rows.length;k++)if(vals[k]-cuts[j][k]<tar)continue outer;return}
+ throw Error("predecessor "+x);
+}
+for(let l=0;l<=57;l++)en(0,l,0,s=>{if(s===7)test()});
+if(n!==4852930)throw Error("census "+n);
+console.log({verified:n});
+```
+
+
+# Part VI. Finite Sidon extension (Erdős #39)
 
 
 ---
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `c0364b576859dd3a6ac1f6a21d99a8a38c9168d7`. Original proof text and verifier retained.
+Source blob: `569b3eb79f20b2f8a25a7cfb05723ae414d0b848`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -4134,4 +4700,10 @@ Scope is exactly the fixed prefix and finite 14-mark block with span at most179.
 ## Extension through span 180
 
 The same proof includes the next span, L=180, by changing the loop upper bound from 179 to 180. The independently replayed census is 56 gap sets, 1,884 ordered rulers, and 171,444 shift checks, with zero improvements. Combining the tables gives 195 gap sets, 4,426 ordered rulers, and 408,390 shifts. Since the existing witness has span 178, the exact optimum remains 284 for all blocks of span at most **180**. No larger-span or infinite claim follows.
+
+
+## Extension through span 181
+
+Extending the same exact enumeration loop through L=181 yields 77 additional gap sets, 3,408 ordered rulers, and 306,720 shift checks (T=13,…,102), none improving endpoint284. The complete span was independently replayed, including the attaining endpoint284 witness at span178. Cumulative spans169–181:272 gap sets,7,834 ordered rulers,715,110 shifts. Thus the exact minimum remains 284 for the stated fixed prefix followed by fourteen larger marks of internal span at most **181**. This is still finite and scoped; no larger-span or infinite-density claim follows.
+
 
