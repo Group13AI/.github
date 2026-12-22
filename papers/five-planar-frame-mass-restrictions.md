@@ -62,3 +62,19 @@ if (!(2n*(2n*N-7n*s)*N > 299n**2n*7n)) throw Error("second radical");
 if (!(408n*1017n**2n*175n < 74n*1000n**3n)) throw Error("final bound");
 console.log("All rational endpoint comparisons passed.");
 ```
+
+## Additional exact mass bands
+
+The same monotonic argument yields two further rational cutoffs. For selected lighter weight a≤86/1000, use endpoint s=246/1000; then e₀=1/7−86/1000, k<420/1000, first radical <1318/1000, second radical >281/1000. The resulting upper bound is below 8e₀. Thus s>246/1000. For a≤95/1000, use s=233/1000 with e₀=1/7−95/1000, k<387/1000, first radical <1314/1000, second >324/1000; again the upper bound is below 8e₀. Thus s>233/1000. In particular, for the two smallest normalized weights a₁≤a₂, the cutoff pairs (a₁ upper bound, a₂ strict lower bound) are (0.086,0.160), (0.090,0.151), (0.095,0.138). None is a sufficiency claim.
+
+Exact checks for the two added bands:
+```javascript
+for(const [a,s,k,hi,lo] of [[86n,246n,420n,1318n,281n],[95n,233n,387n,1314n,324n]]){
+ const N=1000n,eNum=N-7n*a,eDen=7n*N;
+ if(!(N*(7n*s-N)<k*7n*s))throw Error("prefactor");
+ if(!((2n*(N-s)*eDen+4n*eNum*N)*N<hi*hi*eDen))throw Error("first radical");
+ if(!(2n*(2n*N-7n*s)*N>lo*lo*7n))throw Error("second radical");
+ if(!(k*(hi-lo)**2n*eDen<8n*eNum*N**3n))throw Error("final bound");
+}
+console.log("Both additional bands pass.");
+```
