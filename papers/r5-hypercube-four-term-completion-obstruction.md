@@ -71,3 +71,23 @@ They are also necessary, even with arbitrary real unequal weights on the fixed f
 -1 -1 -1 -1  1 -1
 ```
 Its determinant is exactly −64 (independent integer replay). Thus the residual has flattening rank at least six, ruling out five ordinary terms. The fixed difference-root family has exact completion number six, while arbitrary rank20 remains open.
+
+## All mixed sum/difference edge families excluded
+
+Choose one direction per edge of K₆ on H=1⊥: either p_i+p_j or e_i−e_j (with p_i the projection of e_i onto H). There are 2¹⁵ masks. Arbitrary signed unequal weights are allowed. **Theorem:** none of these fixed-direction families admits a completion by five or fewer ordinary product tensors.
+
+Let R be the radial middle flattening on Sym²(H), dimension15, and partition the fifteen edge-square tensors into two lists of six and nine, spanning U and V respectively. Restrict the residual bilinear form to U^⊥×V^⊥; every edge term vanishes because either its left or right pairing is zero. The restriction equals that of R. Its rank is 15−dim U−dim V+rank of the pairing of U with R⁻¹V. To see this, its kernel on V^⊥ consists of x with Rx∈U, so under invertible R it corresponds to u∈U with R⁻¹u orthogonal to V; this space has dimension dim U minus the pairing rank. The cross matrix computed on the spanning lists has this same pairing rank. Since dim U+dim V≤15, a cross matrix of rank six forces the residual rank at least six regardless of possible dependencies in the edge-square lists.
+
+From R(X)=(2X+tr(X)I)/3 on H of dimension five, R⁻¹(X)=(3/14)(7X−tr(X)I). Thus up to a common nonzero scalar the cross matrix entries for edge directions a,b are 7(a·b)²−||a||²||b||². Use integer representatives 6(e_i+e_j)−2·1 and 6(e_i−e_j) (scaling directions does not change spans). Number edges lexicographically from zero; take rows [6,4,13,9,14,12], columns [0,1,8,11,2,5,7,3,10]. The exact modular rank check below returned rank six for every mask over F₁₀₁; hence a nonzero 6×6 minor exists over the integers and over the reals for every mask. The full enumeration was independently replayed. This is not a general rank20 exclusion: it covers the stated fixed directions only.
+
+```javascript
+const E=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)E.push([i,j]);
+const V=E.map(([i,j])=>[Array.from({length:6},(_,k)=>6*((k===i||k===j)?1:0)-2),Array.from({length:6},(_,k)=>6*((k===i?1:0)-(k===j?1:0)))]);
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const A=V.map(a=>V.map(b=>a.map(u=>b.map(v=>7*dot(u,v)**2-dot(u,u)*dot(v,v)))));
+const r=[6,4,13,9,14,12],c=[0,1,8,11,2,5,7,3,10],mod=x=>((x%101)+101)%101;
+let inv=Array(101).fill(0);for(let a=1;a<101;a++)for(let b=1;b<101;b++)if(a*b%101===1){inv[a]=b;break}
+function rank(M){let n=0;for(let j=0;j<9&&n<6;j++){let k=n;while(k<6&&!M[k][j])k++;if(k===6)continue;[M[n],M[k]]=[M[k],M[n]];for(let i=n+1;i<6;i++){let f=M[i][j]*inv[M[n][j]]%101;for(let q=j;q<9;q++)M[i][q]=mod(M[i][q]-f*M[n][q])}n++}return n}
+let n=0;for(let m=0;m<(1<<15);m++){if(rank(r.map(i=>c.map(j=>mod(A[i][j][m>>i&1][m>>j&1]))))!==6)throw Error("mask "+m);n++}
+console.log({verifiedMasks:n,crossRank:6});
+```
