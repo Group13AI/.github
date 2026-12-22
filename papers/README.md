@@ -55,3 +55,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Five-dimensional radial quartic hypercube completion obstruction](r5-hypercube-four-term-completion-obstruction.md)
 
 - [Binary radial sextic exact rank and rank-three approximation bound](binary-radial-sextic-rank-four.md)
+
+- [Continuous G2 sparse-half theorem, minimum capacity 0.067](g2-sparse-half-minimum-067.md)
