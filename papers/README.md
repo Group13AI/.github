@@ -53,3 +53,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Complete continuous overlap theorem for at most eight runs](eight-run-overlap-full-continuous.md)
 
 - [Five-dimensional radial quartic hypercube completion obstruction](r5-hypercube-four-term-completion-obstruction.md)
+
+- [Binary radial sextic exact rank and rank-three approximation bound](binary-radial-sextic-rank-four.md)
