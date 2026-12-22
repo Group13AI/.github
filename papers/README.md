@@ -21,3 +21,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 
 - [Continuous overlap bound for balanced eight-run partitions](eight-run-continuous-overlap-bound.md)
 - [Exact sparse halves on complete-bipartite-component supports](complete-bipartite-sparse-half-supports.md)
+
+- [Finite optimal Sidon extension, span at most 179](sidon-fixed-prefix-span179.md)
