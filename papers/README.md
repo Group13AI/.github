@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 20-term R⁵ construction | Exact minimal R⁵ rank, weighted spherical designs |
 | Sparse halves | G₂ floor 0.066; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run [4,40] theorem at 25/64 | Wider nine-run profiles and Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; eleven ordinary mod14 maximal supports | Final ordinary support and residue 7 |
+| Zero-sum LP rounding | Full moduli 10,12,13; all twelve ordinary mod14 maximal supports | Residue 7 cases |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤180, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -88,7 +88,7 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 
 ## V. Zero-sum partitioning and exact LP rounding
 
-Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12 and 13; eleven of twelve maximal ordinary modulus-14 supports verified. Residue 7 cases still separate.
+Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12 and 13; all twelve maximal ordinary modulus-14 supports verified. Residue 7 cases still separate.
 
 - [Exact LP Rounding for Balanced Groups Modulo Ten](mod10-ordinary-1236-floor-equality.md)
 - [Exact LP Rounding for All Residue Types Modulo Ten](mod10-all-residue-types-floor-equality.md)
@@ -105,6 +105,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Exact LP-floor rounding on residues {1,2,6,9,10,11} modulo 14](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
 - [Exact LP-floor rounding on residues {1,2,4,5,6,11} modulo 14](mod14-ordinary-1245611-floor-equality-2026-12-22.md)
 - [Exact LP-floor rounding on residues {1,2,4,6,9,11} modulo 14](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
+
+- [Modulo 14: residues {1,3,4,5,8,12}](mod14-ordinary-1345812-floor-equality-2026-12-22.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
