@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-[**Read or download Volume I: all 50 complete working papers in one document**](volume-1-collected-working-papers.md). This is a dated full-text collection; the index below continues to track newer results and proof extensions.
+[**Read or download Volume I: all 55 complete working papers in one document**](volume-1-collected-working-papers.md). This is a dated full-text collection; the index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
