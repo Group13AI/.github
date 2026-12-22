@@ -18,3 +18,7 @@ For the matching rank-four decomposition use unit directions at angles jπ/4, j=
 Expand the two diagonals, whose odd y-count coefficients cancel; the even coefficients before multiplying by 4/5 are 5/4,15/4,15/4,5/4. This proves exact rank at most four with four real positive powers; together with the flattening bound, all four rank notions equal four.
 
 A different rank-three construction gives an upper bound and does not close the approximation gap. No claim is made that the flattening lower bound is attainable within ordinary or symmetric rank three.
+
+## Exact optimum for the equally spaced three-direction family
+
+For unit vectors at projective angles 0, π/3, 2π/3, let P_j be their sixth tensor powers. The target T has inner product 1 with each P_j, norm squared 16/5, and the Gram matrix has unit diagonal and off-diagonal 1/64. The Gram matrix is positive definite, so the unique least-squares coefficients satisfy Gc=(1,1,1), hence c_j=32/33. The resulting squared error is 16/5−32/11=16/55 and relative Frobenius error is 1/√11. This is optimal within exactly these directions with unrestricted real coefficients, not the global rank-three optimum. The universal lower bound remains 1/√20 in relative norm.
