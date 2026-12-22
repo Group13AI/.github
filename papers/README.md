@@ -65,3 +65,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Continuous G2 sparse-half theorem with one floor exception (vertex 3 or 10)](g2-sparse-half-one-exception-3-or-10.md)
 
 - [Exact global real symmetric rank-three approximation to the binary radial sextic](binary-radial-sextic-exact-rank-three-approximation.md)
+
+- [Binary radial octic exact rank five and rank-four approximation bounds](binary-radial-octic-exact-rank-five.md)
