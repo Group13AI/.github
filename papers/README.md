@@ -75,3 +75,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Modulo 14: residues {1,2,4,6,9,11}](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
 
 - [General even radial approximation and exact harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
+
+- [Exact global symmetric rank-five approximation to the binary radial decic](binary-radial-decic-exact-rank-five-approximation.md)
