@@ -69,3 +69,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Binary radial octic exact rank five and rank-four approximation bounds](binary-radial-octic-exact-rank-five.md)
 
 - [Continuous nine-run overlap bound, lengths 4–28](nine-run-overlap-bound-4-to-28.md)
+
+- [Exact global symmetric rank-four approximation to the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
