@@ -14,3 +14,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [s4 21 node strict covering height 2026 12 22](s4-21-node-strict-covering-height-2026-12-22.md)
 - [binary radial quartic](binary-radial-quartic.md)
 - [mod10 ordinary 1236 floor equality](mod10-ordinary-1236-floor-equality.md)
+
+- [Full modulo-ten floor equality (all residue types)](mod10-all-residue-types-floor-equality.md)
