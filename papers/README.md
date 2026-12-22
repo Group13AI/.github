@@ -16,3 +16,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [mod10 ordinary 1236 floor equality](mod10-ordinary-1236-floor-equality.md)
 
 - [Full modulo-ten floor equality (all residue types)](mod10-all-residue-types-floor-equality.md)
+
+- [Modulo 14: residues {1,6,9,10,11,12}](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
