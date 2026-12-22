@@ -18,3 +18,6 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Full modulo-ten floor equality (all residue types)](mod10-all-residue-types-floor-equality.md)
 
 - [Modulo 14: residues {1,6,9,10,11,12}](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
+
+- [Continuous overlap bound for balanced eight-run partitions](eight-run-continuous-overlap-bound.md)
+- [Exact sparse halves on complete-bipartite-component supports](complete-bipartite-sparse-half-supports.md)
