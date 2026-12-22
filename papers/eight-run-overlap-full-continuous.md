@@ -81,3 +81,9 @@ console.log(result);
 
 
 ```
+
+## Corollary for nine-run boundary profiles
+
+Suppose a balanced nine-run partition on the same length-128 scale has a run of length ℓ≤0.31964064. Recolor that run as the opposite color; this reduces the number of runs by at least one (an interior run merges with both neighbors). Restore balance by recoloring a segment of length ℓ at the edge of an opposite-color run adjacent to an existing run of the depleted color, extending the latter. Such an opposite run exists with length at least ℓ: the excess color has total 64+ℓ and at most five runs, so a longest run has length at least (64+ℓ)/5>ℓ; since both colors remain nonempty, every opposite-color run touches one of the depleted-color runs. This restoration does not increase the number of runs. The resulting balanced partition has at most eight runs.
+
+For any fixed shift, if A is changed by removing and adding at most ℓ mass, and B is its complement changed by the opposite edits, the overlap |A∩(B+t)| decreases by at most 2ℓ: only removal from A or removal from shifted B can remove previously counted points. Apply the theorem to the edited partition at its best shift and then transfer back. The original maximum is at least 25−2ℓ≥64×0.38063623. The inequality is strict when ℓ<0.31964064. This handles an explicit boundary strip of the nine-run family, not its full interior. No new conjecture-resolution claim is made.
