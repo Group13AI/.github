@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Eleven remaining maximal residue 7 supports |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284; span182 witness279 | Span182 optimality and wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
