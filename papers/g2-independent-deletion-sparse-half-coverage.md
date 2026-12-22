@@ -68,3 +68,24 @@ for(let m=0;m<4096;m++){
 if(good.filter(Boolean).length!==3993 || JSON.stringify(bad)!=='{"8":11,"9":38,"10":41,"11":12,"12":1}' || minbad.join(',')!=='1023,1399,1470,1723,1743,1885,2175,2423,3310,3502,3705,3831,3929')throw Error("unexpected census");
 console.log({qualifying:good.filter(Boolean).length,bad,minbad});
 ```
+
+## Strict separation from the seven-smallest sufficient condition
+
+On the stated graph take capacities w=(86,99,93,69,72,62,111,77,57,60,72,62)/920. The thirteen left sides before normalization, in the order of the minimal masks above, are (675,541,502,498,556,509,543,531,534,492,483,683,478), strictly above 460, while the seven smallest capacities sum to only 454/920. The maximum independent mass is 367/920<0.4 and minimum weighted degree is 227/920<1/3. A half h=(0,99,0,0,72,0,111,61,57,60,0,0)/920 has exact cost 10143/920²<1/50. Exhaustive corner enumeration certifies this is the unrestricted optimum. This is a strict separation of the sufficient mass conditions, not a separation of the priced-refill and earlier mixed-cycle support optimizers.
+
+Exact verification, using E and minbad from the preceding code:
+```javascript
+const w=[86,99,93,69,72,62,111,77,57,60,72,62],h=[0,99,0,0,72,0,111,61,57,60,0,0];
+const sum=a=>a.reduce((s,v)=>s+v,0),cost=a=>E.reduce((s,[i,j])=>s+a[i]*a[j],0);
+let alpha=0,best=Infinity;
+for(let m=0;m<4096;m++){
+ let q=w.map((v,i)=>m>>i&1?v:0);
+ if(ind[m])alpha=Math.max(alpha,sum(q));
+ let d=460-sum(q);if(d<0)continue;
+ for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=w[j]){q[j]=d;best=Math.min(best,cost(q));q[j]=0}
+}
+let deg=w.map((_,i)=>E.reduce((s,[a,b])=>s+(a===i?w[b]:b===i?w[a]:0),0));
+let vals=minbad.map(m=>{let a=w.filter((v,i)=>m>>i&1);return sum(a)-Math.max(...a)});
+if(sum(w)!==920||sum(h)!==460||h.some((v,i)=>v>w[i]||v<0)||cost(h)!==10143||best!==10143||alpha!==367||Math.min(...deg)!==227||Math.min(...vals)!==478||sum([...w].sort((a,b)=>a-b).slice(0,7))!==454)throw Error("example");
+console.log({cost:best,alpha,degree:Math.min(...deg),vals});
+```
