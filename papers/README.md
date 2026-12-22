@@ -27,3 +27,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Continuous eight-run overlap bound, lengths 2–26](eight-run-overlap-bound-2-to-26.md)
 
 - [Continuous eight-run overlap bound, lengths 2–28](eight-run-overlap-bound-2-to-28.md)
+
+- [Exact priced-refill optimization on complete-bipartite components](priced-complete-bipartite-refill.md)
