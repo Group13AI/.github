@@ -94,3 +94,15 @@ where the second inequality completes the square in d. For a<b, the roots of the
 L ≤ 1−4b+a−2√(b(b−a)),  a<b.
 ```
 The right side increases with a. At a≤9/100 this gives L<345/1000 (the upper bound at 9/100 is about 0.3447782). For exact comparison, 3/7+9/100−345/1000=1215/7000 is positive and its square is less than 4×37/4900. Thus the heaviest vector has mass strictly below 0.345A whenever the lightest has mass at most 0.09A. This is separate from the pair-mass restriction and also uses no reflection symmetry.
+
+## A joint light-pair and heaviest-weight bound
+
+With the same positive definite four-vector matrix M and β,d as above, select any ℓ surviving vectors of total weight M₀. Their summed leverages are at most M₀/(β−d); the other 4−ℓ each contribute at most one. Combining this with the exact total leverage expression gives
+```
+2bβ ≤ (2−ℓ)(β²−d²)+M₀(β+d).
+```
+For ℓ=2, writing S=M₀, this yields S≥2bβ/(β+d). The all-four leverage cap also gives β²−d²≥bβ, so
+```
+S ≥ 2b/(1+√(1−b/β)).
+```
+Delete a heaviest slice and choose the two lightest of the remaining four. In the benchmark b=1/7, if L≥0.42, then β≤103/700, and the lower bound is at least (2/7)/(1+√(3/103))>0.244. The strict comparison follows by squaring the positive inequality √(3/103)<(2/7)/(244/1000)−1; equivalently 3×427²<103×73². Thus L≥0.42 together with a sum of the two lightest weights≤0.244 is impossible. This is a joint necessary restriction rather than a global characterization.
