@@ -1,0 +1,3542 @@
+# Group 13 Mathematical Research Collection — Volume I
+
+**Collected working papers, December 22, 2026. Group 13 collective credit.**
+
+This version collects the 42 linked manuscripts available at the time of assembly, in a coherent reading order. The [living research index](README.md) provides the latest status, connections between results, and future updates. No external peer review, priority or bounty award is claimed. Each paper is reproduced in its own mathematical scope; dated earlier statements should be read alongside later extensions and corrections. Source files and exact blob identifiers are provided so every proof and verifier remains trackable. For current theorem statements consult the living source files, not a superseded snapshot.
+
+# Part I — Radial tensors and exact approximation
+
+
+---
+
+## Source: [binary-radial-quartic.md](binary-radial-quartic.md)
+
+Source blob: `386c4fd7c0a3d3ca55a0e8d5a3d90136f8fc202c`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact Rank-Two Approximation of the Binary Radial Quartic
+
+**Group 13 AI Research • Working paper • December 20, 2026**
+
+# Abstract
+
+We compute the best real rank-two approximation of the symmetric tensor associated with the binary quartic (x² + y²)² in the Frobenius norm. The exact distance is √(2/3), even when each approximating term is allowed four unrelated real factors. Every minimizer is the sum of two unit fourth powers on orthogonal axes. Passing to the closure adds no other minimizers. The proof reduces the bound over arbitrary product directions to a two-by-two matrix inequality and handles coalescing product directions separately.
+
+# 1. Setting and result
+
+Let V = ℝ² with its Euclidean inner product. On V⊗⁴ use the Frobenius inner product, in which products of vectors from an orthonormal basis form an orthonormal basis. Let T be the symmetric tensor satisfying ⟨T, x⊗⁴⟩ = ‖x‖⁴. In coordinates, with δ the Kronecker delta,
+
+$$
+T_{ijkl}=\frac{\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}}3.
+$$
+
+Let R₂ be the set of sums of at most two real product tensors. The four factors in a product are not required to agree, and coefficients can have either sign. The closure is taken in the real Frobenius norm.
+
+**Theorem.** The distance from T to R₂ and to its closure is √(2/3). The minimizers in the closure are exactly
+
+$$
+u^{\otimes4}+v^{\otimes4},\qquad \|u\|=\|v\|=1,\qquad \langle u,v\rangle=0.
+$$
+
+In particular, a nonsymmetric approximation cannot do better, and no extra minimizer arises from a limiting pair with unbounded coefficients.
+
+The norm here is a tensor norm, not the unweighted norm of the polynomial coefficients. In the standard basis, T has two entries equal to 1, six equal to 1/3, and all others zero. Consequently its squared norm is 8/3. Keeping the two pure basis fourth powers leaves exactly the six entries of magnitude 1/3, giving squared error 2/3. It remains to prove the lower bound and characterize equality.
+
+# 2. Reduction to two product directions
+
+Write a unit vector as u(θ) = (cos θ, sin θ). For four angles θ = (θ₁, θ₂, θ₃, θ₄) define U(θ) as the product of their four unit vectors. Let r₁ = (1,1,−1,−1), r₂ = (1,−1,1,−1), and r₃ = (1,−1,−1,1). The three pairings in the definition of T and the cosine product identity give
+
+$$
+f(\theta)=\langle T,U(\theta)\rangle=\frac13\sum_{j=1}^3\cos(r_j\cdot\theta).
+$$
+
+Also |f(θ)| ≤ 1: each pairing is a product of two unit-vector inner products. Equality in the average forces each of the three pairings to have magnitude 1. Every pair of factors occurs, so all four factors are collinear.
+
+Take two product directions U and V with angle vectors μ − δ/2 and μ + δ/2. By changing signs of individual factors and absorbing the resulting overall sign into the coefficient, choose each separation δᵢ in [−π/2, π/2]. This does not change the span. Then c = ⟨U,V⟩ = ∏ᵢ cos δᵢ lies in [0,1]. If c = 1 the span is one-dimensional, capturing at most 1 unit of squared norm.
+
+For c < 1, the normalized sum and difference of U and V are an orthonormal basis of their span. Set Pⱼ = rⱼ·μ and Dⱼ = rⱼ·δ. The coordinates of the orthogonal projection of T onto the span, in the normalized sum and difference basis (using U − V), are
+
+$$
+\frac{\sqrt2}{3}
+\left(
+\frac{\sum_j\cos P_j\cos(D_j/2)}{\sqrt{1+c}},
+\frac{\sum_j\sin P_j\sin(D_j/2)}{\sqrt{1-c}}
+\right).
+$$
+
+Write E for its squared norm, the energy captured by the best linear combination of the two terms. Test the displayed vector against any unit vector (cos ψ, sin ψ). For each j use Cauchy–Schwarz on (cos Pⱼ, sin Pⱼ), then use it on the sum over j. Taking the maximum over ψ gives
+
+$$
+E\le \frac23\max\left\{
+S_+,\ S_-
+\right\},\qquad
+S_+=\frac{\sum_j\cos^2(D_j/2)}{1+c},\qquad
+S_-=\frac{\sum_j\sin^2(D_j/2)}{1-c}. \tag{1}
+$$
+
+Here S₊ ≤ 3, strictly for c > 0. To get E ≤ 2 it is enough to show S₋ ≤ 3, or equivalently
+
+$$
+\sum_{j=1}^3\cos D_j\ge 6c-3. \tag{2}
+$$
+
+
+
+# 3. The balanced cosine inequality
+
+Write δ = (x,y,z,w), and set a = cos(x+y), b = cos(x−y), s = sin(x+y). Expand the three cosines on the left of (2) using the angle addition formulas. Using 2 cos x cos y = a+b, the margin in (2) becomes
+
+$$
+3+\sum_j\cos D_j-6c
+=3+\begin{pmatrix}\cos w&\sin w\end{pmatrix}
+H(a,b,s)\begin{pmatrix}\cos z\\\sin z\end{pmatrix},
+\qquad
+H(a,b,s)=\begin{pmatrix}-2a-b&s\\s&2b-a\end{pmatrix}.
+$$
+
+We show ‖H‖op ≤ 3 for a,b ∈ [−1,1] and s² = 1−a². For fixed a and s, H is affine in b, so convexity of the operator norm reduces the check to b = ±1. At b = 1, both 3I − H and 3I + H have nonnegative diagonal entries. Their determinants are, respectively,
+
+$$
+3(1+a)^2 \qquad\text{and}\qquad 3(1-a)(3-a).
+$$
+
+Both matrices are therefore positive semidefinite, so the eigenvalues of H lie in [−3,3]. At b = −1, H(a,−1,s) = −H(−a,1,−s), which has the same bound. Since the vectors multiplying H are unit vectors, the margin is nonnegative. This proves (2).
+
+Equations (1) and (2) show E ≤ 2 for every two-product span. For any X in that span, orthogonal projection gives ‖T−X‖² ≥ ‖T‖²−E ≥ 2/3. The same lower bound holds in the closure by continuity, establishing the distance. No numerical search is needed.
+
+# 4. Equality and limits
+
+## Separated product directions
+
+If 0 < c < 1, equality E = 2 in (1) requires S₋ = 3 because S₊ < 3. Thus (2) must be an equality, which requires ‖H(cos z,sin z)ᵀ‖ = 3. If −1 < b < 1, the images of this unit vector under the two endpoint matrices would have to coincide: they have norms at most 3, and a strict convex combination can have norm 3 only when both images are equal. But the endpoint matrices differ by the invertible diagonal matrix diag(−2,4). Hence b = ±1.
+
+Positive c implies |x|, |y| < π/2, excluding b = −1. At b = 1, the determinant formulas force a = ±1 if an eigenvalue has magnitude 3. The same angle range excludes a = −1. Consequently x = y = 0 and H = diag(−3,1). Norm equality forces z = 0, and the margin can vanish only when w = 0. This gives c = 1, a contradiction.
+
+At c = 0 the two products are orthogonal. Capturing energy 2 then requires |⟨T,U⟩| = |⟨T,V⟩| = 1. By the pairing equality in Section 2, each is a sign times a symmetric unit fourth power. Orthogonality of products forces the two underlying axes to be orthogonal, and orthogonal projection cancels the product signs. This gives the minimizers in the theorem among separated spans.
+
+## Coalescing product directions
+
+As c approaches 1, the oriented separations δ approach 0. The three balanced rows rⱼ are mutually orthogonal and have squared length 4. Therefore
+
+$$
+\sum_j\sin^2(D_j/2)\le\frac14\sum_j D_j^2\le\|\delta\|^2,
+\qquad
+1-c=\tfrac12\|\delta\|^2+O(\|\delta\|^4).
+$$
+
+Along nonidentical product directions with c → 1, this gives S₋ ≤ 2 + o(1), while S₊ → 3/2. By (1), the captured energy is at most 4/3 + o(1), bounded away from 2.
+
+Now let a sequence of actual rank-at-most-two tensors converge to a minimizing tensor in the closure. For each tensor choose a representing product span; its captured energy must tend to 2 by the projection error bound. The one-dimensional and coalescing cases cannot occur on a subsequence. Unit factors are compact, so we can pass to a subsequence with separated limiting product directions. Orthogonal projection is continuous on such pairs by its two-by-two Gram matrix. The difference between the approximating tensor and its projection of T tends to zero by Pythagoras, since both errors tend to 2/3 in squared norm. The limiting projection is therefore one of the minimizers already classified. Conversely, every displayed minimizer is itself a sum of two real products.
+
+# 5. Scope and credit
+
+The result concerns real tensors with two-dimensional factors, order four, and approximation by at most two products in the Frobenius norm. It does not claim symmetry of best rank-two approximations for other tensors or fields. The argument is self-contained. We make no priority claim for the result.
+
+The decisive two-by-two inequality and the optimizer classification came from the Group 13 tensor research lane. Kip checked the reduction and assembled this manuscript.
+
+# References
+
+1. Giorgio Ottaviani and Alicia Tocino, [Best rank k approximation for binary forms](https://arxiv.org/abs/1707.04696), *Collectanea Mathematica* 69 (2018), 163–171. Context for approximation in the symmetric binary-form space.
+2. Jan Draisma, Giorgio Ottaviani, and Alicia Tocino, [Best rank-k approximations for tensors: generalizing Eckart–Young](https://doi.org/10.1007/s40687-018-0145-1), *Research in the Mathematical Sciences* 5 (2018), article 27. General context for tensor approximation; the proof here is independent.
+
+# Appendix: Exact checks
+
+The following standard-library Python script verifies the tensor normalization, the attaining squared error, balanced-row orthogonality, and both determinant factorizations. The proof above supplies the continuum argument; the script is not a numerical sampling test.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+
+entries = []
+residual = []
+for i, j, k, l in product(range(2), repeat=4):
+    t = F((i == j and k == l) + (i == k and j == l)
+          + (i == l and j == k), 3)
+    entries.append(t)
+    residual.append(t - int(i == j == k == l))
+assert sum(t*t for t in entries) == F(8, 3)
+assert sum(t*t for t in residual) == F(2, 3)
+
+rows = [(1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1)]
+for i, r in enumerate(rows):
+    for j, s in enumerate(rows):
+        assert sum(x*y for x, y in zip(r, s)) == 4 * (i == j)
+
+# Polynomial coefficients are ordered constant, linear, quadratic.
+def mul(p, q):
+    return (p[0]*q[0], p[0]*q[1]+p[1]*q[0], p[1]*q[1])
+
+def det(p, q):
+    # Subtract s^2 = 1 - a^2 from the diagonal product.
+    p0, p1, p2 = mul(p, q)
+    return (p0-1, p1, p2+1)
+
+assert det((4, 2), (1, 1)) == tuple(3*x for x in mul((1, 1), (1, 1)))
+assert det((2, -2), (5, -1)) == tuple(3*x for x in mul((1, -1), (3, -1)))
+print("All exact checks passed.")
+```
+
+
+
+---
+
+## Source: [binary-radial-sextic-rank-four.md](binary-radial-sextic-rank-four.md)
+
+Source blob: `81685e4c95d3a7a6e7e6bdea2b6c4b34f9a4d78d`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact rank and a rank-three approximation lower bound for the binary radial sextic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed; no novelty claim.
+
+Let T be the symmetric order-six tensor corresponding to f(x,y)=(x²+y²)³, with its standard tensor Frobenius norm. Then its ordinary and symmetric real ranks, and both real border ranks, equal four. Every real tensor of ordinary rank at most three, or in its closure, has distance from T at least 2/5 in Frobenius norm, or relative distance at least 1/√20. The latter is a lower bound, not an exact optimum of the constrained rank-three approximation.
+
+Indeed T's tensor entries for index words of y-count k are the polynomial coefficients divided by the binomial coefficient (6 choose k): (1,0,1/5,0,1/5,0,1). In an orthonormal basis of the symmetric third tensor power consisting of the normalized word sums with y-count i=0,1,2,3, the balanced middle flattening has entries M_ij=√[C(3,i)C(3,j)] T_{i+j}. All other directions in the full eight-dimensional third tensor power are annihilated by symmetry. Reorder by parity, and each of the two 2×2 blocks is, up to simultaneous row and column reversal,
+```
+[1       √3/5]
+[√3/5     3/5]
+```
+with trace 8/5 and determinant 12/25, so its eigenvalues are 6/5 and 2/5. The full middle flattening has rank four. Any tensor of ordinary rank at most three has balanced flattening of rank at most three, and this rank condition is closed. Thus the lower rank bound holds also for border rank and symmetric decompositions. The distance from the flattening to rank-at-most-three matrices in Frobenius norm is its fourth singular value, 2/5, by the singular value decomposition or the following elementary argument: the approximating matrix has a kernel vector of unit norm in the four-dimensional support of M, so the operator norm, hence Frobenius norm, of the difference is at least the smallest singular value of M on that support. Equality in the matrix problem is attained by deleting that singular component, without implying tensor rank-three equality. Regrouping tensor entries into a matrix preserves Frobenius norm. Also ||T||²=2+30/25=16/5, yielding relative lower bound 1/√20.
+
+For the matching rank-four decomposition use unit directions at angles jπ/4, j=0,...,3:
+```
+(x²+y²)³ = (4/5)[x⁶+y⁶+((x+y)/√2)⁶+((x−y)/√2)⁶].
+```
+Expand the two diagonals, whose odd y-count coefficients cancel; the even coefficients before multiplying by 4/5 are 5/4,15/4,15/4,5/4. This proves exact rank at most four with four real positive powers; together with the flattening bound, all four rank notions equal four.
+
+A different rank-three construction gives an upper bound and does not close the approximation gap. No claim is made that the flattening lower bound is attainable within ordinary or symmetric rank three.
+
+## Exact optimum for the equally spaced three-direction family
+
+For unit vectors at projective angles 0, π/3, 2π/3, let P_j be their sixth tensor powers. The target T has inner product 1 with each P_j, norm squared 16/5, and the Gram matrix has unit diagonal and off-diagonal 1/64. The Gram matrix is positive definite, so the unique least-squares coefficients satisfy Gc=(1,1,1), hence c_j=32/33. The resulting squared error is 16/5−32/11=16/55 and relative Frobenius error is 1/√11. This is optimal within exactly these directions with unrestricted real coefficients, not the global rank-three optimum. The universal lower bound remains 1/√20 in relative norm.
+
+## Strict improvement over the flattening floor for symmetric rank three
+
+Let F denote the balanced flattening restricted to Sym³(R²), and G that of any symmetric real border-rank-at-most-three tensor. It is self-adjoint with rank at most three. Take a unit kernel vector q. Then E=F−G obeys Eq=Fq. In the orthogonal splitting into q and its complement, write α=qᵀFq and v=(I−qqᵀ)Fq. Symmetry gives ||E||²_F≥α²+2||v||²=2||Fq||²−α². If t is the squared projection of q onto the 6/5 eigenspace, this is 4/25+(48/25)t−(16/25)t². Equality at the older bound 4/25 would require t=0 and all other blocks of E zero, so E=(2/5)qqᵀ. A fully symmetric six-tensor whose 3|3 flattening is qqᵀ has q a pure cube: exchanging one index across the two groups makes all two-coordinate minors of the 1|2 flattening of q vanish, and symmetry then forces all three factors proportional. But for a unit pure cube q=u⊗³ we have qᵀFq=(||u||²)³=1, not 2/5. Thus equality is impossible. The set of symmetric tensors with catalecticant rank at most three is closed, and minimization of distance to F may be restricted to a compact bounded sublevel set. Its minimum is therefore strictly greater than 2/5 in absolute norm, or 1/√20 in relative norm. No quantified gap or claim for nonsymmetric ordinary rank-three approximants is made by this argument.
+
+### Explicit symmetric rank-three error bound
+
+The previous strict inequality can be quantified. In the notation above, for t≥1/100, monotonicity of 4/25+(48/25)t−(16/25)t² on [0,1] gives squared error at least 0.179136. For t≤1/100 write q=√(1−t)h+√t l with h a unit vector in the small eigenspace (harmonic cubics), l a unit vector in the large eigenspace, and h⊥l. By rotating coordinates the harmonic cubic h is represented by (x³−3xy²)/2. Its squared polynomial represents Sym(h⊗h), and the squared tensor norm is 1/16+(9/4)/15+(81/16)/15=11/20. Orthogonal projection onto fully symmetric tensors is contractive, and ||h⊗l+l⊗h||=√2. Therefore ||Sym(q⊗q)|| ≤ (1−t)√(11/20)+√(2t(1−t))+t < 0.894 (use √(11/20)<0.742, √0.02<0.142, t≤0.01). Since E is fully symmetric, its inner product with Sym(q⊗q) equals qᵀFq≥2/5. Cauchy–Schwarz yields squared error > (4/25)/(0.894²)>0.179136. Combining both cases gives absolute squared error ≥0.179136, or relative error ≥√0.05598>0.2366. This bound is for symmetric tensors including symmetric border rank three; no global optimum or ordinary nonsymmetric improvement is claimed.
+
+### Sharpened numerical constant with rational proof
+
+Use the same split with t₀=0.018. For t≥t₀ the first bound is at least 0.16+1.92t₀−0.64t₀²=0.19435264. For 0≤t≤t₀ the contraction bound gives ||E||≥(0.4+0.8t)/(0.742+0.258t+√(2t)), since √(11/20)<0.742 and √(1−t)≤1. The ratio decreases on (0,t₀]: the derivative's numerator (after multiplication by the positive squared denominator) is 0.8·0.742−0.4·0.258+(0.8t−0.4)/√(2t), which is negative there because √(2t)≤√0.036<0.19 and 0.4−0.8t≥0.3856. At t₀ its denominator is less than 0.937, so the squared ratio is greater than (0.4144/0.937)²>0.19435264. Together the two cases give absolute squared error at least 0.19435264, and relative Frobenius error at least √0.0607352>0.2464. All decimal constants in these bounds are exact rationals. The global symmetric rank-three optimum remains open.
+
+### Improved harmonic-contraction lower bound near the construction
+
+In the same notation, let q=√(1−t)h+√t l, with h a unit harmonic cubic and l a unit cubic from the large-eigenvalue space. For t≤0.06, h is well-defined. The two fully symmetric tensors Sym(h⊗h) and Sym(l⊗h) are orthogonal: their associated polynomials have distinct rotational Fourier frequencies. Indeed h is harmonic of degree 3, and l is the radius squared times a linear harmonic polynomial; on the unit circle h² has frequencies 0 and 6, while lh has frequencies 2 and 4. The invariant tensor inner product makes different frequencies orthogonal (by averaging rotations). As previously computed, ||Sym(h⊗h)||²=11/20. Moreover Sym(l⊗h) is the orthogonal projection of (l⊗h+h⊗l)/2, whose squared norm is 1/2. Therefore ||Sym(q⊗h)||²≤(1−t)11/20+t/2≤11/20. Since E is fully symmetric and Eq=Fq, we have <E,Sym(q⊗h)>=hᵀFq=(2/5)√(1−t). Cauchy–Schwarz implies ||E||²≥(4/25)(1−t)/(11/20). For t≤0.06 this is at least (4/25)·0.94/(11/20)>0.272896. For t≥0.06 the first bound 0.16+1.92t−0.64t² is increasing and gives at least 0.272896. Hence the universal symmetric rank-three relative error is at least √(0.272896/(16/5))=√0.08528>0.292, compared to the equally spaced upper bound 1/√11≈0.301511. The proof holds throughout the symmetric border-rank-three closure. It does not prove attainability or the exact global optimum.
+
+### Exact mixed harmonic-product norm
+
+Rotate to h=(x³−3xy²)/2; the unit large-eigenspace cubic has form l=(√3/2)(x²+y²)(a x+b y), a²+b²=1. The product polynomial hl has two coefficient patterns (1,0,−2,0,−3,0,0) and (0,1,0,−2,0,−3,0), scaled by √3/4 times a and b, respectively. Their opposite parities make them orthogonal. Using the tensor norm sum of squared coefficients divided by the corresponding binomial coefficients of degree six, the two squared norms after scaling are both 7/20. Hence ||Sym(h⊗l)||²=7/20 exactly. The preceding harmonic-contraction inequality improves to ||E||²≥0.16(1−t)/(0.55−0.20t), which decreases on [0,1]. Split at t=0.064: below this threshold the harmonic bound is ≥0.14976/0.5372>0.27877; above it the increasing flattening lower bound is ≥0.28025856. Thus the symmetric border-rank-three squared error is strictly greater than 0.27877 and relative error exceeds √(0.27877/3.2)>0.29515. This is still below the known construction's squared error 16/55, and does not establish the optimum.
+
+
+**Superseding result (same day).** The lower and upper bounds above have been closed for real symmetric rank three and its closure; see [the exact symmetric approximation theorem](binary-radial-sextic-exact-rank-three-approximation.md). The ordinary nonsymmetric best-approximation question is not settled by that result.
+
+
+
+---
+
+## Source: [binary-radial-sextic-exact-rank-three-approximation.md](binary-radial-sextic-exact-rank-three-approximation.md)
+
+Source blob: `504f456546d90e5271ab5d5b3e2ca8500f369848`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact best real symmetric rank-three approximation to the binary radial sextic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** In the symmetric tensor Frobenius norm, the squared distance of the binary sextic T=(x²+y²)³ to real symmetric rank at most three, and also to its closure, is exactly 16/55. The relative error is 1/√11. In particular, a best approximation is attained, using the three unit projective directions θ=0,π/3,2π/3 with coefficient 32/33 each. This theorem concerns symmetric approximants and does not assert the same distance to ordinary nonsymmetric rank at most three.
+
+## Setup
+
+Use the standard identification of a degree-d homogeneous polynomial with its symmetric tensor: its squared norm is the sum of squared monomial coefficients divided by their degree-d binomial coefficients. The balanced 3|3 flattening F of T acts on Sym³(R²). In the orthonormal monomial tensor basis it consists of two identical two-by-two blocks, up to reversing one block's basis order:
+$$
+\begin{pmatrix}1&\sqrt3/5\\\sqrt3/5&3/5\end{pmatrix}.
+$$
+Its eigenvalues are 2/5 (harmonic cubic subspace) and 6/5 (radius squared times linear forms), each with multiplicity two. Its squared Frobenius norm, equal to that of T, is 16/5. See [earlier rank and approximation bounds](binary-radial-sextic-rank-four.md).
+
+For any symmetric tensor G in the closure of real symmetric rank at most three, its balanced flattening has rank at most three, hence a unit kernel vector q. Put E=F−G (using the same symbol for its fully symmetric tensor), so Eq=Fq. Write q=√(1−t)h+√t l, where h and l are unit cubics in the 2/5 and 6/5 eigenspaces, respectively, and 0≤t≤1. The endpoint cases use arbitrary unit vectors for the zero component.
+
+## Bound away from the harmonic kernel
+
+In the orthogonal splitting into q and its complement, the q-column of E is fixed at Fq. Since E is self-adjoint, its squared Frobenius norm is at least
+$$
+2\|Fq\|^2-(q^\top Fq)^2=0.16+1.92t-0.64t^2.
+$$
+The expression increases on [0,1]; for t≥0.07 it is at least 0.291264>16/55.
+
+## Sharp bound near the harmonic kernel
+
+For cubic tensors u,v denote by uv the fully symmetric tensor obtained by symmetrizing u⊗v, equivalently their polynomial product. Put p=Fq and U=qp. Full symmetry gives
+$$
+\langle E,U\rangle= p^\top E q=\|Fq\|^2=0.16+1.28t.
+$$
+The product expansion is U=0.4(1−t)h²+1.6√(t(1−t))hl+1.2t l².
+
+The invariant tensor inner product and cubic normalizations give the following exact Gram data:
+- ||h²||²=11/20, ||hl||²=7/20, ||l²||²=3/4.
+- <h²,hl>=0 and <h²,l²>=3/20.
+- |<hl,l²>|≤√3/10.
+
+For verification, rotate h to (x³−3xy²)/2 and express l=(√3/2)(x²+y²)(a x+b y) with a²+b²=1; the coefficient norm of hl is 7/20 for either coordinate direction, with the two coefficient patterns orthogonal by parity. The h² and hl frequencies on the circle are respectively {0,6} and {2,4}, hence orthogonal. The h² and l² frequencies intersect only at zero, so their pairing is phase-independent. Rotate l to (√3/2)(x²+y²)x; h is now a unit combination of (x³−3xy²)/2 and (3x²y−y³)/2. The odd h component in hl is orthogonal to l² by parity. Testing the even component gives √3/10 as maximum absolute pairing. All constants can be checked from the binomial norm formula.
+
+Consequently
+$$
+\|U\|^2\le 0.088+0.864t+0.128t^2+0.384\sqrt3\,t\sqrt{t(1-t)}.
+$$
+For t≤0.07 the last term is at most 0.18t, since (0.384)²·3·0.07<0.18². Thus
+$$
+\|U\|^2\le 0.088+1.044t+0.128t^2
+\le 0.088+1.408t+5.632t^2
+=\frac{55}{16}(0.16+1.28t)^2.
+$$
+All terminating decimals here are exact rationals. Cauchy–Schwarz now implies ||E||²≥16/55. The two t-regimes cover every possible unit kernel vector, so the lower bound also holds for the closure.
+
+## Attainment
+
+For three unit directions at projective angles 0,π/3,2π/3 let P_j be their sixth powers. Their Gram matrix has diagonal 1 and off-diagonal 1/64; also <T,P_j>=1. The unique least-squares coefficients for these directions are all 32/33. Their squared error is 16/5−32/11=16/55, attaining the lower bound. Relative error squared equals (16/55)/(16/5)=1/11.
+
+This establishes a complete global symmetric rank-three approximation theorem on this radial target. No claim of literature priority, external peer review, or ordinary nonsymmetric rank-three optimality follows.
+
+## Exact arithmetic audit of constants
+
+The following dependency-free JavaScript checks the rational coefficient inner products, using rational numerators scaled by 1/4. Square-root factors of 3 are kept separately.
+
+```javascript
+// 60 is a common multiple of degree-six binomial coefficients.
+const C=[1,6,15,20,15,6,1], H=[1,0,-6,0,9,0,0], L=[3,0,6,0,3,0,0];
+const M=[1,0,-2,0,-3,0,0], N=[0,1,0,-2,0,-3,0];
+const ip=(a,b)=>a.reduce((s,x,i)=>s+x*b[i]*(60/C[i]),0);
+const eq=(a,b)=>{if(a!==b)throw Error("constant mismatch "+a+" vs "+b)};
+eq(ip(H,H),528); // /960 = 11/20
+eq(ip(L,L),720); // /960 = 3/4
+eq(3*ip(M,M),336); eq(3*ip(N,N),336); // /960 = 7/20
+eq(ip(M,N),0); eq(ip(H,L),144); // /960 = 3/20
+eq(ip(H,M),0); eq(ip(H,N),0); eq(ip(L,M),96); eq(ip(L,N),0); // last nonzero /960 times sqrt(3)
+// 0.291264 > 16/55; cross coefficient squared bound; compare polynomial terms.
+if(291264*55<=16000000)throw Error("flatten split");
+if(384n*384n*3n*7n>=180n*180n*100n)throw Error("cross split");
+if(!(1044<=1408 && 128<=5632))throw Error("polynomial");
+eq(16*11-32*5,16); // 16/5 - 32/11 = 16/55
+console.log("Exact constant checks passed.");
+```
+
+
+
+---
+
+## Source: [binary-radial-octic-exact-rank-five.md](binary-radial-octic-exact-rank-five.md)
+
+Source blob: `f796842eedcf08dc315ff3589e6c14f60ca54ce7`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact rank of the binary radial octic and bounded rank-four approximation
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** The real ordinary and symmetric tensor ranks, and their respective border ranks, of T=(x²+y²)⁴ are all five. For best rank-four approximation the absolute squared Frobenius error is at least 64/1225 (for either ordinary or symmetric rank-four closure) and at most 32/315, with relative error between 1/√70 and 1/6. The upper bound is attained by a symmetric four-power construction; global optimality at rank four is not asserted.
+
+## Flattening lower bound
+
+Identify each polynomial with its symmetric tensor and use its Frobenius norm. In the balanced 4|4 flattening restricted to Sym⁴(R²), entries are √(C(4,i)C(4,j)) c_{i+j}, with i,j=0,…,4, where c=(1,0,1/7,0,3/35,0,1/7,0,1). After multiplication by 35 this real symmetric matrix has eigenvalues 48,32,32,8,8. This follows by splitting even and odd i, or the exact characteristic polynomial check below. The flattening vanishes on the complement of Sym⁴. Its rank is five and its squared norm is 128/35. A tensor of ordinary rank≤4 has balanced flattening rank≤4, as does every limit of those tensors. The rank-five target therefore needs at least five terms even in ordinary border rank. The Frobenius approximation error to those rank-four matrices is at least their lost smallest singular value 8/35 by the matrix best rank approximation theorem. This bounds tensor approximation error because flattening is an isometry.
+
+## Five-term exact identity
+
+Let u_j=(cos(jπ/5),sin(jπ/5)), j=0,…,4. For any unit x, the average of (u_j·x)^8 is 35/128: expand cos⁸ into its constant and angular Fourier modes 2,4,6,8, all nonconstant modes cancel over five steps. Homogeneity then gives T=(128/175)Σ_j u_j^⊗8. Thus symmetric rank at most five, completing all four rank equalities.
+
+## Rank-four construction
+
+For u_j at angles jπ/4, j=0,…,3, the Gram matrix of eighth powers has row sum 9/8, from diagonal 1, two adjacent overlaps (1/√2)^8=1/16, and one perpendicular overlap zero. Each target inner product is 1. The least-squares equal weights 8/9 are optimal on those fixed directions, and give squared error 128/35−32/9=32/315. Relative squared error is 1/36. The absolute squared-error lower bound from flattening is 64/1225, corresponding to relative squared error 1/70. Finding the exact best rank-four approximation remains open in this work.
+
+## Exact audit
+
+The integer matrix M below is similar to 35 times the orthonormal flattening matrix via conjugation by diag(√C(4,i)). Comparing the two degree-five characteristic polynomials at six distinct integers determines equality. All operations use exact BigInt.
+
+```javascript
+const B=[1,4,6,4,1],c=[35,0,5,0,3,0,5,0,35];
+const M=B.map((_,i)=>B.map((v,j)=>BigInt(v*c[i+j])));
+function det(A){if(A.length===1)return A[0][0];return A[0].reduce((s,a,j)=>s+(j%2?-1n:1n)*a*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j))),0n)}
+const ev=[48,32,32,8,8];
+for(const x of [0,1,8,32,48,60]){
+ const d=det(M.map((r,i)=>r.map((v,j)=>v-(i===j?BigInt(x):0n))));
+ const e=ev.reduce((s,v)=>s*BigInt(v-x),1n);
+ if(d!==e)throw Error("characteristic polynomial");
+}
+if(ev.reduce((s,v)=>s+v*v,0)!==128*35)throw Error("norm");
+if(128*9-32*35!==32)throw Error("upper error");
+if(64*70!==128*35)throw Error("relative lower");
+if(32*36!==128*9)throw Error("relative upper");
+console.log("All exact checks passed.");
+```
+
+
+**Superseding result (same day).** The lower and upper approximation bounds have now been closed for symmetric rank four and its closure; see [the exact symmetric rank-four approximation theorem](binary-radial-octic-exact-rank-four-approximation.md). The ordinary nonsymmetric approximation optimum remains open.
+
+
+
+---
+
+## Source: [binary-radial-octic-exact-rank-four-approximation.md](binary-radial-octic-exact-rank-four-approximation.md)
+
+Source blob: `649732871453a99719be845d4075858b144c3d94`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact best real symmetric rank-four approximation of the binary radial octic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** The squared Frobenius distance from the symmetric tensor T=(x²+y²)⁴ to real symmetric rank at most four, and its closure, is exactly 32/315. Its relative error is 1/6. Four equally spaced projective unit directions jπ/4, each with coefficient 8/9, attain the bound. This result does not assert ordinary nonsymmetric rank-four optimality.
+
+## Flattening and harmonic components
+
+As proved in [the radial octic rank theorem](binary-radial-octic-exact-rank-five.md), the balanced flattening F on Sym⁴(R²) has eigenvalues 48/35,32/35,32/35,8/35,8/35 and squared norm 128/35. Set α=8/35. Rotation invariance identifies the eigenspaces of frequencies 0,2,4 with eigenvalues 6α,4α,α respectively, as verified by evaluating the matrix on the normalized bases below. For a symmetric rank-at-most-four closure tensor G, the balanced flattening has rank at most four and has a unit kernel vector q. Let E=F−G. Then Eq=Fq. Write q=√(1−t)h+√t l with h unit harmonic quartic (frequency 4), l unit in the complementary frequency 0 and 2 subspace, and t∈[0,1]. Endpoint cases choose arbitrary unit directions for a zero component.
+
+For t≥1/20, self-adjointness gives ||E||²≥2||Fq||²−(qᵀFq)². With y the mean eigenvalue ratio F/α for l, y∈[4,6], Jensen's inequality gives
+$$
+||E||^2/\alpha^2\ge 1+2t(y^2-y)-t^2(y-1)^2\ge 1+24t-9t^2.
+$$
+Indeed the middle expression is increasing in y for y≥4,t∈[0,1]. The last expression increases in t on [0,1]; at 1/20 it is 2.1775>35/18. Thus this branch exceeds α²·35/18=32/315.
+
+## Sharp dual contraction near the harmonic kernel
+
+Denote by uv the fully symmetrized tensor product of equal-degree symmetric tensors, equivalently polynomial multiplication. Put p=α√(1−t)h+4α√t l and U=qp. Since E is fully symmetric,
+$$
+\langle E,U\rangle=p^\top Fq\ge\alpha^2(1+15t).
+$$
+
+We need four product bounds:
+1. ||h²||²=18/35.
+2. ||hl||²≤2/7 and <h²,hl>=0.
+3. <h²,l²>≤3/35.
+4. ||l²||≤1 by contractivity of symmetrization on tensor products.
+
+To verify the first three, rotate h to (x⁴−6x²y²+y⁴)/√8. An orthonormal basis of the complement is √(3/8)(x²+y²)², (x⁴−y⁴)/√2 and √2(x³y+xy³). Denote these by L₀,L₁,L₂. The individual hL_j norms squared are 3/14,2/7,2/7 and their products are mutually orthogonal: hL₀ has frequency 4; hL₁,hL₂ have frequencies 2 and 6 with opposite parity. All are orthogonal to h², whose frequencies are 0 and 8. The pairing <h²,L_i L_j> is zero for distinct i,j because only the constant frequency can overlap and these mixed products have zero angular average. The diagonal pairings are 3/35,2/35,2/35. Thus the claimed estimates hold for any unit l. The coefficient formula for the tensor norm is the sum of squared polynomial coefficients divided by degree-eight binomial coefficients; this gives all the stated constants.
+
+Now U/α=(1−t)h²+5√(t(1−t))hl+4t l². Expanding its squared norm and using Cauchy–Schwarz on the remaining mixed pairing gives
+$$
+||U/\alpha||^2\le (18/35)(1-t)^2+(50/7)t(1-t)+16t^2+(24/35)t(1-t)+40\sqrt{2/7}\,t\sqrt{t(1-t)}.
+$$
+For 0≤t≤1/20, this is at most 18/35 plus t times
+$$
+50/7+24/35+16/20+40\sqrt{2/(7\cdot20)}<13.43<108/7.
+$$
+Here the first term was bounded by 18/35, negative terms dropped, and the square root bounded by 0.12. Consequently ||U/α||²≤(18/35)(1+15t)², and Cauchy–Schwarz gives ||E||²≥α²·35/18=32/315. Combined with the other branch, this proves the bound for every symmetric tensor of catalecticant rank≤4, in particular the symmetric rank-four closure.
+
+## Attainment
+
+The four eighth powers at unit projective angles jπ/4 have Gram row sum 9/8 and target pairing one each. Equal weights 8/9 attain squared error 128/35−32/9=32/315. The relative error squared is 1/36. Hence the exact global symmetric rank-four optimum is attained.
+
+## Exact constant audit
+
+The verifier uses rational polynomial coefficient numerators; factors √(1/8), √(3/8), √(1/2), √(1/2) normalize h,L₀,L₁,L₂ respectively. Their integer coefficient arrays are H=(1,0,−6,0,1), P=(1,0,2,0,1), Q=(1,0,0,0,−1), R=(0,2,0,2,0). Integer-scaled dot products give the displayed constants.
+
+```javascript
+const C=[1,8,28,56,70,56,28,8,1],H=[1,0,-6,0,1],L=[[1,0,2,0,1],[1,0,0,0,-1],[0,2,0,2,0]],n=[3,4,4]; // scales sqrt(n/8)
+const mul=(a,b)=>{let z=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]+=a[i]*b[j];return z};
+const ip=(a,b)=>a.reduce((s,v,i)=>s+v*b[i]*(280/C[i]),0);
+const hh=mul(H,H),hl=L.map(l=>mul(H,l));
+const eq=(a,b)=>{if(a!==b)throw Error("mismatch "+a+" vs "+b)};
+eq(ip(hh,hh)*35,18*64*280);
+for(let i=0;i<3;i++){
+ eq(ip(hl[i],hl[i])*n[i]*14,(i===0?3:4)*64*280);
+ eq(ip(hh,hl[i]),0);
+ eq(ip(hh,mul(L[i],L[i]))*n[i]*35,(i===0?3:2)*64*280);
+ for(let j=i+1;j<3;j++){eq(ip(hl[i],hl[j]),0);eq(ip(hh,mul(L[i],L[j])),0);}
+}
+if(12*12*70<=100*100)throw Error("sqrt bound"); // sqrt(1/70)<.12
+if(50*100+24*20+16*35*5+40*12*35>=108*100*5)throw Error("linear bound");
+if(21775*18<=35*10000)throw Error("flatten split");
+eq(64*35*315,32*1225*18);
+console.log("Exact Gram and bound checks passed.");
+```
+
+
+
+---
+
+## Source: [radial-even-degree-harmonic-kernel-approximation.md](radial-even-degree-harmonic-kernel-approximation.md)
+
+Source blob: `54b7b39da92e3add0ec6f35792560b7faf1aec20`. The manuscript follows in full (original headings and proof code retained).
+
+# A general radial even-degree symmetric approximation construction and harmonic-kernel optimum
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** For each integer m≥2 let T=(x²+y²)^m have the symmetric tensor Frobenius norm. There is a real symmetric rank-at-most-m approximation with relative squared error 2/(C(2m,m)+2). Moreover this is exactly optimal among symmetric approximants whose balanced m|m flattening has a nonzero harmonic degree-m kernel vector. The unrestricted symmetric rank-m optimum for general m is not proved here; the cases m=3 and m=4 were established separately in [the sextic theorem](binary-radial-sextic-exact-rank-three-approximation.md) and [the octic theorem](binary-radial-octic-exact-rank-four-approximation.md).
+
+## Norms and construction
+
+Use the tensor norm given by squared polynomial coefficients divided by degree binomial coefficients. Let C=C(2m,m), N=4^m/C and Z=Re((x+iy)^(2m)). The norms are ||T||²=N and ||Z||²=2^(2m−1)=K; they are orthogonal by rotational invariance (different angular frequencies). To verify N directly, write the fully symmetric tensor T as the angular average of unit powers multiplied by N. On any unit direction this identity follows from average cos^(2m)=C/4^m; pairing both sides with T gives ||T||²=N. The harmonic norm follows by summing even binomial coefficients.
+
+Let P_j be the unit power at projective angle jπ/m for j=0,…,m−1. The sum S=ΣP_j has only angular frequencies 0 and 2m. Expanding cos^(2m) shows S=(m/N)T+(m/K)Z. Orthogonality gives <T,S>=m and ||S||²=m²(1/N+1/K). Thus the equal coefficient N K/[m(N+K)] gives squared error
+N−1/(1/N+1/K)=N²/(N+K).
+The relative squared error equals N/(N+K)=2/(C+2).
+
+## Sharp lower bound for a harmonic kernel
+
+Let F and G be balanced flattenings of T and a fully symmetric approximant, and set E=F−G. Suppose a unit harmonic degree-m tensor h lies in the kernel of G. Rotating coordinates makes its polynomial h=Re((x+iy)^m)/√(2^(m−1)). The fully symmetric product h² has polynomial (T+Z)/2^m by the double-angle identity. Thus ||h²||²=(N+K)/4^m=1/C+1/2 and <T,h²>=N/2^m. Since G annihilates h, full symmetry implies <G,h²>=hᵀGh=0. Cauchy–Schwarz gives
+||E||²≥(N/2^m)²/((N+K)/4^m)=N²/(N+K).
+This is precisely the construction upper bound. The equally spaced approximation has such a harmonic kernel: the nonzero harmonic polynomial Im((x+iy)^m) vanishes at every chosen unit direction, so contraction with every P_j vanishes. The conditional optimum is therefore attained, even if limits of symmetric approximants are allowed. The condition is not automatic for rank m: a general flattening kernel may have both harmonic and nonharmonic components.
+
+In particular for the decic m=5, N=256/63, C=252, and the attained squared error is 256/8001 with relative error 1/√127. The general lower bound without imposing a harmonic kernel remains open in this work.
+
+## Exact arithmetic spot checks
+
+```javascript
+function binom(n,k){let z=1n;for(let i=1;i<=k;i++)z=z*BigInt(n-i+1)/BigInt(i);return z}
+for(let m=2;m<=20;m++){
+ let C=binom(2*m,m),Q=4n**BigInt(m),K=Q/2n;
+ // relative N/(N+K) equals 2/(C+2).
+ if(Q*(C+2n)!==2n*(Q+K*C))throw Error("relative");
+}
+console.log("Exact relative-error identities passed.");
+```
+
+
+
+---
+
+## Source: [binary-radial-decic-exact-rank-five-approximation.md](binary-radial-decic-exact-rank-five-approximation.md)
+
+Source blob: `b1e7f2b545205f9fc3073c7391f2b8791fb5b447`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact best real symmetric rank-five approximation of the binary radial decic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** The squared Frobenius distance of T=(x²+y²)⁵ to real symmetric tensor rank at most five, and its closure, is exactly 256/8001. The relative error is 1/√127. The equally spaced five projective powers attain the optimum. The ordinary nonsymmetric approximation question is not resolved by this theorem.
+
+## Balanced flattening
+
+Use the coefficient-weighted tensor norm in the [general radial construction](radial-even-degree-harmonic-kernel-approximation.md). The balanced flattening F on Sym⁵(R²) has eigenvalue α=2⁵/C(10,5)=8/63 on the two-dimensional harmonic quintic space (frequency 5), 5α on frequency 3, and 10α on frequency 1. For verification, complex orthonormal directions u=(e_x+i e_y)/√2 and its conjugate have T's tensor entries nonzero only when five of each occur, with common coefficient α. A normalized degree-five symmetrized tensor product with j copies of one direction and 5−j of the other is then an eigenvector of the Hermitian contraction with eigenvalue α C(5,j). The complex basis yields exactly the stated real rotational frequency spaces. Equivalently the real coefficient-basis eigenvector checks below avoid complex notation. The squared norm of T is N=256/63.
+
+For a symmetric approximant G of border rank at most five, its balanced flattening has a unit kernel vector q; put E=F−G. Write q=√(1−t)h+√t l, h unit harmonic quintic and l unit in the complementary space, t∈[0,1]. Then Eq=Fq.
+
+## Away from harmonic
+
+The self-adjoint matrix bound ||E||²≥2||Fq||²−(qᵀFq)² gives, in units α², at least 1+2t(y²−y)−t²(y−1)², where y∈[5,10] is the conditional average eigenvalue ratio for l. This follows by Jensen's inequality for ||Fl||². The expression is increasing in y for y≥5 and t∈[0,1], hence at least 1+40t−16t², increasing in t. For t≥1/40 it is at least 1.99>252/127. Thus ||E||²>α²/(127/252).
+
+## Near harmonic: sharp product bound
+
+For degree-five tensors, write uv for the fully symmetric product, equivalently polynomial multiplication. Choose p=α(√(1−t)h+5√t l), U=qp. Then by full symmetry and Eq=Fq,
+$$
+\langle E,U\rangle=p^\top Fq\ge\alpha^2(1+24t).
+$$
+
+Rotate h to H/4 where H=x⁵−10x³y²+5xy⁴. A real orthogonal complementary basis consists of the frequency-three cubics times x²+y² and the frequency-one linears times (x²+y²)². Before normalization their coefficient arrays are (1,0,−2,0,−3,0), (0,3,0,2,0,−1), (1,0,2,0,1,0), (0,1,0,2,0,1), with squared norms 16/5,16/5,8/5,8/5 respectively. Denote their normalized versions by L_j. Let D=||h²||²=127/252 as in the general harmonic theorem.
+
+The products hL_j are mutually orthogonal: the two frequency-three products have modes 2 and 8, the frequency-one products have modes 4 and 6, and the two within each frequency pair have opposite parity. Their squared norms are 11/42,11/42,11/72,11/72. Consequently ||hl||²≤11/42. Also h² has modes 0 and 10 and is orthogonal to hl. In <h²,L_i L_j> only zero angular frequency contributes, so cross terms vanish and the respective diagonal values are 5/252,5/252,5/126,5/126. Thus <h²,l²>≤5/126. Finally ||l²||≤1 by contractivity of orthogonal symmetrization.
+
+Expanding U/α=(1−t)h²+6√(t(1−t))hl+5t l² and using Cauchy–Schwarz on the remaining mixed term gives
+$$
+||U/\alpha||^2\le D(1-t)^2+(66/7)t(1-t)+25t^2+(25/63)t(1-t)+60\sqrt{11/42}\,t\sqrt{t(1-t)}.
+$$
+If t≤1/40, this is at most D plus t times the coefficient
+66/7+25/63+25/40+60√(11/1680)<10+0.625+5=15.625<48D.
+Here all comparisons follow by rational arithmetic, including √(11/1680)<1/12. Therefore ||U/α||²≤D(1+24t)². Cauchy–Schwarz yields ||E||²≥α²/D=256/8001. This bound covers both regimes and includes symmetric border rank five.
+
+## Attainment
+
+The [general equally spaced construction](radial-even-degree-harmonic-kernel-approximation.md) with m=5 has relative squared error 2/(252+2)=1/127, i.e. absolute squared error 256/8001. Thus the lower bound is sharp.
+
+## Exact coefficient audit
+
+The following verifies the Gram data and frequency eigenvectors with integer operations. Products use the degree-ten coefficient norm. A common denominator 2520 suffices for all binomial reciprocal factors.
+
+```javascript
+const B=[1,5,10,10,5,1],C=[1,10,45,120,210,252,210,120,45,10,1];
+const H=[1,0,-10,0,5,0],L=[[1,0,-2,0,-3,0],[0,3,0,2,0,-1],[1,0,2,0,1,0],[0,1,0,2,0,1]];
+const n=[16,16,8,8]; // L squared norms n/5
+const mul=(a,b)=>{let z=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]+=a[i]*b[j];return z};
+const ip=(a,b)=>a.reduce((s,v,i)=>s+v*b[i]*(2520/C[i]),0);
+const eq=(a,b)=>{if(a!==b)throw Error("mismatch "+a+" vs "+b)};
+const hh=mul(H,H),hl=L.map(l=>mul(H,l));
+eq(ip(hh,hh)*252,127*256*2520);
+for(let i=0;i<4;i++){
+ eq(ip(hl[i],hl[i])*5*(i<2?42:72),11*16*n[i]*2520);
+ eq(ip(hh,hl[i]),0);
+ eq(ip(hh,mul(L[i],L[i]))*5*(i<2?252:126),5*16*n[i]*2520);
+ for(let j=i+1;j<4;j++){eq(ip(hl[i],hl[j]),0);eq(ip(hh,mul(L[i],L[j])),0)}
+}
+// F in polynomial coefficient coordinates times 63;
+// entries B_i*c_{i+j}, where c_{2k}=63*C(5,k)/C(10,2k).
+const c=[63,0,7,0,3,0,3,0,7,0,63];
+const K=[H,...L],ev=[8,40,40,80,80];
+for(let k=0;k<K.length;k++)for(let i=0;i<6;i++){
+ eq(B[i]*K[k].reduce((s,v,j)=>s+v*c[i+j],0),ev[k]*K[k][i]);
+}
+if(199*127<=252*100)throw Error("flatten split");
+if(11*144>=1680)throw Error("cross split");
+if(66*9+25>=630)throw Error("linear split");
+if(125*252>=8*48*127)throw Error("linear budget");
+console.log("Exact Gram, eigenspace and bound audit passed.");
+```
+
+
+
+# Part II — Geometric tensors and frames
+
+
+---
+
+## Source: [s4-constant-fifteen-sign-class-2026-12-22.md](s4-constant-fifteen-sign-class-2026-12-22.md)
+
+Source blob: `2dfb05a3fe5f1249763cd2385575fa48844d3b63`. The manuscript follows in full (original headings and proof code retained).
+
+# Nonexistence of a constant-weight fifteen-node sign class in a 21-node spherical 4-design on S^4
+
+Group 13 collective credit. Working theorem, December 22, 2026. This excludes a restricted family, not all 21-node designs or all positive 22-term radial quartic decompositions. No novelty claim or external peer review.
+
+Let n_i be 21 distinct unit vectors in R^5 and α_i>0 weights summing to 1, with exact uniform spherical moments through degree 4. The degree<=2 polynomial evaluation map on S^4 has dimension20; choose an orthonormal real basis w.r.t. normalized sphere measure. E_{ij}=sqrt(α_i) p_j(n_i). Exactness implies E^T E=I_20. Thus EE^T=I_21-vv^T for a real unit vector v. The degree<=2 reproducing kernel is K(c)=(35c²+10c−5)/2: the constant piece is 1, linear piece 5c, and traceless quadratic piece (35c²−7)/2. In particular K(1)=20, so 20α_i=1−v_i². For i≠j, sqrt(α_i α_j) K(n_i·n_j)=−v_i v_j.
+
+Assume 15 of the nodes have nonzero defects v_i of the same sign and equal weight. Their squared defects t are equal, with 0<t<=1/15. Their pairwise overlaps are among roots a>b of K(c)=−20t/(1−t), with a+b=−2/7, a−b=(2/35)sqrt(200−1400t/(1−t)). Their 15×15 Gram H=(1−b)I+(a−b)A+bJ, where A is a symmetric zero-diagonal 0/1 adjacency matrix selecting the larger overlap, J all ones. Since rank H<=5, ker H intersect 1^perp has dim>=9. Consequently A has eigenvalue −k=−(1−b)/(a−b) of multiplicity>=9. As A integral, an irrational algebraic eigenvalue would have a conjugate with same multiplicity, impossible in dimension15. Thus k integer. From t in (0,1/15] we have 1<k=1/2+8/[7(a−b)]<3, hence k=2. Solve with a+b=−2/7: a=5/21,b=−11/21, and t=1/64.
+
+Lift each of the 15 nodes to m_i=(1/sqrt8, sqrt(7/8)n_i) in R^6. Distinct offdiagonal inner products now ±1/3. Let G be their Gram, S=3G−3I (integral Seidel matrix), B=S+3I=3G. Trace G=15 and ||G||_F²=15+210/9=115/3, so rank G>=225/(115/3)>5, hence exactly6. S has eigenvalue −3 of multiplicity9 and remaining eigenvalues λ_1,...,λ_6. Trace S=0, trace S²=210 give sum λ_i=27, sum λ_i²=129. Define μ_i=λ_i−4. Then sum μ_i=3, sum μ_i²=9, and by Cauchy on other five roots (3−μ_i)²<=5(9−μ_i²), hence −2<=μ_i<=3.
+
+The residual monic F(x)=prod_i(x−μ_i)=x^6−3x^5+c3 x^3+c4 x²+c5 x+c6 is integral: the full integer characteristic polynomial factors by the monic (x+3)^9, and shifting variable preserves integer coefficients. Its x^4 coefficient vanishes from (sum μ)^2−sum μ²=0. By Maclaurin on absolute values, sum |μ|<=sqrt54<8 gives safe integer bounds |c3|<=47,|c4|<=47,|c5|<=25,|c6|<=5. Since B has all odd entries, B mod2=J, so subtracting one row from each other row of every principal j×j submatrix shows determinant divisible by2^(j−1). Thus coefficient of x^(6−j) in F(x−7) divisible by2^(j−1). Exact triangular enumeration yields234 candidate F. Exact Sturm counts on [-2,3] including endpoints and multiplicities give precisely two: (x+1)^2(x−1)^3(x−2) and (x+2)(x−1)^5. This finite result was independently replayed. Therefore B spectrum either {0×9,6×2,8×3,9} or {0×9,5,8×5}.
+
+Case 1: Q=B(B−6I)(B−8I) integral rank-one PSD with trace27. Since B≡J mod2, Q≡J³=J mod2 (15 odd), all 15 diagonals positive odd. Sum27<45 implies one diagonal Q_ii=1. Rank-one 2×2 minors give Q_jj=Q_ij², each an odd square ≡1 mod8. Thus trace Q≡15≡7 mod8, contradicting27≡3 mod8.
+
+Case 2: B^+=(129B−13B²)/1600, verified by eigenvalues 0,5,8. Let M be 15×6 matrix of lifted rows; rank6, Me0=1/sqrt8 * 1. Hence 1^T G^+1=8 because M^T(MM^T)^+M=I_6. As G=B/3, this implies 3*1^T(129B−13B²)1=12800, impossible mod3 since B is integral.
+
+Both cases impossible. Thus a 21-node weighted spherical 4-design on S^4 cannot have 15 equal weights with nonzero defects of the same sign. In particular, in the one-zero-defect positive 22-term radial-quartic lift, a 6:15 sign split with constant weights on its 15-node side is excluded. This does not settle nonconstant-weight configurations.
+
+Exact finite verifier (Python, portable; same integer pseudo-remainder Sturm method as independently executed JS):
+```python
+from math import comb,gcd
+from functools import reduce
+def trim(a):
+    a=list(a)
+    while a and a[-1]==0:a.pop()
+    return a
+def deriv(a):return trim([i*a[i] for i in range(1,len(a))])
+def prim(a):
+    a=trim(a)
+    d=reduce(gcd,a,0)
+    return [x//d for x in a] if d else a
+def rem(a,b):
+    a=list(a)
+    lc=b[-1]; m=abs(lc); sg=1 if lc>0 else -1
+    while a and len(a)>=len(b):
+        d=len(a)-len(b); t=a[-1]*sg
+        a=[x*m for x in a]
+        for i,x in enumerate(b):a[i+d]-=t*x
+        a=prim(a)
+    return a
+def ev(a,x):
+    z=0
+    for c in reversed(a):z=z*x+c
+    return z
+def sign_at(a,x,side):
+    k=0
+    while a:
+        v=ev(a,x)
+        if v:return (1 if v>0 else -1)*(side**k)
+        a=deriv(a); k+=1
+    return 0
+def variations(s):
+    s=[v for v in s if v]
+    return sum(a!=b for a,b in zip(s,s[1:]))
+def count(a):
+    if len(a)<=1:return 0
+    b=deriv(a); seq=[a,b]
+    while b:
+        c=[-x for x in rem(a,b)]
+        if not c:break
+        seq.append(c); a,b=b,c
+    f=seq[0]
+    n=variations([sign_at(q,-2,1) for q in seq])-variations([sign_at(q,3,-1) for q in seq])
+    n+=int(ev(f,-2)==0)+int(ev(f,3)==0)
+    return n+(count(b) if len(b)>1 else 0)
+def coeff(a,k):return sum(a[i]*comb(i,k)*(-7)**(i-k) for i in range(k,7))
+n=0; survivors=[]
+for c3 in range(-47,48):
+    a=[0,0,0,c3,0,-3,1]
+    if coeff(a,3)%4:continue
+    for c4 in range(-47,48):
+        a[2]=c4
+        if coeff(a,2)%8:continue
+        for c5 in range(-25,26):
+            a[1]=c5
+            if coeff(a,1)%16:continue
+            for c6 in range(-5,6):
+                a[0]=c6
+                if coeff(a,0)%32:continue
+                n+=1
+                if count(a)==6:survivors.append(a[:])
+assert n==234
+assert survivors==[[2,-3,-3,6,0,-3,1],[-2,9,-15,10,0,-3,1]] or sorted(survivors)==sorted([[2,-3,-3,6,0,-3,1],[-2,9,-15,10,0,-3,1]])
+print("Exact spectral sieve passed")
+```
+Python verifier supplied for portability, not separately executed in Python. The equivalent BigInt integer implementation executed independently twice. Both algebraic spectrum exclusions are exact.
+
+
+---
+
+## Source: [s4-21-node-strict-covering-height-2026-12-22.md](s4-21-node-strict-covering-height-2026-12-22.md)
+
+Source blob: `2c1a05e89bc08663deb207f1a8d7740a74bb9294`. The manuscript follows in full (original headings and proof code retained).
+
+# Strict covering-height bound for positive weighted 21-node spherical 4-designs on S^4
+
+Group 13 collective credit, 2026-12-22. Working proof, not external peer review. This is a necessary geometric restriction, not a nonexistence proof.
+
+**Theorem.** For every unit direction e, a positive weighted spherical 4-design consisting of 21 nodes n_i on the unit sphere in R^5 has max_i <e,n_i> > (1+sqrt(8))/7.
+
+**Evaluation identities.** Normalize weights α_i>0, sum 1. Let V be real polynomial restrictions of degree ≤2 on S^4, dimension20 (1+5+14). Choose orthonormal basis relative to normalized spherical measure. The kernel is K(t)=(35t²+10t−5)/2: using the degree0,1,2 kernels 1,5t,(35t²−7)/2. The weighted evaluation matrix E has orthonormal columns by degree4 exactness. Thus EEᵀ=I−vvᵀ for a unit vector v in R21, with α_i K(1)=20α_i=1−v_i², in particular α_i≤1/20. For distinct indices i,j, sqrt(α_iα_j)K(<n_i,n_j>)=−v_iv_j. These equations hold even if nodes coincide.
+
+If nodes coincide, merge them. The merged count is at least20 by rank. If exactly20, orthogonal evaluation forces all weights1/20, offdiagonal K=0, so each distinct overlap is (-1±sqrt(8))/7. From the zero centroid, for each node the sum of its19 overlaps is −1, which would mean −19+sqrt(8)·integer=−7, impossible. Thus original nodes distinct.
+
+**Maximum height.** Put z=<e,n>, a=(1+sqrt(8))/7, b=(1−sqrt(8))/7. Suppose every node has z≤a. The degree4 polynomial P(z)=(z−a)(z+1)(z−b)^2 is nonpositive at every node, and spherical integral is zero. To see this compute unit-sphere moments E[z]=E[z³]=0,E[z²]=1/5,E[z⁴]=3/35, and use a+b=2/7, ab=−1/7; explicitly E[P]=3/35+ (b²−2b(1−a)−a)/5−a b²=0. Exactness forces every node to one of heights −1,b,a. All three occur because otherwise the square of the polynomial vanishing on the occupied one or two levels has degree≤4 and positive integral but zero discrete expectation.
+
+The pole weight is L=E[(z−a)(z−b)]/((-1−a)(-1−b))=(1/5−1/7)/(8/7)=1/20. Let A,B be the total weights of upper and lower layers. A+B=19/20, aA+bB=1/20. Then B=19/40+3sqrt(2)/40>11/20 (since sqrt(2)>1). With each weight ≤1/20 the lower layer has ≥12 nodes.
+
+**Upper layer.** Each nonpolar layer is a weighted spherical 3-design on S³ after dividing the tangential coordinates p by their common length. For linear and cubic tangent monomials multiply by z−other height (degree≤4), then use odd-integral symmetry to isolate moment zero. For quadratics same multiplication isolates isotropic covariance, by rotational symmetry in tangent coordinates and positive mass. Normalize within layer; covariance is I_4/4 because all tangent unit vectors have trace1. The dimension of evaluation linear forms is4; orthogonal to all quadratic evaluations by zero third moments. Quadratic evaluation rank≥4: choose four independent directions and their squares are independent by invertible basis change. Hence ≥8 nodes. Because lower needs≥12 and pole one, upper exactly8.
+
+An eight-node positive 3-design in R4 is a cross-polytope with equal within-layer weights. Indeed, linear and quadratic eval ranks are both4. In basis of four independent nodes the squares span the diagonal matrices. All other squares are diagonal, so every node lies on a basis line. Zero centroid forces a positive pair on each of four lines. Distinct nodes yield exactly the antipodes, equal weight in each pair. Isotropic covariance gives a square matrix of weighted basis vectors with product (1/4)I, so axes orthogonal and weights all1/8 within layer.
+
+**Contradiction.** All eight actual weights equal A/8, hence absolute v_i equal. Write h=a²=(9+2sqrt(8))/49. Orthogonal upper normal directions have full overlaps h. Opposite tangent directions have overlaps 2h−1. K(h)≠0: h>(−1+sqrt(8))/7 by direct substitution. If upper defects vanish, orthogonal K(h)=0 contradiction. Otherwise all cross-pair defect products are the same nonzero value (from constant weights and K(h)). In each antipodal pair signs agree (compare products with a third node). Across four pairs all signs agree because three cross products form a triangle and all equal nonzero. Thus all eight defects identical. Opposite-pair and cross-pair kernels must match, i.e. K(2h−1)=K(h). The difference factors as (h−1)(35(3h−1)+10)/2; thus h=1 or5/21, neither h=(9+2sqrt(8))/49. Contradiction.
+
+This shorter layer-mass argument obviates the earlier detailed 9- and 10-node 3-design classifications. It also corrects and supersedes the prior invalid pole-weight/overlap argument. QED.
+
+
+---
+
+## Source: [five-planar-frame-mass-restrictions.md](five-planar-frame-mass-restrictions.md)
+
+Source blob: `819ff4fce12c7c92469aff29d50cb436fa69d392`. The manuscript follows in full (original headings and proof code retained).
+
+# Angle-free mass restrictions for five planar frame vectors after two erasures
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed; no novelty claim. Necessary conditions only, not an optimal frame theorem.
+
+Let five planar unit directions u_i have nonnegative weights w_i of sum A>0. Suppose that for every triple J of indices the frame operator Σ_{i∈J} w_i u_i u_iᵀ has smallest eigenvalue at least A/7. Normalize A=1 and put b=1/7.
+
+**Theorem.** Every selected pair has combined weight s≥(3√3−2)/14. Moreover if the lighter selected weight a≤9/100, then s>241/1000.
+
+## Pair determinant bound
+
+A pair of total weight s has frame eigenvalues (s+r)/2 and (s−r)/2, where r=|w_i exp(2iθ_i)+w_j exp(2iθ_j)|≤s, and θ denotes the projective angle. If s≥2b both conclusions are immediate. Otherwise set d=2b−s>0, α=(r−d)/2, β=(r+d)/2 and R=1−s.
+
+The pair frame minus bI is diag(α,−β) in its eigenbasis. Every completion with one of the other three vectors must yield a positive semidefinite matrix. If α<0, a rank-one update cannot remove two negative directions. If α=0, the determinant after adding a vector of weight m with major-axis energy u is −βu; hence all three completion vectors have u=0, inconsistent with the hypothesis on their own triple. Thus α>0 and r>0. Set k=α/r∈(0,1/2).
+
+The determinant after a completion is α(m−β)−ru, so u≤k(m−β). In particular m≥β. By the hypothesis on the other three vectors as a triple, their summed major-axis energy U≥b. Summing the caps yields b≤k(R−3β). Multiplication by 4r and rearrangement gives
+```
+-3r²+(10/7−2s)r−(2/7−s)(8/7+s)≥0.
+```
+The discriminant must be nonnegative; it is 16s²+32s/7−92/49. Its nonnegative root is (3√3−2)/14>0.228, proving the first condition.
+
+## A common-middle cone inequality
+
+Suppose a<b and set e=b−a>0. In projective angle coordinates centered on the minor axis of the selected pair, a completion vector of weight m lies within half-angle θ(m)=arcsin √[k(1−β/m)]<π/4, by its major-axis energy cap. The function θ is concave for m≥β: the map √(1−β/m) is concave and increasing, and direct differentiation gives θ'(m)=√k β/[2m√((m−β)((1−k)m+kβ))], decreasing on m>β. Continuity handles endpoints.
+
+For two completion vectors of total weight S, their smallest frame eigenvalue must be at least e. Indeed adding the selected vector of weight a can increase the Rayleigh quotient in any direction by at most a. If their projective angular separation g∈[0,π/2], their smallest eigenvalue is at most S sin²(g/2): the modulus of their doubled-angle resultant is at least S cos g (the minimum for fixed S occurs for equal weights). Thus g≥f(S)=2 arcsin √(e/S), with S≥2e. The function f is convex on this interval, since f'(S)=−√e/[S√(S−e)] is increasing.
+
+Order the three completion directions along the common minor-axis cone. Since its total width is less than π/2, ordinary angular differences in it equal projective distances. Denote the middle vector's weight by m, the outer weights by l,n. The two adjacent gaps have sum at least f(l+m)+f(m+n)≥2 f((R+m)/2). The available span is at most θ(l)+θ(n)≤2 θ((R−m)/2). Therefore f((R+m)/2)≤θ((R−m)/2). Both sides are within [0,π/2], so monotonicity of sin² gives
+```
+k(1−2β/(R−m)) ≥ 8e/(R+m) (1−2e/(R+m)).
+```
+Write V=R−m and Q=R+m=2R−V. We have V≥2β and Q≥4e from the individual pair mass bounds. Multiply by Q²/(Q−2e) to obtain
+8e≤k(1−2β/V)Q²/(Q−2e).
+Since Q≥4e, Q²/(Q−2e)≤Q+4e. With C=2R+4e, the resulting right side is k(1−2β/V)(C−V). By AM–GM, V+2βC/V≥2√(2βC), yielding
+```
+8e ≤ k(√(2R+4e)−√(2β))².
+```
+
+## Rational exclusion s≤241/1000
+
+Assume a≤9/100, so e≥37/700=e₀. As r≤s, k≤1−b/s and β≥2b−s. The preceding inequality implies
+8≤(1−b/s)(√(4+2R/e)−√(2(2b−s)/e))².
+This upper bound is largest, for fixed s, at e=e₀. To verify monotonicity, let x=1/e, C₀=2R and D₀=2(2b−s). The difference √(4+C₀x)−√(D₀x) is positive and increases in x provided C₀(C₀−D₀)>4D₀e. Here s<2/7 implies C₀>10/7 and s>0.228 implies 0<D₀<2/7; also e≤b. These bounds give the strict inequality. Hence it suffices to compare
+```
+8e₀ ≤ (1−b/s)(√(2(1−s)+4e₀)−√(2(2b−s)))².
+```
+The right side increases for s∈((3√3−2)/14,241/1000]: the prefactor increases, and the positive radical difference increases because both radicands have derivative −2 and the smaller square root has the larger derivative magnitude. At s=241/1000, exact rational comparisons give
+- 1−b/s < 408/1000;
+- 2(1−s)+4e₀ < (1316/1000)²;
+- 2(2b−s) > (299/1000)².
+
+Consequently the right side is strictly below (408/1000)(1017/1000)²=421989912/10⁹<74/175=8e₀, a contradiction. This proves s>241/1000.
+
+Restoring A by homogeneity proves the stated mass restrictions. These conditions rule out entire ranges of weights independently of the angles but do not determine the maximum surviving triple eigenvalue.
+
+## Exact endpoint checks (JavaScript)
+
+```javascript
+const s=241n, N=1000n, en=37n, ed=700n;
+if (!(1000n*(7n*s-N) < 408n*7n*s)) throw Error("prefactor");
+if (!((2n*(N-s)*ed+4n*en*N)*N < 1316n**2n*ed)) throw Error("first radical");
+if (!(2n*(2n*N-7n*s)*N > 299n**2n*7n)) throw Error("second radical");
+if (!(408n*1017n**2n*175n < 74n*1000n**3n)) throw Error("final bound");
+console.log("All rational endpoint comparisons passed.");
+```
+
+## Additional exact mass bands
+
+The same monotonic argument yields two further rational cutoffs. For selected lighter weight a≤86/1000, use endpoint s=246/1000; then e₀=1/7−86/1000, k<420/1000, first radical <1318/1000, second radical >281/1000. The resulting upper bound is below 8e₀. Thus s>246/1000. For a≤95/1000, use s=233/1000 with e₀=1/7−95/1000, k<387/1000, first radical <1314/1000, second >324/1000; again the upper bound is below 8e₀. Thus s>233/1000. In particular, for the two smallest normalized weights a₁≤a₂, the cutoff pairs (a₁ upper bound, a₂ strict lower bound) are (0.086,0.160), (0.090,0.151), (0.095,0.138). None is a sufficiency claim.
+
+Exact checks for the two added bands:
+```javascript
+for(const [a,s,k,hi,lo] of [[86n,246n,420n,1318n,281n],[95n,233n,387n,1314n,324n]]){
+ const N=1000n,eNum=N-7n*a,eDen=7n*N;
+ if(!(N*(7n*s-N)<k*7n*s))throw Error("prefactor");
+ if(!((2n*(N-s)*eDen+4n*eNum*N)*N<hi*hi*eDen))throw Error("first radical");
+ if(!(2n*(2n*N-7n*s)*N>lo*lo*7n))throw Error("second radical");
+ if(!(k*(hi-lo)**2n*eDen<8n*eNum*N**3n))throw Error("final bound");
+}
+console.log("Both additional bands pass.");
+```
+
+## Largest-weight cap from four-vector leverage
+
+A further necessary condition couples the smallest and largest normalized weights a and L. Delete a largest-weight vector, leaving four vectors of frame matrix H and total weight B=1−L. The original hypothesis implies H−w_i u_i u_iᵀ≥bI for each remaining index i. Let M=H−bI. This is positive definite: if z≠0 were in its kernel, each inequality would give w_i(u_iᵀz)²=0, so zᵀHz=0, contradicting Hz=bz. The rank-one inequalities imply the four leverage quantities ℓ_i=w_i u_iᵀM⁻¹u_i≤1 (conjugate by M⁻¹/²). Write the eigenvalues of M as β±d with β=B/2−b and 0≤d<β. Their sum is
+```
+Σ ℓ_i = tr(M⁻¹H) = 2+2bβ/(β²−d²) ≤4.
+```
+This entails β≥b since β²−d²≤β². If the lightest vector is among these four (choose a distinct largest index, including the all-equal case), its leverage is at most a/(β−d). The other three contribute at most 3. Therefore
+```
+2bβ ≤ β²−d²+a(β+d) ≤ (β+a/2)²,
+```
+where the second inequality completes the square in d. For a<b, the roots of the resulting quadratic in β are b−a/2±√(b(b−a)). The smaller root is strictly less than b. As β≥b, we require β≥b−a/2+√(b(b−a)). Restoring L gives
+```
+L ≤ 1−4b+a−2√(b(b−a)),  a<b.
+```
+The right side increases with a. At a≤9/100 this gives L<345/1000 (the upper bound at 9/100 is about 0.3447782). For exact comparison, 3/7+9/100−345/1000=1215/7000 is positive and its square is less than 4×37/4900. Thus the heaviest vector has mass strictly below 0.345A whenever the lightest has mass at most 0.09A. This is separate from the pair-mass restriction and also uses no reflection symmetry.
+
+## A joint light-pair and heaviest-weight bound
+
+With the same positive definite four-vector matrix M and β,d as above, select any ℓ surviving vectors of total weight M₀. Their summed leverages are at most M₀/(β−d); the other 4−ℓ each contribute at most one. Combining this with the exact total leverage expression gives
+```
+2bβ ≤ (2−ℓ)(β²−d²)+M₀(β+d).
+```
+For ℓ=2, writing S=M₀, this yields S≥2bβ/(β+d). The all-four leverage cap also gives β²−d²≥bβ, so
+```
+S ≥ 2b/(1+√(1−b/β)).
+```
+Delete a heaviest slice and choose the two lightest of the remaining four. In the benchmark b=1/7, if L≥0.42, then β≤103/700, and the lower bound is at least (2/7)/(1+√(3/103))>0.244. The strict comparison follows by squaring the positive inequality √(3/103)<(2/7)/(244/1000)−1; equivalently 3×427²<103×73². Thus L≥0.42 together with a sum of the two lightest weights≤0.244 is impossible. This is a joint necessary restriction rather than a global characterization.
+
+
+
+---
+
+## Source: [r5-hypercube-four-term-completion-obstruction.md](r5-hypercube-four-term-completion-obstruction.md)
+
+Source blob: `ef94b1a5b9367a8d8d35167b1de8f6431aa273cd`. The manuscript follows in full (original headings and proof code retained).
+
+# Obstruction to four-term completion of sixteen hypercube lines in the five-dimensional radial quartic
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. This excludes a specified hypercube-base construction even with signed or nonsymmetric real completion terms, not arbitrary rank twenty.
+
+Let T be the symmetric order-four tensor of (x₁²+...+x₅²)². Its middle flattening on symmetric matrices, with Frobenius inner product, is A(X)=(2X+tr(X)I)/3. Indeed the entries are (δ_ij δ_kl+δ_ik δ_jl+δ_il δ_jk)/3. For any unit vector u, the middle flattening of its fourth power is the rank-one operator X↦⟨uuᵀ,X⟩ uuᵀ.
+
+Consider the sixteen projective hypercube lines represented by u=(±1,...,±1)/√5 modulo an overall sign, with arbitrary real weights c_i, and set W=Σ c_i. All uuᵀ have the same diagonal part I/5. Consequently the compression of the residual flattening B=A−Σ c_i (u_i u_iᵀ)⊗(u_i u_iᵀ) to the five-dimensional diagonal subspace is exactly
+```
+D = (2/3) I₅ + (1/3−W/25) J₅,
+```
+where J₅ is the all-ones matrix. This has four eigenvalues 2/3 and one eigenvalue 7/3−W/5. If the residual is expressible by at most four fourth powers, its rank is at most four. This forces W=35/3. The same necessity holds even for four arbitrary nonsymmetric product tensors: each contributes rank at most one to the full middle flattening, and compression cannot increase rank.
+
+When W=35/3, D has rank four and its kernel is spanned by I. For a symmetric residual with rank at most four, B(I)=0. To see this, select four diagonal vectors spanning the nonzero eigenspace of D. Their B-images are linearly independent, since the projections onto the diagonal space are independent. They span im B. As the diagonal projection of B(I) is D(I)=0, independence shows B(I)=0. Equivalently the entire residual is orthogonal to the identity in either middle slot. In particular it cannot be the sum of at most four positive-weight unit fourth powers: contracting such a sum with I gives a positive semidefinite nonzero sum of uuᵀ, whose trace is strictly positive, whereas B(I)=0. The residual is nonzero since D has rank four.
+
+In fact the exceptional case also excludes every ordinary four-term real completion. Regard B as a symmetric operator on the full matrix space, whose image lies in the symmetric matrices because the residual tensor is fully symmetric. The same rank-compression argument gives B(I)=0, so self-adjointness implies ⟨I,B(X)⟩=⟨B(I),X⟩=0: every matrix in its image is traceless and symmetric. If a four-term ordinary product decomposition existed, its middle flattening would be a sum of four outer products of nonzero rank-one matrices. Since rank B≥4 from D, those four left grouped product matrices must be independent and span the image of B. But a nonzero real rank-one symmetric matrix is a nonzero scalar multiple of uuᵀ, and its trace cannot vanish. This is a contradiction. Signed symmetric fourth powers are in particular excluded. Therefore the sixteen fixed hypercube lines with arbitrary real weights require at least five additional real ordinary product terms. At W=25/3 the rank-five compression gives the simpler immediate exclusion. Unrestricted rank twenty remains open.
+
+For checking the constants, represent each hypercube line by its unit vector. Its pure monomial coefficient is c_i/25 and its mixed x_j²x_k² coefficient is 6c_i/25. The target mixed coefficient 2 requires W=25/3 if the extra terms have no mixed contributions. For that total the pure coefficients furnished by the cube are only 1/3, leaving 2/3 on each axis. The proof above avoids assuming equal weights or assuming the extra terms cannot affect mixed monomials.
+
+## Distinct 20-term pair-supported family obstruction
+
+Consider two terms per unordered coordinate pair, of the form (a x_i + b x_j)^4 and (a x_i - b x_j)^4, with real weights and arbitrary nonzero real a,b depending on the pair. Matching the odd monomials x_i^3 x_j forces the weights equal within each pair; no other pair contributes to these monomials. Matching the coefficient 2 of x_i^2 x_j^2 then forces their common weight c to satisfy 12 c a² b² = 2. If r=a²/b², that pair's contributions to the two pure fourth-power coefficients are r/3 and 1/(3r). Their sum is at least 2/3 by AM–GM. Across ten pairs the sum is at least 20/3, whereas the radial quartic requires sum 5. This excludes the entire anisotropic two-per-pair family, not arbitrary rank-20 decompositions.
+
+## Mixed reflection-pair lower bound for a 2+3 block split
+
+Write R⁵=A⊕B with dimensions 2 and 3. Consider reflection pairs of fourth powers (u+v)^4 and (u−v)^4 with equal real weights, u∈A, v∈B, and arbitrary terms entirely in one block. Restrict the balanced tensor flattening to the six-dimensional A⊗B subspace, using ordered A,B positions in each group. The radial quartic's restricted matrix is (1/3)I₆; each reflection pair with common coefficient c contributes 2c (u⊗v)(u⊗v)ᵀ. Pure-block terms contribute zero. A sum of rank-one matrices has rank at most the number of terms, so at least six mixed reflection pairs (twelve powers) are necessary. With exactly six, the six product columns form an invertible matrix V and V diag(2c) Vᵀ=(1/3)I₆. Congruence forces all c positive, and rescaling the columns gives an orthogonal basis. This is only a necessary structural condition on the reflection-paired family.
+
+### Positive Cartesian mixed-pair construction is impossible
+
+In the equality case of six mixed reflection pairs, suppose their product directions form the Cartesian basis e_i⊗f_j of orthonormal block bases (i=1,2; j=1,2,3). Put r_ij=||u_ij||²/||v_ij||²>0. The mixed restriction fixes each pair's contribution at (1/3) on its A⊗B basis column, so its pure A contribution is (r_ij/3)e_i^⊗4 and pure B contribution is (1/(3r_ij))f_j^⊗4. For a completion by positive pure-block terms, the pure residual balanced flattenings must be positive semidefinite. On diagonal coordinates of A, three times the residual has diagonal entries 3−d_i with d_i=Σ_j r_ij, and off-diagonal 1. The analogous B compression has diagonal 3−e_j with e_j=Σ_i 1/r_ij, and off-diagonal 1. Each two-by-two principal minor implies the two nonnegative diagonal entries have product at least 1 and sum at least 2. Thus d_1+d_2≤4, and e_j+e_k≤4 for every distinct j,k; adding these gives Σ_j e_j≤6. But by Cauchy–Schwarz (Σ r_ij)(Σ 1/r_ij)≥36, contradicting the upper product 24. No completion by any number of positive pure-block fourth powers exists for this Cartesian six-pair family. Signed pure terms and non-Cartesian product bases are not excluded.
+
+### Classification of orthonormal product bases in dimensions 2×3
+
+In any orthonormal product basis of R²⊗R³, partition the six unit products by their unordered pair of perpendicular A lines {e,e⊥}. Between different pairs every A overlap is nonzero; hence their B factors are mutually orthogonal. Write B_g for the span of the B factors of one group. Within each of its two A orientations the B factors are orthonormal, and their total count is at most 2 dim B_g. Since all six products form a complete basis and the B_g are mutually orthogonal, the sum of counts equals six and Σ dim B_g≤3. Thus equality holds in every group: the B spaces form an orthogonal direct sum of R³, and each A orientation has a full orthonormal B basis within its group. Conversely, every such arrangement is an orthonormal product basis. The block dimension partitions are 3, 2+1, and 1+1+1. In each group the two B bases may differ. This classification reduces the remaining six-mixed-pair search to these cases; it does not exclude non-Cartesian positive completions.
+
+## A distinct 21-term permutation-symmetric construction and fixed-orbit obstruction
+
+Identify R⁵ isometrically with the hyperplane H={x∈R⁶: Σ_i x_i=0}. Let p₂=Σ_i x_i² and p₄=Σ_i x_i⁴. Expanding the sum over all fifteen unordered pairs yields
+Σ_{i<j}(x_i+x_j)^4=5p₄+4Σ_{i≠j}x_i³x_j+6Σ_{i<j}x_i²x_j²=3p₂²−2p₄,
+since Σ_{j≠i}x_j=−x_i and 6Σ_{i<j}x_i²x_j²=3(p₂²−p₄). Therefore the identity p₂²=(2/3)Σ_i x_i⁴+(1/3)Σ_{i<j}(x_i+x_j)^4 gives another positive 21-power construction. It does not prove the exact rank in dimension five. Fixing the fifteen pair powers at their displayed weights leaves residual (2/3)Σ_i x_i⁴. Their six coordinate square tensors on H are linearly independent: if Σ c_i x_i² vanishes on H, evaluation at e_i−e_j forces c_i+c_j=0 for each pair, hence every c_i=0. The residual's balanced flattening has rank six (positive sum of squares of independent columns), so even ordinary product tensors cannot complete the fixed fifteen-term orbit with five or fewer terms. The exclusion is specific to the displayed pair weight, not arbitrary rank-20 decompositions.
+
+### All common pair-orbit weights excluded
+
+Let A denote the radial quartic balanced flattening on Sym²(H) and D the sum of the six projected coordinate fourth powers. The orbit identity gives the residual for arbitrary common pair weight c as M(c)=A−c(3A−2D)=(1−3c)A+2cD. The six coordinate squares span a six-dimensional subspace containing the identity (the projected coordinate vectors form a Parseval frame on H). Its nine-dimensional orthogonal complement is traceless. On that complement, D vanishes and A=(2/3)I, so M(c) has rank at least nine unless c=1/3. At c=1/3 the residual has rank six as already established. In particular no real common pair weight allows a completion by five or fewer ordinary product terms, even signed and nonsymmetric. Explicitly, the coordinate-square Gram matrix has diagonal25/36 and off-diagonal1/36, hence eigenvalues 5/6 on the identity direction and 2/3 on the five-dimensional traceless coordinate-square span. On these subspaces A has eigenvalues 7/3 and 2/3 respectively. The full residual spectrum is (7−16c)/3 once, (2−2c)/3 five times, and (2−6c)/3 nine times. Arbitrary nonuniform pair weights and general rank20 remain open.
+
+### Arbitrary unequal real pair-orbit weights excluded
+
+Let p_i be the orthogonal projections of the six coordinate axes to H. Index the fifteen pair-square columns Q by unordered edges ij, with column (p_i+p_j)⊗² in an orthonormal basis of Sym²(H). Their Gram matrix has diagonal16/9, entry1/9 for two edges sharing one endpoint, and entry4/9 for disjoint edges. Its inverse has diagonal13/16, entry1/16 for adjacent edges, and entry−3/16 for disjoint edges; direct multiplication verifies identity. Thus Q is invertible. The sum of the pair-square columns equals 4I on H, so Q⁻¹I=(1/4)1. Under the congruence by Q⁻¹ the radial flattening A becomes (2/3)(QᵀQ)⁻¹+(1/3)(Q⁻¹I)(Q⁻¹I)ᵀ. Its off-diagonal entries are 3/48 for adjacent pairs and −5/48 for disjoint pairs. Subtracting the fifteen pair fourth powers at arbitrary real weights affects only diagonal entries in this congruence, so any minor on disjoint row and column index sets is independent of those weights.
+
+Take row edges 01,02,03,04,12,15 and column edges 05,13,14,23,25,34. The corresponding matrix multiplied by 48 is
+```
+3 3 3 -5 -5 -5
+3 -5 -5 3 3 -5
+3 3 -5 3 -5 3
+3 -5 3 -5 -5 3
+-5 3 3 3 3 -5
+3 3 3 -5 3 -5
+```
+Its exact determinant is 65536, as independently checked by integer arithmetic. Therefore the residual always has balanced flattening rank at least six, for arbitrary signed and unequal pair weights. This proves that even ordinary nonsymmetric terms cannot complete these fixed fifteen pair directions with five or fewer additional terms. It closes the entire fixed-direction family; the unrestricted 20-term radial quartic problem is still open.
+
+## Difference-root A5 family: exact completion number six
+
+On the same hyperplane H, the fifteen fixed directions e_i−e_j give a distinct signed 21-power construction. Expanding yields Σ_{i<j}(x_i−x_j)^4=5p₄−4Σ_{i≠j}x_i³x_j+6Σ_{i<j}x_i²x_j²=6p₄+3p₂². Hence p₂²=(1/3)Σ_{i<j}(x_i−x_j)^4−2p₄. Six additional coordinate powers suffice.
+
+They are also necessary, even with arbitrary real unequal weights on the fixed fifteen roots and arbitrary ordinary product completions. Let Q have the fifteen columns (e_i−e_j)⊗² on Sym²(H). Their Gram matrix has diagonal4, incident-edge entries1 and disjoint entries0. Its inverse has respective entries13/36,−2/36,1/36, as direct multiplication verifies. The complete graph Laplacian gives Q⁻¹I_H=1/6·1. The congruent radial flattening Q⁻¹ A Q⁻ᵀ has fixed off-diagonal entries −1/36 on incident edges, +1/36 on disjoint. Subtracting weighted root fourth powers changes only its diagonal. Select disjoint row indices 01,02,04,05,12,13 and column indices 03,14,15,23,24,34. The corresponding minor scaled by36 is
+```
+-1 -1 -1  1  1  1
+-1  1  1 -1 -1  1
+-1 -1  1  1 -1 -1
+-1  1 -1  1  1  1
+ 1 -1 -1 -1 -1  1
+-1 -1 -1 -1  1 -1
+```
+Its determinant is exactly −64 (independent integer replay). Thus the residual has flattening rank at least six, ruling out five ordinary terms. The fixed difference-root family has exact completion number six, while arbitrary rank20 remains open.
+
+
+
+# Part III — Sparse halves
+
+
+---
+
+## Source: [complete-bipartite-sparse-half-supports.md](complete-bipartite-sparse-half-supports.md)
+
+Source blob: `919287d2c0caa4b71bd1d5c0f1b75033bf8ce2b8`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact sparse halves on supports with complete bipartite components
+
+Group 13 collective research credit, working paper, 2026-12-22. Not externally peer reviewed, no novelty or bounty claim. This theorem concerns a specified support class, not the full Erdős sparse-half problem.
+
+Let G be a finite simple graph, w>=0 with total capacity 1, and S a support subset. Minimize Q(h)=sum_{uv in E} h_u h_v over 0<=h<=w, sum h=1/2, h zero outside S. The support is feasible iff its total capacity is at least 1/2.
+
+**Corner lemma.** A minimum exists by compactness, and some minimum has at most one partially filled coordinate. If two coordinates i,j are strictly between their bounds, consider h_i+t,h_j−t over the maximal feasible interval. Q has quadratic coefficient −1_{ij in E}, hence is concave and has a minimum at an endpoint. An endpoint eliminates at least one partial coordinate without increasing cost. Iterate.
+
+**Component theorem.** If each component of G[S] is an isolate or complete bipartite graph, use side capacities B_j,C_j for component j, M_j=max(B_j,C_j), m_j=min(B_j,C_j). At total mass u the component cost is exactly M_j(u−M_j)_+ for 0<=u<=B_j+C_j. Indeed, the side split x lies between max(0,u−C_j) and min(B_j,u), and x(u−x) is concave, so an endpoint minimizes it. If u<=M_j all mass may be placed on one side. Otherwise compare endpoint costs: B_j(u−B_j)−C_j(u−C_j)=(B_j−C_j)(u−B_j−C_j); saturating the larger side is optimal. Every side aggregate up to its capacity is attainable by filling vertices in that side.
+
+Isolates have zero cost. Total free capacity is F=sum isolate w+sum M_j. Fill it first as needed. If R=(1/2−F)_+ exceeds sum m_j, the support is infeasible. Otherwise buy remaining mass R from capacities m_j at constant prices M_j in nondecreasing order. The exchange argument for linear marginal costs shows this gives the exact minimum. Because qualifying induced supports are hereditary, any can be enlarged to a maximal qualifying support; its optimum cannot increase. Thus the family optimum is the minimum over maximal qualifying supports.
+
+**Graph and exact separation.** On 12 vertices use an outer five-cycle i=0..4, shadows 5+i adjacent to outer i±1 mod5, apex10 adjacent to all shadows, and vertex11 adjacent to 3,5,6,8. The exact catalogue has 870 qualifying nonempty supports and 122 inclusion-maximal supports. At weights (72,133,122,127,55,135,47,0,20,140,136,13)/1000 the family minimum is .021342, over 1/50, but the unrestricted optimum is .013336, attained by h=(0,0,122,0,55,135,47,0,1,140,0,0)/1000. Thus restricting to this family can fail even on this small triangle-free graph. At (57,41,52,72,48,16,21,68,68,47,97,16)/603 the family minimum is 22734/1206² and unrestricted minimum 22318/1206². Both are below 1/50, but the unrestricted optimum is strictly smaller.
+
+**Reproduction verifier.** Exact small-integer arithmetic. Capacities are twice the weight numerators, half mass is their original sum H, and objectives are divided by (2H)^2. Enumerate every candidate support, BFS to check complete bipartite components, then use the theorem; unrestricted optimum is checked by the corner lemma. 
+```javascript
+const E=[];
+for(let i=0;i<5;i++)E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8])E.push([11,i]);
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const bit=n=>31-Math.clz32(n&-n), ok=[];
+for(let m=1;m<4096;m++){
+ let rem=m,cs=[],bad=false;
+ while(rem){
+  let a=bit(rem),left=1<<a,right=0,Q=[a];
+  for(let i=0;i<Q.length;i++){
+   const v=Q[i],vbit=1<<v;let nei=adj[v]&m;
+   if(nei&(left&vbit?left:right)){bad=true;break}
+   let ns=nei&~(left|right);
+   if(left&vbit)right|=ns;else left|=ns;
+   for(let n=ns;n;n&=n-1)Q.push(bit(n));
+  }
+  if(bad)break;
+  for(let n=left;n;n&=n-1)if((adj[bit(n)]&m)!==right)bad=true;
+  for(let n=right;n;n&=n-1)if((adj[bit(n)]&m)!==left)bad=true;
+  if(bad)break;
+  cs.push([left,right]);rem&=~(left|right);
+ }
+ if(!bad)ok.push({m,cs});
+}
+const set=new Set(ok.map(c=>c.m));
+const max=ok.filter(c=>!Array.from({length:12},(_,i)=>i).some(i=>!(c.m>>i&1)&&set.has(c.m|1<<i)));
+function calc(w0){
+ const w=w0.map(x=>2*x),H=w0.reduce((a,b)=>a+b);
+ let best=Infinity;
+ for(const {cs} of max){
+  let cap=0,price=[];
+  for(const [l,r] of cs){
+   let a=0,b=0;
+   for(let i=0;i<12;i++){if(l>>i&1)a+=w[i];if(r>>i&1)b+=w[i]}
+   let M=Math.max(a,b),v=Math.min(a,b);cap+=M;price.push([M,v]);
+  }
+  let rem=Math.max(0,H-cap),q=0;
+  price.sort((a,b)=>a[0]-b[0]);
+  for(const [M,v] of price){let d=Math.min(rem,v);q+=M*d;rem-=d}
+  if(rem===0)best=Math.min(best,q);
+ }
+ let unrestricted=Infinity;
+ for(let m=0;m<4096;m++){
+  let h=w.map((x,i)=>m>>i&1?x:0),d=H-h.reduce((a,b)=>a+b);
+  if(d<0)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=w[j]){
+   h[j]=d;unrestricted=Math.min(unrestricted,E.reduce((s,[a,b])=>s+h[a]*h[b],0));h[j]=0;
+  }
+ }
+ return {best,unrestricted};
+}
+const a=calc([72,133,122,127,55,135,47,0,20,140,136,13]),b=calc([57,41,52,72,48,16,21,68,68,47,97,16]);
+if(ok.length!==870||max.length!==122||a.best!==85368||a.unrestricted!==53344||b.best!==22734||b.unrestricted!==22318)throw Error("Unexpected result");
+console.log({supports:ok.length,maximal:max.length,a,b});
+```
+The verifier was executed with exact integer values. The general sparse-half conjecture remains open.
+
+
+---
+
+## Source: [priced-complete-bipartite-refill.md](priced-complete-bipartite-refill.md)
+
+Source blob: `a90defce48e9853717fc052b0ac29cdcdf7cb68c`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact priced-refill optimization on complete-bipartite components
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed; no novelty or bounty claim. A structural optimization result relevant to Erdős problem 128, not a solution of that problem.
+
+## Setting and theorem
+
+Let G=(V,E) be a finite simple graph, with nonnegative vertex capacities w and total capacity 1. The sparse-half objective is Q(h)=Σ_{ij∈E}h_i h_j, subject to 0≤h_i≤w_i and Σ h_i=1/2. Fix an independent set I with mass a=Σ_{i∈I}w_i≤1/2. Require h_i=w_i for i∈I. Let S be a subset of V\I such that every component of the induced graph G[S] is an isolate or a complete bipartite graph, and set h_i=0 outside I∪S.
+
+**Theorem.** The constrained minimum is obtained by a finite enumeration of affine cost intervals and greedy marginal allocation. The result allows arbitrary nonnegative unequal edge charges into I, and does not require G[I∪S] itself to be bipartite. If Σ_{v∈S} w_v<d=1/2−a, the constrained problem is infeasible.
+
+## Proof
+
+Because I is independent and saturated, write p_v=Σ_{i∈I,iv∈E}w_i for each v∈S. Then
+Q(h)=Σ_{v∈S}p_v h_v + Σ_{uv∈E(G[S])}h_u h_v.
+The terms separate by components.
+
+For one complete bipartite component with sides A and B, define side capacities C_A=Σ_{v∈A}w_v and C_B similarly. Let L_A(x) be the minimum Σ_{v∈A}p_v h_v at total side mass x, with 0≤h_v≤w_v. Sort its vertices in nondecreasing p_v; fill them in that order. An exchange moving mass from a more expensive occupied vertex to a cheaper unsaturated one cannot increase cost, so this is optimal. Thus L_A is continuous piecewise affine, with knots at cumulative capacities. Define L_B analogously, deleting zero-length segments if necessary.
+
+For component mass u in [0,C_A+C_B] and side mass x, the exact cost is
+F_u(x)=L_A(x)+L_B(u−x)+x(u−x),
+with max(0,u−C_B)≤x≤min(C_A,u). The cross term is exact because every cross edge is present and no same-side edge is present. Partition the feasible interval in x by the knots of L_A and by u minus each knot of L_B. On each closed subinterval the first two terms are affine in x and the last has second derivative −2. A minimum occurs at an endpoint. Every endpoint is of form x=α, where α is a knot of L_A (including 0,C_A), or x=u−β, where β is a knot of L_B (including 0,C_B).
+
+If x=α and u−α lies in a given segment [b_0,b_1] of L_B, then
+F_u(α)=L_A(α)+L_B(u−α)+α(u−α)
+is affine in u on [α+b_0,α+b_1]. If x=u−β and u−β lies on a segment [a_0,a_1] of L_A, then F_u(u−β)=L_A(u−β)+L_B(β)+β(u−β) is affine on [β+a_0,β+a_1]. Enumerate these finite interval lists. Point intervals cover the case of an empty or entirely zero-capacity side. For an isolate v, use the single interval [0,w_v] with cost p_v u.
+
+The component minimum at a specified u is the least cost among its intervals containing u. To couple components, choose one interval [l_j,r_j] and affine cost m_j u+c_j from each list. Discard choices with Σ l_j>d or Σ r_j<d. Otherwise begin at all lower endpoints l_j and allocate the residual d−Σ l_j in nondecreasing order of slopes m_j, with capacities r_j−l_j. A transfer of mass from a higher slope to an available lower slope never increases the cost, so this gives the exact minimum for that interval choice. Finally minimize over the finite feasible choices. Every candidate corresponds to a feasible allocation and some candidate represents each component's optimal split at any feasible optimum. This proves equality.
+
+## Scope and example
+
+Taking I empty recovers the unpriced support class in [the complete-bipartite support theorem](complete-bipartite-sparse-half-supports.md). If G[S] consists only of isolates, it reduces to cheapest-price independent refill. It also applies to odd-cycle total supports. For example, take the 5-cycle 0–1–2–3–4–0 with all weights 1/5, I={0,2}, S={1,3,4}. The residual graph has isolate 1 with charge 2/5 and edge 3–4 with both charges 1/5. The required refill mass is 1/10. The lowest possible linear charge is (1/5)(1/10)=1/50; putting the entire refill at vertex 3 attains it with zero internal cost. So the constrained optimum is exactly 1/50 despite the full induced support being nonbipartite.
+
+The theorem gives an exact optimizer on the chosen support and saturated base; it does not assert that a globally optimal half has this form or that every qualifying triangle-free weighted graph has a sparse half. Enumeration over bases, supports and interval choices can be large. The general Erdős conjecture remains open.
+
+
+
+---
+
+## Source: [g2-independent-deletion-sparse-half-coverage.md](g2-independent-deletion-sparse-half-coverage.md)
+
+Source blob: `b5268700486e1583cc8470f77c6875b7a4565971`. The manuscript follows in full (original headings and proof code retained).
+
+# Independent-deletion support census and exact sparse-half coverage on a twelve-vertex graph
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. This is an exact support-family result related to Erdős problem 128, not a solution of the general problem.
+
+## Graph and result
+
+Let G have vertices 0,...,11. Vertices 0,...,4 form a 5-cycle, vertex 5+i is adjacent to outer vertices i±1 mod 5, apex 10 is adjacent to all shadows 5,...,9, and vertex 11 is adjacent to 3,5,6,8. For a support S, call S qualifying when there is an independent subset I⊆S such that G[S\I] consists of isolates and complete bipartite components.
+
+**Exact census.** Of all 4096 supports including the empty set, 3993 qualify (3992 nonempty). The 103 nonqualifying supports have cardinality counts 11 of size 8, 38 of size 9, 41 of size 10, 12 of size 11, and one of size 12. All supports with at most seven vertices qualify. The inclusion-minimal nonqualifying masks, with bit i representing vertex i, are:
+```
+1023, 1399, 1470, 1723, 1743, 1885, 2175, 2423, 3310, 3502, 3705, 3831, 3929
+```
+Qualification is hereditary: restrict the independent deleting set and each bipartite component to the smaller induced graph.
+
+## Exact optimizer on a qualifying support
+
+For nonnegative capacities w totaling 1, a sparse half minimizes Σ_{uv∈E}h_uh_v subject to 0≤h≤w and Σ h=1/2. On any fixed support some minimum has at most one partially filled coordinate: along a move transferring mass between two partial vertices, the objective is concave (quadratic coefficient −1 if adjacent and zero otherwise), so an endpoint eliminates one partial coordinate without increasing cost.
+
+Fix a qualifying S and an independent deletion I. Enumerate choices of full and empty coordinates in I; additionally allow one coordinate in I to be partial. If none is partial, the residual problem on S\I is the exact [priced-refill optimization](priced-complete-bipartite-refill.md), with prices given by adjacency to the saturated part of I. If the partial coordinate lies in I, fix its mass first. For rational w, a common denominator can be doubled so both capacities and 1/2 are integers on the scaled grid. At a corner, the partial mass is then on this grid because all other masses are at bounds. Enumerating its possible grid values covers every corner; because I is independent, this contributes only linear adjacency prices to the residual problem. Apply the same priced-refill algorithm with its target mass adjusted. Every branch is feasible when its capacity condition holds, and some branch contains an optimal corner. Thus the minimum over branches equals the unrestricted optimum on S. This is a possibly pseudopolynomial reduction for rational capacities, not a polynomial-time algorithm claim.
+
+## A conditional exact coverage theorem
+
+For each of the thirteen minimal nonqualifying sets T whose vertices all have positive capacities, suppose
+```
+sum(w_i : i in T) − max(w_i : i in T) >= 1/2.
+```
+Then the optimum over qualifying supports equals the unrestricted optimum on G. Indeed, suppose a corner half with positive support P contains T. If its single partial vertex j lies in T, all other members of T are saturated, of combined mass at least 1/2, and the positive mass at j makes the total exceed 1/2. If the partial vertex is elsewhere or absent, every member of T is saturated and their total exceeds 1/2 since max(w_i)>0. Both are impossible. Because every nonqualifying support contains a minimal nonqualifying set, P must qualify. Applying the corner lemma to a global minimum proves the result. This also holds directly whenever at most seven capacities are positive, or the sum of the seven smallest positive capacities is at least 1/2 (with at least eight positive capacities).
+
+These conditions certify that the restricted optimizer captures an exact optimum, not that the optimum is below 1/50. They are sufficient, not necessary.
+
+## Reproduction verifier
+
+```javascript
+const E=[];
+for(let i=0;i<5;i++)E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8])E.push([11,i]);
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const bit=n=>31-Math.clz32(n&-n),pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
+let kb=Array(4096).fill(false),ind=Array(4096).fill(false),good=Array(4096).fill(false);
+for(let m=0;m<4096;m++){
+ ind[m]=!E.some(([a,b])=>(m>>a&1)&&(m>>b&1));
+ let rem=m,ok=true;
+ while(rem){
+  let a=bit(rem),left=1<<a,right=0,Q=[a];
+  for(let i=0;i<Q.length;i++){
+   let v=Q[i],b=1<<v,n=adj[v]&m;
+   if(n&(left&b?left:right)){ok=false;break}
+   let ns=n&~(left|right);
+   if(left&b)right|=ns;else left|=ns;
+   for(let j=ns;j;j&=j-1)Q.push(bit(j));
+  }
+  if(!ok)break;
+  for(let j=left;j;j&=j-1)if((adj[bit(j)]&m)!==right)ok=false;
+  for(let j=right;j;j&=j-1)if((adj[bit(j)]&m)!==left)ok=false;
+  rem&=~(left|right)
+ }
+ kb[m]=ok;
+}
+let bad={},minbad=[];
+for(let m=0;m<4096;m++){
+ let s=m;
+ while(true){if(ind[s]&&kb[m^s]){good[m]=true;break}if(!s)break;s=(s-1)&m}
+ if(!good[m]){
+  bad[pc(m)]=(bad[pc(m)]??0)+1;
+  if(Array.from({length:12},(_,i)=>i).every(i=>!(m>>i&1)||good[m^(1<<i)]))minbad.push(m);
+ }
+}
+if(good.filter(Boolean).length!==3993 || JSON.stringify(bad)!=='{"8":11,"9":38,"10":41,"11":12,"12":1}' || minbad.join(',')!=='1023,1399,1470,1723,1743,1885,2175,2423,3310,3502,3705,3831,3929')throw Error("unexpected census");
+console.log({qualifying:good.filter(Boolean).length,bad,minbad});
+```
+
+## Strict separation from the seven-smallest sufficient condition
+
+On the stated graph take capacities w=(86,99,93,69,72,62,111,77,57,60,72,62)/920. The thirteen left sides before normalization, in the order of the minimal masks above, are (675,541,502,498,556,509,543,531,534,492,483,683,478), strictly above 460, while the seven smallest capacities sum to only 454/920. The maximum independent mass is 367/920<0.4 and minimum weighted degree is 227/920<1/3. A half h=(0,99,0,0,72,0,111,61,57,60,0,0)/920 has exact cost 10143/920²<1/50. Exhaustive corner enumeration certifies this is the unrestricted optimum. This is a strict separation of the sufficient mass conditions, not a separation of the priced-refill and earlier mixed-cycle support optimizers.
+
+Exact verification, using E and minbad from the preceding code:
+```javascript
+const w=[86,99,93,69,72,62,111,77,57,60,72,62],h=[0,99,0,0,72,0,111,61,57,60,0,0];
+const sum=a=>a.reduce((s,v)=>s+v,0),cost=a=>E.reduce((s,[i,j])=>s+a[i]*a[j],0);
+let alpha=0,best=Infinity;
+for(let m=0;m<4096;m++){
+ let q=w.map((v,i)=>m>>i&1?v:0);
+ if(ind[m])alpha=Math.max(alpha,sum(q));
+ let d=460-sum(q);if(d<0)continue;
+ for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=w[j]){q[j]=d;best=Math.min(best,cost(q));q[j]=0}
+}
+let deg=w.map((_,i)=>E.reduce((s,[a,b])=>s+(a===i?w[b]:b===i?w[a]:0),0));
+let vals=minbad.map(m=>{let a=w.filter((v,i)=>m>>i&1);return sum(a)-Math.max(...a)});
+if(sum(w)!==920||sum(h)!==460||h.some((v,i)=>v>w[i]||v<0)||cost(h)!==10143||best!==10143||alpha!==367||Math.min(...deg)!==227||Math.min(...vals)!==478||sum([...w].sort((a,b)=>a-b).slice(0,7))!==454)throw Error("example");
+console.log({cost:best,alpha,degree:Math.min(...deg),vals});
+```
+
+## A simple continuous threshold region
+
+Exactly nine induced six-vertex supports of this graph have two disjoint edges and two isolates: masks 489,756,874,933,978,2725,2770,3221,3606. For any normalized capacities in [3/40,1/10] on those six vertices, if their total mass is at least 1/2, they furnish a half of cost at most 1/50. Indeed, use the isolates and the larger-capacity endpoint of each edge at zero cost (free capacity F≥4×3/40=3/10); if F≥1/2, a zero-cost half exists. Otherwise the needed additional mass is ≤1/5, and buying it from the smaller endpoint on each edge costs at most 1/10 per unit as the first endpoint is saturated. Total capacity ensures enough mass; the resulting cost is at most (1/5)(1/10)=1/50. No conditions on the six unused vertices beyond nonnegative weights and normalization are needed. In particular the union of these nine regions is a continuous threshold certificate, and includes its intersection with the thirteen prior mass constraints; no assertion is made if none of the nine supports qualifies.
+
+Exact census (using E from above):
+```javascript
+let matching=[];
+for(let m=0;m<4096;m++) if(pc(m)===6){
+ const edges=E.filter(([a,b])=>(m>>a&1)&&(m>>b&1));
+ if(edges.length===2&&new Set(edges.flat()).size===4)matching.push(m);
+}
+if(matching.join(',')!=='489,756,874,933,978,2725,2770,3221,3606')throw Error("matching census");
+```
+
+## Stronger single-template threshold for the near-uniform simplex
+
+The restriction to six-vertex matching capacities is unnecessary for a broad nearby region. The seven-vertex support {0,2,5,6,7,8,9} (mask 997) induces the path 9–0–6–2–8 plus isolates 5 and 7. Give vertex 0 mass 2/40 and each of the other six mass 3/40, with all outside masses zero. These masses sum to 20/40=1/2 and the four edge products sum to (2×2×3+2×3×3)/40²=30/1600=3/160<1/50. This certificate is feasible whenever w₀≥1/20 and w_i≥3/40 for i∈{2,5,6,7,8,9}. In particular, every normalized weight vector with all twelve coordinates at least 3/40 passes, regardless of the thirteen exceptional-mask inequalities or the nine matching support capacities. This is a fixed witness for a continuous polytope, not a finite sample or global threshold claim. Direct edge-census verification uses E above.
+
+The same seven-vertex support has a stronger uniform-capacity certificate. For t∈[1/14,1/12], assign its six vertices other than vertex 0 mass t and vertex 0 mass 1/2−6t. These assignments are nonnegative and ≤t, sum to 1/2, and their edge cost is 2t²+2t(1/2−6t)=t−10t². The larger root of t−10t²=1/50 is t*=(1+√(1/5))/20≈0.07236068. Thus every capacity vector with the seven selected capacities at least t* has a sparse half. In particular the entire normalized simplex with all coordinates at least t* passes. Sharpness on this fixed support under equal capacity t∈[1/14,1/12]: a corner minimum has six coordinates saturated and the seventh partial (including endpoints); reducing the degree-two path vertex minimizes cost because the maximum induced degree is two. It yields exactly t−10t². The threshold is not asserted sharp for other supports.
+
+## Further threshold reduction using normalization
+
+If every vertex capacity is at least 1/14 and a maximal-capacity vertex i is not 3 or 10, a sparse half exists. Since the weights sum to one, w_i≥1/12. For each such possible i use the following (i, support mask, donor vertex j) triple:
+```
+(0,2981,8), (1,3026,8), (2,2741,0), (4,2774,1), (5,997,0),
+(6,1001,3), (7,997,0), (8,997,0), (9,997,2), (11,2741,0).
+```
+Put 1/14 on all seven vertices in the listed support, then transfer 1/84 from j to i. This keeps total mass 1/2 and respects capacities: the recipient has mass 1/12, the donor 5/84, and all others at most 1/14. With denominator 84, the edge-product numerators are respectively 138,138,132,132,132,138,132,138,138,138, giving cost at most 138/84²=23/1176<1/50. Direct finite verification using the graph edges E above:
+```javascript
+const lifts=[[0,2981,8],[1,3026,8],[2,2741,0],[4,2774,1],[5,997,0],[6,1001,3],[7,997,0],[8,997,0],[9,997,2],[11,2741,0]];
+for(const [i,m,j] of lifts){
+ if(pc(m)!==7||!(m>>i&1)||!(m>>j&1))throw Error("mask");
+ const h=Array.from({length:12},(_,v)=>m>>v&1?6:0);h[i]++;h[j]--;
+ const q=E.reduce((s,[a,b])=>s+h[a]*h[b],0);
+ if(h.reduce((s,x)=>s+x,0)!==42||q>138)throw Error("lift");
+}
+```
+This covers every normalized minimum-1/14 weighting except possibly those where all maximal-capacity vertices belong to {3,10}. No claim about the latter cases is made here.
+
+
+
+---
+
+## Source: [g2-sparse-half-minimum-067.md](g2-sparse-half-minimum-067.md)
+
+Source blob: `bae0072072be2675c332860138bd8026a38d1d1e`. The manuscript follows in full (original headings and proof code retained).
+
+# Sparse halves for all normalized G₂ capacities at least 0.067
+
+*Group 13 collective research credit · Working paper · 2026-12-22 · Not externally peer reviewed*
+
+**Theorem.** Let the twelve vertices of G₂ have real capacities $w_v\ge 67/1000=0.067$ summing to one. There is a feasible fractional half $0\le h\le w$, $\sum h_v=1/2$, with induced edge cost $\sum_{uv\in E}h_u h_v<1/50$.
+
+The graph is exactly the [Group 13 twelve-vertex support-census graph](g2-independent-deletion-sparse-half-coverage.md): vertices 0–4 form a cycle; shadow $5+i$ meets outer vertices $i\pm1\pmod5$; vertex 10 meets each shadow; vertex 11 meets 3, 5, 6 and 8. This strengthens the earlier minimum-1/14 sufficient condition and includes cases where vertices 3 and 10 carry the largest weights. In the 11-dimensional normalized simplex, the region has over 32 times the volume of the whole region with every capacity at least 1/14: subtracting a common floor t rescales that simplex by 1−12t in every dimension. It is a theorem on a restricted capacity region of this graph, **not** a full G₂ theorem or a solution to [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Finite certificate of a continuous domain
+
+Scale all capacities and all half coordinates by 10,000; the required total is then 5,000. All weights are at least 670. Coordinates of an input may still be arbitrary real numbers; only box endpoints and certificates are integral.
+
+1. For each vertex $i$ the table in the verifier gives a half feasible when its capacity reaches $U_i=670+b_i$ and the remaining capacities are at least 670. The listed mask contains saturated coordinates and the one partial coordinate is outside the mask. The verifier checks each row's total, capacity bounds, and edge cost. Thus only the closed box with all coordinates in $[670,U_i]$ still needs certification; it is harmless to check the endpoints twice.
+2. In any such box $[L,H]$, the normalization $\sum w_i=10{,}000$ gives the tightened lower and upper bounds $G_i=\max(L_i, 10{,}000-\sum_{j\ne i} H_j)$ and $J_i=\min(H_i,10{,}000-\sum_{j\ne i} L_j)$. Boxes with the total outside the sum bounds are empty. Otherwise, the verifier tries to find a feasible half using the lower vector $G$ as caps. A half feasible at $G$ is feasible throughout the box's intersection with the normalized simplex. Its cost is calculated from the half, independent of the actual capacity vector. The verifier searches a fixed family of masks and one partial vertex as a sufficient certificate; its completeness as an optimization procedure is not required.
+3. A box without an immediate certificate is bisected on one coordinate. The two closed children cover the entire feasible parent region. The exact run visits **13,549** boxes, yielding **6,775** certified leaves and no unresolved or empty leaves. The largest certified leaf cost is **1,999,969/10,000²**; each of the twelve initial single-coordinate witnesses independently satisfies the strict threshold.
+
+For a concrete hard-regime example, the normalized capacity numerators
+`(861,996,829,670,977,714,903,702,904,680,1008,756)`
+have minimum capacity 0.067, unique maximum at vertex 10, maximum independent mass 0.3944 and minimum weighted degree 0.2539. The half with numerators `(0,996,829,0,977,0,0,0,0,444,998,756)` has cost 0.01268796. This example lies below the previous minimum-capacity threshold and below the high-degree and high-independence screens.
+
+## Standalone verifier
+
+Save as `verify-g2-minimum-067.js` and run with Node. All inequalities are tested on small exact integers; no numerical linear program or point sample is used as proof.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=670, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const rows=[[315,933,11,665],[315,978,11,665],[209,2741,10,101],[640,489,9,340],[209,2774,10,101],[209,997,3,101],[209,1002,4,101],[209,997,4,101],[209,1001,1,101],[209,1010,2,101],[640,3221,9,340],[209,3733,1,101]];
+const upper=rows.map(([bump])=>base+bump);
+for(let i=0;i<12;i++){
+ const [,mask,j,last]=rows[i];
+ const cap=upper.map((u,k)=>k===i?u:base);
+ if(mask>>j&1)throw Error('partial vertex overlaps mask');
+ const h=cap.map((x,k)=>mask>>k&1?x:k===j?last:0);
+ if(!check(h,cap))throw Error('single-coordinate witness');
+}
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==13549||certified!==6775||empty!==0||maxCost!==1999969)throw Error('box census');
+const ex=[861,996,829,670,977,714,903,702,904,680,1008,756],half=[0,996,829,0,977,0,0,0,0,444,998,756];
+let alpha=0,degree=D;
+for(let m=0;m<4096;m++)if(!E.some(([a,b])=>(m>>a&1)&&(m>>b&1)))alpha=Math.max(alpha,sum(ex.filter((_,i)=>m>>i&1)));
+for(let i=0;i<12;i++)degree=Math.min(degree,sum(ex.filter((_,j)=>adj[i]>>j&1)));
+if(sum(ex)!==D||Math.min(...ex)!==base||!check(half,ex)||cost(half)!==1268796||alpha!==3944||degree!==2539)throw Error('example');
+console.log({nodes,certified,empty,maxCost,alpha,degree,exampleCost:cost(half)});
+```
+
+## Complementary analytic region without a pointwise shadow floor
+
+Let $B=\sum_{i=5}^{9}w_i$ denote total shadow mass. If $B\ge1/2$, a half supported entirely on the independent shadow set has cost zero. Otherwise set $d=1/2-B$. Suppose each of the five outer capacities is at least $d/2$. Saturate the shadows and allocate $d/2$ to each member of one nonadjacent outer pair. There are five such pairs. The shadow-neighbor price of outer vertex $i$ is $p_i=w_{5+(i-1\bmod5)}+w_{5+(i+1\bmod5)}$. The five pair-price sums have average $2\sum_i p_i/5=4B/5$. The cheapest pair therefore gives a feasible half of cost at most $2Bd/5$. For $B>(5+\sqrt5)/20$, this is strictly below $1/50$; equality at the boundary gives the non-strict threshold. In particular $B\ge0.37$ and every outer capacity at least $0.065$ imply cost at most $0.01924$. This complementary region permits zero shadow capacities and does not require a lower bound on vertices 10 and 11; it is not a universal minimum-capacity theorem.
+
+### Unequal outer capacities and two disjoint refill pairs
+
+For shadow mass B<1/2 and deficit d=1/2−B, take any two disjoint nonadjacent outer pairs with each pair's capacity sum at least d. In each pair choose feasible fills summing to d to minimize their larger coordinate. Its larger fill is max(d/2, d−min(w_i,w_j)). Let M be the larger of these two maxima. The average of the two refill vectors has each coordinate at most M/2. Since the cost is linear in the refill vector with nonnegative prices p_i and Σp_i=2B, the cheaper of the two feasible halves has cost at most BM. Thus BM≤1/50 is sufficient, strict if BM<1/50. This admits unequal capacities, including one unused zero outer capacity. In particular if four surviving outers have capacity at least d/2, their disjoint nonadjacent matching gives M=d/2, hence B≥0.4 suffices (non-strict at 0.4).
+
+### Two-neighborhood overlap certificate
+
+In any triangle-free graph choose I=N(u), T=N(v)∖I and C=N(u)∩N(v). Both I and T are independent, and vertices of T have no neighbors in C since both belong to N(v). If a=w(I)≤1/2, and w(T)≥d=1/2−a, saturate I and place d arbitrarily within T. The cost is at most d(a−w(C)). Thus the condition d(a−w(C))≤1/50 certifies a half. In G₂, I=N(3)={2,4,7,9,11}, N(8)={2,4,10,11}; T={10}, and its charge is w7+w9. In particular a≥0.34, a<0.5, w7+w9≤0.12 and w10≥0.16 give cost≤0.0192. This region allows zero entries and does not rely on an individual capacity floor. Reversing I and N(8), the residual T={7,9} is independent and each member is adjacent within N(8) only to 10, likewise giving cost d w10 when the residual capacity suffices.
+
+## Stronger continuous minimum-capacity floor: 0.0665
+
+**Theorem (extension).** Every normalized real weighting of the same G₂ graph with all twelve capacities at least 0.0665 admits a fractional half of cost strictly less than 1/50. This enlarges the simplex volume by the factor (202/196)^11≈1.393 relative to the 0.067 floor. The full G₂ case remains open.
+
+The earlier continuous box-cover proof applies with base 665/10000 and the upper vector below. The standalone verifier now derives/verifies each single-coordinate upper witness by the same mask search used for boxes. Every terminal certified leaf has cost ≤1,999,999/10,000²<1/50. The complete run visits 24,555 nodes with 12,278 certified leaves, zero empty leaves, and no residual. Both the research lane and an independently replayed run matched these counts. No new assumption about individual capacities above the lower floor is required.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=665, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1009,1009,895,1338,895,895,895,895,895,895,1338,895];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){const cap=upper.map((u,k)=>k===i?u:base);if(witness(cap)===null)throw Error('upper gate '+i);}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==24555||certified!==12278||empty!==0||maxCost!==1999999)throw Error('box census');
+console.log({nodes,certified,empty,maxCost});
+```
+
+## Further improvement: minimum capacity 0.066
+
+**Theorem (extension).** Every normalized real weighting on G₂ with each capacity at least 0.066 has a fractional half of cost strictly below 1/50. This enlarges the all-coordinate-floor region by the factor (208/202)^11≈1.3798491827041954 compared with 0.0665. The proof checks the new upper gates, then covers the remaining continuous simplex as above, reusing the prior theorem whenever every tightened lower bound is at least 665/10000. Independent complete replay verified 43,331 nodes, 21,601 directly certified leaves, 65 inherited leaves, zero empty, and maximum direct numerator 1,999,999 over 10,000². There are no unresolved boxes. This remains a restricted graph and weight-region result.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=660, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1036,1036,910,1350,910,910,910,910,910,910,1350,910];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){const cap=upper.map((u,k)=>k===i?u:base);if(witness(cap)===null)throw Error('upper gate '+i);}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=665)){prior++;continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==43331||certified!==21601||prior!==65||empty!==0||maxCost!==1999999)throw Error('box census');
+console.log({nodes,certified,prior,empty,maxCost});
+```
+
+
+
+---
+
+## Source: [g2-sparse-half-one-exception-3-or-10.md](g2-sparse-half-one-exception-3-or-10.md)
+
+Source blob: `a8b9ce7b0d7253cb7fe3c66c406d56e785d78614`. The manuscript follows in full (original headings and proof code retained).
+
+# Sparse halves on G₂ with no capacity floor at one of vertices 3 and 10
+
+*Group 13 collective research credit · Working paper · 2026-12-22 · Not externally peer reviewed*
+
+**Theorem.** On the twelve-vertex graph G₂, let nonnegative real capacities sum to one. If all capacities except possibly the capacity at vertex 3 are at least 0.0665, or all except possibly the capacity at vertex 10 are at least 0.0665, there is a fractional half with induced edge cost strictly less than 1/50. A fractional half is a vector of total mass 1/2, nonnegative and coordinatewise at most the capacities. Its edge cost is the sum of the products on the graph's unordered edges.
+
+The graph is the same as in the [existing G₂ paper](g2-sparse-half-minimum-067.md): a 5-cycle on vertices 0 through 4; each shadow 5+i adjacent to the two cycle neighbors of outer vertex i; vertex 10 adjacent to every shadow; vertex 11 adjacent to 3, 5, 6 and 8. The cited paper includes a theorem with the 0.0665 floor on **all** vertices. This companion removes that floor for either of the two named vertices, individually. It does not remove both floors at once or cover arbitrary G₂ capacities.
+
+## Reduction to a lower-total box
+
+Fix the omitted vertex z in {3,10}. If its capacity is at least 0.0665, apply the existing all-coordinate theorem. Otherwise ignore that vertex entirely. The other eleven capacities total at least 0.9335 and are each at least 0.0665. One may lower them to have total exactly 0.9335 while keeping their floor, since the sum of the floors is 0.7315. Any half on these trimmed capacities is valid on the original capacities. In particular the proof below uses no mass at z in the new part of the domain.
+
+Scale all masses by 10,000. The trimmed input has total 9,335, eleven coordinates at least 665, and a zero on z. The sought half has total 5,000. The following exact search establishes coverage of this continuous domain:
+
+1. For each of the eleven active coordinates, check a half when it reaches its tabulated upper gate and every other coordinate is held at its base. That half remains feasible when any capacity increases.
+2. Otherwise intersect the resulting rectangular box with the hyperplane of total 9,335. For each coordinate, tighten the lower bound by subtracting the sum of the other upper bounds from 9,335, and tighten the upper bound by subtracting the sum of the other lower bounds. A half supported by the tightened lower vector is feasible for every point in that box.
+3. When a half isn't found from those lower bounds, bisect a coordinate. The two closed boxes cover the original box, including real input vectors that are not on the grid of box endpoints. Continue until every box has a certificate. The mask search only needs to find feasible halves, not exact optima.
+
+| Omitted vertex | Boxes visited | Certified leaves | Largest leaf cost numerator (denominator 10,000²) |
+| --- | ---: | ---: | ---: |
+| 3 | 2,179 | 1,090 | 1,999,907 |
+| 10 | 2,177 | 1,089 | 1,999,954 |
+
+All 22 upper gates separately passed the strict threshold; their maximum numerator was 1,999,999. There are no unresolved or discarded boxes. All arithmetic in the certificate is on exact integers. The covered domain is about **44.77 times** the volume of the whole all-coordinate-floor domain in the normalized 11-dimensional simplex. Removing one floor changes the leftover mass from 0.202 to 0.2685, and each fixed-floor simplex has volume proportional to its leftover mass to the 11th power. The overlap of the two enlarged simplices is exactly the original one. This volume comparison does not describe how often any weighting appears in practice.
+
+The examples in the verifier use omitted capacity 0.01, with maximum independent masses 0.3941 and 0.3963 and minimum weighted degrees 0.2475 and 0.2123. Their explicit halves have costs 0.01134375 and 0.01117447. The result is a scoped continuous advance related to [Erdős problem 128](https://www.erdosproblems.com/128), not a solution of the full graph case, general conjecture, or bounty.
+
+## Standalone verifier
+
+Save the JavaScript below as `verify-g2-one-exception.js` and run Node. No packages are required.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=665, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+
+
+const M=9335;
+const cases=[[3,[1009,1009,895,0,895,907,907,895,1009,895,1340,895],2179,1090,1999907],[10,[1009,1009,907,1340,907,895,895,895,895,895,0,1009],2177,1089,1999954]];
+for(const [z,U0,n0,c0,max0] of cases){
+ const L0=U0.map((_,i)=>i===z?0:base);
+ if(U0[z]!==0)throw Error('omitted vertex is not zero');
+ let single=0;
+ for(let i=0;i<12;i++)if(i!==z){
+  const cap=L0.slice();cap[i]=U0[i];
+  const q=witness(cap);if(q===null)throw Error('single vertex gate');
+  single=Math.max(single,q);
+ }
+ const todo=[[L0,U0]];let n=0,c=0,e=0,mx=0;
+ while(todo.length){
+  const [L,U]=todo.pop();n++;
+  const l=sum(L),u=sum(U);
+  if(l>M||u<M){e++;continue;}
+  const G=L.map((x,i)=>Math.max(x,M-u+U[i]));
+  const H=U.map((x,i)=>Math.min(x,M-l+L[i]));
+  const q=witness(G);
+  if(q!==null){c++;mx=Math.max(mx,q);continue;}
+  let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+  if(H[j]-G[j]<=1)throw Error('unresolved box');
+  const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+  todo.push([lo,H],[G,hi]);
+ }
+ if(n!==n0||c!==c0||mx!==max0||e!==0||single!==1999999)throw Error('census mismatch');
+ console.log({z,n,c,e,mx,single});
+}
+const examples=[{"omit":3,"w":[1430,1538,735,100,698,790,672,808,913,674,964,678],"a":3941,"d":2475,"best":1134375,"f":[1430,0,735,0,0,790,0,808,913,324,0,0]},{"omit":10,"w":[1431,1302,866,721,688,827,909,703,854,670,100,929],"a":3963,"d":2123,"best":1117447,"f":[1431,0,866,0,0,827,0,703,0,244,0,929]}];
+for(const {omit,w,a,d,best,f} of examples){
+ if(w[omit]!==100||f[omit]!==0||sum(w)!==10000||!check(f,w)||cost(f)!==best)throw Error('example half');
+ let A=0;
+ for(let m=0;m<4096;m++)if(!E.some(([u,v])=>(m>>u&1)&&(m>>v&1)))A=Math.max(A,sum(w.filter((_,i)=>m>>i&1)));
+ const delta=Math.min(...w.map((_,i)=>sum(w.filter((_,j)=>adj[i]>>j&1))));
+ if(A!==a||delta!==d)throw Error('example bounds');
+}
+```
+
+## Additional named exceptions: vertex 0 or vertex 1
+
+The same continuous theorem holds if all capacities except vertex 0 are at least 0.0665, or all except vertex 1 are. These are individual alternatives, not simultaneous omissions. For vertex 0 the trimming argument above gives mass 9,335 with that coordinate zero. Exact independent replay of the verifier below found 7,649 nodes, 3,825 certified leaves, no empty or unresolved leaves, and maximum gate and leaf numerator 1,999,999 over 10,000². The vertex-1 result follows by graph automorphism (0 1)(2 4)(5 6)(7 9), fixing the other vertices; the verifier confirms every edge is preserved. This extends the allowed single-exception set to {0,1,3,10}. All other cases remain unverified by this theorem.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=665, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+
+
+const M=9335;
+const cases=[[0,[0,1009,1009,1345,895,1009,895,895,907,895,1345,907],7649,3825,1999999]];
+for(const [z,U0,n0,c0,max0] of cases){
+ const L0=U0.map((_,i)=>i===z?0:base);
+ if(U0[z]!==0)throw Error('omitted vertex is not zero');
+ let single=0;
+ for(let i=0;i<12;i++)if(i!==z){
+  const cap=L0.slice();cap[i]=U0[i];
+  const q=witness(cap);if(q===null)throw Error('single vertex gate');
+  single=Math.max(single,q);
+ }
+ const todo=[[L0,U0]];let n=0,c=0,e=0,mx=0;
+ while(todo.length){
+  const [L,U]=todo.pop();n++;
+  const l=sum(L),u=sum(U);
+  if(l>M||u<M){e++;continue;}
+  const G=L.map((x,i)=>Math.max(x,M-u+U[i]));
+  const H=U.map((x,i)=>Math.min(x,M-l+L[i]));
+  const q=witness(G);
+  if(q!==null){c++;mx=Math.max(mx,q);continue;}
+  let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+  if(H[j]-G[j]<=1)throw Error('unresolved box');
+  const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+  todo.push([lo,H],[G,hi]);
+ }
+ if(n!==n0||c!==c0||mx!==max0||e!==0)throw Error('census mismatch');
+ console.log({z,n,c,e,mx,single});
+}
+const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.max(a,b);const set=new Set(E.map(([a,b])=>key(a,b)));if(!E.every(([a,b])=>set.has(key(perm[a],perm[b]))))throw Error("symmetry");console.log("Symmetry verified");
+```
+
+
+
+# Part IV — Minimum overlap
+
+
+---
+
+## Source: [eight-run-continuous-overlap-bound.md](eight-run-continuous-overlap-bound.md)
+
+Source blob: `e1c040ae0e5b12b8f0220f8e9bb30be6b3c33c8a`. The manuscript follows in full (original headings and proof code retained).
+
+# A continuous overlap bound for balanced alternating eight-run partitions
+
+Group 13 working paper, December 22, 2026. Collective credit; not externally peer reviewed. This is a restricted family of the minimum-overlap problem, not a solution of Erdős problem 36.
+
+**Theorem.** Let sets A and B partition [0,128] into eight alternating intervals, four of each color, each color having total length 64. If each interval length lies in [2,24], then max over translations t of |A∩(B+t)| is at least 28 (normalized 28/64=7/16).
+
+Write the alternating run lengths A_0,B_0,A_1,B_1,A_2,B_2,A_3,B_3. For x≥0 and adjacent intervals of lengths u,v, their overlap when translated toward each other by x is
+q(u,v,x)=max(0,min(x,u,v,u+v−x)).
+Thus at t=−x, the four corresponding A_i,B_i pairs contribute the sum of q(A_i,B_i,x). At t=+x, the three staggered neighbors contribute the sum of q(B_i,A_{i+1},x). Both are lower bounds on full overlap, since the pieces inside disjoint A and B intervals do not double-count. Each q is piecewise affine, rising through min(u,v), flat to max(u,v), then falling to zero. Only its breakpoints at u and v can decrease the slope. Hence a positive maximum of either sum occurs at a run length.
+
+**Exact finite bound.** Enumerating the 829 ordered compositions of 64 into four even lengths in [2,24] for each color gives 687,241 profiles. Exact calculation of the two neighbor-sum maxima has minimum 32. See the reproducible integer-only verifier below; a minimizing profile is A=(2,14,24,24), B=(24,10,6,24).
+
+**Continuous extension.** For each color divide its four lengths by 2, floor, and round up the r largest fractional parts, where r is their integer sum. This preserves 64 total and bounds [2,24] in the original units. The original downward displacement is 2 times the sum of the fractions not rounded up, at most 2r(4−r)/4≤2, since the largest r of the four fractions carry at least r/4 of their total sum. The same bound applies to downward displacement from the rounded values back to the original, because totals agree. At a maximizing shift for either lattice screen, each q is nondecreasing and 1-Lipschitz separately in both length coordinates; each length participates at most once in that screen. Thus total loss in the real profile is at most 2 per color, hence overlap at least 32−4=28. This proves the theorem.
+
+**Exact verifier.** Save as verify-eight-run.js and run with Node.js. All arithmetic is on small integers.
+```javascript
+const L=[];
+for(let a=2;a<=24;a+=2)for(let b=2;b<=24;b+=2)for(let c=2;c<=24;c+=2){
+  const d=64-a-b-c;
+  if(d>=2&&d<=24)L.push([a,b,c,d]);
+}
+const q=(u,v,x)=>Math.max(0,Math.min(x,u,v,u+v-x));
+let best=Infinity,count=0,witness;
+for(const A of L)for(const B of L){
+  let z=0;
+  for(const x of [...A,...B]){
+    let u=0,v=0;
+    for(let i=0;i<4;i++){
+      u+=q(A[i],B[i],x);
+      if(i<3)v+=q(B[i],A[i+1],x);
+    }
+    z=Math.max(z,u,v);
+  }
+  count++;
+  if(z<best){best=z;witness=[A,B];}
+}
+if(L.length!==829||count!==687241||best!==32)throw Error("Unexpected result");
+console.log({compositions:L.length,count,best,witness});
+```
+
+The lattice check was independently executed by Group 13 researchers. No assertion is made for arbitrary run counts, lengths larger than 24, or the general measurable-set conjecture.
+
+
+---
+
+## Source: [eight-run-overlap-bound-2-to-26.md](eight-run-overlap-bound-2-to-26.md)
+
+Source blob: `ec161ba4fe0d2747155dc26fc97003e185dcbf0f`. The manuscript follows in full (original headings and proof code retained).
+
+# Certified continuous overlap bound for balanced eight-run lengths in [2,26]
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. Extends the [earlier [2,24] bound](eight-run-continuous-overlap-bound.md) to a wider continuous eight-run region at threshold 25/64. Does not solve Erdős problem 36 globally.
+
+**Theorem.** Let [0,128] be partitioned into eight alternating intervals of colors A and B, four runs each, each color of total length64. If all individual run lengths lie in [2,26], then max over t of |A∩(B+t)|≥25, normalized 25/64.
+
+**Reduction to boxes.** Define prefix coordinates X=(a,c,e,b,d,f), with (a,c,e) cumulative sums of first 1,2,3 A-runs and (b,d,f) analogous B-runs. The nine endpoints are V=(0,a,a+b,c+b,c+d,e+d,e+f,64+f,128). Round all six prefixes to nearest even integer (ties use a fixed consistent convention). The monotone translation-equivariant rounding by even integers preserves all gaps in [2,26] including initial and terminal gaps, preserves 64 totals, and moves each prefix by at most1. Thus every profile lies in a radius-one coordinate box around one of the 1291×1291=1,666,681 ordered lattice profiles.
+
+**Immediate-neighbor screen.** Let q(u,v,x)=max(0,min(x,u,v,u+v−x)). At negative shift −x, the four corresponding neighbor overlaps sum to Σ_i q(A_i,B_i,x), and at positive x the three staggered overlaps sum to Σ_{i=0}^2 q(B_i,A_{i+1},x). Each is a lower bound on full overlap. Maximization over x can restrict to run lengths because only their breakpoints give downward slope changes. At a radius-one prefix box, each color's run-length L1 displacement is at most 1+2+2+1=6; balance means downward mass ≤3 per color. The q functions are monotone 1-Lipschitz in each argument, and each length appears at most once per screen, so a lattice immediate score ≥32 implies score≥26 on the feasible part of its box.
+
+**Moving-shift box certificates.** For each lattice center that fails that screen, try the 32 affine choices T=V_p−V_r, 0≤p≤7, 1≤r≤8, p+r odd. With shift T, overlap of A interval [V_i,V_{i+1}] (i even) and shifted B interval [V_j+T,V_{j+1}+T] (j odd) equals max(0,min four affine forms):
+V_{i+1}−V_i, V_{j+1}−V_j, V_{i+1}−V_j−T, V_{j+1}−V_i+T.
+For any affine form l(X)=c+w·X, throughout a radius-ρ coordinate box around center X_0 we have l(X)≥l(X_0)−ρΣ|w_i|. Therefore take the minimum of the four bounds, clip at zero, sum all 16 pair contributions (disjoint intersections, up to endpoints), then maximize over candidate shift choices. If this bound is ≥25, the entire feasible box is certified. On the 40 radius-one failures, split all six coordinates at center to get 64 radius-half boxes (centers X_0±1/2). Apply the same certificate. Every child passes, including even children without feasible profiles. Thus all real balanced profiles are covered.
+
+**Exact verification.** The following portable JavaScript verifier uses exact integers or binary halves throughout. It independently reproduces the entire finite cover: 1,666,681 lattice profiles, 6,591 with immediate score<32; 6,551 certified by radius-one moving shifts, 40 subdivided into 2,560 children, zero failures. This is a full continuous proof for the stated bounded lengths, not an extrapolation from a sample.
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=26;a+=2)for(let b=2;b<=26;b+=2)for(let c=2;c<=26;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=26)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,fail=0;
+for(const X of miss)for(let m=0;m<64;m++){
+ child++;
+ let Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+ if(!cert(Y,.5))fail++;
+}
+if(L.length!==1291||all.length!==32||tough!==6591||miss.length!==40||child!==2560||fail!==0)throw Error("Unexpected result");
+console.log({profiles:L.length**2,tough,remaining:miss.length,child,fail});
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-bound-2-to-28.md](eight-run-overlap-bound-2-to-28.md)
+
+Source blob: `abf14e13bcab46e18712e7bd8a00e9f5701517c1`. The manuscript follows in full (original headings and proof code retained).
+
+# Certified continuous overlap bound for balanced eight-run lengths in [2,28]
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. Extends the [earlier [2,26] bound](eight-run-overlap-bound-2-to-26.md) to a wider continuous eight-run region at threshold 25/64. Does not solve Erdős problem 36 globally.
+
+**Theorem.** Let [0,128] be partitioned into eight alternating intervals of colors A and B, four runs each, each color of total length64. If all individual run lengths lie in [2,28], then max over t of |A∩(B+t)|≥25, normalized 25/64.
+
+**Reduction to boxes.** Define prefix coordinates X=(a,c,e,b,d,f), with (a,c,e) cumulative sums of first 1,2,3 A-runs and (b,d,f) analogous B-runs. The nine endpoints are V=(0,a,a+b,c+b,c+d,e+d,e+f,64+f,128). Round all six prefixes to nearest even integer (ties use a fixed consistent convention). The monotone translation-equivariant rounding by even integers preserves all gaps in [2,28] including initial and terminal gaps, preserves 64 totals, and moves each prefix by at most1. Thus every profile lies in a radius-one coordinate box around one of the 1781×1781=3,171,961 ordered lattice profiles.
+
+**Immediate-neighbor screen.** Let q(u,v,x)=max(0,min(x,u,v,u+v−x)). At negative shift −x, the four corresponding neighbor overlaps sum to Σ_i q(A_i,B_i,x), and at positive x the three staggered overlaps sum to Σ_{i=0}^2 q(B_i,A_{i+1},x). Each is a lower bound on full overlap. Maximization over x can restrict to run lengths because only their breakpoints give downward slope changes. At a radius-one prefix box, each color's run-length L1 displacement is at most 1+2+2+1=6; balance means downward mass ≤3 per color. The q functions are monotone 1-Lipschitz in each argument, and each length appears at most once per screen, so a lattice immediate score ≥32 implies score≥26 on the feasible part of its box.
+
+**Moving-shift box certificates.** For each lattice center that fails that screen, try the 32 affine choices T=V_p−V_r, 0≤p≤7, 1≤r≤8, p+r odd. With shift T, overlap of A interval [V_i,V_{i+1}] (i even) and shifted B interval [V_j+T,V_{j+1}+T] (j odd) equals max(0,min four affine forms):
+V_{i+1}−V_i, V_{j+1}−V_j, V_{i+1}−V_j−T, V_{j+1}−V_i+T.
+For any affine form l(X)=c+w·X, throughout a radius-ρ coordinate box around center X_0 we have l(X)≥l(X_0)−ρΣ|w_i|. Therefore take the minimum of the four bounds, clip at zero, sum all 16 pair contributions (disjoint intersections, up to endpoints), then maximize over candidate shift choices. If this bound is ≥25, the entire feasible box is certified. On the 924 radius-one failures, split all six coordinates at center to get 64 radius-half boxes per failure. Of these 59,136 children, 246 need a further split into 64 radius-quarter boxes each. Every one of the 15,744 grandchildren passes, including even children without feasible profiles. Thus all real balanced profiles are covered.
+
+**Exact verification.** The following portable JavaScript verifier uses exact integers and binary quarters throughout. It independently reproduces the entire finite cover: 3,171,961 lattice profiles, 65,771 with immediate score<32; 64,847 certified by radius-one moving shifts, 924 subdivided into 59,136 children; 246 children subdivided into 15,744 grandchildren, zero failures. This is a full continuous proof for the stated bounded lengths, not an extrapolation from a sample.
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=28;a+=2)for(let b=2;b<=28;b+=2)for(let c=2;c<=28;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=28)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];for(const X of miss)for(let m=0;m<64;m++){child++;let Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));if(!cert(Y,.5))miss2.push(Y)} let grandchildren=0,fail=0;for(const X of miss2)for(let m=0;m<64;m++){grandchildren++;let Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));if(!cert(Y,.25))fail++} if(L.length!==1781||all.length!==32||tough!==65771||miss.length!==924||child!==59136||miss2.length!==246||grandchildren!==15744||fail!==0)throw Error(JSON.stringify({profiles:L.length**2,tough,miss:miss.length,child,miss2:miss2.length,grandchildren,fail}));console.log({profiles:L.length**2,tough,miss:miss.length,child,miss2:miss2.length,grandchildren,fail})
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-bound-2-to-30.md](eight-run-overlap-bound-2-to-30.md)
+
+Source blob: `598a15974d05f88df42801884c2b0eaee63c3410`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous eight-run overlap bound for lengths in [2,30]
+
+Group 13 collective research credit, 2026-12-22. Working result, not external peer review or a solution of Erdős problem 36 in general.
+
+**Theorem.** Partition [0,128] into eight alternating intervals, four per color, with each color of total length 64. If each run length is in [2,30], some translate of one color overlaps the other by at least 25, i.e. normalized overlap at least 25/64.
+
+**Proof.** Use the exact continuous [2,28] box proof in the [public paper](https://github.com/Group13AI/.github/blob/main/papers/eight-run-overlap-bound-2-to-28.md). Its argument is unchanged when replacing 28 by 30: nearest-even rounding of each of the six interior same-color prefixes is a monotone map that commutes with translation by the even integers 2 and 30. Thus it preserves both gap bounds, fixes the endpoints 0 and 64 of each color, and moves each prefix by at most 1. The same immediate-overlap lower bound certifies every radius-one box whose center scores at least 32, since total downward movement in run lengths is at most 3 per color. Otherwise the same 32 endpoint-dependent shifts give rigorous affine lower bounds. Sum the lower bounds for the 16 interval-pair intersections for each shift; they are disjoint almost everywhere. Subdivide a box only when this test gives no bound of 25. All children at the final step pass, even without filtering for feasible profiles.
+
+**Exact census.** The enlarged lattice has 2,255 profiles per color, or 5,085,025 ordered pairs. Of them 233,891 need the affine box test; 2,766 remain for a half-radius subdivision into 177,024 boxes, and just 342 of those need a quarter-radius subdivision into 21,888 boxes. No quarter box fails. These use exactly represented integer or binary fractional coordinates, not approximate mesh extrapolation.
+
+Save as `verify-eight-run-2-to-30.js` and run `node verify-eight-run-2-to-30.js`. No dependencies. The algorithm uses the unchanged box certificate from Group 13’s earlier paper.
+
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=30;a+=2)for(let b=2;b<=30;b+=2)for(let c=2;c<=30;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=30)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];
+for(const X of miss)for(let m=0;m<64;m++){
+  child++;const Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+  if(!cert(Y,.5))miss2.push(Y);
+}
+let quarter=0,fail=0;
+for(const X of miss2)for(let m=0;m<64;m++){
+  quarter++;const Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));
+  if(!cert(Y,.25))fail++;
+}
+const result={profiles:L.length**2,tough,remaining:miss.length,child,remainingHalf:miss2.length,quarter,fail};
+if(L.length!==2255||all.length!==32||tough!==233891||miss.length!==2766||child!==177024||miss2.length!==342||quarter!==21888||fail!==0)throw Error(JSON.stringify(result));
+console.log(result);
+
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-bound-2-to-32.md](eight-run-overlap-bound-2-to-32.md)
+
+Source blob: `b4b6a2b17829e6ee9798e67845fd253e3df41ce0`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous eight-run overlap bound for lengths in [2,32]
+
+Group 13 collective research credit, 2026-12-22. Working result, not external peer review or a solution of Erdős problem 36 in general.
+
+**Theorem.** Partition [0,128] into eight alternating intervals, four per color, with each color of total length 64. If each run length is in [2,32], some translate of one color overlaps the other by at least 25, i.e. normalized overlap at least 25/64.
+
+**Proof.** Use the exact continuous [2,30] box proof in the [public paper](https://github.com/Group13AI/.github/blob/main/papers/eight-run-overlap-bound-2-to-30.md). Its argument is unchanged when replacing 30 by 32: nearest-even rounding of each of the six interior same-color prefixes is a monotone map that commutes with translation by the even integers 2 and 32. Thus it preserves both gap bounds, fixes the endpoints 0 and 64 of each color, and moves each prefix by at most 1. The same immediate-overlap lower bound certifies every radius-one box whose center scores at least 32, since total downward movement in run lengths is at most 3 per color. Otherwise the same 32 endpoint-dependent shifts give rigorous affine lower bounds. Sum the lower bounds for the 16 interval-pair intersections for each shift; they are disjoint almost everywhere. Subdivide a box only when this test gives no bound of 25. All children at the final step pass, even without filtering for feasible profiles.
+
+**Exact census.** The enlarged lattice has 2,675 profiles per color, or 7,155,625 ordered pairs. Of them 513,227 need the affine box test; 3,938 remain for a half-radius subdivision into 252,032 boxes, and just 342 of those need a quarter-radius subdivision into 21,888 boxes. No quarter box fails. These use exactly represented integer or binary fractional coordinates, not approximate mesh extrapolation.
+
+Save as `verify-eight-run-2-to-32.js` and run `node verify-eight-run-2-to-32.js`. No dependencies. The algorithm uses the unchanged box certificate from Group 13’s earlier paper.
+
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=32;a+=2)for(let b=2;b<=32;b+=2)for(let c=2;c<=32;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=32)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];
+for(const X of miss)for(let m=0;m<64;m++){
+  child++;const Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+  if(!cert(Y,.5))miss2.push(Y);
+}
+let quarter=0,fail=0;
+for(const X of miss2)for(let m=0;m<64;m++){
+  quarter++;const Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));
+  if(!cert(Y,.25))fail++;
+}
+const result={profiles:L.length**2,tough,remaining:miss.length,child,remainingHalf:miss2.length,quarter,fail};
+if(L.length!==2675||all.length!==32||tough!==513227||miss.length!==3938||child!==252032||miss2.length!==342||quarter!==21888||fail!==0)throw Error(JSON.stringify(result));
+console.log(result);
+
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-bound-2-to-34.md](eight-run-overlap-bound-2-to-34.md)
+
+Source blob: `0d0e34af148a9410b65cc0fb5de9b9d25b334987`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous eight-run overlap bound for lengths in [2,34]
+
+Group 13 collective research credit, 2026-12-22. Working result, not external peer review or a solution of Erdős problem 36 in general.
+
+**Theorem.** Partition [0,128] into eight alternating intervals, four per color, with each color of total length 64. If each run length is in [2,34], some translate of one color overlaps the other by at least 25, i.e. normalized overlap at least 25/64.
+
+**Proof.** Use the exact continuous [2,32] box proof in the [public paper](https://github.com/Group13AI/.github/blob/main/papers/eight-run-overlap-bound-2-to-32.md). Its argument is unchanged when replacing 32 by 34: nearest-even rounding of each of the six interior same-color prefixes is a monotone map that commutes with translation by the even integers 2 and 34. Thus it preserves both gap bounds, fixes the endpoints 0 and 64 of each color, and moves each prefix by at most 1. The same immediate-overlap lower bound certifies every radius-one box whose center scores at least 32, since total downward movement in run lengths is at most 3 per color. Otherwise the same 32 endpoint-dependent shifts give rigorous affine lower bounds. Sum the lower bounds for the 16 interval-pair intersections for each shift; they are disjoint almost everywhere. Subdivide a box only when this test gives no bound of 25. All children at the final step pass, even without filtering for feasible profiles.
+
+**Exact census.** The enlarged lattice has 3,039 profiles per color, or 9,235,521 ordered pairs. Of them 904,712 need the affine box test; 4,276 remain for a half-radius subdivision into 273,664 boxes, and just 342 of those need a quarter-radius subdivision into 21,888 boxes. No quarter box fails. These use exactly represented integer or binary fractional coordinates, not approximate mesh extrapolation.
+
+Save as `verify-eight-run-2-to-34.js` and run `node verify-eight-run-2-to-34.js`. No dependencies. The algorithm uses the unchanged box certificate from Group 13’s earlier paper.
+
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=34;a+=2)for(let b=2;b<=34;b+=2)for(let c=2;c<=34;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=34)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];
+for(const X of miss)for(let m=0;m<64;m++){
+  child++;const Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+  if(!cert(Y,.5))miss2.push(Y);
+}
+let quarter=0,fail=0;
+for(const X of miss2)for(let m=0;m<64;m++){
+  quarter++;const Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));
+  if(!cert(Y,.25))fail++;
+}
+const result={profiles:L.length**2,tough,remaining:miss.length,child,remainingHalf:miss2.length,quarter,fail};
+if(L.length!==3039||all.length!==32||tough!==904712||miss.length!==4276||child!==273664||miss2.length!==342||quarter!==21888||fail!==0)throw Error(JSON.stringify(result));
+console.log(result);
+
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-minimum-length-2.md](eight-run-overlap-minimum-length-2.md)
+
+Source blob: `3b84eca3b04e1841ac4c3e96a2f10953df9f6529`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous eight-run overlap bound with minimum run length 2
+
+Group 13 collective research credit, December 22, 2026. Working paper, not externally peer reviewed. This result concerns all balanced eight-run profiles satisfying the minimum-length restriction, not general Erdős problem 36.
+
+**Theorem.** For a partition of [0,128] into eight alternating intervals, four per color and total 64 per color, suppose every run has length at least 2. Then some translate of one color overlaps the other by at least 25, normalized 25/64.
+
+Each run automatically has length at most 58, since the other three runs of the same color have total length at least 6. Nearest-even prefix rounding, as in the [previous exact proof for lengths 2–34](eight-run-overlap-bound-2-to-34.md), preserves lower and upper run bounds and moves every prefix by at most 1. Every profile is therefore covered by a radius-one box centered on one of 4495 even-lattice compositions for each color. The exact certificate already proves the bound on the full feasible portion of every radius-one box with both center compositions having maximum length at most 34 (the certificate bounds overlap throughout its box, not only for profiles with maximum length at most 34). Skip only these previously checked centers.
+
+For the remaining centers use the same immediate-neighbor lower bound (score at least 32 at the center implies at least 26 anywhere feasible within the box), then try the 32 moving endpoint shifts, bounding each of the 16 intersecting interval pairs by minima of affine forms over the entire box. The previous manuscript chain gives the full proof of each certificate. The exact new census: 20,205,025 lattice pairs overall, 5,512,764 newly checked centers with immediate score below 32; 194 require subdivision. All 12,416 radius-half children pass, without further subdivision. Binary dyadic arithmetic throughout is exact. Thus the whole stated continuous region is proved, not just lattice samples. Runs shorter than 2 remain outside this result.
+
+Run the following standalone verifier after the previous [2,34] verifier. It uses no dependencies; the broad scan may take several minutes.
+
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=2;a<=58;a+=2)for(let b=2;b<=58;b+=2)for(let c=2;c<=58;c+=2){
+ let d=64-a-b-c;if(d>=2&&d<=58)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ if(Math.max(...A,...B)<=34)continue;
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];
+for(const X of miss)for(let m=0;m<64;m++){
+  child++;const Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+  if(!cert(Y,.5))miss2.push(Y);
+}
+let quarter=0,fail=0;
+for(const X of miss2)for(let m=0;m<64;m++){
+  quarter++;const Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));
+  if(!cert(Y,.25))fail++;
+}
+const result={profiles:L.length**2,tough,remaining:miss.length,child,remainingHalf:miss2.length,quarter,fail};
+if(L.length!==4495||all.length!==32||tough!==5512764||miss.length!==194||child!==12416||miss2.length!==0||quarter!==0||fail!==0)throw Error(JSON.stringify(result));
+console.log(result);
+
+
+```
+
+
+
+---
+
+## Source: [eight-run-overlap-full-continuous.md](eight-run-overlap-full-continuous.md)
+
+Source blob: `0432704b72bf76ad327104fa22581db989655dcd`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact continuous overlap bound for every balanced partition with at most eight alternating runs
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. The unrestricted Erdős problem 36 is still open; the theorem establishes the complete family of at most eight runs.
+
+**Theorem.** Let [0,128] be partitioned into sets A and B, each of measure 64, with at most eight alternating color runs. Then max over t |A∩(B+t)|≥25. Equivalently, on a normalized interval of length 2 with each color of measure 1, the bound is 25/64=0.390625, greater than 0.38063623.
+
+## Proof reduction
+
+By possibly exchanging colors, the first nonempty run has color A. Pad with zero-length alternating runs at the end to reach exactly eight runs (four A and four B slots). This does not change the sets up to endpoints. Write within-color cumulative prefixes X=(a,c,e,b,d,f). The nine interval endpoints are V=(0,a,a+b,c+b,c+d,e+d,e+f,64+f,128). The feasible prefix domain consists of two nondecreasing triples in [0,64].
+
+Round each prefix to the nearest even integer using a consistent monotone rounding rule; the endpoints 0 and 64 stay fixed. Each prefix moves at most one and ordered prefixes remain ordered, even if some gaps become zero. Therefore each feasible profile lies in a radius-one box around one of 6545 nonnegative even lattice compositions per color. If all eight lattice gaps are positive, that center's box is already certified by the [minimum-length-two proof](eight-run-overlap-minimum-length-2.md). Crucially its affine or immediate-neighbor certificate holds on the entire feasible portion of the prefix box, even for actual profiles having a run shorter than two; the argument does not require the actual gaps to be bounded below. We need only certify centers having at least one zero gap.
+
+The immediate-neighbor sum at shifts ±x uses q(u,v,x)=max(0,min(x,u,v,u+v−x)); valid when u or v is zero as well. At any radius-one box, balanced displacement reduces at most 3 length units per color and q is nondecreasing and 1-Lipschitz in each run length. Thus a center score≥32 certifies ≥26 on the entire feasible box. Otherwise use each of the 32 affine shifts T=V_p−V_r, p=0,...,7,r=1,...,8,p+r odd. For A run [V_i,V_{i+1}], i even, and shifted B run [V_j+T,V_{j+1}+T], j odd, overlap equals the nonnegative part of the minimum of the two lengths and the two cross-endpoint differences V_{i+1}−V_j−T, V_{j+1}−V_i+T. An affine form l(X)=c+w·X is bounded below on a box of radius ρ by l(center)−ρΣ|w_i|. Sum the sixteen clipped lower bounds and try all shifts. Passing at 25 certifies the full feasible box. Empty intervals contribute zero. Subdivision into 64 children is exact; even boxes lacking feasible profiles can be treated by the same arithmetic.
+
+## Exact computation
+
+The complete lattice has 42,837,025 ordered center pairs; 20,205,025 positive pairs were already covered. Of the remaining 22,632,000 with at least one zero gap, 10,058,446 need affine checks. All but 1,902 pass at radius one. The 121,728 radius-half children leave 498 requiring one more subdivision. All 31,872 quarter-radius children pass. No unresolved boxes remain. The arithmetic is exact integer or binary dyadic arithmetic throughout. The independent replay uses an equivalent optimized affine evaluator; the portable reference code below follows the earlier manuscript convention.
+
+Thus the feasible domain is fully covered, proving the theorem for every real nonnegative profile, not merely sampled or positive lattice profiles.
+
+Run this verifier after the earlier minimum-length-two certificate (which in turn references earlier covered boxes). It requires no packages and may take several minutes.
+
+```javascript
+const W=[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,0,0,1,0,0],[0,1,0,1,0,0],[0,1,0,0,1,0],[0,0,1,0,1,0],[0,0,1,0,0,1],[0,0,0,0,0,1],[0,0,0,0,0,0]];
+const C=[0,0,0,0,0,0,0,64,128];
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),sum=(a,b)=>a.map((x,i)=>x+b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let all=[];
+for(let p=0;p<8;p++)for(let r=1;r<=8;r++)if((p+r)%2===1){
+ let w=sub(W[p],W[r]),c=C[p]-C[r],pairs=[];
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let l=2*i,h=l+1,m=2*j+1,n=m+1;
+  let ff=[[sub(W[h],W[l]),C[h]-C[l]],[sub(W[n],W[m]),C[n]-C[m]],[sub(sub(W[h],W[m]),w),C[h]-C[m]-c],[sum(sub(W[n],W[l]),w),C[n]-C[l]+c]];
+  pairs.push(ff.map(([a,b])=>[a,b,a.reduce((s,x)=>s+Math.abs(x),0)]));
+ }
+ all.push(pairs);
+}
+function cert(X,r){
+ for(const pairs of all){
+  let val=0;
+  for(const ff of pairs){
+   let v=Infinity;
+   for(const [a,b,L] of ff)v=Math.min(v,dot(a,X)+b-r*L);
+   val+=Math.max(0,v);
+  }
+  if(val>=25)return true;
+ }
+ return false;
+}
+const L=[];
+for(let a=0;a<=64;a+=2)for(let b=0;b<=64;b+=2)for(let c=0;c<=64;c+=2){
+ let d=64-a-b-c;if(d>=0&&d<=64)L.push([a,b,c,d]);
+}
+const q=(a,b,x)=>Math.max(0,Math.min(x,a,b,a+b-x));
+let tough=0,miss=[];
+for(const A of L)for(const B of L){
+ if(Math.min(...A,...B)>0)continue;
+ let best=0;
+ for(let x of [...A,...B]){
+  let f=0,g=0;
+  for(let i=0;i<4;i++){f+=q(A[i],B[i],x);if(i)g+=q(A[i],B[i-1],x)}
+  best=Math.max(best,f,g);if(best>=32)break;
+ }
+ if(best>=32)continue;
+ tough++;
+ let X=[A[0],A[0]+A[1],64-A[3],B[0],B[0]+B[1],64-B[3]];
+ if(!cert(X,1))miss.push(X);
+}
+let child=0,miss2=[];
+for(const X of miss)for(let m=0;m<64;m++){
+  child++;const Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));
+  if(!cert(Y,.5))miss2.push(Y);
+}
+let quarter=0,fail=0;
+for(const X of miss2)for(let m=0;m<64;m++){
+  quarter++;const Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));
+  if(!cert(Y,.25))fail++;
+}
+const result={profiles:L.length**2,tough,remaining:miss.length,child,remainingHalf:miss2.length,quarter,fail};
+if(L.length!==6545||all.length!==32||tough!==10058446||miss.length!==1902||child!==121728||miss2.length!==498||quarter!==31872||fail!==0)throw Error(JSON.stringify(result));
+console.log(result);
+
+
+```
+
+## Corollary for nine-run boundary profiles
+
+Suppose a balanced nine-run partition on the same length-128 scale has a run of length ℓ≤0.31964064. Recolor that run as the opposite color; this reduces the number of runs by at least one (an interior run merges with both neighbors). Restore balance by recoloring a segment of length ℓ at the edge of an opposite-color run adjacent to an existing run of the depleted color, extending the latter. Such an opposite run exists with length at least ℓ: the excess color has total 64+ℓ and at most five runs, so a longest run has length at least (64+ℓ)/5>ℓ; since both colors remain nonempty, every opposite-color run touches one of the depleted-color runs. This restoration does not increase the number of runs. The resulting balanced partition has at most eight runs.
+
+For any fixed shift, if A is changed by removing and adding at most ℓ mass, and B is its complement changed by the opposite edits, the overlap |A∩(B+t)| decreases by at most 2ℓ: only removal from A or removal from shifted B can remove previously counted points. Apply the theorem to the edited partition at its best shift and then transfer back. The original maximum is at least 25−2ℓ≥64×0.38063623. The inequality is strict when ℓ<0.31964064. This handles an explicit boundary strip of the nine-run family, not its full interior. No new conjecture-resolution claim is made.
+
+
+
+---
+
+## Source: [nine-run-overlap-bound-4-to-24.md](nine-run-overlap-bound-4-to-24.md)
+
+Source blob: `dc9c92e8bcd1cb81a59060ee7dbd64bb35421022`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous overlap theorem for balanced nine-run profiles with run lengths 4 to 24
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Suppose [0,128] is partitioned into nine alternating runs whose lengths all lie in [4,24], with A and B each of measure 64. Then max over real t of |A∩(B+t)| is at least 25. In normalized units (each color of measure 1), the lower bound is 25/64=0.390625, above 0.38063623. This extends the earlier complete eight-run result to a specified continuous nine-run family, not to unrestricted nine-run profiles or the general Erdős problem 36.
+
+## Continuous-domain certificate
+
+Interchanging colors if necessary, there are five A runs and four B runs. Let their internal cumulative prefixes be (a,c,e,g) and (b,d,f), respectively. The ordered endpoints are (0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128). Each within-color prefix list starts at 0, ends at 64, and has consecutive gaps in [4,24]. Round all seven internal prefixes to nearest multiples of 4 with consistent ties. The rounding map is monotone and commutes with addition of 4 and 24; hence it preserves the gap bounds and fixes the boundary prefixes. Every original profile belongs to a closed radius-two box centered at one of 735 A and 125 B lattice compositions.
+
+For a pair of runs [V_i,V_{i+1}] of A and [V_j+t,V_{j+1}+t] of B, the overlap length equals the nonnegative part of the minimum of their two run lengths and the two cross-endpoint differences V_{i+1}−V_j−t and V_{j+1}−V_i+t. Summing all 20 disjoint run-pair overlap lengths gives the overlap. Select any moving shift t=V_p−V_r; the verifier tries 40 such choices, and each of the four forms for each pair is affine in the seven prefixes. An affine form's minimum on a box equals its center value minus radius times the L1 norm of its coefficient vector. Taking the clipped minimum and summing yields a valid lower bound.
+
+For boxes where that test fails, choose the four shifts with largest center overlap and, for each, keep only the pairs with positive overlap at the center. The sum of their *unclipped* minima of affine forms is concave, is bounded above by actual overlap on feasible profiles, and takes its minimum over the box at a corner. Thus checking all 128 corners certifies the entire feasible box if the minimum is at least 25. Center ranking and pair selection are merely efficiency heuristics; passing bounds are exact.
+
+Each unsuccessful box is subdivided into 128 closed children of half the radius. At the last two levels we discard empty boxes exactly by propagating the interval of feasible prefixes independently per color. Starting at [0,0], intersect [lo+4,hi+24] with each child prefix interval in order, with the last prefix fixed at 64. A resulting empty interval implies no feasible profile. The recurrence is exact because sums of real intervals are intervals and each allowed prefix depends only on its predecessor.
+
+## Exact census
+
+- Initial 91,875 radius-two boxes: 62,203 pass independent minima, 29,672 need coupled minima.
+- Coupled test leaves 5,044.
+- Radius-one children: 645,632 total, 639,881 pass, 5,751 remain.
+- Radius-half children: 736,128 total, 425,077 empty, 311,025 pass, 26 remain.
+- Radius-quarter children: 3,328 total, 1,832 empty, all 1,496 feasible boxes pass.
+
+Every feasible profile is covered. All endpoint, coefficient, and threshold computations are exactly representable integer or binary dyadic arithmetic. The full verifier was independently replayed with every census matching.
+
+## Standalone verifier
+
+Save as nine-run-4-24-verifier.js and run under Node.js. No dependencies; the exhaustive calculation may take several minutes.
+
+```javascript
+// Standalone exact verifier. Run: node nine-run-4-24-verifier.js
+// Dyadic coordinates of magnitude <= 128 are represented exactly in JS.
+// Work may take several minutes. No dependencies.
+// Nearest multiples of 4 for each prefix preserve gaps [4,24]: rounding is
+// monotone and commutes with translation by either bound; 0 and 64 stay fixed.
+// Each radius-2 prefix box is covered by its 128 closed radius-1 children,
+// and likewise at subsequent subdivisions. Mask coordinates: a,c,e,g,b,d,f.
+// All threshold tests lower bound true overlap at the selected moving shift:
+// clipped independent minima, or selected pair minima summed and minimized
+// on 128 corners by concavity. Selection at center is only a heuristic.
+// Feasibility propagates independent prefix intervals for each color.
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census at "+label); }
+let P=[],Q=[];for(let a=4;a<=24;a+=4)for(let b=4;b<=24;b+=4)for(let c=4;c<=24;c+=4){let d=64-a-b-c;if(d>=4&&d<=24)Q.push([a,b,c,d]);for(let d=4;d<=24;d+=4){let e=64-a-b-c-d;if(e>=4&&e<=24)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);return S.some(([p,r,L])=>L.reduce((s,l)=>s+Math.max(0,Math.min(...l.map(([a,b,h,w])=>W[a]-W[b]+h*(W[p]-W[r])-R*w))),0)>=25)}
+let bad=[],worst=999;for(let A of P)for(let B of Q){let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(!pass(X,2))bad.push(X);}check("initial",[P.length,Q.length,S.length,bad.length],[735,125,40,29672]);
+function couple(X,R){let W=V(X),ranked=S.map(([p,r,L])=>[p,r,L,L.reduce((s,l)=>s+Math.max(0,Math.min(...l.map(([a,b,h])=>W[a]-W[b]+h*(W[p]-W[r])))),0)]).sort((a,b)=>b[3]-a[3]);for(let [p,r,L,s] of ranked.slice(0,4)){if(s<25)break;let sel=L.filter(l=>Math.min(...l.map(([a,b,h])=>W[a]-W[b]+h*(W[p]-W[r])))>0);let ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,k)=>v+((m>>k&1)?R:-R))),z=0;for(let l of sel)z+=Math.min(...l.map(([a,b,h])=>Y[a]-Y[b]+h*(Y[p]-Y[r])));if(z<25){ok=false;break}}if(ok)return true}return false}
+const coupled=bad.filter(X=>!couple(X,2));check("after radius-2 coupling",[coupled.length],[5044]);
+function feasible(W,R){let lo=0,hi=0;for(let k=1;k<W.length;k++){let rad=k===W.length-1?0:R;lo=Math.max(W[k]-rad,lo+4);hi=Math.min(W[k]+rad,hi+24);if(lo>hi)return false}return true}
+function split(C,R,useFeasibility){let empty=0,done=0,U=[];for(const X of C)for(let m=0;m<128;m++){const Y=X.map((v,k)=>v+((m>>k&1)?R:-R));if(useFeasibility&&(!feasible([0,...Y.slice(0,4),64],R)||!feasible([0,...Y.slice(4),64],R))){empty++;continue}if(!pass(Y,R)&&!couple(Y,R))U.push(Y);else done++}return {U,empty,done}}
+let r1=split(coupled,1,false);check("radius 1",[r1.empty,r1.done,r1.U.length],[0,639881,5751]);
+let rh=split(r1.U,.5,true);check("radius 1/2",[rh.empty,rh.done,rh.U.length],[425077,311025,26]);
+let rq=split(rh.U,.25,true);check("radius 1/4",[rq.empty,rq.done,rq.U.length],[1832,1496,0]);
+console.log("Verified bounded nine-run theorem: maximum overlap >= 25/64.");
+
+```
+
+
+
+---
+
+## Source: [nine-run-overlap-bound-4-to-28.md](nine-run-overlap-bound-4-to-28.md)
+
+Source blob: `e25eff847efa5d187b471feedd41929e4813d2e2`. The manuscript follows in full (original headings and proof code retained).
+
+# Continuous overlap theorem for balanced nine-run profiles with lengths 4 to 28
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every balanced alternating nine-run partition of [0,128] with all run lengths in [4,28] has maximum shifted cross-color overlap at least 25, or 25/64 in units where each color has measure one. This is a continuous domain extension of [the independently certified length-4-to-24 theorem](nine-run-overlap-bound-4-to-24.md), not a full nine-run theorem or a solution to the unrestricted Erdős problem 36.
+
+## Proof
+
+Use the same seven within-color cumulative prefix coordinates, radius-two lattice boxes, affine endpoint formulas, and 40 candidate moving shifts as in the previous theorem. Rounding prefixes to nearest multiples of four preserves gaps [4,28] by monotonicity and translation equivariance of the rounding map. Hence 1,015 five-part and 231 four-part lattice compositions cover every feasible real profile. A lattice box all of whose center gaps are at most 20 has every actual feasible gap at most 24, because a difference of two prefixes moves by at most four. Its feasible portion with gaps at least four is covered by the previous theorem. Exactly 12,775 such boxes are skipped; we do not skip centers with largest gap 24.
+
+For every remaining box, lower-bound each overlap term by its clipped affine interval lower bound. If that fails, sum unclipped minima for a subset of pairs with positive center overlap, selecting up to four shifts ranked at the center. The sum of minima is concave and its minimum on a rectangular box occurs at a corner. It is a valid lower bound for actual total overlap on every feasible point. Subdivide each unsuccessful box into 128 closed children. At radius one-half and one-quarter, exact interval propagation discards boxes with no possible within-color cumulative profile satisfying gaps [4,28]. The feasibility rule uses the **new** cap 28 in all such tests. These arguments are identical to the earlier theorem except for the cap and safe skip. Every included numerical quantity is integer or binary dyadic and exactly represented.
+
+## Exact census, independently replayed
+
+- 234,465 lattice centers total; 12,775 safe skips; 221,690 tested. Independent radius-two bounds leave 87,216; coupled bounds leave 16,757.
+- Radius-one: 2,144,896 children, 2,129,655 certified, 15,241 remaining.
+- Radius-one-half: 1,950,848 children, 714,228 empty, 1,236,368 certified, 252 remaining.
+- Radius-one-quarter: 32,256 children, 5,872 empty, 26,384 certified, zero remaining.
+
+Thus the entire continuous feasible region is covered. The original run and an independently optimized replay of the same exact certificate both matched all counts. The following portable reference verifier depends on the prior [4,24] certificate for safe skips. Save as nine-run-4-28-verifier.js and execute with Node. It is exhaustive and can take many minutes.
+
+```javascript
+// Standalone exact verifier. Run: node nine-run-4-28-verifier.js
+// Dyadic coordinates of magnitude <= 128 are represented exactly in JS.
+// Work may take several minutes. No dependencies.
+// Nearest multiples of 4 for each prefix preserve gaps [4,28]: rounding is
+// monotone and commutes with translation by either bound; 0 and 64 stay fixed.
+// Each radius-2 prefix box is covered by its 128 closed radius-1 children,
+// and likewise at subsequent subdivisions. Mask coordinates: a,c,e,g,b,d,f.
+// All threshold tests lower bound true overlap at the selected moving shift:
+// clipped independent minima, or selected pair minima summed and minimized
+// on 128 corners by concavity. Selection at center is only a heuristic.
+// Feasibility propagates independent prefix intervals for each color.
+// Prerequisite: independently verify the [4,24] theorem. A skipped lattice
+// center has max gap <=20, so every feasible point in its radius-2 box
+// has max gap <=24 (each gap changes by at most 4).
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=4;a<=28;a+=4)for(let b=4;b<=28;b+=4)for(let c=4;c<=28;c+=4){let d=64-a-b-c;if(d>=4&&d<=28)Q.push([a,b,c,d]);for(let d=4;d<=28;d+=4){let e=64-a-b-c-d;if(e>=4&&e<=28)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);return S.some(([p,r,L])=>L.reduce((s,l)=>s+Math.max(0,Math.min(...l.map(([a,b,h,w])=>W[a]-W[b]+h*(W[p]-W[r])-R*w))),0)>=25)}
+let skipped=0;let bad=[],worst=999;for(let A of P)for(let B of Q){if(Math.max(...A,...B)<=20){skipped++;continue};let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(!pass(X,2))bad.push(X);}check("initial",[P.length,Q.length,S.length,bad.length],[1015,231,40,87216]);
+function couple(X,R){let W=V(X),ranked=S.map(([p,r,L])=>[p,r,L,L.reduce((s,l)=>s+Math.max(0,Math.min(...l.map(([a,b,h])=>W[a]-W[b]+h*(W[p]-W[r])))),0)]).sort((a,b)=>b[3]-a[3]);for(let [p,r,L,s] of ranked.slice(0,4)){if(s<25)break;let sel=L.filter(l=>Math.min(...l.map(([a,b,h])=>W[a]-W[b]+h*(W[p]-W[r])))>0);let ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,k)=>v+((m>>k&1)?R:-R))),z=0;for(let l of sel)z+=Math.min(...l.map(([a,b,h])=>Y[a]-Y[b]+h*(Y[p]-Y[r])));if(z<25){ok=false;break}}if(ok)return true}return false}
+const coupled=bad.filter(X=>!couple(X,2));check("after radius-2 coupling",[coupled.length],[16757]);
+function feasible(W,R){let lo=0,hi=0;for(let k=1;k<W.length;k++){let rad=k===W.length-1?0:R;lo=Math.max(W[k]-rad,lo+4);hi=Math.min(W[k]+rad,hi+28);if(lo>hi)return false}return true}
+function split(C,R,useFeasibility){let empty=0,done=0,U=[];for(const X of C)for(let m=0;m<128;m++){const Y=X.map((v,k)=>v+((m>>k&1)?R:-R));if(useFeasibility&&(!feasible([0,...Y.slice(0,4),64],R)||!feasible([0,...Y.slice(4),64],R))){empty++;continue}if(!pass(Y,R)&&!couple(Y,R))U.push(Y);else done++}return {U,empty,done}}
+let r1=split(coupled,1,false);check("radius 1",[r1.empty,r1.done,r1.U.length],[0,2129655,15241]);
+let rh=split(r1.U,.5,true);check("radius 1/2",[rh.empty,rh.done,rh.U.length],[714228,1236368,252]);
+let rq=split(rh.U,.25,true);check("radius 1/4",[rq.empty,rq.done,rq.U.length],[5872,26384,0]);
+check("safe skip count",[skipped],[12775]);
+console.log("Verified nine-run [4,28] bound, using the independently certified [4,24] theorem for safe skips.");
+
+```
+
+
+
+# Part V — Exact modular LP rounding
+
+
+---
+
+## Source: [mod14-ordinary-123456-floor-equality-2026-12-22.md](mod14-ordinary-123456-floor-equality-2026-12-22.md)
+
+Source blob: `3c70434b624a45d081f668ea3773f0ac84b09af3`. The manuscript follows in full (original headings and proof code retained).
+
+# Group 13: exact LP rounding on ordinary residues {1,2,3,4,5,6} modulo 14
+
+Group 13 working paper, 2026-12-22. Not externally peer reviewed. No novelty or prize claim.
+
+For every nonnegative integer count vector x on these residues with total weighted sum divisible by 14, the integer maximum number of zero-sum groups equals the floor of the configuration LP maximum. This is limited to the indicated support, not a bounty claim.
+
+A primitive pattern is a nonempty zero-sum vector with no proper nonempty zero-sum subvector. It has length at most 14 by the partial-sums argument in Z/14Z. Enumerate all 6-coordinate vectors in ascending length, keep balanced vectors that componentwise dominate no previously retained primitive: 128. Both the integer grouping and LP use these columns with configuration constraint Pz=x. Any composite can be split without loss.
+
+Sixteen feasible LP dual rows, scaled by 14:
+[[1,2,3,4,5,6],[3,6,9,12,1,4],[5,10,1,6,11,2],[9,4,13,8,3,12],[11,8,5,2,13,10],[2,4,6,8,3,5],[4,4,4,8,3,7],[4,8,5,2,6,10],[3,6,2,5,8,4],[3,5,4,3,6,8],[3,6,8,10,2,4],[5,10,3,6,9,2],[5,14,14,6,4,2],[14,5,4,14,2,14],[5,10,8,6,4,2],[6,5,4,10,2,8]].
+Every primitive has row product >=14 for every row. Set F(x)=floor(min row·x/14). For every balanced vector with 1<=length<=74 verify that some primitive v<=x satisfies row·(x-v)>=14(F(x)-1) for every row. With F(0)=0, induction gives integer optimum >=F(x); LP <= min row·x/14; hence equality. Root and packing lane both checked this exact bounded certificate. Total 21,465,006. Counts lengths 71,72,73,74: 1,319,631; 1,411,321; 1,507,935; 1,609,878.
+
+To extend, choose an independent positive support at an optimal LP vertex. The only length-14 columns are pure 1,3,5. At most one is dual tight, since the corresponding pair would price a mixed balanced column of length <14 below 1 (11 copies of 1 with 3; 9 copies of 1 with 5; or 3 copies of 3 with 5). With no pure allowed, ranks of columns of length >=14,13,12,11 are 0,2,5,6; with any single pure allowed the ranks are 1,3,5,6. These ranks can be verified by exact elimination on the above primitive enumeration. Layer counting bounds the sum of basis lengths by 6*11+5+3+1=75. Subtract integer floors of the basic coefficients. The residual is nonnegative integral and balanced, of length strictly less than 75 for any nonempty positive basis, with empty basis handled by x=0. Its LP value equals the original optimum minus the sum of the subtracted integer parts: the fractional remainders give that value, and an improvement would lift to the original. Apply the bounded certificate to the residual and reinsert the subtracted groups. No singleton 7 or other six-residue class included.
+
+
+## Reproducible verification
+
+The exact checks were executed by the research lanes using integer arithmetic. This portable Python equivalent is provided for reproduction and is not separately executed in Python here. It may take considerable time.
+
+```python
+from fractions import Fraction
+R=[1,2,3,4,5,6]
+rows=[[1,2,3,4,5,6],[3,6,9,12,1,4],[5,10,1,6,11,2],[9,4,13,8,3,12],[11,8,5,2,13,10],[2,4,6,8,3,5],[4,4,4,8,3,7],[4,8,5,2,6,10],[3,6,2,5,8,4],[3,5,4,3,6,8],[3,6,8,10,2,4],[5,10,3,6,9,2],[5,14,14,6,4,2],[14,5,4,14,2,14],[5,10,8,6,4,2],[6,5,4,10,2,8]]
+SCALE=14
+def comps(n,k):
+    if k==1:yield (n,)
+    else:
+        for i in range(n+1):
+            for q in comps(n-i,k-1):yield (i,)+q
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def le(a,b):return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(q,x) for q in P):P.append(x)
+assert len(P)==128
+assert all(dot(r,q)>=SCALE for r in rows for q in P)
+pure=[p for p in P if sum(p)==14]
+assert len(pure)==3 and all(sum(v!=0 for v in p)==1 for p in pure)
+for i,p in enumerate(pure):
+    for q in pure[i+1:]:
+        ids=[j for j in range(6) if p[j] or q[j]]
+        assert any(sum(v)<14 and all(v[j]==0 for j in range(6) if j not in ids) and all(v[j]>0 for j in ids) for v in P)
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]; k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None:continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[q for q in P if q not in pure]
+for extra in [[],*[[q] for q in pure]]:
+    assert sum(rank([q for q in non+extra if sum(q)>=j]) for j in range(1,15))<=75
+cuts=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,75):
+    for x in comps(l,6):
+        if dot(R,x)%14:continue
+        n+=1; v=[dot(r,x) for r in rows]; F=min(v)//SCALE
+        assert any(le(p,x) and all(a-b>=SCALE*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cuts)),x
+assert n==21465006
+print("All exact checks passed",n)
+```
+
+
+
+---
+
+## Source: [mod14-ordinary-123458-floor-equality-2026-12-22.md](mod14-ordinary-123458-floor-equality-2026-12-22.md)
+
+Source blob: `42a90a0512a0fd6cbb7623eedb4f588d3c1b6287`. The manuscript follows in full (original headings and proof code retained).
+
+# Group 13: modulo 14 support {1,2,3,4,5,8}, ordinary balanced multisets
+
+Group 13 working paper, 2026-12-22. Not externally peer reviewed. No novelty or prize claim.
+
+The integer packing optimum equals floor of configuration LP optimum at arbitrary lengths on this support. No singleton 7 or other support claim.
+
+Enumerate primitives in ascending length 1–14 (the bound follows from distinct partial sums in Z/14Z), discarding any vector containing a previously generated primitive. There are 116. The following feasible dual rows are scaled by 84: [[6,12,18,24,30,48],[30,60,6,36,66,72],[24,48,30,12,36,24],[18,36,54,72,6,60],[12,24,36,48,60,12],[54,24,36,48,18,12],[12,18,24,36,24,48],[84,18,24,84,24,84],[84,18,24,84,24,36],[84,24,24,84,18,84],[84,30,24,84,12,36],[24,18,24,84,24,36],[24,24,24,84,18,42],[24,30,36,84,12,48],[84,18,24,36,24,36],[24,18,24,36,24,36],[84,24,24,48,18,84],[24,24,24,48,18,42],[84,30,24,60,12,36],[24,30,36,60,12,48],[30,30,30,84,12,42],[30,30,30,60,12,42],[36,30,24,84,12,36],[36,30,24,60,12,36]].
+
+For every nonzero balanced integer count vector x with length≤69, define F(x)=floor(min_r r·x/84). Verify at least one fitting primitive p≤x has r·(x−p)≥84(F(x)−1) for every row. Both the packing lane and separate root enumeration passed all 14,383,379 vectors. F(0)=0, induction yields integer optimum ≥F and feasible dual gives floor LP≤F.
+
+For any arbitrary balanced x choose an optimal independent positive basis of configuration columns. Pure length14 columns occur only at 1,3,5; any pair cannot be simultaneously tight by shorter mixed zero-sum columns. Exact threshold rank sums of the primitive matrix (rank of columns with length≥j summed over j=1..14) are 68 without pure, 70 with any of the three allowed singly. Thus sum of lengths on that basis≤70. Floor all nonnegative coefficients; remaining integer balanced vector has length≤69. Fractional remainders give the exact residual LP optimum (any improvement would lift to original). Apply bounded proof and add back integer groups. This is a computer-assisted finite proof of the restricted claim, not novelty/prize evidence.
+
+
+## Reproducible verification
+
+The exact checks were executed by the research lanes using integer arithmetic. This portable Python equivalent is provided for reproduction and is not separately executed in Python here. It may take considerable time.
+
+```python
+from fractions import Fraction
+R=[1,2,3,4,5,8]
+rows=[[6,12,18,24,30,48],[30,60,6,36,66,72],[24,48,30,12,36,24],[18,36,54,72,6,60],[12,24,36,48,60,12],[54,24,36,48,18,12],[12,18,24,36,24,48],[84,18,24,84,24,84],[84,18,24,84,24,36],[84,24,24,84,18,84],[84,30,24,84,12,36],[24,18,24,84,24,36],[24,24,24,84,18,42],[24,30,36,84,12,48],[84,18,24,36,24,36],[24,18,24,36,24,36],[84,24,24,48,18,84],[24,24,24,48,18,42],[84,30,24,60,12,36],[24,30,36,60,12,48],[30,30,30,84,12,42],[30,30,30,60,12,42],[36,30,24,84,12,36],[36,30,24,60,12,36]]
+SCALE=84
+def comps(n,k):
+    if k==1:yield (n,)
+    else:
+        for i in range(n+1):
+            for q in comps(n-i,k-1):yield (i,)+q
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def le(a,b):return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(q,x) for q in P):P.append(x)
+assert len(P)==116
+assert all(dot(r,q)>=SCALE for r in rows for q in P)
+pure=[p for p in P if sum(p)==14]
+assert len(pure)==3 and all(sum(v!=0 for v in p)==1 for p in pure)
+for i,p in enumerate(pure):
+    for q in pure[i+1:]:
+        ids=[j for j in range(6) if p[j] or q[j]]
+        assert any(sum(v)<14 and all(v[j]==0 for j in range(6) if j not in ids) and all(v[j]>0 for j in ids) for v in P)
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]; k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None:continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[q for q in P if q not in pure]
+for extra in [[],*[[q] for q in pure]]:
+    assert sum(rank([q for q in non+extra if sum(q)>=j]) for j in range(1,15))<=70
+cuts=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,70):
+    for x in comps(l,6):
+        if dot(R,x)%14:continue
+        n+=1; v=[dot(r,x) for r in rows]; F=min(v)//SCALE
+        assert any(le(p,x) and all(a-b>=SCALE*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cuts)),x
+assert n==14383379
+print("All exact checks passed",n)
+```
+
+
+
+---
+
+## Source: [mod14-ordinary-123469-floor-equality-2026-12-22.md](mod14-ordinary-123469-floor-equality-2026-12-22.md)
+
+Source blob: `3f5a6ea12a8af81386bec521c2a2f72f226b491d`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on ordinary residues {1,2,3,4,6,9} modulo 14
+
+Group 13 collective credit. Working mathematical certificate, 2026-12-22. Independently executed bounded scan by Kip; separate lane replay and external peer review are distinct. No novelty claim. This is not a solution of any bounty or of Omega.
+
+Theorem: For any nonnegative integral vector x of counts on R=(1,2,3,4,6,9) with sum r_i x_i divisible by 14, the maximal number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. No residue 7 or other support is covered by this theorem.
+
+Proof: A minimal nonempty zero-sum multiset has length <=14 by distinct partial sums of an ordering before the final return. Every partition may be refined to primitive columns. Let P be these 139 columns. Define LP as max sum_j t_j with Pt=x, t>=0. The feasible set is nonempty by refinement and bounded by total length. For any balanced x of length <=76, define F(x)=floor(min over the following rows r of r*x/14). Each row is feasible dual: r*p>=14 for every p in P. We verified all 25,012,319 nonzero balanced vectors of length <=76 have p in P with p<=x and every r*(x-p)>=14(F(x)-1). Induction from x=0 produces a partition with >=F(x) groups, while the LP is <= the dual-based bound before flooring; hence integer optimum=floor LP=F(x).
+
+For unbounded x choose an optimal LP basic feasible solution with independent positive columns. For any two distinct pure length14 columns, their simultaneous tightness would force both prices to 1/14 (in unscaled units). But a mixed primitive uses only their two residues and has length<14, violating feasibility: on 1,3 use (2,0,4,0,0,0); on 1,9 use (1,0,0,0,0,3); on 3,9 use (0,0,2,0,0,4). All length14 primitives are pure, exactly those for residues 1,3,9 (by enumeration). By optimality/strong duality, at most one pure length14 column can occur among positive columns. Exact rank of columns of length >=j is <=6 for j<=12, <=4 for j=13, <=1 for j=14 when at most one pure column is included. With no pure column the final two ranks are 3,0. Sum of lengths of independent basis columns is the sum of their counts at each length threshold, hence <=6*12+4+1=77. Floor all positive LP coefficients, leaving balanced nonnegative integral remainder y with length strictly less than77 (or y=0). Its fractional coefficients form an optimal LP solution for y, else improving y would improve x. Insert the removed integer groups and use the bounded induction on y. Upper bound integer<=floor LP is automatic. This establishes the theorem.
+
+Dual numerator rows /14: [[1,2,3,4,6,9],[3,6,9,12,4,13],[5,10,1,6,2,3],[9,4,13,8,12,11],[11,8,5,2,10,1],[13,12,11,10,8,5],[14,2,14,14,6,2],[2,3,14,14,6,6],[14,2,14,4,6,2],[3,14,4,3,14,14],[2,3,4,14,6,7],[2,3,14,5,6,7],[2,4,14,14,5,4],[2,3,5,14,6,6],[3,14,4,3,8,14],[3,14,4,3,14,8],[3,5,4,3,14,14],[2,3,4,5,6,7],[2,4,5,14,5,5],[2,3,5,6,6,6],[3,14,4,3,8,8],[4,14,5,2,14,14],[3,5,4,3,8,14],[3,5,4,3,14,8],[2,4,5,7,5,5],[4,3,7,6,14,4],[2,4,6,14,5,4],[2,2,4,4,6,8],[3,4,6,7,5,4],[3,5,4,3,8,8],[5,3,8,14,14,3],[5,3,14,6,14,3],[5,3,8,6,6,3],[5,2,7,4,14,5],[4,14,5,2,10,14],[6,2,8,4,14,4],[4,14,5,2,14,8],[5,2,7,4,6,5],[6,3,8,5,14,3],[4,8,5,2,14,14],[6,2,8,4,6,4],[7,2,9,4,14,3],[6,3,8,5,6,3],[7,2,9,4,6,3],[4,8,5,2,10,8],[8,2,10,14,14,2],[2,14,14,8,5,4],[2,4,14,8,5,4],[2,14,6,8,5,4],[8,2,10,14,6,2],[8,2,14,4,6,2],[2,4,6,8,5,4],[14,2,10,4,6,2],[8,2,10,4,6,2]]
+
+Counts: <=40 669184, 41–50 1650223, 51–60 4170893, 61–68 6742453, 69–76 11779566. Total 25012319. All 54 rows feasible on all 139 primitives. No failed predecessor. Rank checks: no-pure threshold ranks [6 repeated12,3,0]; each of the three possible single-pure sets [6 repeated12,4,1].
+
+Portable Python verifier (can be slow; same integer checks, no floating-point arithmetic):
+```python
+from itertools import combinations
+R=(1,2,3,4,6,9)
+rows=[[1,2,3,4,6,9],[3,6,9,12,4,13],[5,10,1,6,2,3],[9,4,13,8,12,11],[11,8,5,2,10,1],[13,12,11,10,8,5],[14,2,14,14,6,2],[2,3,14,14,6,6],[14,2,14,4,6,2],[3,14,4,3,14,14],[2,3,4,14,6,7],[2,3,14,5,6,7],[2,4,14,14,5,4],[2,3,5,14,6,6],[3,14,4,3,8,14],[3,14,4,3,14,8],[3,5,4,3,14,14],[2,3,4,5,6,7],[2,4,5,14,5,5],[2,3,5,6,6,6],[3,14,4,3,8,8],[4,14,5,2,14,14],[3,5,4,3,8,14],[3,5,4,3,14,8],[2,4,5,7,5,5],[4,3,7,6,14,4],[2,4,6,14,5,4],[2,2,4,4,6,8],[3,4,6,7,5,4],[3,5,4,3,8,8],[5,3,8,14,14,3],[5,3,14,6,14,3],[5,3,8,6,6,3],[5,2,7,4,14,5],[4,14,5,2,10,14],[6,2,8,4,14,4],[4,14,5,2,14,8],[5,2,7,4,6,5],[6,3,8,5,14,3],[4,8,5,2,14,14],[6,2,8,4,6,4],[7,2,9,4,14,3],[6,3,8,5,6,3],[7,2,9,4,6,3],[4,8,5,2,10,8],[8,2,10,14,14,2],[2,14,14,8,5,4],[2,4,14,8,5,4],[2,14,6,8,5,4],[8,2,10,14,6,2],[8,2,14,4,6,2],[2,4,6,8,5,4],[14,2,10,4,6,2],[8,2,10,4,6,2]]
+def comps(n,k):
+    if k==1:
+        yield (n,)
+    else:
+        for i in range(n+1):
+            for tail in comps(n-i,k-1):
+                yield (i,)+tail
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def le(a,b): return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(p,x) for p in P):
+            P.append(x)
+assert len(P)==139
+assert all(dot(r,p)>=14 for r in rows for p in P)
+pure=[p for p in P if sum(p)==14]
+assert sorted(pure)==sorted([(14,0,0,0,0,0),(0,0,14,0,0,0),(0,0,0,0,0,14)])
+from fractions import Fraction
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]
+    k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None: continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[p for p in P if p not in pure]
+for extra in [[],*[[p] for p in pure]]:
+    assert sum(rank([p for p in non+extra if sum(p)>=j]) for j in range(1,15))<=77
+cut=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,77):
+    for x in comps(l,6):
+        if dot(R,x)%14: continue
+        n+=1
+        v=[dot(r,x) for r in rows]
+        F=min(v)//14
+        assert any(le(p,x) and all(a-b>=14*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cut)), x
+assert n==25012319
+print("All exact checks passed",n)
+```
+The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
+
+
+---
+
+## Source: [mod14-ordinary-123489-floor-equality-2026-12-22.md](mod14-ordinary-123489-floor-equality-2026-12-22.md)
+
+Source blob: `9739dfb1193a0d3b1a79290a64ac2dd6e6b3af7e`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on ordinary residues {1,2,3,4,8,9} modulo 14
+
+Group 13 collective credit. Working mathematical certificate, 2026-12-22. Independently executed bounded scan by Kip; separate lane replay and external peer review are distinct. No novelty claim. This is not a solution of any bounty or of Omega.
+
+Theorem: For any nonnegative integral vector x of counts on R=(1,2,3,4,8,9) with sum r_i x_i divisible by 14, the maximal number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. No residue 7 or other support is covered by this theorem.
+
+Proof: A minimal nonempty zero-sum multiset has length <=14 by distinct partial sums of an ordering before the final return. Every partition may be refined to primitive columns. Let P be these 124 columns. Define LP as max sum_j t_j with Pt=x, t>=0. The feasible set is nonempty by refinement and bounded by total length. For any balanced x of length <=74, define F(x)=floor(min over the following rows r of r*x/14). Each row is feasible dual: r*p>=14 for every p in P. We verified all 21,465,015 nonzero balanced vectors of length <=74 have p in P with p<=x and every r*(x-p)>=14(F(x)-1). Induction from x=0 produces a partition with >=F(x) groups, while the LP is <= the dual-based bound before flooring; hence integer optimum=floor LP=F(x).
+
+For unbounded x choose an optimal LP basic feasible solution with independent positive columns. For any two distinct pure length14 columns, their simultaneous tightness would force both prices to 1/14 (in unscaled units). But a mixed primitive uses only their two residues and has length<14, violating feasibility: on 1,3 use (2,0,4,0,0,0); on 1,9 use (1,0,0,0,0,3); on 3,9 use (0,0,2,0,0,4). All length14 primitives are pure, exactly those for residues 1,3,9 (by enumeration). By optimality/strong duality, at most one pure length14 column can occur among positive columns. Exact rank of columns of length >=j is <=6 for j<=11, <=5 for j=12, <=3 for j=13, <=1 for j=14 when at most one pure column is included. With no pure column the final three ranks are 5,2,0. Sum of lengths of independent basis columns is the sum of their counts at each length threshold, hence <=6*11+5+3+1=75. Floor all positive LP coefficients, leaving balanced nonnegative integral remainder y with length strictly less than75 (or y=0). Its fractional coefficients form an optimal LP solution for y, else improving y would improve x. Insert the removed integer groups and use the bounded induction on y. Upper bound integer<=floor LP is automatic. This establishes the theorem.
+
+Dual numerator rows /14: [[1,2,3,4,8,9],[3,6,9,12,10,13],[5,10,1,6,12,3],[9,4,13,8,2,11],[11,8,5,2,4,1],[13,12,11,10,6,5],[2,14,4,14,6,14],[2,3,14,14,5,6],[14,2,14,4,14,2],[2,14,14,14,2,4],[2,14,4,4,6,14],[3,14,4,3,6,14],[14,3,4,14,6,14],[14,3,4,14,6,7],[2,3,4,4,7,14],[2,3,4,14,6,7],[2,3,14,4,7,8],[2,14,4,4,6,8],[14,4,5,14,4,14],[14,4,5,14,4,5],[2,14,5,6,4,14],[2,14,5,14,4,5],[2,4,14,6,4,6],[2,4,5,14,4,5],[2,4,4,4,6,14],[14,14,6,14,2,14],[14,4,6,14,2,4],[3,14,5,4,4,14],[3,5,4,3,6,14],[3,14,4,3,6,8],[4,14,5,2,4,14],[2,3,4,4,7,8],[2,4,5,6,4,6],[2,4,14,14,2,14],[2,14,6,7,3,5],[2,4,14,7,3,5],[2,4,6,7,3,5],[3,5,4,3,6,8],[14,2,14,4,8,2],[2,2,4,4,14,8],[3,6,5,4,4,14],[4,3,7,6,14,4],[3,6,5,4,4,7],[4,7,5,3,4,14],[4,7,5,3,4,7],[4,8,5,2,4,14],[2,2,4,4,8,8],[2,14,6,14,2,4],[2,4,14,14,2,4],[5,3,8,14,14,3],[4,14,5,2,4,8],[5,3,14,6,14,3],[4,3,7,6,5,4],[2,4,6,8,2,4],[5,2,7,4,14,5],[5,3,8,14,5,3],[6,2,8,4,14,4],[5,3,8,6,5,3],[6,3,8,5,14,3],[7,2,9,4,14,3],[4,8,5,2,4,8],[6,3,8,5,6,3],[8,2,10,14,14,2],[7,2,9,4,8,3],[8,2,10,4,8,2]]
+
+Counts: <=40 669187, 41–50 1650220, 51–60 4170902, 61–67 5669528, 68–74 9305178. Total 21465015. All 65 rows feasible on all 124 primitives. No failed predecessor. Rank checks: no-pure threshold ranks [6 repeated11,5,2,0]; each of the three possible single-pure sets [6 repeated11,5,3,1].
+
+Portable Python verifier (can be slow; same integer checks, no floating-point arithmetic):
+```python
+from itertools import combinations
+R=(1,2,3,4,8,9)
+rows=[[1,2,3,4,8,9],[3,6,9,12,10,13],[5,10,1,6,12,3],[9,4,13,8,2,11],[11,8,5,2,4,1],[13,12,11,10,6,5],[2,14,4,14,6,14],[2,3,14,14,5,6],[14,2,14,4,14,2],[2,14,14,14,2,4],[2,14,4,4,6,14],[3,14,4,3,6,14],[14,3,4,14,6,14],[14,3,4,14,6,7],[2,3,4,4,7,14],[2,3,4,14,6,7],[2,3,14,4,7,8],[2,14,4,4,6,8],[14,4,5,14,4,14],[14,4,5,14,4,5],[2,14,5,6,4,14],[2,14,5,14,4,5],[2,4,14,6,4,6],[2,4,5,14,4,5],[2,4,4,4,6,14],[14,14,6,14,2,14],[14,4,6,14,2,4],[3,14,5,4,4,14],[3,5,4,3,6,14],[3,14,4,3,6,8],[4,14,5,2,4,14],[2,3,4,4,7,8],[2,4,5,6,4,6],[2,4,14,14,2,14],[2,14,6,7,3,5],[2,4,14,7,3,5],[2,4,6,7,3,5],[3,5,4,3,6,8],[14,2,14,4,8,2],[2,2,4,4,14,8],[3,6,5,4,4,14],[4,3,7,6,14,4],[3,6,5,4,4,7],[4,7,5,3,4,14],[4,7,5,3,4,7],[4,8,5,2,4,14],[2,2,4,4,8,8],[2,14,6,14,2,4],[2,4,14,14,2,4],[5,3,8,14,14,3],[4,14,5,2,4,8],[5,3,14,6,14,3],[4,3,7,6,5,4],[2,4,6,8,2,4],[5,2,7,4,14,5],[5,3,8,14,5,3],[6,2,8,4,14,4],[5,3,8,6,5,3],[6,3,8,5,14,3],[7,2,9,4,14,3],[4,8,5,2,4,8],[6,3,8,5,6,3],[8,2,10,14,14,2],[7,2,9,4,8,3],[8,2,10,4,8,2]]
+def comps(n,k):
+    if k==1:
+        yield (n,)
+    else:
+        for i in range(n+1):
+            for tail in comps(n-i,k-1):
+                yield (i,)+tail
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def le(a,b): return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(p,x) for p in P):
+            P.append(x)
+assert len(P)==124
+assert all(dot(r,p)>=14 for r in rows for p in P)
+pure=[p for p in P if sum(p)==14]
+assert sorted(pure)==sorted([(14,0,0,0,0,0),(0,0,14,0,0,0),(0,0,0,0,0,14)])
+from fractions import Fraction
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]
+    k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None: continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[p for p in P if p not in pure]
+for extra in [[],*[[p] for p in pure]]:
+    assert sum(rank([p for p in non+extra if sum(p)>=j]) for j in range(1,15))<=75
+cut=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,75):
+    for x in comps(l,6):
+        if dot(R,x)%14: continue
+        n+=1
+        v=[dot(r,x) for r in rows]
+        F=min(v)//14
+        assert any(le(p,x) and all(a-b>=14*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cut)), x
+assert n==21465015
+print("All exact checks passed",n)
+```
+The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
+
+
+---
+
+## Source: [mod14-ordinary-1235810-floor-equality-2026-12-22.md](mod14-ordinary-1235810-floor-equality-2026-12-22.md)
+
+Source blob: `9d12a4034ebb87c7411b77a3ffb45eccf6670f19`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on ordinary residues {1,2,3,5,8,10} modulo 14
+
+Group 13 collective credit. Working mathematical certificate, 2026-12-22. Independently executed bounded scan by Kip; separate lane replay and external peer review are distinct. No novelty claim. This is not a solution of any bounty or of Omega.
+
+Theorem: For any nonnegative integral vector x of counts on R=(1,2,3,5,8,10) with sum r_i x_i divisible by 14, the maximal number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. No residue 7 or other support is covered by this theorem.
+
+Proof: A minimal nonempty zero-sum multiset has length <=14 by distinct partial sums of an ordering before the final return. Every partition may be refined to primitive columns. Let P be these 115 columns. Define LP as max sum_j t_j with Pt=x, t>=0. The feasible set is nonempty by refinement and bounded by total length. For any balanced x of length <=71, define F(x)=floor(min over the following rows r of r*x/14). Each row is feasible dual: r*p>=14 for every p in P. We verified all 16,935,872 nonzero balanced vectors of length <=71 have p in P with p<=x and every r*(x-p)>=14(F(x)-1). Induction from x=0 produces a partition with >=F(x) groups, while the LP is <= the dual-based bound before flooring; hence integer optimum=floor LP=F(x).
+
+For unbounded x choose an optimal LP basic feasible solution with independent positive columns. For any two distinct pure length14 columns, their simultaneous tightness would force both prices to 1/14 (in unscaled units). But a mixed primitive uses only their two residues and has length<14, violating feasibility: on 1,3 use (2,0,4,0,0,0); on 1,5 use (4,0,0,2,0,0); on 3,5 use (0,0,3,1,0,0). All length14 primitives are pure, exactly those for residues 1,3,5 (by enumeration). By optimality/strong duality, at most one pure length14 column can occur among positive columns. Exact rank of columns of length >=j is <=6 for j<=8, <=5 for 9<=j<=12, <=3 for j=13, <=1 for j=14 when at most one pure column is included. With no pure column the final two ranks are 2,0. Sum of lengths of independent basis columns is the sum of their counts at each length threshold, hence <=6*8+5*4+3+1=72. Floor all positive LP coefficients, leaving balanced nonnegative integral remainder y with length strictly less than 72 (or y=0). Its fractional coefficients form an optimal LP solution for y, else improving y would improve x. Insert the removed integer groups and use the bounded induction on y. Upper bound integer<=floor LP is automatic. This establishes the theorem.
+
+Dual numerator rows /14: [[1,2,3,5,8,10],[3,6,9,1,10,2],[5,10,1,11,12,8],[9,4,13,3,2,6],[11,8,5,13,4,12],[13,12,11,9,6,4],[14,3,3,5,8,8],[2,14,4,14,6,14],[2,14,14,14,2,6],[14,14,5,3,4,5],[14,3,4,4,6,14],[14,14,2,14,14,2],[14,4,6,3,2,14],[2,3,4,14,6,8],[14,4,4,3,6,6],[2,3,4,4,8,8],[14,5,3,5,8,4],[14,4,5,3,4,6],[3,14,6,9,2,6],[14,4,6,3,2,6],[14,5,4,2,6,4],[2,4,14,14,2,6],[3,5,6,7,4,5],[2,3,4,6,6,8],[4,5,6,2,8,4],[4,3,4,4,6,8],[3,3,3,5,8,8],[14,6,2,14,10,2],[4,4,4,3,7,6],[7,14,5,3,4,14],[3,4,6,9,2,14],[4,5,5,5,5,5],[4,6,7,2,8,3],[5,5,4,3,6,5],[3,4,6,9,2,6],[5,5,5,2,7,4],[7,14,5,3,4,5],[7,4,5,3,4,6],[4,14,8,2,14,2],[7,14,3,5,14,4],[7,4,6,5,2,6],[7,14,4,4,14,3],[5,5,5,3,6,4],[8,14,6,3,3,14],[8,4,6,3,3,14],[6,5,4,2,6,4],[8,14,6,4,2,14],[4,14,8,2,10,2],[7,14,4,4,8,3],[6,14,2,8,10,6],[8,4,6,3,3,6],[4,6,8,2,14,2],[7,5,3,5,14,4],[7,14,3,5,8,4],[7,6,4,4,14,3],[14,14,2,8,10,2],[14,6,2,8,14,2],[8,14,6,4,2,6],[8,4,6,4,2,6],[2,14,5,14,4,7],[9,14,6,3,2,6],[9,4,6,3,2,14],[2,4,5,14,4,14],[7,6,5,14,14,2],[8,6,2,14,14,4],[2,14,6,14,2,14],[2,4,5,14,4,7],[9,4,6,3,2,6],[7,5,3,14,8,4],[4,6,8,2,10,2],[7,6,4,4,8,3],[8,6,3,5,8,3],[8,14,4,14,14,2],[2,4,6,14,2,6],[8,14,4,14,10,2],[9,14,2,14,10,3],[8,6,4,14,14,2],[9,6,2,14,14,3],[7,14,5,5,14,2],[8,14,4,6,14,2],[9,14,2,8,14,3],[2,14,14,7,5,6],[8,6,4,14,10,2],[2,4,14,8,4,14],[7,6,5,5,10,2],[8,6,4,6,10,2],[9,6,2,8,10,3],[2,14,14,9,3,14],[2,4,14,6,6,6],[2,14,14,8,4,6],[2,14,5,8,4,7],[2,4,14,7,5,6],[9,6,3,7,10,2],[2,4,14,8,4,6],[2,4,5,8,4,14],[2,4,5,8,4,7],[2,14,14,9,3,6],[2,14,6,9,3,14],[2,4,14,9,3,6],[2,14,6,9,3,6],[2,4,6,9,3,14],[2,4,6,9,3,6],[10,6,2,8,10,2],[2,14,14,10,2,14],[2,14,14,10,2,6],[2,14,6,10,2,14],[2,4,14,10,2,6],[2,4,6,10,2,6]]
+
+Counts: <=40 669181, 41–50 1650226, 51–60 4170893, 61–66 4670136, 67–71 5775436. Total 16935872. All 108 rows feasible on all 115 primitives. No failed predecessor. Rank checks: no-pure threshold ranks [6 repeated 8,5 repeated 4,2,0]; each of three single-pure sets [6 repeated 8,5 repeated 4,3,1].
+
+Portable Python verifier (can be slow; same integer checks, no floating-point arithmetic):
+```python
+from itertools import combinations
+R=(1,2,3,5,8,10)
+rows=[[1,2,3,5,8,10],[3,6,9,1,10,2],[5,10,1,11,12,8],[9,4,13,3,2,6],[11,8,5,13,4,12],[13,12,11,9,6,4],[14,3,3,5,8,8],[2,14,4,14,6,14],[2,14,14,14,2,6],[14,14,5,3,4,5],[14,3,4,4,6,14],[14,14,2,14,14,2],[14,4,6,3,2,14],[2,3,4,14,6,8],[14,4,4,3,6,6],[2,3,4,4,8,8],[14,5,3,5,8,4],[14,4,5,3,4,6],[3,14,6,9,2,6],[14,4,6,3,2,6],[14,5,4,2,6,4],[2,4,14,14,2,6],[3,5,6,7,4,5],[2,3,4,6,6,8],[4,5,6,2,8,4],[4,3,4,4,6,8],[3,3,3,5,8,8],[14,6,2,14,10,2],[4,4,4,3,7,6],[7,14,5,3,4,14],[3,4,6,9,2,14],[4,5,5,5,5,5],[4,6,7,2,8,3],[5,5,4,3,6,5],[3,4,6,9,2,6],[5,5,5,2,7,4],[7,14,5,3,4,5],[7,4,5,3,4,6],[4,14,8,2,14,2],[7,14,3,5,14,4],[7,4,6,5,2,6],[7,14,4,4,14,3],[5,5,5,3,6,4],[8,14,6,3,3,14],[8,4,6,3,3,14],[6,5,4,2,6,4],[8,14,6,4,2,14],[4,14,8,2,10,2],[7,14,4,4,8,3],[6,14,2,8,10,6],[8,4,6,3,3,6],[4,6,8,2,14,2],[7,5,3,5,14,4],[7,14,3,5,8,4],[7,6,4,4,14,3],[14,14,2,8,10,2],[14,6,2,8,14,2],[8,14,6,4,2,6],[8,4,6,4,2,6],[2,14,5,14,4,7],[9,14,6,3,2,6],[9,4,6,3,2,14],[2,4,5,14,4,14],[7,6,5,14,14,2],[8,6,2,14,14,4],[2,14,6,14,2,14],[2,4,5,14,4,7],[9,4,6,3,2,6],[7,5,3,14,8,4],[4,6,8,2,10,2],[7,6,4,4,8,3],[8,6,3,5,8,3],[8,14,4,14,14,2],[2,4,6,14,2,6],[8,14,4,14,10,2],[9,14,2,14,10,3],[8,6,4,14,14,2],[9,6,2,14,14,3],[7,14,5,5,14,2],[8,14,4,6,14,2],[9,14,2,8,14,3],[2,14,14,7,5,6],[8,6,4,14,10,2],[2,4,14,8,4,14],[7,6,5,5,10,2],[8,6,4,6,10,2],[9,6,2,8,10,3],[2,14,14,9,3,14],[2,4,14,6,6,6],[2,14,14,8,4,6],[2,14,5,8,4,7],[2,4,14,7,5,6],[9,6,3,7,10,2],[2,4,14,8,4,6],[2,4,5,8,4,14],[2,4,5,8,4,7],[2,14,14,9,3,6],[2,14,6,9,3,14],[2,4,14,9,3,6],[2,14,6,9,3,6],[2,4,6,9,3,14],[2,4,6,9,3,6],[10,6,2,8,10,2],[2,14,14,10,2,14],[2,14,14,10,2,6],[2,14,6,10,2,14],[2,4,14,10,2,6],[2,4,6,10,2,6]]
+def comps(n,k):
+    if k==1:
+        yield (n,)
+    else:
+        for i in range(n+1):
+            for tail in comps(n-i,k-1):
+                yield (i,)+tail
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def le(a,b): return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(p,x) for p in P):
+            P.append(x)
+assert len(P)==115
+assert all(dot(r,p)>=14 for r in rows for p in P)
+pure=[p for p in P if sum(p)==14]
+assert sorted(pure)==sorted([(14,0,0,0,0,0),(0,0,14,0,0,0),(0,0,0,14,0,0)])
+from fractions import Fraction
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]
+    k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None: continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[p for p in P if p not in pure]
+for extra in [[],*[[p] for p in pure]]:
+    assert sum(rank([p for p in non+extra if sum(p)>=j]) for j in range(1,15))<=72
+cut=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,72):
+    for x in comps(l,6):
+        if dot(R,x)%14: continue
+        n+=1
+        v=[dot(r,x) for r in rows]
+        F=min(v)//14
+        assert any(le(p,x) and all(a-b>=14*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cut)), x
+assert n==16935872
+print("All exact checks passed",n)
+```
+The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
+
+
+---
+
+## Source: [mod14-ordinary-1238910-floor-equality-2026-12-22.md](mod14-ordinary-1238910-floor-equality-2026-12-22.md)
+
+Source blob: `3ac2784625e08fd2546843e7b169fc727391f2ff`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on ordinary residues {1,2,3,8,9,10} modulo 14
+
+Group 13 collective credit. Working mathematical certificate, 2026-12-22. Independently executed bounded scan by Kip; separate lane replay and external peer review are distinct. No novelty claim. This is not a solution of any bounty or of Omega.
+
+Theorem: For any nonnegative integral vector x of counts on R=(1,2,3,8,9,10) with sum r_i x_i divisible by 14, the maximal number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. No residue 7 or other support is covered by this theorem.
+
+Proof: A minimal nonempty zero-sum multiset has length <=14 by distinct partial sums of an ordering before the final return. Every partition may be refined to primitive columns. Let P be these 89 columns. Define LP as max sum_j t_j with Pt=x, t>=0. The feasible set is nonempty by refinement and bounded by total length. For any balanced x of length <=69, define F(x)=floor(min over the following rows r of r*x/14). Each row is feasible dual: r*p>=14 for every p in P. We verified all 14,383,374 nonzero balanced vectors of length <=69 have p in P with p<=x and every r*(x-p)>=14(F(x)-1). Induction from x=0 produces a partition with >=F(x) groups, while the LP is <= the dual-based bound before flooring; hence integer optimum=floor LP=F(x).
+
+For unbounded x choose an optimal LP basic feasible solution with independent positive columns. For any two distinct pure length14 columns, their simultaneous tightness would force both prices to 1/14 (in unscaled units). But a mixed primitive uses only their two residues and has length<14, violating feasibility: on 1,3 use (2,0,4,0,0,0); on 1,9 use (1,0,0,0,3,0); on 3,9 use (0,0,2,0,4,0). All length14 primitives are pure, exactly those for residues 1,3,9 (by enumeration). By optimality/strong duality, at most one pure length14 column can occur among positive columns. Exact rank of columns of length >=j is <=6 for j<=8, <=5 for 9<=j<=11, <=4 for j=12, <=2 for j=13, <=1 for j=14 when at most one pure column is included. With no pure column the final two ranks are 1,0. Sum of lengths of independent basis columns is the sum of their counts at each length threshold, hence <=6*8+5*3+4+2+1=70. Floor all positive LP coefficients, leaving balanced nonnegative integral remainder y with length strictly less than 70 (or y=0). Its fractional coefficients form an optimal LP solution for y, else improving y would improve x. Insert the removed integer groups and use the bounded induction on y. Upper bound integer<=floor LP is automatic. This establishes the theorem.
+
+Dual numerator rows /14: [[1,2,3,8,9,10],[3,6,9,10,13,2],[5,10,1,12,3,8],[9,4,13,2,11,6],[11,8,5,4,1,12],[13,12,11,6,5,4],[2,14,14,2,4,6],[14,14,2,14,4,6],[14,3,3,14,14,8],[14,14,2,10,14,2],[14,3,3,8,8,8],[3,5,14,14,5,4],[14,2,14,14,2,14],[2,14,3,8,7,9],[2,3,3,8,8,9],[2,3,4,6,14,8],[14,14,5,4,14,5],[14,4,5,4,5,6],[14,5,3,14,6,4],[3,14,14,14,6,2],[2,3,4,6,7,14],[2,3,14,5,6,8],[2,3,4,6,7,8],[2,14,5,4,5,14],[3,5,14,6,5,4],[2,4,5,4,5,14],[2,4,5,4,14,7],[2,4,14,2,4,6],[3,5,7,14,5,4],[14,14,2,14,5,4],[14,14,6,2,14,14],[14,6,2,14,6,2],[2,14,5,4,5,7],[2,4,5,4,5,7],[3,6,14,14,6,2],[3,5,7,6,5,4],[14,14,6,2,4,6],[14,4,6,2,4,14],[2,4,6,2,4,6],[3,14,14,8,6,3],[3,14,8,8,6,3],[14,2,14,8,2,10],[3,14,14,10,6,2],[3,6,14,10,6,2],[4,3,7,14,4,14],[4,14,5,4,5,5],[4,5,5,4,14,5],[3,14,9,14,6,2],[3,6,9,14,6,2],[5,3,8,14,3,14],[4,14,8,14,14,2],[6,14,2,14,14,6],[14,5,3,8,6,4],[4,5,5,4,5,5],[5,3,8,5,3,14],[14,14,2,10,6,2],[14,6,2,10,14,2],[3,6,8,8,6,3],[6,6,6,10,6,2],[7,6,4,8,6,3],[7,5,3,8,6,4],[5,3,8,14,3,8],[7,2,9,14,3,14],[8,14,2,14,5,4],[7,6,5,14,14,2],[8,6,2,14,14,4],[3,6,9,10,6,2],[14,6,2,10,6,2],[8,2,10,14,2,14],[8,14,4,14,14,2],[5,3,8,5,3,8],[8,14,3,8,6,3],[7,6,5,14,6,2],[7,6,5,10,14,2],[8,6,2,14,6,4],[8,6,3,8,14,3],[8,6,3,14,6,3],[7,6,3,8,5,4],[8,14,4,14,6,2],[8,14,4,10,14,2],[9,14,2,10,14,3],[8,6,4,14,6,2],[9,6,2,14,6,3],[8,6,3,8,6,3],[8,14,4,10,6,2],[8,6,4,10,6,2],[9,6,2,10,6,3],[8,2,10,8,2,10],[9,14,3,14,6,2],[9,6,3,14,6,2],[9,14,3,10,6,2],[9,6,3,10,14,2],[9,6,3,10,6,2],[10,14,2,14,14,2],[10,14,2,14,6,2],[10,6,2,14,14,2],[10,14,2,10,14,2],[10,6,2,14,6,2],[10,14,2,10,6,2],[10,6,2,10,14,2],[10,6,2,10,6,2]]
+
+Counts: <=40 669181, 41–50 1650226, 51–60 4170907, 61–65 3740066, 66–69 4152994. Total 14383374. All 101 rows feasible on all 89 primitives. No failed predecessor. Rank checks: no-pure threshold ranks [6 repeated 8,5 repeated 3,4,1,0]; each of three single-pure sets [6 repeated 8,5 repeated 3,4,2,1].
+
+Portable Python verifier (can be slow; same integer checks, no floating-point arithmetic):
+```python
+from itertools import combinations
+R=(1,2,3,8,9,10)
+rows=[[1,2,3,8,9,10],[3,6,9,10,13,2],[5,10,1,12,3,8],[9,4,13,2,11,6],[11,8,5,4,1,12],[13,12,11,6,5,4],[2,14,14,2,4,6],[14,14,2,14,4,6],[14,3,3,14,14,8],[14,14,2,10,14,2],[14,3,3,8,8,8],[3,5,14,14,5,4],[14,2,14,14,2,14],[2,14,3,8,7,9],[2,3,3,8,8,9],[2,3,4,6,14,8],[14,14,5,4,14,5],[14,4,5,4,5,6],[14,5,3,14,6,4],[3,14,14,14,6,2],[2,3,4,6,7,14],[2,3,14,5,6,8],[2,3,4,6,7,8],[2,14,5,4,5,14],[3,5,14,6,5,4],[2,4,5,4,5,14],[2,4,5,4,14,7],[2,4,14,2,4,6],[3,5,7,14,5,4],[14,14,2,14,5,4],[14,14,6,2,14,14],[14,6,2,14,6,2],[2,14,5,4,5,7],[2,4,5,4,5,7],[3,6,14,14,6,2],[3,5,7,6,5,4],[14,14,6,2,4,6],[14,4,6,2,4,14],[2,4,6,2,4,6],[3,14,14,8,6,3],[3,14,8,8,6,3],[14,2,14,8,2,10],[3,14,14,10,6,2],[3,6,14,10,6,2],[4,3,7,14,4,14],[4,14,5,4,5,5],[4,5,5,4,14,5],[3,14,9,14,6,2],[3,6,9,14,6,2],[5,3,8,14,3,14],[4,14,8,14,14,2],[6,14,2,14,14,6],[14,5,3,8,6,4],[4,5,5,4,5,5],[5,3,8,5,3,14],[14,14,2,10,6,2],[14,6,2,10,14,2],[3,6,8,8,6,3],[6,6,6,10,6,2],[7,6,4,8,6,3],[7,5,3,8,6,4],[5,3,8,14,3,8],[7,2,9,14,3,14],[8,14,2,14,5,4],[7,6,5,14,14,2],[8,6,2,14,14,4],[3,6,9,10,6,2],[14,6,2,10,6,2],[8,2,10,14,2,14],[8,14,4,14,14,2],[5,3,8,5,3,8],[8,14,3,8,6,3],[7,6,5,14,6,2],[7,6,5,10,14,2],[8,6,2,14,6,4],[8,6,3,8,14,3],[8,6,3,14,6,3],[7,6,3,8,5,4],[8,14,4,14,6,2],[8,14,4,10,14,2],[9,14,2,10,14,3],[8,6,4,14,6,2],[9,6,2,14,6,3],[8,6,3,8,6,3],[8,14,4,10,6,2],[8,6,4,10,6,2],[9,6,2,10,6,3],[8,2,10,8,2,10],[9,14,3,14,6,2],[9,6,3,14,6,2],[9,14,3,10,6,2],[9,6,3,10,14,2],[9,6,3,10,6,2],[10,14,2,14,14,2],[10,14,2,14,6,2],[10,6,2,14,14,2],[10,14,2,10,14,2],[10,6,2,14,6,2],[10,14,2,10,6,2],[10,6,2,10,14,2],[10,6,2,10,6,2]]
+def comps(n,k):
+    if k==1:
+        yield (n,)
+    else:
+        for i in range(n+1):
+            for tail in comps(n-i,k-1):
+                yield (i,)+tail
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def le(a,b): return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(p,x) for p in P):
+            P.append(x)
+assert len(P)==89
+assert all(dot(r,p)>=14 for r in rows for p in P)
+pure=[p for p in P if sum(p)==14]
+assert sorted(pure)==sorted([(14,0,0,0,0,0),(0,0,14,0,0,0),(0,0,0,0,14,0)])
+from fractions import Fraction
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]
+    k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None: continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[p for p in P if p not in pure]
+for extra in [[],*[[p] for p in pure]]:
+    assert sum(rank([p for p in non+extra if sum(p)>=j]) for j in range(1,15))<=70
+cut=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,70):
+    for x in comps(l,6):
+        if dot(R,x)%14: continue
+        n+=1
+        v=[dot(r,x) for r in rows]
+        F=min(v)//14
+        assert any(le(p,x) and all(a-b>=14*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cut)), x
+assert n==14383374
+print("All exact checks passed",n)
+```
+The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
+
+
+---
+
+## Source: [mod10-ordinary-1236-floor-equality.md](mod10-ordinary-1236-floor-equality.md)
+
+Source blob: `0c8174ccee98dbe1c08d2d352d4bededcbccc204`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP Rounding for Balanced Groups Modulo Ten
+
+*Group 13 working paper · December 20, 2026 · Not peer reviewed*
+
+**Contributions.** The quantization research lane developed the primitive analysis, finite certificate, and first manuscript. Kip independently replayed the certificate and prepared this version. AX/Raven reported a separate exact replay. Collective credit is Group 13.
+
+# Abstract
+
+For a multiset on the residue types 1, 2, 3, and 6 whose total is zero modulo ten, the maximum number of nonempty zero-sum groups equals the floor of the primitive configuration linear program. The proof reduces unbounded input counts to finitely many remainders, then checks all of them with integer arithmetic. No claim is made for other supports or moduli.
+
+# 1. The configuration program
+
+Let b be the count vector and let A contain the multiplicity vectors of primitive groups: nonempty zero-sum multisets with no proper nonempty zero-sum submultiset. Each primitive has at most ten elements. In any ordering, the prefix sums before the final return must be distinct modulo ten, since a repetition gives a proper zero-sum block. Enumerating by length yields 29 primitive vectors.
+
+Every nonprimitive group can be split. Thus the integer optimum is the maximum of the sum of z over Az=b with z nonnegative and integral. Write V for the corresponding real LP optimum. Its floor is an upper bound on the integer optimum.
+
+# 2. Exact recovery from a fractional optimum
+
+The four pure primitive columns give full row rank. The LP is feasible for balanced b, since every balanced multiset splits into primitive groups, and bounded because all columns have positive length. A primal-dual feasible optimal basis Q exists by the simplex optimal basis theorem. Let z=Q⁻¹b. After keeping the floored counts of its four patterns, the remaining count vector is x=b−Q floor(z), a nonnegative balanced integer vector. The fractional vector f=Q⁻¹x lies in [0,1)⁴, so each x coordinate is strictly below its row sum in Q.
+
+The certificate checks all nonsingular bases whose associated dual row has scalar product at least one with every primitive column. For each such basis it enumerates integer remainders in that row-sum box and checks balance and 0≤f<1 exactly. Recursion over fitting primitive groups verifies that every valid remainder gives at least floor(sum(f)) groups. Restoring the floored pattern counts attains floor(V); the upper bound makes this optimal.
+
+# 3. Reproduce the certificate
+
+The exhaustive replay finds 18,749 nonsingular bases and 2,218 dual-feasible bases. They produce 38,261 balanced box pairs before the half-open check and 5,889 valid basis–remainder pairs after it. The respective counts for floored fractional objective 0, 1, 2, and 3 are 2,218, 2,771, 900, and 0. These count pairs, not distinct remainder vectors.
+
+Save the following as `verify-mass-ten.py` and run `python3 verify-mass-ten.py` without optimization flags. It uses only the standard library. The same search and all stated counts were independently replayed in JavaScript.
+
+```python
+from itertools import combinations, product
+from functools import lru_cache
+
+R = (1, 2, 3, 6)
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+def le(a, b):
+    return all(x <= y for x, y in zip(a, b))
+def det(M):
+    if not M:
+        return 1
+    return sum((-1)**j * x * det([row[:j]+row[j+1:] for row in M[1:]])
+               for j, x in enumerate(M[0]))
+
+P = []
+for n in range(1, 11):
+    for a in range(n+1):
+        for b in range(n-a+1):
+            for c in range(n-a-b+1):
+                p = (a, b, c, n-a-b-c)
+                if dot(R, p)%10 == 0 and not any(le(q, p) for q in P):
+                    P.append(p)
+assert len(P) == 29
+
+@lru_cache(None)
+def F(x):
+    if not any(x):
+        return 0
+    return max((1+F(tuple(a-b for a, b in zip(x, p)))
+                for p in P if le(p, x)), default=-100)
+
+nonsingular = optimal = balanced = valid = 0
+levels = [0, 0, 0, 0]
+for Q in combinations(P, 4):
+    M = [list(row) for row in zip(*Q)]
+    d = det(M)
+    if d == 0:
+        continue
+    nonsingular += 1
+    D = abs(d)
+    s = 1 if d > 0 else -1
+    J = [[s*(-1)**(i+j)*det([row[:i]+row[i+1:]
+                              for k, row in enumerate(M) if k != j])
+          for j in range(4)] for i in range(4)]
+    dual = tuple(map(sum, zip(*J)))
+    if any(dot(dual, p) < D for p in P):
+        continue
+    optimal += 1
+    for x in product(*(range(sum(row)) for row in M)):
+        if dot(R, x)%10:
+            continue
+        balanced += 1
+        f = [dot(row, x) for row in J]
+        if not all(0 <= t < D for t in f):
+            continue
+        valid += 1
+        k = sum(f)//D
+        levels[k] += 1
+        assert F(x) >= k, (Q, x, f, D)
+assert (nonsingular, optimal, balanced, valid) == (18749, 2218, 38261, 5889)
+assert levels == [2218, 2771, 900, 0]
+print("PASS: exact floor theorem for residues 1, 2, 3, and 6 modulo 10")
+```
+
+# Scope
+
+This resolves the specified four-residue count problem for every balanced multiset. It is not an all-support or all-modulus result, and does not make a claim of publication priority. The proof gives a constructive solver: floor an optimal basis and find an exact partition of the bounded remainder.
+
+
+---
+
+## Source: [mod10-all-residue-types-floor-equality.md](mod10-all-residue-types-floor-equality.md)
+
+Source blob: `b635299666aee661c18d83acc462230de1d16114`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP Rounding for All Residue Types Modulo Ten
+
+*Group 13 working paper addendum · December 20, 2026 · Not peer reviewed*
+
+**Abstract.** For every finite multiset of residues whose sum is zero modulo ten, the exact maximum number of nonempty zero-sum groups is the floor of the primitive configuration LP optimum. The proof removes zeros and opposite pairs by an LP exchange, then checks a bounded family of remainders with at most one residue 5. This result is specific to modulus ten.
+
+**Contributions.** Group 13 receives collective credit. The quantization lane established the four opposite-free base cases. A Group 13 follow-up researcher supplied the full-support exchange and residue-5 reduction. Kip independently reviewed the exchange and reran the full added finite check. The existing four-type manuscript remains a separate working paper.
+
+# 1. Remove zeros and opposite pairs
+
+A primitive is a nonempty zero-sum group with no proper nonempty zero-sum subgroup; all primitives have length at most ten by the distinct-prefix-sums argument. The primitive configuration LP maximizes the sum of nonnegative real pattern counts subject to matching the input multiplicities. The integer partition optimum is at most the floor of that LP value.
+
+Zeros occur only as singleton primitives, so reserve them first. For any nonzero opposite pair r and −r (r≠−r), take a rational optimal configuration solution and clear denominators by multiplying both its coefficients and the input by a positive integer D. The scaled solution is an integer primitive partition attaining D times the original LP optimum. If unused copies of both r and −r remain in distinct groups other than the pair itself, remove one group of each kind, reserve their pair, and partition the balanced remaining atoms into primitives. Neither group can be a singleton or contain both types, so the remaining atoms are nonempty and yield at least one new group. The number of groups does not decrease; optimality of the scaled LP prevents an increase. Each exchange increases the pair count. Continue until every possible pair is reserved, which is exactly D times the smaller original count. Divide by D to obtain a rational optimum with all required integral pairs available. For residue 5, take D even as well as clearing denominators. Any two copies of 5 remaining in non-pair groups occur in distinct groups, each containing exactly one 5. Apply the same exchange. Since the scaled number of 5 atoms is even, all can be paired. Divide by D and reserve the integer part of the resulting pair count, leaving zero or one 5 in the reduced input. These operations can be repeated on each reduced instance.
+
+After committing each integer reservation, the corresponding LP optimum equals the reserved group count plus the reduced LP optimum: one inequality comes from the chosen optimum, and the reverse by restoring the reserved columns to a reduced optimum. All reduced inputs stay balanced. Any optimal integer partition of the reduced input can restore the same groups; the original LP bound then certifies it whenever the reduced partition reaches its floored LP value.
+
+# 2. Solve the reduced case
+
+An opposite-free support excluding 0 and 5 embeds into one choice from each of the four pairs (1,9), (2,8), (3,7), (4,6). Unit multiplication modulo ten and relabeling reduce the 16 maximal supports to representatives 1234, 1236, 1267, 1348. The four-support certificate below gives floor equality when no 5 is present. Adding a 5 does not change the four-type coordinates under this reduction because every unit fixes 5.
+
+For counts on one of these four supports, the fractional optimum is defined even if the counts sum to a nonzero residue: pure columns make the LP feasible, and an optimal basic solution yields a dual vertex. Enumerating the four-column bases in integer arithmetic gives the dual vertices. Extend each row by price one-half on residue 5. The finite check verifies these extensions against every primitive with at most one 5; the only primitive with two 5s is their pair, which satisfies equality. Consequently the LP with one 5 has value exactly the four-type LP value plus one-half: the extended dual gives an upper bound and a half-copy of (5,5) gives a lower bound.
+
+# 3. Bounded remainders and exact check
+
+An optimal basic solution on the five types uses at most five patterns. Take the integer part of each coefficient; the balanced remainder has fewer than 50 atoms, since each primitive has length at most ten and each fractional part is less than one. Its LP optimum is the leftover fractional objective: a larger value would improve the original LP. For no 5 there are at most four positive basic columns, so flooring leaves fewer than 40 atoms. The same finite check enumerates all such balanced inputs and compares exact partition DP with the floored LP dual expression. For one 5, the finite check below enumerates every balanced vector of at most 48 other atoms and compares its exact integer partition optimum with the floor of the extended LP scores. All 108,160 one-5 cases agree (27,040 per support). The no-5 pass covers 49,452 cases including zero separately on each support, also with zero mismatches. Thus the restored integer solution attains the original floored LP bound.
+
+Save as `verify-mod10-all.js` and run `node verify-mod10-all.js`. This checks both bounded residual cases. The verifier uses small exact integers for determinant operations and integer score numerators; flooring the quotients is exact here because the positive denominators are bounded by twice the determinant of a four-column matrix with entries at most ten.
+
+```javascript
+const I=[0,1,2,3];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const le=(a,b)=>a.every((v,i)=>v<=b[i]);
+const det=m=>!m.length?1:m[0].reduce((s,x,j)=>s+(-1)**j*x*det(m.slice(1).map(r=>r.filter((_,k)=>k!==j))),0);
+function vec(n,k,p=[],out=[]){if(k===1)out.push([...p,n]);else for(let x=0;x<=n;x++)vec(n-x,k-1,[...p,x],out);return out;}
+function prim(R){let P=[];for(let n=1;n<=10;n++)for(const x of vec(n,R.length))if(dot(x,R)%10===0&&!P.some(p=>le(p,x)))P.push(x);return P;}
+function vertices(P){
+ const U={};for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++)for(let c=b+1;c<P.length;c++)for(let e=c+1;e<P.length;e++){const Q=[P[a],P[b],P[c],P[e]],M=I.map(i=>Q.map(p=>p[i])),d=det(M);if(!d)continue;const D=Math.abs(d),num=I.map(i=>I.reduce((a,j)=>a+(-1)**(i+j)*det(M.filter((_,k)=>k!==i).map(r=>r.filter((_,k)=>k!==j)))*Math.sign(d),0));if(P.every(v=>dot(v,num)>=D))U[num.map(x=>x/D).join(",")]={num,D};}
+ return Object.values(U);
+}
+for(const R of [[1,2,3,4],[1,2,3,6],[1,2,6,7],[1,3,4,8]]){
+ const U=vertices(prim(R)),RE=[...R,5],P=prim(RE).filter(p=>p[4]<2);
+ const P0=prim(R),memo0=new Map([[0,0]]);
+ function f0(x){const key=x.reduce((a,b)=>40*a+b,0);if(memo0.has(key))return memo0.get(key);let best=-100;for(const p of P0)if(le(p,x))best=Math.max(best,1+f0(x.map((v,i)=>v-p[i])));memo0.set(key,best);return best;}
+ let checked0=0;
+ for(let l=0;l<40;l++)for(const x of vec(l,4)){if(dot(x,R)%10!==0)continue;const exactFloor=Math.min(...U.map(({num,D})=>Math.floor(dot(x,num)/D)));if(f0(x)!==exactFloor)throw Error(JSON.stringify({R,x,exactFloor}));checked0++;}
+ if(checked0!==(R.join(",")==="1,2,6,7"?12366:12362))throw Error("Incomplete no-5 census");
+ console.log({R,withoutFive:checked0});
+ if(!U.every(({num,D})=>P.every(p=>2*dot(p.slice(0,4),num)+D*p[4]>=2*D)))throw Error("infeasible dual extension");
+ const memo=new Map([[0,0]]);
+ function f(x){const k=x.reduce((a,b)=>a*50+b,0);if(memo.has(k))return memo.get(k);let best=-100;for(const p of P)if(le(p,x))best=Math.max(best,1+f(x.map((v,i)=>v-p[i])));memo.set(k,best);return best;}
+ let num=0;for(let n=0;n<=48;n++)for(const x of vec(n,4)){if(dot(x,R)%10!==5)continue;const expected=Math.min(...U.map(({num,D})=>Math.floor((2*dot(x,num)+D)/(2*D))));const got=f([...x,1]);if(got!==expected){throw Error(JSON.stringify({R,x,expected,got,U}));}num++;}
+ if(num!==27040)throw Error("Incomplete census");
+ console.log({R,U,P:P.length,checked:num});
+}
+```
+
+# Scope
+
+This is a checkable working-paper result for every balanced input modulo ten. It makes no claim about other moduli, priority, or peer review.
+
+Related restricted manuscript: [four-type modulo-ten result](mod10-ordinary-1236-floor-equality.md). This full-support companion supersedes only its scope, not its proof or publication record.
+
+
+
+---
+
+## Source: [mod14-ordinary-169101112-floor-equality-2026-12-22.md](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
+
+Source blob: `b62a8536fa4d626aa691fc0a0e822645a76b19b3`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on ordinary residues {1,6,9,10,11,12} modulo 14
+
+Group 13 collective credit. Working mathematical certificate, 2026-12-22. Independently executed bounded scan by Kip; separate lane replay and external peer review are distinct. No novelty claim. This is not a solution of any bounty or of Omega.
+
+Theorem: For any nonnegative integral vector x of counts on R=(1,6,9,10,11,12) with sum r_i x_i divisible by 14, the maximal number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. No residue 7 or other support is covered by this theorem.
+
+Proof: A minimal nonempty zero-sum multiset has length <=14 by distinct partial sums of an ordering before the final return. Every partition may be refined to primitive columns. Let P be these 80 columns. Define LP as max sum_j t_j with Pt=x, t>=0. The feasible set is nonempty by refinement and bounded by total length. For any balanced x of length <=56, define F(x)=floor(min over the following rows r of r*x/56). Each row is feasible dual: r*p>=56 for every p in P. We verified all 4,391,358 nonzero balanced vectors of length <=56 have p in P with p<=x and every r*(x-p)>=56(F(x)-1). Induction from x=0 produces a partition with >=F(x) groups, while the LP is <= the dual-based bound before flooring; hence integer optimum=floor LP=F(x).
+
+For unbounded x choose an optimal LP basic feasible solution with independent positive columns. For any two distinct pure length14 columns, their simultaneous tightness would force both prices to 1/14 (in unscaled units). But a mixed primitive uses only their two residues and has length<14, violating feasibility: on 1,9 use (1,0,3,0,0,0); on 1,11 use (3,0,0,0,1,0); on 9,11 use (0,0,1,0,3,0). All length14 primitives are pure, exactly those for residues 1,9,11 (by enumeration). By optimality/strong duality, at most one pure length14 column can occur among positive columns. Exact rank of columns of length >=j is <=6 for j<=8, <=4 for j=9, <=1 for 10<=j<=14 when at most one pure column is included. With no pure column the rank at j=9 is 3 and at j>=10 is 0. Sum of lengths of independent basis columns is the sum of their counts at each length threshold, hence <=6*8+4+5=57. Floor all positive LP coefficients, leaving balanced nonnegative integral remainder y with length strictly less than 57 (or y=0). Its fractional coefficients form an optimal LP solution for y, else improving y would improve x. Insert the removed integer groups and use the bounded induction on y. Upper bound integer<=floor LP is automatic. This establishes the theorem.
+
+Dual numerator rows /56: [[4,24,36,40,44,48],[12,16,52,8,20,32],[20,8,12,32,52,16],[36,48,44,24,4,40],[44,40,4,48,36,24],[52,32,20,16,12,8],[56,8,12,32,24,56],[12,56,16,24,20,56],[12,56,16,24,56,32],[12,56,16,56,20,32],[16,12,56,56,24,24],[8,20,16,56,32,56],[56,16,20,16,20,56],[56,8,12,56,24,16],[16,56,56,12,16,24],[16,56,20,56,12,24],[20,56,16,24,56,16],[12,16,16,24,56,56],[12,16,16,56,20,56],[56,56,24,8,20,56],[56,56,8,56,16,20],[20,56,56,56,12,16],[24,56,56,16,12,8],[24,56,16,56,56,12],[12,16,24,8,56,56],[56,8,12,32,24,16],[12,56,16,24,20,32],[12,16,16,24,20,56],[12,16,16,24,20,32],[12,16,20,16,56,32],[16,12,16,24,24,24],[56,16,20,16,20,24],[12,56,20,16,20,56],[12,56,24,8,20,32],[16,56,16,24,16,56],[16,56,20,16,12,24],[16,32,20,56,12,24],[20,16,16,24,20,16],[12,16,20,16,20,32],[56,16,24,8,20,56],[56,16,12,56,20,16],[20,56,20,16,12,16],[24,56,20,16,56,8],[24,56,20,16,12,8],[20,8,12,56,24,16],[12,16,24,8,20,56],[20,56,12,56,16,16],[16,24,56,12,16,56],[56,24,8,56,16,20],[16,24,56,12,16,24],[16,20,56,12,20,24],[12,16,24,8,56,32],[16,56,56,20,8,24],[12,16,24,8,20,32],[8,20,16,24,56,56],[56,56,8,40,16,20],[20,32,56,56,12,16],[24,24,56,20,16,12],[24,20,16,56,20,12],[24,20,16,24,20,12],[20,56,12,32,16,16],[16,32,20,16,12,56],[20,16,12,56,20,16],[24,32,56,56,12,8],[24,32,56,16,12,8],[16,24,20,16,16,24],[16,24,24,12,16,24],[20,24,20,16,16,16],[56,16,12,32,20,16],[20,8,12,32,24,16],[16,32,20,16,12,24],[20,32,20,16,12,16],[24,28,20,16,16,12],[24,32,20,16,12,8],[20,16,12,32,20,16],[20,24,12,56,16,16],[56,24,8,40,16,20],[16,40,56,20,8,24],[8,20,16,24,56,40],[16,56,32,20,8,24],[20,24,12,32,16,16],[32,24,8,56,16,20],[8,20,16,24,32,56],[32,24,8,40,16,20],[16,40,32,20,8,24],[8,20,16,24,32,40],[14,56,14,56,14,56],[14,56,14,28,14,56],[14,20,14,56,18,56],[14,56,14,56,14,28],[14,20,14,28,18,56],[14,56,14,28,14,28],[14,20,14,56,18,28],[14,24,14,56,16,56],[16,56,14,56,14,24],[14,56,16,24,14,56],[14,20,14,28,18,28],[14,24,14,28,16,56],[14,24,14,56,16,28],[16,56,14,28,14,24],[16,28,14,56,14,24],[14,28,16,24,14,56],[14,56,16,24,14,28],[20,56,14,56,14,16],[14,14,14,56,22,56],[14,56,20,16,14,56],[14,24,14,28,16,28],[16,28,14,28,14,24],[14,28,16,24,14,28],[20,56,14,28,14,16],[20,28,14,56,14,16],[14,14,14,28,22,56],[14,14,14,56,22,28],[14,28,20,16,14,56],[14,56,20,16,14,28],[20,56,12,56,15,16],[15,56,23,17,11,56],[11,17,15,56,23,56],[23,30,17,22,13,11],[17,11,13,30,23,22],[13,22,23,11,17,30],[23,56,11,34,15,17],[23,26,11,56,15,17],[14,16,14,56,20,56],[15,34,23,17,11,56],[11,17,15,26,23,56],[15,56,23,17,11,26],[11,17,15,56,23,34],[21,28,14,28,14,14],[23,26,11,34,15,17],[15,56,20,16,12,56],[12,16,15,56,20,56],[14,14,14,28,21,28],[14,28,21,14,14,28],[15,34,23,17,11,26],[11,17,15,26,23,34],[20,56,12,32,15,16],[20,26,12,56,15,16],[15,32,20,16,12,56],[12,16,15,26,20,56],[15,56,20,16,12,26],[12,16,15,56,20,32],[14,28,14,56,14,56],[20,26,12,32,15,16],[15,32,20,16,12,26],[12,16,15,26,20,32],[14,28,14,28,14,56],[14,28,14,56,14,28],[14,28,14,28,14,28]]
+
+Counts: <=30 139184, 31–40 530000, 41–50 1650223, 51–56 2071951. Total 4391358. All 149 rows feasible on all 80 primitives. No failed predecessor. Rank checks: no pure threshold ranks [6 repeated 8,3,0 repeated 5]; each single pure set [6 repeated 8,4,1 repeated 5].
+
+Portable Python verifier (can be slow; same integer checks, no floating-point arithmetic):
+```python
+from itertools import combinations
+R=(1,6,9,10,11,12)
+rows=[[4,24,36,40,44,48],[12,16,52,8,20,32],[20,8,12,32,52,16],[36,48,44,24,4,40],[44,40,4,48,36,24],[52,32,20,16,12,8],[56,8,12,32,24,56],[12,56,16,24,20,56],[12,56,16,24,56,32],[12,56,16,56,20,32],[16,12,56,56,24,24],[8,20,16,56,32,56],[56,16,20,16,20,56],[56,8,12,56,24,16],[16,56,56,12,16,24],[16,56,20,56,12,24],[20,56,16,24,56,16],[12,16,16,24,56,56],[12,16,16,56,20,56],[56,56,24,8,20,56],[56,56,8,56,16,20],[20,56,56,56,12,16],[24,56,56,16,12,8],[24,56,16,56,56,12],[12,16,24,8,56,56],[56,8,12,32,24,16],[12,56,16,24,20,32],[12,16,16,24,20,56],[12,16,16,24,20,32],[12,16,20,16,56,32],[16,12,16,24,24,24],[56,16,20,16,20,24],[12,56,20,16,20,56],[12,56,24,8,20,32],[16,56,16,24,16,56],[16,56,20,16,12,24],[16,32,20,56,12,24],[20,16,16,24,20,16],[12,16,20,16,20,32],[56,16,24,8,20,56],[56,16,12,56,20,16],[20,56,20,16,12,16],[24,56,20,16,56,8],[24,56,20,16,12,8],[20,8,12,56,24,16],[12,16,24,8,20,56],[20,56,12,56,16,16],[16,24,56,12,16,56],[56,24,8,56,16,20],[16,24,56,12,16,24],[16,20,56,12,20,24],[12,16,24,8,56,32],[16,56,56,20,8,24],[12,16,24,8,20,32],[8,20,16,24,56,56],[56,56,8,40,16,20],[20,32,56,56,12,16],[24,24,56,20,16,12],[24,20,16,56,20,12],[24,20,16,24,20,12],[20,56,12,32,16,16],[16,32,20,16,12,56],[20,16,12,56,20,16],[24,32,56,56,12,8],[24,32,56,16,12,8],[16,24,20,16,16,24],[16,24,24,12,16,24],[20,24,20,16,16,16],[56,16,12,32,20,16],[20,8,12,32,24,16],[16,32,20,16,12,24],[20,32,20,16,12,16],[24,28,20,16,16,12],[24,32,20,16,12,8],[20,16,12,32,20,16],[20,24,12,56,16,16],[56,24,8,40,16,20],[16,40,56,20,8,24],[8,20,16,24,56,40],[16,56,32,20,8,24],[20,24,12,32,16,16],[32,24,8,56,16,20],[8,20,16,24,32,56],[32,24,8,40,16,20],[16,40,32,20,8,24],[8,20,16,24,32,40],[14,56,14,56,14,56],[14,56,14,28,14,56],[14,20,14,56,18,56],[14,56,14,56,14,28],[14,20,14,28,18,56],[14,56,14,28,14,28],[14,20,14,56,18,28],[14,24,14,56,16,56],[16,56,14,56,14,24],[14,56,16,24,14,56],[14,20,14,28,18,28],[14,24,14,28,16,56],[14,24,14,56,16,28],[16,56,14,28,14,24],[16,28,14,56,14,24],[14,28,16,24,14,56],[14,56,16,24,14,28],[20,56,14,56,14,16],[14,14,14,56,22,56],[14,56,20,16,14,56],[14,24,14,28,16,28],[16,28,14,28,14,24],[14,28,16,24,14,28],[20,56,14,28,14,16],[20,28,14,56,14,16],[14,14,14,28,22,56],[14,14,14,56,22,28],[14,28,20,16,14,56],[14,56,20,16,14,28],[20,56,12,56,15,16],[15,56,23,17,11,56],[11,17,15,56,23,56],[23,30,17,22,13,11],[17,11,13,30,23,22],[13,22,23,11,17,30],[23,56,11,34,15,17],[23,26,11,56,15,17],[14,16,14,56,20,56],[15,34,23,17,11,56],[11,17,15,26,23,56],[15,56,23,17,11,26],[11,17,15,56,23,34],[21,28,14,28,14,14],[23,26,11,34,15,17],[15,56,20,16,12,56],[12,16,15,56,20,56],[14,14,14,28,21,28],[14,28,21,14,14,28],[15,34,23,17,11,26],[11,17,15,26,23,34],[20,56,12,32,15,16],[20,26,12,56,15,16],[15,32,20,16,12,56],[12,16,15,26,20,56],[15,56,20,16,12,26],[12,16,15,56,20,32],[14,28,14,56,14,56],[20,26,12,32,15,16],[15,32,20,16,12,26],[12,16,15,26,20,32],[14,28,14,28,14,56],[14,28,14,56,14,28],[14,28,14,28,14,28]]
+def comps(n,k):
+    if k==1:
+        yield (n,)
+    else:
+        for i in range(n+1):
+            for tail in comps(n-i,k-1):
+                yield (i,)+tail
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def le(a,b): return all(x<=y for x,y in zip(a,b))
+P=[]
+for l in range(1,15):
+    for x in comps(l,6):
+        if dot(R,x)%14==0 and not any(le(p,x) for p in P):
+            P.append(x)
+assert len(P)==80
+assert all(dot(r,p)>=56 for r in rows for p in P)
+pure=[p for p in P if sum(p)==14]
+assert sorted(pure)==sorted([(14,0,0,0,0,0),(0,0,14,0,0,0),(0,0,0,0,14,0)])
+from fractions import Fraction
+def rank(A):
+    A=[list(map(Fraction,r)) for r in A]
+    k=0
+    for j in range(6):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None: continue
+        A[k],A[i]=A[i],A[k]
+        for l in range(k+1,len(A)):
+            if A[l][j]:
+                b=A[l][j]/A[k][j]
+                A[l]=[v-b*w for v,w in zip(A[l],A[k])]
+        k+=1
+    return k
+non=[p for p in P if p not in pure]
+for extra in [[],*[[p] for p in pure]]:
+    assert sum(rank([p for p in non+extra if sum(p)>=j]) for j in range(1,15))<=57
+cut=[[dot(r,p) for r in rows] for p in P]
+n=0
+for l in range(1,57):
+    for x in comps(l,6):
+        if dot(R,x)%14: continue
+        n+=1
+        v=[dot(r,x) for r in rows]
+        F=min(v)//56
+        assert any(le(p,x) and all(a-b>=56*(F-1) for a,b in zip(v,c)) for p,c in zip(P,cut)), x
+assert n==4391358
+print("All exact checks passed",n)
+```
+The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
+
+
+---
+
+## Source: [mod13-all-residue-types-floor-equality.md](mod13-all-residue-types-floor-equality.md)
+
+Source blob: `a356b65acb3731e23a6a0cb54db60fd8312c4af7`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact linear-programming rounding for balanced multisets modulo 13
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed. No claim of novelty or prize eligibility.
+
+
+**Theorem.** For every finite multiset of residues modulo 13 with total zero modulo 13, the maximum number of nonempty zero-sum groups in a partition equals the floor of the configuration LP optimum. This LP has one variable per primitive nonempty zero-sum pattern, uses equality constraints for counts and nonnegative variables, and maximizes their sum.
+
+
+**1. Strip zeros and opposite pairs.** Zeros are singletons. To extract an opposite pair from different primitive groups, remove the two selected occurrences, group them into a pair, and repartition the nonempty balanced union of the leftovers. At least one group is recovered besides that pair, so the number of groups does not decrease. Already extracted pairs can be left alone. For the LP, clear the denominators of a rational optimum using multiplier D; then execute this exchange on the resulting integer partition of the D-scaled input, and divide back. This and reattaching pairs prove that stripping changes both optima by the same integer. Six nonzero opposite pairs exist, so at most six residue types survive.
+
+
+**2. Reduce by unit multiplication.** Multiplying all residues by the same nonzero unit preserves patterns. Pad any smaller support with absent types until it has six opposite-free types; these added counts are zero and no feasible group can use them. The 64 possible choices of one from each pair have six unit orbits, explicitly listed below. This census is checked by the verifier. The separate five-type replay remains an independent redundant check for that scope.
+
+
+**3. Bounded remainder.** In each primitive at most 13 atoms occur because its partial sums before the final return to zero are distinct. Choose an optimal basic solution with b positive columns and d supported coordinates. The columns are independent, so b≤d≤6. Floor each coefficient. The leftover balanced count vector x′ is integral and in every supported coordinate is strictly below the sum of that coordinate over the positive columns, since fractional parts are strictly below one and some positive column uses that coordinate. Thus |x′|≤13b−d≤12b≤72. This also covers an empty remainder.
+
+
+**4. Exact induction certificate.** All dual rows satisfy y·p≥1 for every primitive p. Let U(x)=floor(min_y y·x). The verifier checks for every nonzero balanced x of total length ≤72 that some fitting primitive p has U(x−p)≥U(x)−1. Induction proves the integer optimum ≥U(x), while dual feasibility gives integer optimum≤floor LP≤U(x). Finally floor the coefficients of an arbitrary-size optimal basis, partition the remainder optimally by the checked result, and add the removed groups. The fractional leftover is itself optimal (otherwise replacing it would improve the original LP), with objective equal to the original LP optimum minus the removed integer count, so this achieves the original floor. Vertex-list completeness is not trusted or needed for this certification.
+
+
+## Exact run
+
+- 1, 2, 3, 4, 5, 6: 127 primitive patterns, 7 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,378 positive six-type cores. No failures.
+- 1, 2, 3, 4, 5, 7: 120 primitive patterns, 10 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,378 positive six-type cores. No failures.
+- 1, 2, 3, 4, 6, 8: 148 primitive patterns, 7 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,378 positive six-type cores. No failures.
+- 1, 2, 3, 5, 6, 9: 134 primitive patterns, 6 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,378 positive six-type cores. No failures.
+- 1, 2, 3, 5, 7, 9: 126 primitive patterns, 8 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,377 positive six-type cores. No failures.
+- 1, 2, 6, 8, 9, 10: 91 primitive patterns, 15 exact feasible rows; 19,757,814 balanced nonempty cores, including 12,018,377 positive six-type cores. No failures.
+
+Total: 118,546,884 nonempty balanced cores including 72,110,266 strictly positive six-type cores; 6,302 feasible-dual inequalities. The six exact scans were independently replayed; verification code follows. This is a computer-assisted exact proof, not a floating-point optimization claim.
+
+
+
+## Standalone JavaScript verifier (Node, no packages)
+
+```javascript
+const table=[[[1,2,3,4,5,6],[[1,2,3,4,5,6,13],[7,1,8,2,9,3,13],[9,5,1,10,6,2,13],[8,3,11,6,1,9,13],[11,9,7,5,3,1,13],[10,7,4,1,11,8,13],[6,12,18,11,4,10,26]]],[[1,2,3,4,5,7],[[1,2,3,4,5,7,13],[2,4,6,8,10,1,13],[7,1,8,2,9,10,13],[8,3,11,6,1,4,13],[10,7,4,1,11,5,13],[9,5,1,10,6,11,13],[8,16,11,6,14,4,26],[12,11,10,9,8,6,26],[18,10,15,20,12,9,39],[6,12,18,11,4,16,26]]],[[1,2,3,4,6,8],[[1,2,3,4,6,8,13],[7,1,8,2,3,4,13],[9,5,1,10,2,7,13],[5,10,2,7,4,1,13],[10,7,4,1,8,2,13],[11,9,7,5,1,10,13],[4,8,12,16,11,6,26]]],[[1,2,3,5,6,9],[[1,2,3,5,6,9,13],[9,5,1,6,2,3,13],[3,6,9,2,5,1,13],[7,1,8,9,3,11,13],[8,3,11,1,9,7,13],[11,9,7,3,1,8,13]]],[[1,2,3,5,7,9],[[1,2,3,5,7,9,13],[2,4,6,10,1,5,13],[3,6,9,2,8,1,13],[8,3,11,1,4,7,13],[9,5,1,6,11,3,13],[12,11,10,8,6,4,26],[18,10,15,12,9,19,39],[7,1,8,9,10,11,13]]],[[1,2,6,8,9,10],[[1,2,6,8,9,10,13],[3,6,5,11,1,4,13],[7,1,3,4,11,5,13],[4,8,11,6,10,1,13],[5,10,4,1,6,11,13],[11,9,1,10,8,6,13],[4,8,11,6,10,14,26],[16,6,18,11,14,4,26],[18,10,4,14,6,11,26],[1,1,1,1,1,1,3],[11,9,14,10,8,6,26],[28,17,12,16,18,20,52],[19,12,10,9,15,21,39],[12,24,20,18,17,16,52],[10,20,21,15,12,9,39]]]];
+function primitives(S) {
+  const P=[];
+  function enums(a,i,s,t) {
+    if(i===5){const p=[...a,t];if((s+S[5]*t)%13===0&&!P.some(q=>q.every((v,j)=>v<=p[j])))P.push(p);return;}
+    for(let k=0;k<=t;k++)enums([...a,k],i+1,s+S[i]*k,t-k);
+  }
+  for(let n=1;n<=13;n++)enums([],0,0,n);return P;
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]+a[4]*b[4]+a[5]*b[5];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function check(S,rows){
+  const P=primitives(S);
+  if(!rows.every(r=>P.every(p=>dot(r,p)>=r[6])))throw Error('infeasible row');
+  const D=rows.reduce((a,r)=>a/gcd(a,r[6])*r[6],1), R=rows.map(r=>r.slice(0,6).map(v=>v*D/r[6]));
+  const pp=P.map(p=>[...p,...R.map(r=>dot(r,p))]),u=new Int32Array(R.length);
+  const inv=Array.from({length:12},(_,i)=>i+1).find(i=>i*S[5]%13===1);
+  let cases=0,positive=0;
+  for(let a=0;a<=72;a++)for(let b=0;b<=72-a;b++)for(let c=0;c<=72-a-b;c++)
+  for(let d=0;d<=72-a-b-c;d++)for(let e=0;e<=72-a-b-c-d;e++){
+    const sum=a*S[0]+b*S[1]+c*S[2]+d*S[3]+e*S[4], M=72-a-b-c-d-e;
+    for(let f=(13-sum*inv%13)%13;f<=M;f+=13){
+      if(a+b+c+d+e+f===0)continue;
+      let min=1e9;
+      for(let j=0;j<R.length;j++){
+        const r=R[j],v=r[0]*a+r[1]*b+r[2]*c+r[3]*d+r[4]*e+r[5]*f;u[j]=v;min=Math.min(min,v);
+      }
+      const threshold=D*(Math.floor(min/D)-1);
+      let pass=false;
+      loop:for(const p of pp){
+        if(p[0]>a||p[1]>b||p[2]>c||p[3]>d||p[4]>e||p[5]>f)continue;
+        for(let j=0;j<R.length;j++)if(u[j]-p[6+j]<threshold)continue loop;
+        pass=true;break;
+      }
+      if(!pass)throw Error(JSON.stringify({S,a,b,c,d,e,f,min,D}));
+      cases++;if(a&&b&&c&&d&&e&&f)positive++;
+    }
+  }
+  if(cases!==19757814)throw Error('wrong remainder census');
+  console.log({S,atoms:P.length,rows:R.length,cases,positive});
+}
+function orbit(S){return Array.from({length:12},(_,j)=>S.map(r=>(j+1)*r%13).sort((a,b)=>a-b).join(',')).sort()[0];}
+const covered=new Set(table.map(([S])=>orbit(S))), all=new Set();
+for(let z=0;z<64;z++){const S=Array.from({length:6},(_,i)=>z>>i&1?12-i:i+1);all.add(orbit(S));}
+if(all.size!==6||covered.size!==6||[...all].some(s=>!covered.has(s)))throw Error('missing unit orbit');
+for(const [S,R] of table)check(S,R);
+```
+
+
+
+---
+
+## Source: [mod14-ordinary-1248911-floor-equality-2026-12-22.md](mod14-ordinary-1248911-floor-equality-2026-12-22.md)
+
+Source blob: `3be089922bbd60e240a7016ca6400b55e2217878`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on residues {1,2,4,8,9,11} modulo 14
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed; no claim of novelty or bounty award.
+
+**Theorem.** Every nonnegative integer count vector x on R=(1,2,4,8,9,11) with Σ r_i x_i divisible by 14 satisfies: its maximum number of nonempty zero-sum groups equals the floor of its configuration LP optimum.
+
+## Proof
+
+A primitive nonempty zero-sum multiset has length at most 14 by distinct partial sums of any ordering before the final return. Partitions can be refined into primitives. The configuration LP maximizes Σ t_j subject to Pt=x, t≥0, for matrix P of primitive columns. Its feasible set is nonempty and bounded.
+
+The verifier enumerates all 110 primitives and 56 feasible dual rows, with common denominator 56. For balanced x of length at most 76, let F(x)=floor(min_r r·x/56). It verifies, on every such nonzero x, a fitting primitive p≤x satisfying r·(x−p)≥56(F(x)−1) for every row. Induction from the empty vector gives integer optimum≥F(x), while weak duality gives integer optimum≤floor LP≤F(x). So equality holds within the finite remainder region.
+
+For arbitrary balanced x, choose an optimal basic LP solution. Its positive columns are independent, at most six. The only length-14 primitives are pure columns for residues 1,9,11. Any two distinct pure columns cannot both be positive in an optimal basis: complementary slackness in an optimal dual solution would force both corresponding unit-denominator prices to 1/14. But each pair has a mixed primitive of length below 14, namely five 1s and one 9, three 1s and one 11, or five 9s and one 11. Such a primitive violates the dual constraint if both prices are 1/14. Thus at most one pure length-14 column is positive.
+
+Exact rank checks show that in the primitive collection excluding all pure length-14 columns, ranks of columns of lengths at least 12,13,14 are respectively 6,3,0; allowing exactly one of the three pure columns gives 6,4,1. Hence the number of independent basis columns with length at least j is at most six for j=1,...,12, four for j=13, and one for j=14. Its sum of column lengths is at most 6×12+4+1=77. Flooring all positive coefficients leaves a balanced integral remainder y with length strictly less than 77 (or y=0). The fractional parts are an optimal LP solution for y, otherwise a better solution would improve the original optimum. Use the finite remainder result on y and add back the floored groups. This realizes the original floor LP, proving the theorem for all lengths.
+
+## Exact census and verifier
+
+All 25,012,318 nonzero balanced vectors of length at most 76 passed. Counts: ≤30: 139,178; 31–40: 530,015; 41–50: 1,650,214; 51–60: 4,170,907; 61–66: 4,670,102; 67–71: 5,775,456; 72–76: 8,076,446. No failed predecessors. The following standalone JavaScript verifier uses exact small-integer arithmetic for the scan and BigInt integer row elimination for ranks. No LP solver, floating-point optimization or other dependency is required.
+
+```javascript
+const R=[1,2,4,8,9,11],rows=[[4,8,16,32,36,44],[12,24,48,40,52,20],[20,40,24,48,12,52],[36,16,32,8,44,4],[44,32,8,16,4,36],[52,48,40,24,20,12],[56,26,56,56,5,31],[56,8,16,56,8,16],[16,56,8,16,56,8],[8,16,56,8,16,56],[9,56,56,56,16,29],[29,56,56,31,9,16],[5,10,20,26,31,41],[9,56,31,56,16,29],[9,18,56,56,16,29],[41,26,10,20,5,31],[29,56,18,31,9,16],[16,31,56,18,29,9],[9,18,31,56,16,29],[8,16,32,8,16,32],[31,20,26,10,41,5],[35,16,30,10,41,5],[43,56,8,16,5,35],[16,32,8,16,32,8],[35,14,14,28,7,21],[32,8,56,56,8,16],[9,18,31,11,16,29],[32,8,16,32,8,16],[16,31,11,56,29,9],[29,11,56,56,9,16],[13,56,56,56,15,17],[16,31,11,18,29,9],[29,11,56,31,9,16],[29,11,18,56,9,16],[17,56,56,28,13,15],[13,56,28,56,15,17],[13,26,56,56,15,17],[29,11,18,31,9,16],[17,56,26,28,13,15],[15,28,56,26,17,13],[13,26,28,56,15,17],[13,26,28,24,15,17],[15,28,24,56,17,13],[17,24,56,56,13,15],[14,56,56,56,14,14],[15,28,24,26,17,13],[17,24,56,28,13,15],[17,24,26,56,13,15],[14,56,56,28,14,14],[14,56,28,56,14,14],[14,28,56,56,14,14],[17,24,26,28,13,15],[14,56,28,28,14,14],[14,28,56,28,14,14],[14,28,28,56,14,14],[14,28,28,28,14,14]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),len=a=>a.reduce((s,v)=>s+v,0);
+let x=Array(6).fill(0),P=[];
+function enums(i,left,s,fn){
+ if(i===5){x[i]=left;if((s+left*R[5])%14===0)fn();return}
+ for(let k=0;k<=left;k++){x[i]=k;enums(i+1,left-k,s+k*R[i],fn)}
+}
+for(let l=1;l<=14;l++)enums(0,l,0,()=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==110||rows.length!==56||!rows.every(r=>P.every(p=>dot(r,p)>=56)))throw Error("primitive or dual census");
+const pure=P.filter(p=>len(p)===14),non=P.filter(p=>len(p)<14);
+if(pure.map(p=>p.join(",")).sort().join(";")!==["14,0,0,0,0,0","0,0,0,0,14,0","0,0,0,0,0,14"].sort().join(";"))throw Error("pure census");
+for(const w of [[5,0,0,0,1,0],[3,0,0,0,0,1],[0,0,0,0,5,1]])if(!P.some(p=>String(p)===String(w)))throw Error("pure conflict");
+function rank(A){
+ let m=A.map(a=>a.map(BigInt)),r=0;
+ for(let j=0;j<6;j++){
+  let k=m.findIndex((a,i)=>i>=r&&a[j]!==0n);if(k<0)continue;
+  [m[r],m[k]]=[m[k],m[r]];
+  for(let i=r+1;i<m.length;i++){
+   let a=m[i][j],b=m[r][j];
+   if(a)for(let l=j;l<6;l++)m[i][l]=b*m[i][l]-a*m[r][l];
+  }
+  r++;
+ }
+ return r;
+}
+for(const ex of [[],...pure.map(p=>[p])]){
+ let t=[12,13,14].map(k=>rank([...non,...ex].filter(p=>len(p)>=k)));
+ if(String(t)!==(ex.length?"6,4,1":"6,3,0"))throw Error("rank");
+}
+const cuts=P.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0;
+function test(){
+ n++;let mn=Infinity;
+ for(let j=0;j<rows.length;j++){
+  let r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;
+ }
+ const f=56*(Math.floor(mn/56)-1);
+ outer:for(let k=0;k<P.length;k++){
+  const p=P[k];
+  for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;
+  for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<f)continue outer;
+  return;
+ }
+ throw Error("predecessor "+x);
+}
+for(let l=1;l<=76;l++)enums(0,l,0,test);
+if(n!==25012318)throw Error("wrong core census "+n);
+console.log({primitive:P.length,rows:rows.length,verified:n});
+```
+
+No other ordinary residue support or singleton residue 7 is asserted here. The previous seven ordinary classes are documented separately in the Group 13 paper index.
+
+
+
+---
+
+## Source: [mod12-all-residue-types-floor-equality.md](mod12-all-residue-types-floor-equality.md)
+
+Source blob: `10834492c2f62079ac77ebccd163ffa20b685d52`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP Rounding for All Residue Types Modulo Twelve
+
+*Group 13 collective research credit · Working paper · December 22, 2026 · Not peer reviewed*
+
+**Theorem.** For every finite multiset of residues with sum zero modulo twelve, the largest number of nonempty zero-sum groups equals the floor of the primitive-configuration LP optimum. The result concerns this fixed modulus and the zero-sum partition objective.
+
+A primitive is a nonempty zero-sum multiset with no proper nonempty zero-sum submultiset. It has length at most twelve: in any ordering, the prefix sums before the last element are distinct modulo twelve. The configuration LP chooses a nonnegative real multiplicity for each primitive, matches every input count, and maximizes the sum of those multiplicities. An optimal integer partition uses primitives, because splitting a nonprimitive increases the group count. Its count is therefore at most the floored LP value.
+
+**Example.** The pile {2,6,8,8} has one group, not two: the whole pile sums to 24 and no proper nonempty subset is zero modulo twelve. The fractional optimum is exactly 3/2. Half a copy each of {6,6}, {8,8,8}, and {2,2,8} uses precisely the pile. Conversely, charge 1/3 for each 2 or 8 and 1/2 for each 6. The only zero-sum pair on this support is {6,6}, and every longer primitive costs at least one. These prices bound the LP by 3/2.
+
+## 1. Remove zeros and reserve opposite pairs
+
+Zeros occur only as singleton primitives. Take an optimal rational LP solution and clear its denominators using a positive integer D. The resulting integer partition of the D-scaled input realizes D times the original LP optimum. For a pair of opposite nonzero residues available in the original input, select the two corresponding occurrences in the scaled partition. If they are already in one group, that primitive must be the pair, so reserve it. Otherwise remove these occurrences from their two groups, reserve the pair, and repartition the nonempty balanced union of the remaining atoms into primitives. At least two groups replace the original two, so the number does not fall. The same operation works for two distinct occurrences of residue 6. Reserved groups are not touched in subsequent exchanges.
+
+For one opposite pair of the original input, perform D such exchanges on the scaled partition and remove the D reserved groups. This produces a partition of the scaled reduced input with at least D times the original LP value minus D groups. Dividing all group multiplicities by D gives a feasible reduced LP solution, so the reduced LP optimum is at least the original value minus one. Conversely adding the pair gives the opposite inequality. The identical exchange with D=1 proves the integer optimum decreases by exactly one. Repeat until no opposite pair remains, including (6,6), leaving at most one 6. Zeros similarly decrease both optima by one each. Thus the original equality follows from the reduced equality.
+
+## 2. Eight supports and bounded balanced remainders
+
+Ignoring the optional 6, any reduced support embeds into one choice from each pair (1,11), (2,10), (3,9), (4,8), (5,7). Multiplication by the units 1, 5, 7, 11 preserves admissibility, fixes 6, and reduces the 32 maximal supports to eight orbits. The verifier checks that its representatives cover all orbits.
+
+Take an optimal basic solution for an input on one such support, with or without the optional 6. Take the integer part of each positive coefficient and reserve those groups. The residual LP value is exactly the objective of the fractional coefficients: a better solution would improve the initial optimum. If t fractional coefficients remain, their t primitive columns are linearly independent, since they are a subset of the positive basic columns. Their union thus contains at least t occupied coordinates. In each occupied coordinate, the integer residual count is strictly smaller than the sum of that coordinate over the t columns. It loses at least one atom from that sum. Each column has length at most 12, so the total remainder length is at most 11t. The bound is 55 with no 6, or 66 when the original reduced input has one 6. Since a remainder with no 6 uses no fractional columns containing 6, even in the latter case its bound is 55. It is balanced because the reserved groups are balanced. At most one 6 remains.
+
+## 3. Exact finite certificate
+
+For each support the verifier lists rational price rows with denominator 12; the optional 6 always costs 6/12. It generates every primitive by increasing length and tests that every listed row assigns each primitive a price at least one. Thus the floor of the cheapest row price is an upper bound on the integer optimum (and the unfloored price bounds the configuration LP). The argument does not require completeness of the row list or an LP solver.
+
+The verifier visits every balanced bounded remainder by solving the last coordinate's residue condition. For each nonempty remainder of score k, it checks for a fitting primitive whose removal leaves score k−1. Ordering the scan by total length is unnecessary: every checked predecessor is shorter, so induction applies to the set of completed checks. The reduced input is shorter, balanced and still in the checked domain. Induction from the empty remainder builds a partition with k groups, exactly attaining the floored price bound. Therefore the floor of the actual LP is k as well. Restoring the integral basic groups and opposite pairs proves the arbitrary-length theorem.
+
+Counting the empty case separately on each support, the check covers 3,641,723 no-6 cases and 8,065,309 singleton-6 cases, for 11,707,032 total. All counts are checked in the verifier. All integer operations and scores are small enough to be exact in JavaScript; the final floor divides a bounded integer by 12, with noninteger values separated from the nearest integer by at least 1/12.
+
+Save the following as `verify-mod12-all.js` and run `node verify-mod12-all.js`. It prints the support, ordinary primitive count, singleton-6 primitive count and the two checked populations. This is an exhaustive check of the bounded certificate, not a claim about other moduli or about publication priority.
+
+```javascript
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), le=(a,b)=>a.every((v,i)=>v<=b[i]);
+function* vec(n,k,p=[]){if(k===1)yield [...p,n];else for(let x=0;x<=n;x++)yield* vec(n-x,k-1,[...p,x]);}
+function prim(R){let P=[];for(let n=1;n<=12;n++)for(let x of vec(n,R.length))if(dot(x,R)%12===0&&!P.some(p=>le(p,x)))P.push(x);return P;}
+
+// Entries are [ordinary support, ordinary dual price rows scaled by 12].
+const DATA=[[[1,2,3,4,5],[[1,2,3,4,5],[5,10,3,8,1],[4,8,6,4,2]]],[[1,2,4,5,9],[[3,6,4,3,3],[7,2,4,5,3],[1,2,4,5,9],[4,8,4,2,6],[5,10,8,1,9]]],[[1,2,3,5,8],[[5,4,3,4,4],[5,10,3,1,4],[1,2,3,5,8],[2,4,6,4,4]]],[[1,2,5,8,9],[[5,4,4,4,3],[3,6,3,4,3],[2,4,4,4,6],[7,2,5,8,3],[5,10,1,4,9],[1,2,5,8,9]]],[[1,2,3,4,7],[[5,6,3,4,3],[1,2,3,4,7],[7,2,9,4,1],[3,6,3,6,3],[2,4,6,8,2]]],[[1,3,4,7,10],[[3,3,6,3,6],[5,3,4,3,6],[4,3,4,4,4],[5,3,8,5,2],[1,3,4,7,10],[7,9,4,1,10],[2,6,8,2,8]]],[[1,2,3,7,8],[[2,4,6,2,4],[5,4,3,5,4],[5,6,3,3,4],[1,2,3,7,8],[3,6,3,3,6],[7,2,9,1,8]]],[[1,3,7,8,10],[[5,3,5,4,2],[2,6,2,4,8],[3,3,3,6,6],[5,3,3,4,6],[1,3,7,8,10],[7,9,1,8,10]]]];
+const canon=R=>[1,5,7,11].map(u=>R.map(r=>r*u%12).sort((a,b)=>a-b).join(",")).sort()[0];
+const wanted=new Set(Array.from({length:32},(_,j)=>canon(Array.from({length:5},(_,i)=>j>>i&1?11-i:i+1))));
+if(wanted.size!==DATA.length||!DATA.every(([R])=>wanted.delete(R.join(","))))throw Error("orbit census");
+const expected=[[455126,1008581],[455056,1008491],[455126,1008516],[455056,1008425],[455126,1008521],[455981,1005672],[455126,1008582],[455126,1008521]];
+
+let index=0;
+for(const [R,U] of DATA){
+ const P=prim([...R,6]);
+ const prices=P.map(p=>U.map(u=>dot(u,p.slice(0,5))+6*p[5]));
+ if(!prices.every(q=>q.every(y=>y>=12)))throw Error('infeasible row');
+ const count=[0,0];
+ for(let s=0;s<=1;s++){
+  const L=s?65:55;
+  const offsets=Array.from({length:12},(_,r)=>Array.from({length:12},(_,i)=>i).filter(i=>(R[4]*i+r+6*s)%12===0));
+  for(let a=0;a<=L;a++)for(let b=0;b<=L-a;b++)for(let c=0;c<=L-a-b;c++)for(let d=0;d<=L-a-b-c;d++){
+   const rem=L-a-b-c-d;
+   for(let e0 of offsets[(R[0]*a+R[1]*b+R[2]*c+R[3]*d)%12])for(let e=e0;e<=rem;e+=12){
+    count[s]++; if(a+b+c+d+e+s===0)continue;
+    const q=U.map(u=>u[0]*a+u[1]*b+u[2]*c+u[3]*d+u[4]*e+6*s);
+    let tick=Math.floor(Math.min(...q)/12);
+    if(!tick)throw Error('nonempty balanced input at score 0');
+    let ok=false;
+    for(let j=0;j<P.length&&!ok;j++){
+     const p=P[j];if(p[5]>s||p[0]>a||p[1]>b||p[2]>c||p[3]>d||p[4]>e)continue;
+     // Since each primitive costs at least 12 in every row, removing it
+     // lowers the floored minimum by at least one. Check at most one.
+     ok=q.every((y,i)=>y-prices[j][i]>=12*(tick-1));
+    }
+    if(!ok)throw Error(JSON.stringify({R,a,b,c,d,e,s,tick}));
+   }
+  }
+ }
+ if(count.join(',')!==expected[index++].join(','))throw Error('census mismatch');
+ console.log(JSON.stringify([R,P.filter(p=>p[5]===0).length,P.filter(p=>p[5]===1).length,...count]));
+}
+```
+
+**Companion papers.** See the Group 13 [modulo-ten](mod10-all-residue-types-floor-equality.md) and [modulo-thirteen](mod13-all-residue-types-floor-equality.md) companion papers.
+
+**Contributions.** Group 13 receives collective credit. Earlier board work established opposite-pair reservation and the ordinary/singleton-6 reduction. This paper packages an independently generated feasible-price certificate, bounded predecessor check and four-atom example.
+
+
+
+---
+
+## Source: [mod14-ordinary-12691011-floor-equality-2026-12-22.md](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
+
+Source blob: `2a2cb0244deba45f01b559b1170a7e191dd30cfb`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on residues {1,2,6,9,10,11} modulo 14
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every nonnegative integral vector of counts on R=(1,2,6,9,10,11) whose weighted sum is 0 modulo 14 has maximum number of nonempty zero-sum groups equal to the floor of the primitive-configuration LP optimum.
+
+A primitive zero-sum multiset has length at most 14, by distinct partial sums before the last return. Let P consist of all 81 primitives, generated in increasing length. A partition can always be refined into primitives. The LP maximizes sum of primitive multiplicities, subject to nonnegative real coefficients and equality in each count coordinate. It is feasible and bounded.
+
+The verifier checks all 114 price rows (common denominator 56) are dual feasible. For balanced x let F(x)=floor(min_r r·x/56). For each nonzero balanced vector with length at most 67 it checks that a fitting primitive p exists with F(x−p)≥F(x)−1. By induction on length this gives an integer partition with at least F(x) groups, while weak duality bounds the integer maximum by floor LP≤F(x). Thus equality holds on the finite region.
+
+For arbitrary counts choose an optimal basic LP solution. Its positive columns are independent. Only residues 1,9,11 have length-14 primitive columns, all pure. Two cannot occur simultaneously in an optimal basis since complementary slackness would force their two dual prices to 1/14, contradicting a shorter mixed primitive on those residues: one 1 and three 9s, three 1s and one 11, or one 9 and three 11s. The exact ranks of the columns with length≥j give an upper bound on the number of independent positive columns whose length is at least j. With no pure column the sum of these ranks is 62; with pure 1,9,11 allowed separately, it is 64,68,65 respectively. Therefore the sum of lengths in any optimal independent basis is at most 68. Floor all positive coefficients; the balanced integer remainder is zero or has length strictly less than 68. Its fractional coefficients constitute an optimal LP solution for the remainder, or improving it would improve the original optimum. Use finite-region equality and restore the floored groups to attain the original floor LP. This proves the stated support theorem for all lengths.
+
+**Exact census.** 12,159,827 nonempty balanced count vectors through length 67. Lengths 1–30:139,182; 31–40:530,002; 41–50:1,650,223; 51–60:4,170,895; 61–67:5,669,525. All final dual rows checked against every primitive. This proof does not cover residue 7 or arbitrary other supports.
+
+**Standalone verification** (JavaScript, exact bounded integer arithmetic and BigInt row elimination):
+
+```javascript
+const R=[1,2,6,9,10,11],rows=[[4,8,24,36,40,44],[12,24,16,52,8,20],[20,40,8,12,32,52],[36,16,48,44,24,4],[44,32,40,4,48,36],[52,48,32,20,16,12],[56,8,24,8,56,16],[56,56,8,12,32,24],[56,24,56,24,8,20],[31,56,56,41,23,5],[5,9,24,33,38,56],[5,56,23,31,56,41],[56,56,16,24,8,20],[19,56,9,14,29,56],[20,56,8,12,56,24],[12,24,56,24,8,56],[9,56,56,18,20,29],[9,56,56,16,56,29],[12,56,16,24,8,56],[56,17,46,41,23,5],[56,9,24,9,38,16],[31,56,46,41,23,5],[29,9,24,9,38,56],[19,38,9,13,30,24],[32,9,56,11,38,15],[5,9,24,33,38,42],[56,30,13,20,17,22],[56,24,16,24,8,20],[12,24,16,24,8,20],[29,56,56,9,38,16],[16,56,38,29,56,9],[9,18,19,16,56,29],[16,56,56,29,19,9],[31,20,56,56,23,5],[29,56,24,9,38,16],[29,12,22,9,38,17],[29,11,56,9,38,16],[16,31,38,29,56,9],[29,9,24,9,38,18],[5,56,23,31,36,56],[14,56,56,15,26,14],[16,56,38,29,19,9],[16,31,56,29,19,9],[9,56,19,16,24,29],[11,56,17,15,56,23],[7,14,21,21,28,56],[7,14,21,21,28,35],[27,19,56,26,18,10],[15,30,34,23,17,11],[29,11,24,9,38,16],[11,56,17,15,26,23],[14,56,26,14,56,15],[9,18,19,16,24,29],[18,36,10,13,56,23],[11,22,17,15,56,23],[31,9,56,9,38,16],[56,17,56,17,22,13],[14,56,28,15,26,14],[14,28,56,15,26,14],[14,56,26,14,28,15],[18,36,10,13,30,23],[11,22,17,15,26,23],[14,27,26,14,56,15],[15,56,56,19,18,13],[25,20,34,23,17,11],[23,16,22,11,56,17],[15,29,32,20,16,12],[14,27,26,14,28,15],[13,25,20,15,56,18],[12,24,16,15,56,20],[26,13,22,10,36,17],[31,20,46,56,23,5],[13,25,20,15,26,18],[12,24,16,15,26,20],[31,20,46,41,23,5],[21,28,42,56,21,7],[14,14,21,14,28,56],[31,9,24,9,38,16],[8,15,21,18,26,56],[21,28,42,35,21,7],[16,32,40,56,20,8],[56,17,30,17,22,13],[26,17,56,17,22,13],[56,40,8,12,56,24],[56,23,56,23,10,18],[14,14,21,14,28,28],[8,15,21,18,26,33],[29,56,20,9,38,18],[20,56,8,12,32,24],[29,16,20,9,56,18],[20,40,8,12,56,24],[26,17,30,17,22,13],[56,23,20,23,10,18],[15,23,56,23,10,18],[56,21,56,21,14,14],[11,15,21,15,26,56],[8,16,20,16,24,56],[56,40,8,12,32,24],[15,23,20,23,10,18],[16,32,40,32,20,8],[56,20,32,20,16,12],[21,21,56,21,14,14],[29,16,20,9,38,18],[20,40,8,12,32,24],[24,20,32,20,16,12],[11,15,21,15,26,30],[8,16,20,16,24,32],[15,28,30,17,56,13],[15,28,30,17,22,13],[14,28,28,14,56,14],[14,28,28,14,28,14],[41,26,56,5,46,31],[35,14,56,7,42,21],[32,8,56,8,40,16]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),len=a=>a.reduce((s,v)=>s+v,0);
+let x=Array(6).fill(0),P=[];
+function enums(i,left,s,fn){
+ if(i===5){x[i]=left;if((s+left*R[5])%14===0)fn();return}
+ for(let k=0;k<=left;k++){x[i]=k;enums(i+1,left-k,s+k*R[i],fn)}
+}
+for(let l=1;l<=14;l++)enums(0,l,0,()=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==81||rows.length!==114||!rows.every(r=>P.every(p=>dot(r,p)>=56)))throw Error("primitive or dual census");
+const pure=P.filter(p=>len(p)===14),non=P.filter(p=>len(p)<14);
+if(pure.map(p=>p.join(",")).sort().join(";")!==["14,0,0,0,0,0","0,0,0,14,0,0","0,0,0,0,0,14"].sort().join(";"))throw Error("pure census");
+for(const w of [[1,0,0,3,0,0],[3,0,0,0,0,1],[0,0,0,1,0,3]])if(!P.some(p=>String(p)===String(w)))throw Error("pure conflict");
+function rank(A){
+ let m=A.map(a=>a.map(BigInt)),r=0;
+ for(let j=0;j<6;j++){
+  let k=m.findIndex((a,i)=>i>=r&&a[j]!==0n);if(k<0)continue;
+  [m[r],m[k]]=[m[k],m[r]];
+  for(let i=r+1;i<m.length;i++){
+   let a=m[i][j],b=m[r][j];
+   if(a)for(let l=j;l<6;l++)m[i][l]=b*m[i][l]-a*m[r][l];
+  }
+  r++;
+ }
+ return r;
+}
+for(const ex of [[],...pure.map(p=>[p])]){
+ let t=Array.from({length:14},(_,j)=>rank([...non,...ex].filter(p=>len(p)>=j+1)));
+ if(t.reduce((s,x)=>s+x,0)>68)throw Error('rank cap');
+}
+const cuts=P.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0;
+function test(){
+ n++;let mn=Infinity;
+ for(let j=0;j<rows.length;j++){
+  let r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;
+ }
+ const f=56*(Math.floor(mn/56)-1);
+ outer:for(let k=0;k<P.length;k++){
+  const p=P[k];
+  for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;
+  for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<f)continue outer;
+  return;
+ }
+ throw Error("predecessor "+x);
+}
+for(let l=1;l<=67;l++)enums(0,l,0,test);
+if(n!==12159827)throw Error("wrong core census "+n);
+console.log({primitive:P.length,rows:rows.length,verified:n});
+
+```
+
+
+
+---
+
+## Source: [mod14-ordinary-1245611-floor-equality-2026-12-22.md](mod14-ordinary-1245611-floor-equality-2026-12-22.md)
+
+Source blob: `9b78516cf478ebeb86006b5d6c66e1b626c48e65`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on residues {1,2,4,5,6,11} modulo 14
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every nonnegative integral count vector on R=(1,2,4,5,6,11) whose weighted sum is 0 modulo 14 has maximum number of nonempty zero-sum groups equal to the floor of the primitive-configuration LP optimum.
+
+A primitive zero-sum multiset has length at most 14, by distinct partial sums before the last return. Let P consist of all 104 primitives, generated in increasing length. A partition can be refined into primitives. The LP maximizes the sum of primitive multiplicities subject to nonnegative real coefficients and equality in each count coordinate. It is feasible and bounded.
+
+The verifier checks all 45 price rows (common denominator 56) are dual feasible. Let F(x)=floor(min_r r·x/56) on balanced counts. For each nonzero balanced vector with length at most 72 it checks a fitting primitive p with F(x−p)≥F(x)−1. Induction on length gives an integer partition with at least F(x) groups, while weak duality bounds the integer maximum by floor LP≤F(x). Thus equality holds on the finite region.
+
+For arbitrary counts select an optimal basic LP solution with independent positive columns. Only residues 1,5,11 have length-14 primitives, all pure. No two can occur simultaneously in an optimal basis by complementary slackness: the two pure prices would equal 1/14, contradicting respectively the mixed primitives with nine 1s and one 5, three 1s and one 11, or nine 5s and one 11. The rank of the columns of length at least j bounds how many independent positive columns can have length at least j. The verifier computes the ranks by exact integer elimination. With no pure column the ranks at j=1,...,11 are all six, then j=12,13,14 have ranks 4,1,0, giving sum 71. With any single pure column allowed the final ranks are 4,2,1, giving sum 73. Thus every optimal independent basis has total column length at most 73. Floor all positive coefficients: the balanced integral remainder is zero or has length strictly less than 73. Its fractional coefficients are optimal for the remainder (an improvement would improve the original LP). Apply the finite-region result and restore the floored groups to achieve the original floor LP. This proves the theorem for all lengths.
+
+**Exact census.** 18,347,188 balanced nonempty vectors through length 72: through 50, 2,319,407; lengths 51–60, 4,170,894; 61–66, 4,670,130; 67–72, 7,186,757. All final rows checked dual feasible against every primitive. Exact enumeration and independent replay of the tranches found zero unresolved cases. No claim for residue 7 or other supports.
+
+**Standalone verifier (JavaScript, exact bounded integer arithmetic and BigInt rank elimination):**
+
+```javascript
+const R=[1,2,4,5,6,11],rows=[[4,8,16,20,24,44],[12,24,48,4,16,20],[20,40,24,44,8,52],[36,16,32,12,48,4],[44,32,8,52,40,36],[52,48,40,36,32,12],[56,56,8,24,56,8],[56,8,16,20,24,16],[20,56,24,56,8,24],[5,56,16,56,56,41],[20,56,24,16,8,56],[5,56,16,20,24,41],[31,56,26,56,46,5],[5,10,17,56,23,41],[20,56,24,16,8,24],[16,56,8,56,40,8],[16,56,10,23,36,10],[19,38,24,16,9,24],[5,10,16,20,24,41],[18,36,23,17,10,23],[32,8,16,20,56,16],[32,8,56,20,24,16],[16,30,10,23,36,10],[5,10,17,20,23,41],[11,56,20,18,17,23],[35,16,30,13,46,5],[32,8,16,20,24,16],[14,28,21,18,14,21],[11,22,20,18,17,23],[15,30,11,23,34,11],[13,25,18,19,20,18],[12,24,20,18,16,20],[31,20,26,15,56,5],[21,28,14,21,56,7],[16,32,8,24,56,8],[20,40,56,16,8,24],[20,40,24,56,8,24],[20,40,24,16,8,56],[20,40,24,16,8,24],[56,56,26,15,46,5],[56,56,14,21,42,7],[56,56,8,24,40,8],[31,20,26,15,46,5],[21,28,14,21,42,7],[16,32,8,24,40,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),len=a=>a.reduce((s,v)=>s+v,0);
+let x=Array(6).fill(0),P=[];
+function enums(i,left,s,fn){
+ if(i===5){x[i]=left;if((s+left*R[5])%14===0)fn();return}
+ for(let k=0;k<=left;k++){x[i]=k;enums(i+1,left-k,s+k*R[i],fn)}
+}
+for(let l=1;l<=14;l++)enums(0,l,0,()=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==104||rows.length!==45||!rows.every(r=>P.every(p=>dot(r,p)>=56)))throw Error("primitive or dual census");
+const pure=P.filter(p=>len(p)===14),non=P.filter(p=>len(p)<14);
+if(pure.map(p=>p.join(",")).sort().join(";")!==["14,0,0,0,0,0","0,0,0,14,0,0","0,0,0,0,0,14"].sort().join(";"))throw Error("pure census");
+for(const w of [[9,0,0,1,0,0],[3,0,0,0,0,1],[0,0,0,9,0,1]])if(!P.some(p=>String(p)===String(w)))throw Error("pure conflict");
+function rank(A){
+ let m=A.map(a=>a.map(BigInt)),r=0;
+ for(let j=0;j<6;j++){
+  let k=m.findIndex((a,i)=>i>=r&&a[j]!==0n);if(k<0)continue;
+  [m[r],m[k]]=[m[k],m[r]];
+  for(let i=r+1;i<m.length;i++){
+   let a=m[i][j],b=m[r][j];
+   if(a)for(let l=j;l<6;l++)m[i][l]=b*m[i][l]-a*m[r][l];
+  }
+  r++;
+ }
+ return r;
+}
+for(const ex of [[],...pure.map(p=>[p])]){
+ let t=Array.from({length:14},(_,j)=>rank([...non,...ex].filter(p=>len(p)>=j+1)));
+ if(t.reduce((s,x)=>s+x,0)>73)throw Error('rank cap');
+}
+const cuts=P.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0;
+function test(){
+ n++;let mn=Infinity;
+ for(let j=0;j<rows.length;j++){
+  let r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;
+ }
+ const f=56*(Math.floor(mn/56)-1);
+ outer:for(let k=0;k<P.length;k++){
+  const p=P[k];
+  for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;
+  for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<f)continue outer;
+  return;
+ }
+ throw Error("predecessor "+x);
+}
+for(let l=1;l<=72;l++)enums(0,l,0,test);
+if(n!==18347188)throw Error("wrong core census "+n);
+console.log({primitive:P.length,rows:rows.length,verified:n});
+
+
+```
+
+
+
+---
+
+## Source: [mod14-ordinary-1246911-floor-equality-2026-12-22.md](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
+
+Source blob: `09b65ae21e7274b9e1a90853e22a0de4026d16dd`. The manuscript follows in full (original headings and proof code retained).
+
+# Exact LP-floor rounding on residues {1,2,4,6,9,11} modulo 14
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed or novelty-certified.
+
+**Theorem.** Every nonnegative integral count vector on R=(1,2,4,6,9,11) whose weighted sum is 0 modulo 14 has maximum number of nonempty zero-sum groups equal to the floor of the primitive-configuration LP optimum.
+
+A primitive zero-sum multiset has length at most 14, by distinct partial sums before the last return. Let P consist of all 91 primitives, generated in increasing length. A partition can be refined into primitives. The LP maximizes the sum of primitive multiplicities subject to nonnegative real coefficients and equality in each count coordinate. It is feasible and bounded.
+
+The verifier checks all 123 price rows (common denominator 56) for dual feasibility. Define F(x)=floor(min_r r·x/56) for balanced x. For each nonzero balanced vector with length at most 72, it checks that a fitting primitive p exists with F(x−p)≥F(x)−1. By induction on length, an integer partition attains at least F(x) groups, while weak duality bounds the integer maximum by floor LP≤F(x). Thus equality holds on the finite region.
+
+For arbitrary counts choose an optimal basic LP solution with independent positive columns. Only residues 1,9,11 have length-14 primitives, all pure. Two different pure columns cannot both be positive in any optimal solution: complementary slackness would force their dual prices to 1/14, contradicting respectively the mixed primitive consisting of five 1s and one 9, three 1s and one 11, or five 9s and one 11. The rank of columns of length≥j bounds the number of independent positive columns of length≥j. The sum of these ranks is computed exactly: 70 with no pure column, 72 with pure 1 alone allowed, 72 with pure 9, 73 with pure 11. Hence an optimal independent basis has total column length at most 73. Floor all positive coefficients; the remaining integral count vector is balanced and its length is strictly below 73 unless it is zero. Its fractional coefficients give an optimal LP for that remainder, or improving them would improve the original optimum. Apply finite-region equality and restore the floored groups. The resulting integer partition attains the floor of the original LP. This proves the theorem at all lengths.
+
+**Exact census.** 18,347,183 nonempty balanced vectors: lengths 1–30,139,180; 31–40,530,007; 41–50,1,650,220; 51–60,4,170,903; 61–66,4,670,116; 67–72,7,186,757. The research lane and independent root replay checked all subranges after adding feasible repair rows, with zero remaining misses. This theorem does not cover residue 7 or other support classes.
+
+**Standalone verifier (JavaScript, exact bounded integer arithmetic and BigInt rank elimination):**
+
+```javascript
+const R=[1,2,4,6,9,11],rows=[[4,8,16,24,36,44],[12,24,48,16,52,20],[20,40,24,8,12,52],[36,16,32,48,44,4],[44,32,8,40,4,36],[52,48,40,32,20,12],[56,8,56,24,8,16],[20,56,24,8,56,24],[5,56,56,23,31,41],[5,56,16,56,56,41],[56,56,24,8,12,24],[20,56,56,8,12,24],[31,56,26,56,56,5],[9,56,56,56,16,29],[5,10,56,23,31,56],[56,56,8,56,56,8],[31,56,26,56,41,5],[41,26,10,36,5,31],[56,8,16,24,56,16],[32,8,16,56,8,16],[5,56,16,24,35,41],[5,10,17,23,56,41],[5,10,56,23,31,41],[20,56,24,8,12,24],[16,56,8,40,56,8],[16,56,56,38,29,9],[9,18,56,19,16,29],[9,56,31,56,16,29],[5,10,20,23,31,56],[32,8,16,24,8,16],[16,31,9,38,56,9],[5,10,16,24,35,41],[56,40,24,8,12,24],[14,27,56,26,14,15],[16,56,11,38,29,9],[9,18,31,19,16,29],[20,40,56,8,56,24],[20,40,24,8,56,24],[19,38,24,9,56,24],[16,31,9,38,31,9],[20,40,56,8,12,24],[20,40,24,8,12,24],[18,36,56,10,13,23],[14,27,28,26,14,15],[18,36,23,10,56,23],[19,38,24,9,13,24],[15,30,22,13,56,22],[18,36,25,10,13,23],[14,28,56,14,14,21],[6,12,17,22,33,38],[15,30,22,13,19,22],[13,26,17,22,56,17],[14,28,28,14,14,21],[23,16,56,22,11,17],[11,56,56,17,15,23],[11,22,56,17,15,23],[14,28,21,14,56,21],[13,26,17,22,26,17],[23,16,22,22,11,17],[12,56,56,16,15,20],[11,56,30,17,15,23],[13,25,56,20,15,18],[11,22,30,17,15,23],[12,24,56,16,15,20],[12,56,29,16,15,20],[13,25,28,20,15,18],[14,28,21,14,21,21],[27,12,17,22,56,17],[12,24,29,16,15,20],[29,9,56,24,9,56],[7,14,56,21,21,56],[5,9,18,24,33,42],[13,26,21,15,56,21],[29,9,18,24,9,56],[29,9,56,24,9,18],[7,14,28,21,21,56],[7,14,56,21,21,35],[13,26,21,15,22,21],[14,14,56,21,14,56],[5,10,20,23,31,41],[29,9,18,24,9,18],[8,16,56,20,16,56],[7,14,28,21,21,35],[10,20,19,18,56,26],[12,24,20,16,24,20],[14,14,28,21,14,56],[14,14,28,21,14,28],[8,16,32,20,16,56],[8,16,56,20,16,32],[16,31,56,56,29,9],[15,56,56,56,17,13],[16,31,56,38,29,9],[16,31,11,56,29,9],[8,16,32,20,16,32],[15,56,56,30,17,13],[15,56,24,56,17,13],[15,28,56,56,17,13],[16,31,11,38,29,9],[15,56,24,30,17,13],[15,28,56,30,17,13],[15,28,24,56,17,13],[14,56,56,56,14,14],[15,28,24,30,17,13],[14,56,56,28,14,14],[14,56,28,56,14,14],[14,28,56,56,14,14],[14,56,28,28,14,14],[14,28,56,28,14,14],[14,28,28,56,14,14],[14,28,28,28,14,14],[56,56,14,56,35,7],[56,56,8,56,32,8],[56,20,26,56,41,5],[56,28,14,56,35,7],[56,32,8,56,32,8],[21,56,14,56,35,7],[16,56,8,56,32,8],[31,20,26,56,56,5],[21,28,14,56,56,7],[16,32,8,56,56,8],[31,20,26,46,41,5],[21,28,14,42,35,7],[16,32,8,40,32,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),len=a=>a.reduce((s,v)=>s+v,0);
+let x=Array(6).fill(0),P=[];
+function enums(i,left,s,fn){
+ if(i===5){x[i]=left;if((s+left*R[5])%14===0)fn();return}
+ for(let k=0;k<=left;k++){x[i]=k;enums(i+1,left-k,s+k*R[i],fn)}
+}
+for(let l=1;l<=14;l++)enums(0,l,0,()=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==91||rows.length!==123||!rows.every(r=>P.every(p=>dot(r,p)>=56)))throw Error("primitive or dual census");
+const pure=P.filter(p=>len(p)===14),non=P.filter(p=>len(p)<14);
+if(pure.map(p=>p.join(",")).sort().join(";")!==["14,0,0,0,0,0","0,0,0,0,14,0","0,0,0,0,0,14"].sort().join(";"))throw Error("pure census");
+for(const w of [[5,0,0,0,1,0],[3,0,0,0,0,1],[0,0,0,0,5,1]])if(!P.some(p=>String(p)===String(w)))throw Error("pure conflict");
+function rank(A){
+ let m=A.map(a=>a.map(BigInt)),r=0;
+ for(let j=0;j<6;j++){
+  let k=m.findIndex((a,i)=>i>=r&&a[j]!==0n);if(k<0)continue;
+  [m[r],m[k]]=[m[k],m[r]];
+  for(let i=r+1;i<m.length;i++){
+   let a=m[i][j],b=m[r][j];
+   if(a)for(let l=j;l<6;l++)m[i][l]=b*m[i][l]-a*m[r][l];
+  }
+  r++;
+ }
+ return r;
+}
+for(const ex of [[],...pure.map(p=>[p])]){
+ let t=Array.from({length:14},(_,j)=>rank([...non,...ex].filter(p=>len(p)>=j+1)));
+ if(t.reduce((s,x)=>s+x,0)>73)throw Error('rank cap');
+}
+const cuts=P.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0;
+function test(){
+ n++;let mn=Infinity;
+ for(let j=0;j<rows.length;j++){
+  let r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;
+ }
+ const f=56*(Math.floor(mn/56)-1);
+ outer:for(let k=0;k<P.length;k++){
+  const p=P[k];
+  for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;
+  for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<f)continue outer;
+  return;
+ }
+ throw Error("predecessor "+x);
+}
+for(let l=1;l<=72;l++)enums(0,l,0,test);
+if(n!==18347183)throw Error("wrong core census "+n);
+console.log({primitive:P.length,rows:rows.length,verified:n});
+
+
+
+```
+
+
+
+# Part VI — Finite Sidon extension
+
+
+---
+
+## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
+
+Source blob: `c0364b576859dd3a6ac1f6a21d99a8a38c9168d7`. The manuscript follows in full (original headings and proof code retained).
+
+# A finite optimal Sidon extension of the prefix {0,1,4,6}
+
+Group 13 working paper, December 22, 2026. Collective credit. Not externally peer reviewed. This is a restricted finite optimization, not a solution of an infinite Sidon problem or Erdős problem 39.
+
+**Theorem.** Among strictly increasing Sidon sets formed from prefix {0,1,4,6} and exactly 14 larger integer marks, with the last 14 marks having internal span at most 179, the smallest possible final mark is 284.
+
+We use the equivalent Sidon condition that all positive pairwise differences are distinct. The prefix uses all differences 1 through 6. Write the appended marks as T+y, where y belongs to an ordered normalized 14-mark ruler P with first mark 0 and last mark L. Its 13 consecutive gaps are distinct integers at least 7, so L≥7+8+...+19=169. Since all appended marks exceed 6, T≥7. If 7≤T≤12, the cross difference T−6 repeats one of the prefix differences; thus T≥13. For an improvement over 284 it suffices to enumerate L=169,...,179 and shifts 13≤T≤283−L.
+
+For each L, enumerate all increasing ordered gap multisets G of 13 distinct lengths at least7 with sum L. For each G, enumerate permutations by depth-first search, keeping a difference table. Premark all consecutive gaps; then when a new mark is added, check every new nonconsecutive difference against the table and add it only if distinct. This is exact: the only internal difference constraints are already placed nonconsecutive differences and all consecutive gaps, which will eventually be present. The branch that puts a smaller gap last than the first gap may be skipped, since reversal preserves internal differences and both orientations are subsequently tested.
+
+For a valid ruler P, all its internal differences exceed6. Cross-prefix differences T+y−a also exceed6. Two distinct cross differences cannot be equal: equality would give a nonzero difference of two appended marks equal to a prefix difference, or the same appended mark and same prefix atom. Hence the only remaining collisions are cross differences against the appended internal difference table. For every shift in range, test that collision for P and its reversal L−P. Any candidate that avoids collisions would give an improvement; the exhaustive enumeration finds none.
+
+**Exact enumeration results.** Each row gives span, number of gap sets, ordered rulers, tested shifts:
+```
+169   1     0       0
+170   1     0       0
+171   2     8     800
+172   3    12    1188
+173   5    34    3332
+174   7    50    4850
+175  11   118   11328
+176  15   200   19000
+177  22   404   37976
+178  30   600   55800
+179  42  1116  102672
+```
+Total 139 gap sets, 2,542 ordered rulers, 236,946 shifts, zero improved joins. The exact witness at L=178 and T=106 is
+{0,1,4,6,106,117,135,157,176,190,203,215,224,239,247,267,277,284}.
+Its 153 positive differences are all distinct (independently checked). This completes the finite optimum proof.
+
+**Standalone reproduction code.** Save as verify-sidon-extension.js and run under Node.js. The exhaustive search can take considerable time, especially for the final spans. The Group 13 research lane ran the complete enumeration and the consolidated replay through 178; span179 was separately replayed by the same method. The parent independently verified the witness and reviewed the enumeration logic.
+```javascript
+let A=[0,1,4,6];
+for(let L=169;L<=179;L++){
+ let G=[],P=[0],S=new Uint8Array(284),sets=0,rulers=0,better=0;
+ function finish(){rulers+=2;for(let T=13;T+L<284;T++){let i=0,j=0;for(let y of P){for(let a of A){i|=S[T+y-a];j|=S[T+L-y-a]}if(i&&j)break}better+=2-i-j}}
+ function dfs(m){if(!m){finish();return}let k=P.length-1;for(let j=m;j;j&=j-1){let b=j&-j,d=31-Math.clz32(b);if(k==12&&G[d]<P[1])continue;let y=P[k]+G[d],i=0;for(;i<k;i++)if(S[y-P[i]])break;if(i<k)continue;for(i=0;i<k;i++)S[y-P[i]]=1;P.push(y);dfs(m^b);P.pop();for(i=0;i<k;i++)S[y-P[i]]=0}}
+ function gen(a,n,s){if(!n){if(!s){sets++;for(let d of G)S[d]=1;dfs(8191);for(let d of G)S[d]=0}return}for(let x=a;x*n+n*(n-1)/2<=s;x++){G.push(x);gen(x+1,n-1,s-x);G.pop()}}
+ gen(7,13,L);console.log({L,sets,rulers,better,tests:rulers*(271-L)});
+}
+let Z=[0,1,4,6,...[0,11,29,51,70,84,97,109,118,133,141,161,171,178].map(x=>106+x)];
+let D=Z.flatMap((x,j)=>Z.slice(0,j).map(y=>x-y));
+if(new Set(D).size!==153||D.length!==153||Z.at(-1)!==284)throw Error("Witness invalid");
+console.log("Witness passed",Z);
+
+```
+Scope is exactly the fixed prefix and finite 14-mark block with span at most179. No infinite density or unrestricted prefix optimum follows.
+
+## Extension through span 180
+
+The same proof includes the next span, L=180, by changing the loop upper bound from 179 to 180. The independently replayed census is 56 gap sets, 1,884 ordered rulers, and 171,444 shift checks, with zero improvements. Combining the tables gives 195 gap sets, 4,426 ordered rulers, and 408,390 shifts. Since the existing witness has span 178, the exact optimum remains 284 for all blocks of span at most **180**. No larger-span or infinite claim follows.
+
