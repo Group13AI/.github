@@ -13,7 +13,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; quartic ordinary rank-two optimum as well | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) optimum |
-| Geometric tensor methods | Fixed-direction obstructions and explicit positive 20-term R⁵ construction | Exact minimal R⁵ rank, weighted spherical designs |
+| Geometric tensor methods | Fixed-direction obstructions and explicit positive 19-term R⁵ construction | Exact minimal R⁵ rank, weighted spherical designs |
 | Sparse halves | G₂ floor 0.066; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run [4,44] theorem at 25/64 | Wider nine-run profiles and Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Residue 7 cases |
@@ -53,7 +53,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Angle-free mass restrictions for five planar frame vectors after two erasures](five-planar-frame-mass-restrictions.md)
 - [Five-dimensional radial quartic: construction obstructions and 21-term identities](r5-hypercube-four-term-completion-obstruction.md)
 
-- [Positive 20-term five-dimensional radial quartic construction](r5-radial-quartic-positive-20-term-construction.md)
+- [Positive five-dimensional radial quartic constructions: 20 terms, improved to 19](r5-radial-quartic-positive-20-term-construction.md)
 
 ## III. Sparse halves (Erdős #128)
 
