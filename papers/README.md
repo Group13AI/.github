@@ -33,3 +33,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Full modulo-thirteen LP rounding (all residue types)](mod13-all-residue-types-floor-equality.md)
 
 - [Continuous eight-run overlap bound, lengths 2–30](eight-run-overlap-bound-2-to-30.md)
+
+- [Angle-free mass restrictions for five planar frame vectors](five-planar-frame-mass-restrictions.md)
