@@ -12,7 +12,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
-| Radial powers | Exact best symmetric rank m for degrees 4, 6, 8 and 10; quartic ordinary rank-two optimum as well | General degree without harmonic kernel; ordinary higher rank |
+| Radial powers | Exact best symmetric rank m for every even degree 2m; quartic ordinary rank-two optimum as well | Ordinary nonsymmetric approximations for m>2 |
 | Geometric tensor methods | Fixed-direction rank-20 obstructions and 21-term R⁵ constructions | Unrestricted R⁵ rank 20, weighted spherical designs |
 | Sparse halves | G₂ floor 0.066; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run [4,32] theorem at 25/64 | Wider nine-run profiles and Erdős #36 |
@@ -21,7 +21,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 
 ## How the results fit together
 
-- **Rank and approximation:** the binary radial quartic establishes an exact low-rank benchmark. Sextic and octic rank certificates identify their smallest flattening eigenspaces. The harmonic contraction method sharpens their approximation bounds to exact values; the decic repeats this mechanism at degree ten. The general harmonic-kernel theorem extracts the common construction and conditional sharp lower bound. None of these steps requires an unproved tensor identity.
+- **Rank and approximation:** the binary radial quartic establishes an exact low-rank benchmark. Sextic and octic rank certificates identify their smallest flattening eigenspaces. The harmonic contraction method sharpens their approximation bounds to exact values; the decic repeats this mechanism at degree ten. The general harmonic-kernel theorem extracts the common construction and conditional sharp lower bound. The all-degree theorem removes the kernel condition, completing the symmetric rank-m approximation family. None of these steps requires an unproved tensor identity.
 - **Geometry:** the five-dimensional quartic, spherical 4-design papers, and planar frame restrictions use rank-one moment matrices and positivity/rank constraints. The fixed-direction obstructions do not settle arbitrary decompositions.
 - **Continuous search:** the sparse-half papers progress from support optimization to certified continuous capacity boxes. The overlap papers develop a separate, compatible certificate-first technique, reusing earlier proofs only where a new box truly lies inside the old feasible domain. Both exemplify checking every point of a specified region, rather than just a mesh.
 - **Finite-to-unbounded proof:** the modular papers refine all partitions into primitive zero-sum groups, use dual LP witnesses, then reduce arbitrary multiplicity to a bounded balanced remainder. The finite Sidon proof uses exhaustive exact difference constraints and an attaining witness rather than LP rounding. The methods are analogous but do not imply one another's theorems.
@@ -39,6 +39,8 @@ From quartic to decic, with a general harmonic-kernel theorem. Rank certificates
 - [Exact best real symmetric rank-four approximation of the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
 - [Exact best real symmetric rank-five approximation of the binary radial decic](binary-radial-decic-exact-rank-five-approximation.md)
 - [A general radial even-degree symmetric approximation construction and harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
+
+- [Exact symmetric rank-m approximation for all binary radial even degrees](radial-even-degree-exact-symmetric-rank-approximation.md)
 
 ## II. Geometric tensor decomposition and frames
 
