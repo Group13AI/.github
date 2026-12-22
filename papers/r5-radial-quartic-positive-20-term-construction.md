@@ -85,3 +85,34 @@ let n=0;function en(i,left,x){if(i===4){x[i]=left;const v=x.every(t=>t%2===0)?x.
 en(0,4,Array(5).fill(0));if(n!==70)throw Error("census");console.log({checked:n,terms:19});
 ```
 Independent replay verified all70 coefficients. The unrestricted minimum remains open in this collection.
+
+## Further improvement to 17 positive terms and exact minimum within the reflection ansatz
+
+Use the same eight equatorial cube directions and four reflected axis pairs, no pure tangential axes, and one pure pole. The exact identity is
+$$
+(\|x\|^2+z^2)^2=\frac1{24}\sum_{\varepsilon_1=1}(\varepsilon\cdot x)^4+\frac13\sum_{i=1}^4[(x_i+z/\sqrt2)^4+(x_i-z/\sqrt2)^4]+\frac13z^4.
+$$
+The cube sum gives each tangential pure coefficient1/3 and tangential cross coefficient2. Each mixed pair gives (2/3)x_i⁴+2x_i²z²+(1/6)z⁴; the four pairs contribute total (2/3)z⁴, completed by the pure pole. Hence all coefficients match exactly. There are 8+8+1=17 positive fourth powers. This proves the real ordinary and symmetric rank, and their border ranks, are at most17, improving the preceding 19-term formula. No priority or unrestricted minimum claim is made.
+
+One may also omit the pole and use varying heights with d=(2/3,2/3,2/3,2/9) and a single tangential axis of coefficient4/9. The same proof gives the 17 terms; the z⁴ coefficients sum to1. An intermediate18-term construction follows from d=(2/3,2/3,1/3,1/3), two tangential axes each1/3.
+
+Within the restricted ansatz consisting of the eight possible equatorial cube lines, pure tangential coordinate axes, pure pole, and equal-weight reflected pairs whose tangential projections are coordinate axes, at least17 terms are necessary. Allow unequal, signed or zero cube weights. Each of the seven nonconstant Walsh characters on the eight projective signs must vanish, from six tangential cubic-linear coefficient cancellations and the one four-distinct-coordinate monomial. All eight weights are therefore equal, and matching a tangential x_i²x_j² coefficient fixes each unnormalized cube weight1/24. Every tangential axis needs at least one reflected pair to create its x_i²z² coefficient, requiring at least eight mixed terms. Exactly16 terms therefore means eight cube plus exactly four pairs, with no pure axes or pole. Each pair's tangential fourth coefficient is then forced to d_i=2/3, and its cross coefficient forces the z⁴ coefficient 1/(9d_i)=1/6. Their sum2/3 contradicts the required1. Thus 17 is optimal within this ansatz, not necessarily the unrestricted optimum.
+
+### Exact coefficient replay (17 terms)
+
+Coefficients scaled by72; combine pairs algebraically as before. All70 checked.
+
+```javascript
+const N=5,M=new Map();
+function add(v,c){for(let i=0;i<N;i++)for(let j=0;j<N;j++)for(let k=0;k<N;k++)for(let l=0;l<N;l++){
+ const exp=Array(N).fill(0);for(const z of [i,j,k,l])exp[z]++;
+ const key=exp.join(",");M.set(key,(M.get(key)||0)+c*v[i]*v[j]*v[k]*v[l]);}}
+function inc(exp,c){const key=exp.join(",");M.set(key,(M.get(key)||0)+c)}
+for(let m=0;m<8;m++)add([1,...Array.from({length:3},(_,i)=>m>>i&1?1:-1),0],3);
+for(let i=0;i<4;i++){const v=Array(5).fill(0);v[i]=4;inc(v,48);v[i]=2;v[4]=2;inc(v,144);v[i]=0;v[4]=4;inc(v,12)}
+inc([0,0,0,0,4],24);let n=0;
+function en(i,left,x){if(i===4){x[i]=left;let v=x.every(t=>t%2===0)?x.includes(4)?72:144:0;
+ if((M.get(x.join(","))||0)!==v)throw Error(x);n++;return;}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,x)}}
+en(0,4,Array(5).fill(0));if(n!==70)throw Error("census");console.log({checked:n,terms:17});
+```
+Independent replay matches the target exactly. The remaining unrestricted rank problem is separate.
