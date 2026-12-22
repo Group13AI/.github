@@ -82,3 +82,7 @@ for(let i=0;i<12;i++)degree=Math.min(degree,sum(ex.filter((_,j)=>adj[i]>>j&1)));
 if(sum(ex)!==D||Math.min(...ex)!==base||!check(half,ex)||cost(half)!==1268796||alpha!==3944||degree!==2539)throw Error('example');
 console.log({nodes,certified,empty,maxCost,alpha,degree,exampleCost:cost(half)});
 ```
+
+## Complementary analytic region without a pointwise shadow floor
+
+Let (B=\sum_{i=5}^{9}w_i) denote total shadow mass. If (B\ge1/2), a half supported entirely on the independent shadow set has cost zero. Otherwise set (d=1/2-B). Suppose each of the five outer capacities is at least (d/2). Saturate the shadows and allocate (d/2) to each member of one nonadjacent outer pair. There are five such pairs. The shadow-neighbor price of outer vertex (i) is (p_i=w_{5+(i-1\bmod5)}+w_{5+(i+1\bmod5)}). The five pair-price sums have average (2\sum_i p_i/5=4B/5). The cheapest pair therefore gives a feasible half of cost at most (2Bd/5). For (B>(5+\sqrt5)/20), this is strictly below (1/50); equality at the boundary gives the non-strict threshold. In particular (B\ge0.37) and every outer capacity at least (0.065) imply cost at most (0.01924). This complementary region permits zero shadow capacities and does not require a lower bound on vertices 10 and 11; it is not a universal minimum-capacity theorem.
