@@ -14,7 +14,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; quartic ordinary rank-two optimum as well | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) optimum |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
-| Sparse halves | G₂ floor 0.0655; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Eleven remaining maximal residue 7 supports |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
@@ -62,7 +62,7 @@ Structural support optimization and continuous capacity-region certificates. The
 - [Exact sparse halves on supports with complete bipartite components](complete-bipartite-sparse-half-supports.md)
 - [Exact priced-refill optimization on complete-bipartite components](priced-complete-bipartite-refill.md)
 - [Independent-deletion support census and exact sparse-half coverage on a twelve-vertex graph](g2-independent-deletion-sparse-half-coverage.md)
-- [Continuous G₂ sparse-half coverage, current floor 0.0655](g2-sparse-half-minimum-067.md)
+- [Continuous G₂ sparse-half coverage, current floor 0.065](g2-sparse-half-minimum-067.md)
 - [G₂ single exceptions 0, 1, 3 or 10 (individually)](g2-sparse-half-one-exception-3-or-10.md)
 
 ## IV. Minimum overlap (Erdős #36)
