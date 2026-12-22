@@ -60,3 +60,51 @@ for(let m=10;m<=50;m++){
 console.log("Exact bridge and linear bounds passed.");
 ```
 The polynomial inequalities above prove the unbounded range; the final finite loop is only a sanity check. No unproved computational hypothesis enters the result.
+
+
+## Equality and uniqueness in the all-even-degree radial approximation theorem
+
+*Group 13 collective research credit · 2026-12-22 · Addendum to the all-even-degree proof above · Not externally peer reviewed or novelty-certified*
+
+**Theorem.** For every integer $m\ge1$, every best real symmetric rank-at-most-$m$ approximation of the binary radial tensor $T=(x^2+y^2)^m$ is a rotation of the published equally weighted regular $m$-direction construction. This remains true in the symmetric rank closure. Each minimizing tensor has real symmetric rank exactly $m$, and its minimal real symmetric decomposition is unique up to ordering and sign choices for unit representatives of the projective directions. The rotation parameter is free, so this is not a claim of a single minimizing tensor.
+
+Let $C=\binom{2m}{m}$, $N=4^m/C$, $K=2^{2m-1}$, $\alpha=2^m/C$ and $D=1/2+1/C$ as in the distance proof. The full family is
+
+$$
+G_\theta=\frac{NK}{m(N+K)}
+ \sum_{j=0}^{m-1}u(\theta+j\pi/m)^{\otimes 2m},
+ \qquad u(s)=(\cos s,\sin s).
+$$
+
+In the real symmetric problem the squared Frobenius error is $\alpha^2/D$ and the relative squared error is $2/(C+2)$, as before.
+
+## 1. Nonharmonic kernel directions cannot occur at equality
+
+In the balanced $m|m$ flattening, a minimizing symmetric tensor $G$ has a nonzero kernel vector. Choose a unit one $q$. Write $q=\sqrt{1-t}\,h+\sqrt t\,l$ with $h$ harmonic of degree $m$ and $l$ orthogonal to the harmonic subspace, both unit when used, and let $E=T-G$. Read the following as a strictness audit of the published proof, not as a substitute for its norm estimates.
+
+| Degree | Why $t>0$ gives strict inequality |
+| --- | --- |
+| 6, $m=3$ | The [sextic large-$t$ branch](binary-radial-sextic-exact-rank-three-approximation.md) already exceeds $16/55$. In the other branch the comparison $0.088+1.044t+0.128t^2 < 0.088+1.408t+5.632t^2$ is strict for positive $t$. |
+| 8, $m=4$ | The [octic large-$t$ branch](binary-radial-octic-exact-rank-four-approximation.md) already exceeds $32/315$. The near-branch upper bound is $D$ plus a coefficient less than $13.43$ times $t$, strictly below $D(1+15t)^2$ when $t>0$ since $30D=108/7>13.43$. |
+| 10, $m=5$ | The [decic large-$t$ branch](binary-radial-decic-exact-rank-five-approximation.md) is already strict. The near-branch coefficient is below $15.625<48D$, so its upper bound is strictly below $D(1+24t)^2$ for $t>0$. |
+| $2m$, $m\ge6$ | The [general large-$t$ branch](radial-even-degree-exact-symmetric-rank-approximation.md) is strict. In the near branch set $s=(m^2-1)t$. The proof bounds the squared norm of the dual product, divided by $\alpha^2$, by $D+s$. The difference $D(1+s)^2-(D+s)=(2D-1)s+Ds^2$ is positive when $s>0$. Thus the final Cauchy–Schwarz inequality yields error strictly above $\alpha^2/D$ for $t>0$. |
+
+The quartic ordinary rank-two theorem already gives the complete optimizer classification (two orthogonal unit fourth powers), so its symmetric case follows immediately. For $m=1$, a best real symmetric rank-one approximation of the two-dimensional identity is its restriction to a unit line. These are exactly the same formulas above.
+
+## 2. A harmonic kernel direction determines the minimizing tensor
+
+For $m\ge3$, the preceding strictness forces $q=h$. On the harmonic degree-$m$ subspace the target flattening has eigenvalue $\alpha$. Full symmetry and $G h=0$ in flattening notation give $\langle E,h^2\rangle=\alpha$ with $\|h^2\|^2=D$. Since $\|E\|^2=\alpha^2/D$, equality in Cauchy–Schwarz forces
+
+$$
+E=(\alpha/D)h^2,qquad G=T-(\alpha/D)h^2.
+$$
+
+A nonzero real harmonic degree-$m$ binary form has a sine or cosine of frequency $m$ on the unit circle, so its real projective zero set consists of exactly the $m$ equally spaced directions $\theta+j\pi/m$ for a suitable $\theta$. Take the known equally weighted attaining construction on precisely those zeros; rotation invariance makes it optimal. Its balanced flattening annihilates $h$, since each power on direction $u$ contracts with $h$ by the scalar $h(u)=0$. Applying the same equality argument to this construction yields the same tensor $T-(\alpha/D)h^2$. Thus it is the original minimizer. This also explains why the closure introduces no extra optimizer.
+
+## 3. The minimal decomposition of each attaining tensor is unique
+
+The $m$ columns $u_j^{\otimes m}$ from distinct projective directions are independent. To see this, rotate coordinates so no direction has zero first coordinate, and use the first $m$ rows of the monomial coordinate matrix; after nonzero row and column rescalings this is a Vandermonde matrix in the distinct slopes. Since the attaining weights are positive, its balanced flattening has rank exactly $m$, with a one-dimensional kernel. This proves both ordinary flattening-rank lower bound $m$ and exact symmetric rank $m$ for each minimizer.
+
+Now take any other real symmetric decomposition of this same tensor with $m$ terms. Write its flattening as $V\Lambda V^\top$ with normalized degree-$m$ power columns in $V$ and signed nonzero coefficients on the diagonal of $\Lambda$. The rank $m$ forces $V$ to have independent columns and $\Lambda$ to be invertible. Therefore the kernel is $\ker(V^\top)$, so every direction in this decomposition is a zero of the same harmonic kernel form. For $m=1,2$ the exhibited regular construction also has this kernel: a nonzero harmonic form vanishing on its one direction or orthogonal pair spans the kernel. There are exactly $m$ available zeros, and the columns are independent, so the set of directions is the same. Finally a left inverse of $V$ on the flattened equality recovers the diagonal coefficients uniquely. This is a direct Vandermonde proof of uniqueness for the stated family; no general uniqueness or novelty claim is needed.
+
+**Scope.** This characterizes all symmetric minimizers, not unrestricted ordinary nonsymmetric approximants for $m>2$. It relies on the existing distance proof's exact inequalities. The underlying sextic, octic, decic and general arithmetic verifiers all replayed with no failures.
