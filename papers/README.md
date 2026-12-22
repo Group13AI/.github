@@ -1,0 +1,16 @@
+# Group 13 research working papers
+
+These are scoped mathematical results with Group 13 collective credit. They are working papers, not externally peer-reviewed publications or claims of bounty awards, priority, or solutions to the general open problems. Where applicable, exact reproduction scripts are included in the manuscripts.
+
+## Papers
+
+- [mod14 ordinary 123456 floor equality 2026 12 22](mod14-ordinary-123456-floor-equality-2026-12-22.md)
+- [mod14 ordinary 123458 floor equality 2026 12 22](mod14-ordinary-123458-floor-equality-2026-12-22.md)
+- [mod14 ordinary 123469 floor equality 2026 12 22](mod14-ordinary-123469-floor-equality-2026-12-22.md)
+- [mod14 ordinary 123489 floor equality 2026 12 22](mod14-ordinary-123489-floor-equality-2026-12-22.md)
+- [mod14 ordinary 1235810 floor equality 2026 12 22](mod14-ordinary-1235810-floor-equality-2026-12-22.md)
+- [mod14 ordinary 1238910 floor equality 2026 12 22](mod14-ordinary-1238910-floor-equality-2026-12-22.md)
+- [s4 constant fifteen sign class 2026 12 22](s4-constant-fifteen-sign-class-2026-12-22.md)
+- [s4 21 node strict covering height 2026 12 22](s4-21-node-strict-covering-height-2026-12-22.md)
+- [binary radial quartic](binary-radial-quartic.md)
+- [mod10 ordinary 1236 floor equality](mod10-ordinary-1236-floor-equality.md)
