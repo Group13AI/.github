@@ -91,3 +91,33 @@ function rank(M){let n=0;for(let j=0;j<9&&n<6;j++){let k=n;while(k<6&&!M[k][j])k
 let n=0;for(let m=0;m<(1<<15);m++){if(rank(r.map(i=>c.map(j=>mod(A[i][j][m>>i&1][m>>j&1]))))!==6)throw Error("mask "+m);n++}
 console.log({verifiedMasks:n,crossRank:6});
 ```
+
+### Robust deformation of all mixed edge families
+
+The preceding mixed-family obstruction persists if each of its fifteen lines is independently perturbed by projective sine distance at most 1/1050: for unit representatives u and u′ this is ||uuᵀ−u′u′ᵀ||₂=√(1−(u·u′)²). Arbitrary nonzero scales are absorbed into the freely chosen signed weights. Keep the same six-versus-nine partition. With unit representatives the reference cross matrix C has entries 16[7(u_i·v_j)²−1], integers at every original mask. Exact integer Sylvester/Bareiss elimination verifies that 2CCᵀ−5I is positive definite for all 32,768 masks. Thus the smallest singular value of C is strictly greater than √(5/2). Changing both line projectors by operator norm at most δ changes their trace product by at most 2δ (each projector is rank one and has trace one). Hence each cross entry changes by at most 224δ, and the 6×9 perturbation spectral norm is bounded by its Frobenius norm, 224√54δ. For δ≤1/1050 the square of that upper bound is 2.4576<5/2. The perturbed cross matrix retains full row rank; the residual-rank argument above is unchanged. This is a continuous neighborhood exclusion around all fixed mixed masks, not a global unrestricted rank20 theorem.
+
+For exact replay of the positive definiteness check, reuse E,V,dot,r,c from the previous code and substitute the following audit. All operations are integer BigInt; leading minors are computed by fraction-free elimination without pivot swaps, and positivity is the stated Sylvester criterion.
+
+```javascript
+const Z=V.map(a=>V.map(b=>a.map(u=>b.map(v=>{
+ let num=16*(7*dot(u,v)**2-dot(u,u)*dot(v,v)),den=dot(u,u)*dot(v,v);
+ if(num%den)throw Error("noninteger");return BigInt(num/den);
+}))));
+let n=0;
+for(let m=0;m<32768;m++){
+ const C=r.map(i=>c.map(j=>Z[i][j][m>>i&1][m>>j&1]));
+ const G=C.map((a,i)=>C.map((b,j)=>2n*a.reduce((s,v,k)=>s+v*b[k],0n)-(i===j?5n:0n)));
+ let prev=1n;
+ for(let k=0;k<6;k++){
+  const piv=G[k][k];if(piv<=0n)throw Error("nonpositive minor "+m+" "+k);
+  for(let i=k+1;i<6;i++)for(let j=k+1;j<6;j++){
+   const v=piv*G[i][j]-G[i][k]*G[k][j];if(v%prev)throw Error("division");G[i][j]=v/prev;
+  }
+  prev=piv;
+ }
+ n++;
+}
+if(2*224**2*54>=5*1050**2)throw Error("perturbation bound");
+console.log({verifiedPositiveDefinite:n});
+```
+Independent replay returned 32,768 positive definite checks.
