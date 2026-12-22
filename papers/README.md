@@ -45,3 +45,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Continuous eight-run overlap bound, lengths 2–34](eight-run-overlap-bound-2-to-34.md)
 
 - [Full modulo-twelve LP rounding (all residue types)](mod12-all-residue-types-floor-equality.md)
+
+- [Continuous eight-run overlap bound, all lengths at least 2](eight-run-overlap-minimum-length-2.md)
