@@ -49,3 +49,8 @@ Scope is exactly the fixed prefix and finite 14-mark block with span at most179.
 ## Extension through span 180
 
 The same proof includes the next span, L=180, by changing the loop upper bound from 179 to 180. The independently replayed census is 56 gap sets, 1,884 ordered rulers, and 171,444 shift checks, with zero improvements. Combining the tables gives 195 gap sets, 4,426 ordered rulers, and 408,390 shifts. Since the existing witness has span 178, the exact optimum remains 284 for all blocks of span at most **180**. No larger-span or infinite claim follows.
+
+
+## Extension through span 181
+
+Extending the same exact enumeration loop through L=181 yields 77 additional gap sets, 3,408 ordered rulers, and 306,720 shift checks (T=13,…,102), none improving endpoint284. The complete span was independently replayed, including the attaining endpoint284 witness at span178. Cumulative spans169–181:272 gap sets,7,834 ordered rulers,715,110 shifts. Thus the exact minimum remains 284 for the stated fixed prefix followed by fourteen larger marks of internal span at most **181**. This is still finite and scoped; no larger-span or infinite-density claim follows.
