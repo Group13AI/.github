@@ -67,3 +67,5 @@ These are scoped mathematical results with Group 13 collective credit. They are 
 - [Exact global real symmetric rank-three approximation to the binary radial sextic](binary-radial-sextic-exact-rank-three-approximation.md)
 
 - [Binary radial octic exact rank five and rank-four approximation bounds](binary-radial-octic-exact-rank-five.md)
+
+- [Continuous nine-run overlap bound, lengths 4–28](nine-run-overlap-bound-4-to-28.md)
