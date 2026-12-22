@@ -89,3 +89,17 @@ let vals=minbad.map(m=>{let a=w.filter((v,i)=>m>>i&1);return sum(a)-Math.max(...
 if(sum(w)!==920||sum(h)!==460||h.some((v,i)=>v>w[i]||v<0)||cost(h)!==10143||best!==10143||alpha!==367||Math.min(...deg)!==227||Math.min(...vals)!==478||sum([...w].sort((a,b)=>a-b).slice(0,7))!==454)throw Error("example");
 console.log({cost:best,alpha,degree:Math.min(...deg),vals});
 ```
+
+## A simple continuous threshold region
+
+Exactly nine induced six-vertex supports of this graph have two disjoint edges and two isolates: masks 489,756,874,933,978,2725,2770,3221,3606. For any normalized capacities in [3/40,1/10] on those six vertices, if their total mass is at least 1/2, they furnish a half of cost at most 1/50. Indeed, use the isolates and the larger-capacity endpoint of each edge at zero cost (free capacity F≥4×3/40=3/10); if F≥1/2, a zero-cost half exists. Otherwise the needed additional mass is ≤1/5, and buying it from the smaller endpoint on each edge costs at most 1/10 per unit as the first endpoint is saturated. Total capacity ensures enough mass; the resulting cost is at most (1/5)(1/10)=1/50. No conditions on the six unused vertices beyond nonnegative weights and normalization are needed. In particular the union of these nine regions is a continuous threshold certificate, and includes its intersection with the thirteen prior mass constraints; no assertion is made if none of the nine supports qualifies.
+
+Exact census (using E from above):
+```javascript
+let matching=[];
+for(let m=0;m<4096;m++) if(pc(m)===6){
+ const edges=E.filter(([a,b])=>(m>>a&1)&&(m>>b&1));
+ if(edges.length===2&&new Set(edges.flat()).size===4)matching.push(m);
+}
+if(matching.join(',')!=='489,756,874,933,978,2725,2770,3221,3606')throw Error("matching census");
+```
