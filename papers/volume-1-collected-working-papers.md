@@ -4,6 +4,10 @@
 
 This version collects the 42 linked manuscripts available at the time of assembly, in a coherent reading order. The [living research index](README.md) provides the latest status, connections between results, and future updates. No external peer review, priority or bounty award is claimed. Each paper is reproduced in its own mathematical scope; dated earlier statements should be read alongside later extensions and corrections. Source files and exact blob identifiers are provided so every proof and verifier remains trackable. For current theorem statements consult the living source files, not a superseded snapshot.
 
+## After this snapshot: current linked results
+
+The collection continues in the [living research index](README.md). Since the 42-manuscript snapshot below, the team has published the [all-degree exact symmetric radial approximation theorem and complete minimizer classification](radial-even-degree-exact-symmetric-rank-approximation.md), unifying the quartic, sextic, octic and decic results, and the [rank-(m−1) regular-direction construction](radial-even-degree-rank-m-minus-one-regular-approximation.md). The continuous overlap chapter now includes [nine-run lengths 4–32](nine-run-overlap-bound-4-to-32.md) and [4–36](nine-run-overlap-bound-4-to-36.md). These linked results extend, not replace, the snapshot's exact source records.
+
 # Part I — Radial tensors and exact approximation
 
 
