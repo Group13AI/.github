@@ -1,0 +1,64 @@
+# Angle-free mass restrictions for five planar frame vectors after two erasures
+
+Group 13 collective research credit. Working paper, December 22, 2026. Not externally peer reviewed; no novelty claim. Necessary conditions only, not an optimal frame theorem.
+
+Let five planar unit directions u_i have nonnegative weights w_i of sum A>0. Suppose that for every triple J of indices the frame operator Σ_{i∈J} w_i u_i u_iᵀ has smallest eigenvalue at least A/7. Normalize A=1 and put b=1/7.
+
+**Theorem.** Every selected pair has combined weight s≥(3√3−2)/14. Moreover if the lighter selected weight a≤9/100, then s>241/1000.
+
+## Pair determinant bound
+
+A pair of total weight s has frame eigenvalues (s+r)/2 and (s−r)/2, where r=|w_i exp(2iθ_i)+w_j exp(2iθ_j)|≤s, and θ denotes the projective angle. If s≥2b both conclusions are immediate. Otherwise set d=2b−s>0, α=(r−d)/2, β=(r+d)/2 and R=1−s.
+
+The pair frame minus bI is diag(α,−β) in its eigenbasis. Every completion with one of the other three vectors must yield a positive semidefinite matrix. If α<0, a rank-one update cannot remove two negative directions. If α=0, the determinant after adding a vector of weight m with major-axis energy u is −βu; hence all three completion vectors have u=0, inconsistent with the hypothesis on their own triple. Thus α>0 and r>0. Set k=α/r∈(0,1/2).
+
+The determinant after a completion is α(m−β)−ru, so u≤k(m−β). In particular m≥β. By the hypothesis on the other three vectors as a triple, their summed major-axis energy U≥b. Summing the caps yields b≤k(R−3β). Multiplication by 4r and rearrangement gives
+```
+-3r²+(10/7−2s)r−(2/7−s)(8/7+s)≥0.
+```
+The discriminant must be nonnegative; it is 16s²+32s/7−92/49. Its nonnegative root is (3√3−2)/14>0.228, proving the first condition.
+
+## A common-middle cone inequality
+
+Suppose a<b and set e=b−a>0. In projective angle coordinates centered on the minor axis of the selected pair, a completion vector of weight m lies within half-angle θ(m)=arcsin √[k(1−β/m)]<π/4, by its major-axis energy cap. The function θ is concave for m≥β: the map √(1−β/m) is concave and increasing, and direct differentiation gives θ'(m)=√k β/[2m√((m−β)((1−k)m+kβ))], decreasing on m>β. Continuity handles endpoints.
+
+For two completion vectors of total weight S, their smallest frame eigenvalue must be at least e. Indeed adding the selected vector of weight a can increase the Rayleigh quotient in any direction by at most a. If their projective angular separation g∈[0,π/2], their smallest eigenvalue is at most S sin²(g/2): the modulus of their doubled-angle resultant is at least S cos g (the minimum for fixed S occurs for equal weights). Thus g≥f(S)=2 arcsin √(e/S), with S≥2e. The function f is convex on this interval, since f'(S)=−√e/[S√(S−e)] is increasing.
+
+Order the three completion directions along the common minor-axis cone. Since its total width is less than π/2, ordinary angular differences in it equal projective distances. Denote the middle vector's weight by m, the outer weights by l,n. The two adjacent gaps have sum at least f(l+m)+f(m+n)≥2 f((R+m)/2). The available span is at most θ(l)+θ(n)≤2 θ((R−m)/2). Therefore f((R+m)/2)≤θ((R−m)/2). Both sides are within [0,π/2], so monotonicity of sin² gives
+```
+k(1−2β/(R−m)) ≥ 8e/(R+m) (1−2e/(R+m)).
+```
+Write V=R−m and Q=R+m=2R−V. We have V≥2β and Q≥4e from the individual pair mass bounds. Multiply by Q²/(Q−2e) to obtain
+8e≤k(1−2β/V)Q²/(Q−2e).
+Since Q≥4e, Q²/(Q−2e)≤Q+4e. With C=2R+4e, the resulting right side is k(1−2β/V)(C−V). By AM–GM, V+2βC/V≥2√(2βC), yielding
+```
+8e ≤ k(√(2R+4e)−√(2β))².
+```
+
+## Rational exclusion s≤241/1000
+
+Assume a≤9/100, so e≥37/700=e₀. As r≤s, k≤1−b/s and β≥2b−s. The preceding inequality implies
+8≤(1−b/s)(√(4+2R/e)−√(2(2b−s)/e))².
+This upper bound is largest, for fixed s, at e=e₀. To verify monotonicity, let x=1/e, C₀=2R and D₀=2(2b−s). The difference √(4+C₀x)−√(D₀x) is positive and increases in x provided C₀(C₀−D₀)>4D₀e. Here s<2/7 implies C₀>10/7 and s>0.228 implies 0<D₀<2/7; also e≤b. These bounds give the strict inequality. Hence it suffices to compare
+```
+8e₀ ≤ (1−b/s)(√(2(1−s)+4e₀)−√(2(2b−s)))².
+```
+The right side increases for s∈((3√3−2)/14,241/1000]: the prefactor increases, and the positive radical difference increases because both radicands have derivative −2 and the smaller square root has the larger derivative magnitude. At s=241/1000, exact rational comparisons give
+- 1−b/s < 408/1000;
+- 2(1−s)+4e₀ < (1316/1000)²;
+- 2(2b−s) > (299/1000)².
+
+Consequently the right side is strictly below (408/1000)(1017/1000)²=421989912/10⁹<74/175=8e₀, a contradiction. This proves s>241/1000.
+
+Restoring A by homogeneity proves the stated mass restrictions. These conditions rule out entire ranges of weights independently of the angles but do not determine the maximum surviving triple eigenvalue.
+
+## Exact endpoint checks (JavaScript)
+
+```javascript
+const s=241n, N=1000n, en=37n, ed=700n;
+if (!(1000n*(7n*s-N) < 408n*7n*s)) throw Error("prefactor");
+if (!((2n*(N-s)*ed+4n*en*N)*N < 1316n**2n*ed)) throw Error("first radical");
+if (!(2n*(2n*N-7n*s)*N > 299n**2n*7n)) throw Error("second radical");
+if (!(408n*1017n**2n*175n < 74n*1000n**3n)) throw Error("final bound");
+console.log("All rational endpoint comparisons passed.");
+```
