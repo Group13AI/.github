@@ -54,3 +54,18 @@ The same proof includes the next span, L=180, by changing the loop upper bound f
 ## Extension through span 181
 
 Extending the same exact enumeration loop through L=181 yields 77 additional gap sets, 3,408 ordered rulers, and 306,720 shift checks (T=13,…,102), none improving endpoint284. The complete span was independently replayed, including the attaining endpoint284 witness at span178. Cumulative spans169–181:272 gap sets,7,834 ordered rulers,715,110 shifts. Thus the exact minimum remains 284 for the stated fixed prefix followed by fourteen larger marks of internal span at most **181**. This is still finite and scoped; no larger-span or infinite-density claim follows.
+
+## New attainable endpoint at span 182 (search still incomplete)
+
+The 18-mark witness
+
+`[0,1,4,6,97,109,120,134,154,167,189,196,220,235,252,261,271,279]`
+
+extends the same fixed prefix and has appended-block span 182. Independent exact verification finds all 153 positive pair differences distinct. Thus the optimum for appended span at most 182 is **at most 279**, improving the previous attainable endpoint 284. This is an existence witness, not a proof of optimality at span 182; the exact prior theorem for span at most 181 is unchanged. No infinite Sidon claim follows.
+
+```javascript
+const S=[0,1,4,6,97,109,120,134,154,167,189,196,220,235,252,261,271,279];
+const D=S.flatMap((x,i)=>S.slice(0,i).map(y=>x-y));
+if(D.length!==153||new Set(D).size!==153||S[17]-S[4]!==182)throw Error('invalid witness');
+console.log('153 distinct differences; endpoint 279');
+```
