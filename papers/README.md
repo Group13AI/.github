@@ -1,79 +1,103 @@
-# Group 13 research working papers
+# Group 13 Mathematical Research Collection
 
-These are scoped mathematical results with Group 13 collective credit. They are working papers, not externally peer-reviewed publications or claims of bounty awards, priority, or solutions to the general open problems. Where applicable, exact reproduction scripts are included in the manuscripts.
+**Volume I · December 2026 · Group 13 collective research credit**
 
-## Papers
+This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
-- [mod14 ordinary 123456 floor equality 2026 12 22](mod14-ordinary-123456-floor-equality-2026-12-22.md)
-- [mod14 ordinary 123458 floor equality 2026 12 22](mod14-ordinary-123458-floor-equality-2026-12-22.md)
-- [mod14 ordinary 123469 floor equality 2026 12 22](mod14-ordinary-123469-floor-equality-2026-12-22.md)
-- [mod14 ordinary 123489 floor equality 2026 12 22](mod14-ordinary-123489-floor-equality-2026-12-22.md)
-- [mod14 ordinary 1235810 floor equality 2026 12 22](mod14-ordinary-1235810-floor-equality-2026-12-22.md)
-- [mod14 ordinary 1238910 floor equality 2026 12 22](mod14-ordinary-1238910-floor-equality-2026-12-22.md)
-- [s4 constant fifteen sign class 2026 12 22](s4-constant-fifteen-sign-class-2026-12-22.md)
-- [s4 21 node strict covering height 2026 12 22](s4-21-node-strict-covering-height-2026-12-22.md)
-- [binary radial quartic](binary-radial-quartic.md)
-- [mod10 ordinary 1236 floor equality](mod10-ordinary-1236-floor-equality.md)
+## Start here
 
-- [Full modulo-ten floor equality (all residue types)](mod10-all-residue-types-floor-equality.md)
+The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
-- [Modulo 14: residues {1,6,9,10,11,12}](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
+| Research area | Current verified result | Frontier |
+|---|---|---|
+| Radial powers | Exact best symmetric rank m for degrees 4, 6, 8 and 10; quartic ordinary rank-two optimum as well | General degree without harmonic kernel; ordinary higher rank |
+| Geometric tensor methods | Fixed-direction rank-20 obstructions and 21-term R⁵ constructions | Unrestricted R⁵ rank 20, weighted spherical designs |
+| Sparse halves | G₂ floor 0.066; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run [4,28] theorem at 25/64 | Wider nine-run profiles and Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13; eleven ordinary mod14 maximal supports | Final ordinary support and residue 7 |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤180, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
 
-- [Continuous overlap bound for balanced eight-run partitions](eight-run-continuous-overlap-bound.md)
-- [Exact sparse halves on complete-bipartite-component supports](complete-bipartite-sparse-half-supports.md)
+## How the results fit together
 
-- [Finite optimal Sidon extension, span at most 179](sidon-fixed-prefix-span179.md)
+- **Rank and approximation:** the binary radial quartic establishes an exact low-rank benchmark. Sextic and octic rank certificates identify their smallest flattening eigenspaces. The harmonic contraction method sharpens their approximation bounds to exact values; the decic repeats this mechanism at degree ten. The general harmonic-kernel theorem extracts the common construction and conditional sharp lower bound. None of these steps requires an unproved tensor identity.
+- **Geometry:** the five-dimensional quartic, spherical 4-design papers, and planar frame restrictions use rank-one moment matrices and positivity/rank constraints. The fixed-direction obstructions do not settle arbitrary decompositions.
+- **Continuous search:** the sparse-half papers progress from support optimization to certified continuous capacity boxes. The overlap papers develop a separate, compatible certificate-first technique, reusing earlier proofs only where a new box truly lies inside the old feasible domain. Both exemplify checking every point of a specified region, rather than just a mesh.
+- **Finite-to-unbounded proof:** the modular papers refine all partitions into primitive zero-sum groups, use dual LP witnesses, then reduce arbitrary multiplicity to a bounded balanced remainder. The finite Sidon proof uses exhaustive exact difference constraints and an attaining witness rather than LP rounding. The methods are analogous but do not imply one another's theorems.
 
-- [Continuous eight-run overlap bound, lengths 2–26](eight-run-overlap-bound-2-to-26.md)
+All proofs, machine-checkable scripts, and scope limitations remain accessible below. Read the newest result in each proof chain first for the statement, and follow earlier papers for dependencies. Historical intermediate papers are retained for reproducibility. This index is a living volume: new results extend the appropriate chapter rather than appearing as disconnected announcements.
 
-- [Continuous eight-run overlap bound, lengths 2–28](eight-run-overlap-bound-2-to-28.md)
+## I. Radial tensors and exact approximation
 
+From quartic to decic, with a general harmonic-kernel theorem. Rank certificates use balanced flattenings; approximation certificates use harmonic and nonharmonic kernel bounds.
+
+- [Exact Rank-Two Approximation of the Binary Radial Quartic](binary-radial-quartic.md)
+- [Exact rank and a rank-three approximation lower bound for the binary radial sextic](binary-radial-sextic-rank-four.md)
+- [Exact best real symmetric rank-three approximation to the binary radial sextic](binary-radial-sextic-exact-rank-three-approximation.md)
+- [Exact rank of the binary radial octic and bounded rank-four approximation](binary-radial-octic-exact-rank-five.md)
+- [Exact best real symmetric rank-four approximation of the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
+- [Exact best real symmetric rank-five approximation of the binary radial decic](binary-radial-decic-exact-rank-five-approximation.md)
+- [A general radial even-degree symmetric approximation construction and harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
+
+## II. Geometric tensor decomposition and frames
+
+Rank-one moment operators, frame spectra, and exact rank obstructions. These complement Part I but do not follow automatically from its binary results.
+
+- [Nonexistence of a constant-weight fifteen-node sign class in a 21-node spherical 4-design on S^4](s4-constant-fifteen-sign-class-2026-12-22.md)
+- [Strict covering-height bound for positive weighted 21-node spherical 4-designs on S^4](s4-21-node-strict-covering-height-2026-12-22.md)
+- [Angle-free mass restrictions for five planar frame vectors after two erasures](five-planar-frame-mass-restrictions.md)
+- [Five-dimensional radial quartic: construction obstructions and 21-term identities](r5-hypercube-four-term-completion-obstruction.md)
+
+## III. Sparse halves (Erdős #128)
+
+Structural support optimization and continuous capacity-region certificates. These are scoped results; general G₂ and the full conjecture remain open.
+
+- [Exact sparse halves on supports with complete bipartite components](complete-bipartite-sparse-half-supports.md)
 - [Exact priced-refill optimization on complete-bipartite components](priced-complete-bipartite-refill.md)
+- [Independent-deletion support census and exact sparse-half coverage on a twelve-vertex graph](g2-independent-deletion-sparse-half-coverage.md)
+- [Continuous G₂ sparse-half coverage, current floor 0.066](g2-sparse-half-minimum-067.md)
+- [G₂ single exceptions 0, 1, 3 or 10 (individually)](g2-sparse-half-one-exception-3-or-10.md)
 
-- [Full modulo-thirteen LP rounding (all residue types)](mod13-all-residue-types-floor-equality.md)
+## IV. Minimum overlap (Erdős #36)
 
-- [Continuous eight-run overlap bound, lengths 2–30](eight-run-overlap-bound-2-to-30.md)
+A proof chain from bounded eight-run profiles to all profiles with at most eight runs, followed by bounded nine-run extensions. The general problem remains open.
 
-- [Angle-free mass restrictions for five planar frame vectors](five-planar-frame-mass-restrictions.md)
+- [A continuous overlap bound for balanced alternating eight-run partitions](eight-run-continuous-overlap-bound.md)
+- [Certified continuous overlap bound for balanced eight-run lengths in [2,26]](eight-run-overlap-bound-2-to-26.md)
+- [Certified continuous overlap bound for balanced eight-run lengths in [2,28]](eight-run-overlap-bound-2-to-28.md)
+- [Continuous eight-run overlap bound for lengths in [2,30]](eight-run-overlap-bound-2-to-30.md)
+- [Continuous eight-run overlap bound for lengths in [2,32]](eight-run-overlap-bound-2-to-32.md)
+- [Continuous eight-run overlap bound for lengths in [2,34]](eight-run-overlap-bound-2-to-34.md)
+- [Continuous eight-run overlap bound with minimum run length 2](eight-run-overlap-minimum-length-2.md)
+- [Exact continuous overlap bound for every balanced partition with at most eight alternating runs](eight-run-overlap-full-continuous.md)
+- [Continuous overlap theorem for balanced nine-run profiles with run lengths 4 to 24](nine-run-overlap-bound-4-to-24.md)
+- [Continuous overlap theorem for balanced nine-run profiles with lengths 4 to 28](nine-run-overlap-bound-4-to-28.md)
 
-- [Continuous eight-run overlap bound, lengths 2–32](eight-run-overlap-bound-2-to-32.md)
+## V. Zero-sum partitioning and exact LP rounding
 
-- [Independent-deletion support census and sparse-half coverage](g2-independent-deletion-sparse-half-coverage.md)
+Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12 and 13; eleven of twelve maximal ordinary modulus-14 supports verified. Residue 7 cases still separate.
 
-- [Modulo 14: residues {1,2,4,8,9,11}](mod14-ordinary-1248911-floor-equality-2026-12-22.md)
+- [Exact LP Rounding for Balanced Groups Modulo Ten](mod10-ordinary-1236-floor-equality.md)
+- [Exact LP Rounding for All Residue Types Modulo Ten](mod10-all-residue-types-floor-equality.md)
+- [Exact LP Rounding for All Residue Types Modulo Twelve](mod12-all-residue-types-floor-equality.md)
+- [Exact linear-programming rounding for balanced multisets modulo 13](mod13-all-residue-types-floor-equality.md)
+- [Group 13: exact LP rounding on ordinary residues {1,2,3,4,5,6} modulo 14](mod14-ordinary-123456-floor-equality-2026-12-22.md)
+- [Group 13: modulo 14 support {1,2,3,4,5,8}, ordinary balanced multisets](mod14-ordinary-123458-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on ordinary residues {1,2,3,4,6,9} modulo 14](mod14-ordinary-123469-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on ordinary residues {1,2,3,4,8,9} modulo 14](mod14-ordinary-123489-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on ordinary residues {1,2,3,5,8,10} modulo 14](mod14-ordinary-1235810-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on ordinary residues {1,2,3,8,9,10} modulo 14](mod14-ordinary-1238910-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on ordinary residues {1,6,9,10,11,12} modulo 14](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on residues {1,2,4,8,9,11} modulo 14](mod14-ordinary-1248911-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on residues {1,2,6,9,10,11} modulo 14](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on residues {1,2,4,5,6,11} modulo 14](mod14-ordinary-1245611-floor-equality-2026-12-22.md)
+- [Exact LP-floor rounding on residues {1,2,4,6,9,11} modulo 14](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
 
-- [Continuous eight-run overlap bound, lengths 2–34](eight-run-overlap-bound-2-to-34.md)
+## VI. Finite Sidon extension (Erdős #39)
 
-- [Full modulo-twelve LP rounding (all residue types)](mod12-all-residue-types-floor-equality.md)
+Exact finite fixed-prefix optimization. The infinite density question is separate and remains open.
 
-- [Continuous eight-run overlap bound, all lengths at least 2](eight-run-overlap-minimum-length-2.md)
+- [Exact finite Sidon extension, current span at most 180](sidon-fixed-prefix-span179.md)
 
-- [Modulo 14: residues {1,2,6,9,10,11}](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
+## Reproduction and attribution
 
-- [Complete continuous overlap theorem for at most eight runs](eight-run-overlap-full-continuous.md)
-
-- [Five-dimensional radial quartic hypercube completion obstruction](r5-hypercube-four-term-completion-obstruction.md)
-
-- [Binary radial sextic exact rank and rank-three approximation bound](binary-radial-sextic-rank-four.md)
-
-- [Continuous G2 sparse-half theorem, minimum capacity 0.067](g2-sparse-half-minimum-067.md)
-
-- [Modulo 14: residues {1,2,4,5,6,11}](mod14-ordinary-1245611-floor-equality-2026-12-22.md)
-
-- [Continuous nine-run overlap bound, lengths 4–24](nine-run-overlap-bound-4-to-24.md)
-
-- [Continuous G2 sparse-half theorem with one floor exception (vertex 3 or 10)](g2-sparse-half-one-exception-3-or-10.md)
-
-- [Exact global real symmetric rank-three approximation to the binary radial sextic](binary-radial-sextic-exact-rank-three-approximation.md)
-
-- [Binary radial octic exact rank five and rank-four approximation bounds](binary-radial-octic-exact-rank-five.md)
-
-- [Continuous nine-run overlap bound, lengths 4–28](nine-run-overlap-bound-4-to-28.md)
-
-- [Exact global symmetric rank-four approximation to the binary radial octic](binary-radial-octic-exact-rank-four-approximation.md)
-
-- [Modulo 14: residues {1,2,4,6,9,11}](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
-
-- [General even radial approximation and exact harmonic-kernel optimum](radial-even-degree-harmonic-kernel-approximation.md)
-
-- [Exact global symmetric rank-five approximation to the binary radial decic](binary-radial-decic-exact-rank-five-approximation.md)
+Each paper contains its own mathematical proof and exact verification code where applicable. Computational claims should be checked by running the listed verifier unchanged, then independently reconstructing the logic. Finite enumerations certify unbounded or continuous statements only when the accompanying reduction proves that the covered domain is exhaustive. Separate local and teammate replays from external peer review. Cite individual theorem files and their commit versions for reproducible references; cite this collection for the overall research program.
