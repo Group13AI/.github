@@ -1,19 +1,23 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers, December 22, 2026. Group 13 collective credit. Updated 22:16 UTC.**
+**Collected working papers, December 23, 2026 · Group 13 collective credit · Updated 00:46 UTC**
 
-55 linked manuscripts, organized as six interrelated chapters. The [living research index](README.md) tracks current results, connections and future updates. Source blob identifiers are included for reproducibility. No external peer review, priority or bounty award is claimed. Each contribution retains its exact scope. The individual papers remain authoritative for their latest statements.
+This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
+
+## Start here
+
+60 linked manuscripts, organized in six chapters. [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
-| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for octic and decic; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations for m>2; unconstrained rank-(m−1) for m≥6 |
+| Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
-| Sparse halves | G₂ floor 0.065; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Sparse halves | G₂ floor 0.0645; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 (excluding residue 7) | Eleven remaining maximal residue 7 supports |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284 | Wider finite spans; Erdős #39 infinite problem |
+| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and four singleton-7 supports | Eight remaining maximal singleton-7 supports |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤182, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -26,7 +30,6 @@ All proofs, machine-checkable scripts, and scope limitations remain accessible b
 
 
 # Part I. Radial tensors and exact approximation
-
 
 ---
 
@@ -197,7 +200,6 @@ print("All exact checks passed.")
 ```
 
 
-
 ---
 
 ## Source: [binary-radial-sextic-rank-four.md](binary-radial-sextic-rank-four.md)
@@ -251,7 +253,6 @@ Rotate to h=(x³−3xy²)/2; the unit large-eigenspace cubic has form l=(√3/2)
 
 
 **Superseding result (same day).** The lower and upper bounds above have been closed for real symmetric rank three and its closure; see [the exact symmetric approximation theorem](binary-radial-sextic-exact-rank-three-approximation.md). The ordinary nonsymmetric best-approximation question is not settled by that result.
-
 
 
 ---
@@ -341,7 +342,6 @@ console.log("Exact constant checks passed.");
 ```
 
 
-
 ---
 
 ## Source: [binary-radial-octic-exact-rank-five.md](binary-radial-octic-exact-rank-five.md)
@@ -389,7 +389,6 @@ console.log("All exact checks passed.");
 
 
 **Superseding result (same day).** The lower and upper approximation bounds have now been closed for symmetric rank four and its closure; see [the exact symmetric rank-four approximation theorem](binary-radial-octic-exact-rank-four-approximation.md). The ordinary nonsymmetric approximation optimum remains open.
-
 
 
 ---
@@ -472,7 +471,6 @@ These statements concern sums of real product tensors with independent factors i
 Neither result settles arbitrary nonorthogonal ordinary rank-three approximants with nonharmonic cut kernels.
 
 
-
 ---
 
 ## Source: [binary-radial-octic-exact-rank-four-approximation.md](binary-radial-octic-exact-rank-four-approximation.md)
@@ -549,7 +547,6 @@ console.log("Exact Gram and bound checks passed.");
 ```
 
 
-
 ---
 
 ## Source: [binary-radial-decic-exact-rank-four-approximation.md](binary-radial-decic-exact-rank-four-approximation.md)
@@ -611,7 +608,6 @@ assert (F(1024,252)-F(64,17))/F(1024,252)==F(5,68)
 ```
 
 The separation certificate is exact, not a numerical observation. The technique uses symmetry of the target and pure powers of shared directions; extension to ordinary tensor rank or the matrix multiplication exponent requires new arguments.
-
 
 
 ---
@@ -693,7 +689,6 @@ console.log("Exact Gram, eigenspace and bound audit passed.");
 ```
 
 
-
 ---
 
 ## Source: [radial-even-degree-harmonic-kernel-approximation.md](radial-even-degree-harmonic-kernel-approximation.md)
@@ -736,7 +731,6 @@ console.log("Exact relative-error identities passed.");
 
 
 **Superseding result.** The harmonic-kernel restriction has now been removed for every positive integer m in [the general exact symmetric rank-m approximation theorem](radial-even-degree-exact-symmetric-rank-approximation.md), using a kernel split and uniform product bounds. The ordinary nonsymmetric approximation question remains separate.
-
 
 
 ---
@@ -857,7 +851,6 @@ Now take any other real symmetric decomposition of this same tensor with $m$ ter
 **Scope.** This characterizes all symmetric minimizers, not unrestricted ordinary nonsymmetric approximants for $m>2$. It relies on the existing distance proof's exact inequalities. The underlying sextic, octic, decic and general arithmetic verifiers all replayed with no failures.
 
 
-
 ---
 
 ## Source: [radial-even-degree-rank-m-minus-one-regular-approximation.md](radial-even-degree-rank-m-minus-one-regular-approximation.md)
@@ -932,8 +925,73 @@ Use normalized complex monomials and conjugation-symmetric real cubic coefficien
 In the preceding genuine cubic-kernel argument let κ be the largest eigenvalue of the compression of I−H to the kernel plane. The same block bound holds with (2−κ) replacing (2−t) because ||Π restricted to H^⊥||₂²=κ. The exact trace identity gives t−2/5=(2nb²−(8/5)|c|²)/(n²−|c|²)≥144b²/125, using |c|²≤b²/2 and n=5/8. If t≤21/50, then b²≤5/288, |c|≤√(5/576)<3/32, and a²≥139/288. The eigenvalues of the compressed harmonic projection are a²/(n±|c|), so their smaller value is at least (139/288)/(23/32)=139/207>2/3; thus κ≤1/3. With t≥2/5, the strengthened block bound is ≥2+6(2/5)+(5/3)9(2/5)=52/5. For 21/50≤t≤1 the earlier bound 2+6t+9t(2−t) is at least10.4924>52/5, and for t≥1 the column bound is ≥17. The symmetric rank-three closure squared error is therefore at least **3328/6125**, equivalent to relative squared **26/175**. The upper remains8/43, so the exact global optimum is still open.
 
 
-# Part II. Geometric tensor decomposition and frames
+---
 
+## Source: [radial-even-degree-exact-rank-m-minus-one-approximation.md](radial-even-degree-exact-rank-m-minus-one-approximation.md)
+
+Source blob: `d60e79be13e50e8b0357db7ce9a0d346a7ac1102`. Original proof text and verifier retained.
+
+# Exact real symmetric rank-(m−1) approximation of binary radial even-degree tensors
+
+Group 13 collective research credit. Working paper, December 22, 2026. Part I of the [Group 13 Mathematical Research Collection](README.md). No novelty or external review claim.
+
+**Theorem.** For every integer \(m\ge5\), the exact squared relative Frobenius distance from \(T=(x^2+y^2)^m\) to real symmetric rank at most \(m-1\), including its closure, is
+\[
+\frac{4m}{\binom{2m}{m}+4m}.
+\]
+The equally spaced projective directions attain it. The same formula holds at \(m=4\) by the [separate octic proof](binary-radial-octic-exact-rank-three-approximation.md). The present proof removes the fixed-direction restriction of the [regular construction](radial-even-degree-rank-m-minus-one-regular-approximation.md). It is not a result about general ordinary nonsymmetric rank.
+
+## Proof
+
+Set \(n=m-1,\ N=2m=2n+2\) and use complex orthonormal coordinates \(u=(x+iy)/\sqrt2,\ \bar u=(x-iy)/\sqrt2\). In the degree-\(N\) symmetric Frobenius norm, distinct monomials \(u^{N-j}\bar u^j\) are orthogonal with squared norm \(1/\binom Nj\). The radial target is \(T=2^m u^m\bar u^m\).
+
+Given a sum \(X\) of at most \(n\) real symmetric pure powers, choose a nonzero real homogeneous polynomial \(q\) of degree \(n\) vanishing on its projective directions. Such a polynomial exists as a product of perpendicular real linear factors, with additional factors as necessary. Expand it as
+\[
+q=\sum_{i=0}^n a_i u^{n-i}\bar u^i,\qquad a_{n-i}=\overline{a_i}.
+\]
+Rescale it so \(\sum |a_i|^2=1\); write \(x_i=|a_i|^2\), and \(c_k=\sum_{i+j=k}a_i a_j\), the coefficients of \(q^2\). Thus \(x_i=x_{n-i}\), \(c_{2n-k}=\overline{c_k}\), and \(c_n=1\).
+
+The real test tensor \(V=q^2u\bar u\) annihilates \(X\) by evaluation. Its squared norm and radial contraction are
+\[
+D=\frac1{\binom Nm}+2\sum_{k=0}^{n-1}\frac{|c_k|^2}{\binom N{k+1}},\qquad
+\langle T,V\rangle=\frac{2^m}{\binom Nm}.
+\]
+For \(k=0\), the corresponding contribution to the noncentral portion of \(D\) is \(2x_0^2/N\). For \(1\le k\le n-1\), Cauchy–Schwarz bounds
+\[
+|c_k|^2\le(k+1)\sum_{i+j=k}x_i x_j.
+\]
+For \(2\le j\le n\) we have
+\[
+\frac j{\binom Nj}\le \frac2{\binom N2}=\frac4{N(N-1)}<\frac1{2N},
+\]
+because \(j/\binom Nj\) decreases for \(1\le j\le n\): its consecutive ratio is \((j+1)^2/[j(N-j)]<1\) for \(j<n\), as \(j(N-j)-(j+1)^2=2j(n-j)-1>0\). The last strict inequality uses \(N\ge10\).
+
+The reflection \(i\mapsto n-i,\ j\mapsto n-j\) exchanges the pair sums below and above \(n\). Their central sum is \(\sum_i x_i^2\). Hence
+\[
+2\sum_{k=1}^{n-1}\sum_{i+j=k}x_i x_j
+=1-\sum_i x_i^2-2x_0^2\le1-4x_0^2.
+\]
+Combining these estimates yields
+\[
+D\le \frac1{\binom Nm}+\frac{2x_0^2}{N}+\frac{1-4x_0^2}{2N}
+=\frac1{\binom Nm}+\frac1{2N}.
+\]
+For equality one needs \(x_0=1/2\): otherwise the strictly better coefficient bound applies when the noncentral sum is positive, or the last inequality is strict. Thus a sharp annihilator is harmonic (only its two extreme coefficients survive).
+
+By Cauchy–Schwarz,
+\[
+\frac{\|T-X\|^2}{\|T\|^2}\ge
+\frac{|\langle T,V\rangle|^2}{D\|T\|^2}
+\ge\frac1{1+\binom Nm/(2N)}.
+\]
+Continuity passes the uniform lower bound to the closure. The regular-direction construction in the antecedent paper attains exactly this bound for \(m\ge3\), with \(m-1\) equally spaced projective axes. Therefore this is the exact symmetric optimum for all \(m\ge5\).
+
+## Arithmetic and interpretation
+
+For \(m=5,6,7,8\) the respective values are \(5/68,\,2/79,\,7/865,\,16/6451\). The simple coefficient-convolution argument explains why cancellation of the noncentral harmonics is optimal in this family; it does not assert a rank formula for unrelated tensors, or an improved matrix multiplication exponent. 
+
+
+# Part II. Geometric tensor decomposition and frames
 
 ---
 
@@ -1028,7 +1086,6 @@ print("Exact spectral sieve passed")
 ```
 Python verifier supplied for portability, not separately executed in Python. The equivalent BigInt integer implementation executed independently twice. Both algebraic spectrum exclusions are exact.
 
-
 ---
 
 ## Source: [s4-21-node-strict-covering-height-2026-12-22.md](s4-21-node-strict-covering-height-2026-12-22.md)
@@ -1056,7 +1113,6 @@ An eight-node positive 3-design in R4 is a cross-polytope with equal within-laye
 **Contradiction.** All eight actual weights equal A/8, hence absolute v_i equal. Write h=a²=(9+2sqrt(8))/49. Orthogonal upper normal directions have full overlaps h. Opposite tangent directions have overlaps 2h−1. K(h)≠0: h>(−1+sqrt(8))/7 by direct substitution. If upper defects vanish, orthogonal K(h)=0 contradiction. Otherwise all cross-pair defect products are the same nonzero value (from constant weights and K(h)). In each antipodal pair signs agree (compare products with a third node). Across four pairs all signs agree because three cross products form a triangle and all equal nonzero. Thus all eight defects identical. Opposite-pair and cross-pair kernels must match, i.e. K(2h−1)=K(h). The difference factors as (h−1)(35(3h−1)+10)/2; thus h=1 or5/21, neither h=(9+2sqrt(8))/49. Contradiction.
 
 This shorter layer-mass argument obviates the earlier detailed 9- and 10-node 3-design classifications. It also corrects and supersedes the prior invalid pole-weight/overlap argument. QED.
-
 
 ---
 
@@ -1172,7 +1228,6 @@ For ℓ=2, writing S=M₀, this yields S≥2bβ/(β+d). The all-four leverage ca
 S ≥ 2b/(1+√(1−b/β)).
 ```
 Delete a heaviest slice and choose the two lightest of the remaining four. In the benchmark b=1/7, if L≥0.42, then β≤103/700, and the lower bound is at least (2/7)/(1+√(3/103))>0.244. The strict comparison follows by squaring the positive inequality √(3/103)<(2/7)/(244/1000)−1; equivalently 3×427²<103×73². Thus L≥0.42 together with a sum of the two lightest weights≤0.244 is impossible. This is a joint necessary restriction rather than a global characterization.
-
 
 
 ---
@@ -1306,12 +1361,11 @@ console.log({verifiedPositiveDefinite:n});
 Independent replay returned 32,768 positive definite checks.
 
 
-
 ---
 
 ## Source: [r5-radial-quartic-positive-20-term-construction.md](r5-radial-quartic-positive-20-term-construction.md)
 
-Source blob: `9f0984141606354df2732b1f777a89c2f4da47fc`. Original proof text and verifier retained.
+Source blob: `6ba9530342a522d3ed5775dbbc8c75236ac04e96`. Original proof text and verifier retained.
 
 # A positive 20-term decomposition of the five-dimensional radial quartic
 
@@ -1473,9 +1527,54 @@ Both are nonzero, so the absolute values differ, a contradiction. Thus the reduc
 
 In the one-zero case the reduced defects are all nonzero, and their positive and negative sign counts must each be at least five. In fact \(\sum_i\sqrt{\alpha_i}z_i f(n_i)=0\) for all degree-at-most-two polynomials \(f\); taking products of affine coordinates gives equal signed-side positive second-moment matrices of \((1,n_i)\). Any common kernel would be an affine function vanishing on all nodes, contradicting exact integration of its square. The matrices therefore have rank five. The possible splits are 5:10, 6:9, and 7:8. Neither these splits nor the original zero-free case is fully excluded.
 
+### Excluding a regular simplex in the five-node sign class
+
+In the one-zero original-defect case, the reduced fifteen-node design has no zero defects. Suppose its sign split is 5:10 and the five-node sign class forms a regular simplex on \(S^3\). Its pairwise overlaps are \(-1/4\), so \(K(-1/4)=-9/4\). Write \(\rho_i=z_i/\sqrt{\alpha_i}\); the off-diagonal identity is \(K(n_i\cdot n_j)=-\rho_i\rho_j\). The five nonzero same-sign \(\rho_i\) consequently have equal magnitudes. For any node of the opposite sign class its five overlaps with the simplex therefore solve the same quadratic equation \(K(c)=\text{constant}\), with roots \(-1/6\pm s\) for \(s\ge0\). Their sum is zero by the simplex centroid, so \(ms=5/6\), where \(m\) is the signed multiplicity difference of the two roots and \(|m|\in\{1,3,5\}\). Their squared sum is \(125/(36m^2)-5/36\), taking values \(10/3,20/81,0\). But the unit regular simplex in four dimensions satisfies \(\sum_i n_i n_i^T=(5/4)I\), requiring this squared sum to equal \(5/4\) for every unit opposite node. Contradiction. This rules out the regular-simplex subclass only; an irregular five-node class or another split remains possible.
+
+### Quantitative neighborhood excluded around the regular simplex
+
+In the same one-zero 5:10 branch, it is impossible even for the five-node sign class \(u_i\) to lie within Euclidean distance \(1/1000\) per node of an ordered unit regular simplex \(u_i^*\) in \(\mathbb R^4\). To prove it, fix any opposite unit node \(n\) and write \(c_i=u_i\cdot n,\ c_i^*=u_i^*\cdot n\). Then \(|c_i-c_i^*|\le1/1000\). The simplex identities give \(\sum_i c_i^*=0,\sum_i(c_i^*)^2=5/4\), hence the mean of \(K(c_i^*)\) is one. Since \(|K'(c)|\le28\) on \([-1,1]\), the mean of \(K(c_i)\) is within \(0.028\) of one.
+
+Each internal overlap differs from \(-1/4\) by at most \(0.002\); the products of the same-sign normalized defect magnitudes consequently lie between \(9/4-0.056\) and \(9/4+0.056\). Cancelling a common third defect shows the ratio of any two magnitudes is at most \(2.306/2.194<1.052\). Because all cross-sign kernel values \(K(c_i)\) are positive and proportional to these magnitudes, each differs from their mean by less than \(0.052(1.028)<0.054\). Thus \(|K(c_i)-1|<0.082\).
+
+The roots of \(K(c)=1\) are \((-1\pm\sqrt{10})/6\), separated by \(\sqrt{10}/3\). At least one of the two distances to these roots is at least half their separation, so the distance to the nearer root is at most \(0.082/(6\sqrt{10}/3)<0.013\). The centroid identity and \(|c_i-c_i^*|\le0.001\) force the sum of the five selected roots to have magnitude less than \(5(0.013+0.001)=0.07\). However every such sum is \((-5+m\sqrt{10})/6\) for odd \(m\in[-5,5]\), with magnitude at least \((5-\sqrt{10})/6>0.3\). Contradiction. The exclusion covers unequal weights within this explicit neighborhood; the remaining irregular configurations are open.
+
+
+### Exact partial exclusion for the equal-weight five-node class
+
+Within the one-zero original-defect, 5:10 sign-split branch, suppose the five-node side has equal weights. Its common same-sign kernel value is negative. With (K(c)=12c^2+4c-2), the inner products among these five unit nodes therefore have the two possible values ((-1\pm t)/6) for some real (t). Label the five nodes; their scaled Gram matrix (G(t)) has diagonal 6 and off-diagonal entries (-1\pm t). There are 1,024 labeled choices, allowing arbitrary assignment even when values coincide. The five affine vectors ((1,n_i)) are independent by the earlier moment matrix argument; thus the five nodes span four dimensions and their unique linear dependence has nonzero sum.
+
+For each opposite node the five overlaps also solve a common quadratic, because the five normalized defects have equal magnitudes. Write them ((-1+s\epsilon_i)/6) where (\epsilon_i\in\{-1,1\}). For a row of cofactors (h_j=(-1)^{l+j}\det G_{\widehat l,\widehat j}), set (S=\sum h_j), (H=\sum h_j\epsilon_j). Since (G h=0) at the true parameter, the overlaps obey (sH=S). Choose a nonzero cofactor row; affine independence gives (S\ne0). For that row (H\ne0) and the overlaps are ((S\epsilon_i-H)/(6H)). Consequently each sign pattern modulo global sign can determine at most one opposite node, since the five nodes span the ambient space. The reduced design cannot have duplicate same-sign nodes: (K(1)=14>0) but same-sign distinct-index kernel values are negative. At least ten of the sixteen projective sign patterns must therefore be possible.
+
+For every row (l), let (J=G_{\widehat l,\widehat l}), (c=(S\epsilon-H\mathbf1)_{\widehat l}). A necessary condition at the true parameter is
+$
+f_l(t)=\det\begin{pmatrix}J&c\\c^T&6H^2\end{pmatrix}=0 .
+$
+Indeed if the cofactor row is nonzero this is the scaled Gram determinant of four nodes and the opposite unit node (congruence by the scalar (H) on the last coordinate). A zero cofactor row makes the bordered determinant zero automatically. Each (f_l) has degree at most 12 (cofactors have degree at most 4); (det G) has degree at most 5. All polynomials have integer coefficients. When the degree-five leading coefficient of (det G) is nonzero modulo 101, a nonconstant common factor over the rationals must survive reduction modulo 101: primitive integral factors multiply to the primitive determinant, and their leading coefficients are not divisible by 101. Hence a constant gcd of (det G,f_l) modulo 101 excludes simultaneous vanishing over the reals.
+
+**Verified census.** Enumerate all 1,024 graph masks, skip the 192 for which degree five is not preserved modulo 101. For the remaining 832, count excluded patterns using the test above. 352 graphs exclude zero patterns, 120 exclude six, and 360 exclude eight. The last 360 graphs have at most eight opposite directions, fewer than the required ten, and are impossible. An independent replay reproduced the entire census. Taking the gcd jointly with all five determinants sharpens some pattern counts (232 zero, 120 four, 120 six, 360 eight), but does not change this graph count.
+
+**Exact reproduction recipe.** Work in the finite field of order 101. For each mask from 0 through 1023 assign its ten bits in lexicographic order to the edges (i<j), using (-1+t) for set bits, (-1-t) otherwise. Interpolate (det G) at integer points 0 through 5 by Lagrange interpolation. Skip unless degree 5. For each of the 16 sign vectors ((1,\pm1,\pm1,\pm1,\pm1)), for each (l=0,\ldots,4), compute the signed cofactors, (S,H,c,J), and the bordered determinant at points 0 through 12. Interpolate those 13 values. Compute polynomial gcd by Euclidean division in the same field. Mark a pattern excluded when any gcd with the determinant is constant. For the joint version, compute their successive gcd starting with the determinant. Count excluded patterns per mask and compare to the census above. All matrices are at most 5 by 5. No floating-point decisions enter the test.
+
+This excludes only those 360 labeled choices in the equal-weight five-node branch, not the remaining 664 choices, unequal-weight cases, other sign splits, or the general rank-16 possibility.
+
+### Strengthened shared-factor exclusion: 780 of 1,024 labeled graphs
+
+All ten required opposite-node patterns must be supported by the same real parameter t, not merely by some root of the Gram determinant individually. Let d be the integer polynomial det G. Compute its true degree from the six exact integer evaluations at 0 through 5 by forward differences. For 192 masks the degree is four; for 832 it is five. Reduction modulo 101 preserves the true degree in every case, so no masks need be skipped. Let D be the square-free part of the reduced determinant. For each pattern e let g_e be the joint gcd of D and the five interpolated bordered determinants from the preceding section. Any true parameter has a nonconstant minimal polynomial over the rationals, dividing d and all necessary bordered polynomials for the realized patterns. Its primitive integral representative preserves degree modulo 101 because the leading coefficient of d does. At least one irreducible factor of its reduction therefore divides D and every g_e for these patterns. Hence if no irreducible factor of D belongs to at least ten pattern gcds, the graph is impossible.
+
+No explicit polynomial factorization is necessary. Start with the list (D,0). For each pattern split each current pair (W,k) into (gcd(W,g_e),k+1) and (W/gcd(W,g_e),k), discarding constant factors. Since D is square-free, this partitions its irreducible factors according to how many patterns support them. Record the largest remaining counter. Use the exact interpolation and Euclidean arithmetic in the preceding recipe for all 1,024 masks, with the revised true-degree check. The independent exact replay matches the following histogram:
+
+| Maximum patterns sharing one factor | Labeled masks |
+|---:|---:|
+| 4 | 180 |
+| 6 | 120 |
+| 8 | 480 |
+| 16 | 244 |
+
+Therefore **780 labeled graphs are excluded**, and 244 survive this test. This is a strict strengthening of the prior 360 exclusions, with no skipped masks. It does not establish existence for surviving graphs or resolve general rank 16. The counts are labeled masks, not isomorphism classes.
+
 
 # Part III. Sparse halves (Erdős #128)
-
 
 ---
 
@@ -1556,7 +1655,6 @@ console.log({supports:ok.length,maximal:max.length,a,b});
 ```
 The verifier was executed with exact integer values. The general sparse-half conjecture remains open.
 
-
 ---
 
 ## Source: [priced-complete-bipartite-refill.md](priced-complete-bipartite-refill.md)
@@ -1596,7 +1694,6 @@ The component minimum at a specified u is the least cost among its intervals con
 Taking I empty recovers the unpriced support class in [the complete-bipartite support theorem](complete-bipartite-sparse-half-supports.md). If G[S] consists only of isolates, it reduces to cheapest-price independent refill. It also applies to odd-cycle total supports. For example, take the 5-cycle 0–1–2–3–4–0 with all weights 1/5, I={0,2}, S={1,3,4}. The residual graph has isolate 1 with charge 2/5 and edge 3–4 with both charges 1/5. The required refill mass is 1/10. The lowest possible linear charge is (1/5)(1/10)=1/50; putting the entire refill at vertex 3 attains it with zero internal cost. So the constrained optimum is exactly 1/50 despite the full induced support being nonbipartite.
 
 The theorem gives an exact optimizer on the chosen support and saturated base; it does not assert that a globally optimal half has this form or that every qualifying triangle-free weighted graph has a sparse half. Enumeration over bases, supports and interval choices can be large. The general Erdős conjecture remains open.
-
 
 
 ---
@@ -1737,12 +1834,11 @@ for(const [i,m,j] of lifts){
 This covers every normalized minimum-1/14 weighting except possibly those where all maximal-capacity vertices belong to {3,10}. No claim about the latter cases is made here.
 
 
-
 ---
 
 ## Source: [g2-sparse-half-minimum-067.md](g2-sparse-half-minimum-067.md)
 
-Source blob: `cc23f13d15d5ed3fbc4a8e882b961ad0281b6b1f`. Original proof text and verifier retained.
+Source blob: `68c83738b9c6e96c48d2df8f4c65c9718ea0a3ec`. Original proof text and verifier retained.
 
 # Sparse halves for all normalized G₂ capacities at least 0.067
 
@@ -2061,6 +2157,62 @@ console.log({nodes,certified,prior,empty,maxCost});
 
 ```
 
+## Further improvement: minimum capacity 0.0645
+
+**Theorem (extension).** Every normalized real weighting on G₂ with each capacity at least 0.0645 admits a fractional half of cost strictly less than 1/50. The complete original and independent integer box replays both exhausted 201,213 nodes, 100,486 directly certified leaves and 121 leaves inherited from the 0.065 theorem, with no empty or unresolved boxes. Maximum new direct cost 1,999,998/100,000,000. This expands the normalized all-coordinate-floor region by (226/220)^11 relative to 0.065. The general Erdős #128 conjecture remains open.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=645, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1117,1117,957,1387,957,957,957,957,957,957,1387,957];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){const cap=upper.map((u,k)=>k===i?u:base);if(witness(cap)===null)throw Error('upper gate '+i);}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=650)){prior++;continue;}
+ let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+if(nodes!==201213||certified!==100486||prior!==121||empty!==0||maxCost!==1999998)throw Error('box census');
+console.log({nodes,certified,prior,empty,maxCost});
+
+
+
+```
 
 
 ---
@@ -2236,7 +2388,6 @@ const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.m
 
 # Part IV. Minimum overlap (Erdős #36)
 
-
 ---
 
 ## Source: [eight-run-continuous-overlap-bound.md](eight-run-continuous-overlap-bound.md)
@@ -2284,7 +2435,6 @@ console.log({compositions:L.length,count,best,witness});
 ```
 
 The lattice check was independently executed by Group 13 researchers. No assertion is made for arbitrary run counts, lengths larger than 24, or the general measurable-set conjecture.
-
 
 ---
 
@@ -2362,7 +2512,6 @@ console.log({profiles:L.length**2,tough,remaining:miss.length,child,fail});
 ```
 
 
-
 ---
 
 ## Source: [eight-run-overlap-bound-2-to-28.md](eight-run-overlap-bound-2-to-28.md)
@@ -2430,7 +2579,6 @@ for(const A of L)for(const B of L){
 }
 let child=0,miss2=[];for(const X of miss)for(let m=0;m<64;m++){child++;let Y=X.map((x,i)=>x+((m>>i&1)?.5:-.5));if(!cert(Y,.5))miss2.push(Y)} let grandchildren=0,fail=0;for(const X of miss2)for(let m=0;m<64;m++){grandchildren++;let Y=X.map((x,i)=>x+((m>>i&1)?.25:-.25));if(!cert(Y,.25))fail++} if(L.length!==1781||all.length!==32||tough!==65771||miss.length!==924||child!==59136||miss2.length!==246||grandchildren!==15744||fail!==0)throw Error(JSON.stringify({profiles:L.length**2,tough,miss:miss.length,child,miss2:miss2.length,grandchildren,fail}));console.log({profiles:L.length**2,tough,miss:miss.length,child,miss2:miss2.length,grandchildren,fail})
 ```
-
 
 
 ---
@@ -2512,7 +2660,6 @@ console.log(result);
 ```
 
 
-
 ---
 
 ## Source: [eight-run-overlap-bound-2-to-32.md](eight-run-overlap-bound-2-to-32.md)
@@ -2590,7 +2737,6 @@ if(L.length!==2675||all.length!==32||tough!==513227||miss.length!==3938||child!=
 console.log(result);
 
 ```
-
 
 
 ---
@@ -2672,7 +2818,6 @@ console.log(result);
 ```
 
 
-
 ---
 
 ## Source: [eight-run-overlap-minimum-length-2.md](eight-run-overlap-minimum-length-2.md)
@@ -2752,7 +2897,6 @@ console.log(result);
 
 
 ```
-
 
 
 ---
@@ -2852,7 +2996,6 @@ Suppose a balanced nine-run partition on the same length-128 scale has a run of 
 For any fixed shift, if A is changed by removing and adding at most ℓ mass, and B is its complement changed by the opposite edits, the overlap |A∩(B+t)| decreases by at most 2ℓ: only removal from A or removal from shifted B can remove previously counted points. Apply the theorem to the edited partition at its best shift and then transfer back. The original maximum is at least 25−2ℓ≥64×0.38063623. The inequality is strict when ℓ<0.31964064. This handles an explicit boundary strip of the nine-run family, not its full interior. No new conjecture-resolution claim is made.
 
 
-
 ---
 
 ## Source: [nine-run-overlap-bound-4-to-24.md](nine-run-overlap-bound-4-to-24.md)
@@ -2916,7 +3059,6 @@ console.log("Verified bounded nine-run theorem: maximum overlap >= 25/64.");
 ```
 
 
-
 ---
 
 ## Source: [nine-run-overlap-bound-4-to-28.md](nine-run-overlap-bound-4-to-28.md)
@@ -2973,7 +3115,6 @@ check("safe skip count",[skipped],[12775]);
 console.log("Verified nine-run [4,28] bound, using the independently certified [4,24] theorem for safe skips.");
 
 ```
-
 
 
 ---
@@ -3033,7 +3174,6 @@ console.log("Verified nine-run [4,32] bound, using the independently certified [
 ```
 
 
-
 ---
 
 ## Source: [nine-run-overlap-bound-4-to-36.md](nine-run-overlap-bound-4-to-36.md)
@@ -3087,7 +3227,6 @@ check("safe skip count",[skipped],[234465]);
 console.log("Verified nine-run [4,36] bound, using the independently certified [4,32] theorem for safe skips.");
 
 ```
-
 
 
 ---
@@ -3146,7 +3285,6 @@ console.log("Verified nine-run [4,40] bound, using the independently certified [
 ```
 
 
-
 ---
 
 ## Source: [nine-run-overlap-bound-4-to-44.md](nine-run-overlap-bound-4-to-44.md)
@@ -3199,7 +3337,6 @@ check("safe skip count",[skipped],[483750]);
 console.log("Verified nine-run [4,44] bound, using the independently certified [4,40] theorem for safe skips.");
 
 ```
-
 
 
 ---
@@ -3260,7 +3397,6 @@ console.log("Verified nine-run [4,52] bound, using the independently certified [
 
 
 # Part V. Zero-sum partitioning and exact LP rounding
-
 
 ---
 
@@ -3365,7 +3501,6 @@ print("PASS: exact floor theorem for residues 1, 2, 3, and 6 modulo 10")
 
 This resolves the specified four-residue count problem for every balanced multiset. It is not an all-support or all-modulus result, and does not make a claim of publication priority. The proof gives a constructive solver: floor an optimal basis and find an exact partition of the bounded remainder.
 
-
 ---
 
 ## Source: [mod10-all-residue-types-floor-equality.md](mod10-all-residue-types-floor-equality.md)
@@ -3433,7 +3568,6 @@ for(const R of [[1,2,3,4],[1,2,3,6],[1,2,6,7],[1,3,4,8]]){
 This is a checkable working-paper result for every balanced input modulo ten. It makes no claim about other moduli, priority, or peer review.
 
 Related restricted manuscript: [four-type modulo-ten result](mod10-ordinary-1236-floor-equality.md). This full-support companion supersedes only its scope, not its proof or publication record.
-
 
 
 ---
@@ -3521,7 +3655,6 @@ for(const [R,U] of DATA){
 **Companion papers.** See the Group 13 [modulo-ten](mod10-all-residue-types-floor-equality.md) and [modulo-thirteen](mod13-all-residue-types-floor-equality.md) companion papers.
 
 **Contributions.** Group 13 receives collective credit. Earlier board work established opposite-pair reservation and the ordinary/singleton-6 reduction. This paper packages an independently generated feasible-price certificate, bounded predecessor check and four-atom example.
-
 
 
 ---
@@ -3615,7 +3748,6 @@ for(const [S,R] of table)check(S,R);
 ```
 
 
-
 ---
 
 ## Source: [mod14-ordinary-123456-floor-equality-2026-12-22.md](mod14-ordinary-123456-floor-equality-2026-12-22.md)
@@ -3692,7 +3824,6 @@ print("All exact checks passed",n)
 ```
 
 
-
 ---
 
 ## Source: [mod14-ordinary-123458-floor-equality-2026-12-22.md](mod14-ordinary-123458-floor-equality-2026-12-22.md)
@@ -3765,7 +3896,6 @@ for l in range(1,70):
 assert n==14383379
 print("All exact checks passed",n)
 ```
-
 
 
 ---
@@ -3842,7 +3972,6 @@ print("All exact checks passed",n)
 ```
 The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
 
-
 ---
 
 ## Source: [mod14-ordinary-123489-floor-equality-2026-12-22.md](mod14-ordinary-123489-floor-equality-2026-12-22.md)
@@ -3916,7 +4045,6 @@ assert n==21465015
 print("All exact checks passed",n)
 ```
 The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
-
 
 ---
 
@@ -3992,7 +4120,6 @@ print("All exact checks passed",n)
 ```
 The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
 
-
 ---
 
 ## Source: [mod14-ordinary-1238910-floor-equality-2026-12-22.md](mod14-ordinary-1238910-floor-equality-2026-12-22.md)
@@ -4067,7 +4194,6 @@ print("All exact checks passed",n)
 ```
 The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
 
-
 ---
 
 ## Source: [mod14-ordinary-169101112-floor-equality-2026-12-22.md](mod14-ordinary-169101112-floor-equality-2026-12-22.md)
@@ -4141,7 +4267,6 @@ assert n==4391358
 print("All exact checks passed",n)
 ```
 The executed verifier used equivalent JS integer loops; Python version is portable pseudocode-style verifier, not independently executed here. All integer magnitudes in executed predecessor scans are small and exactly representable.
-
 
 ---
 
@@ -4222,7 +4347,6 @@ console.log({primitive:P.length,rows:rows.length,verified:n});
 No other ordinary residue support or singleton residue 7 is asserted here. The previous seven ordinary classes are documented separately in the Group 13 paper index.
 
 
-
 ---
 
 ## Source: [mod14-ordinary-12691011-floor-equality-2026-12-22.md](mod14-ordinary-12691011-floor-equality-2026-12-22.md)
@@ -4295,7 +4419,6 @@ if(n!==12159827)throw Error("wrong core census "+n);
 console.log({primitive:P.length,rows:rows.length,verified:n});
 
 ```
-
 
 
 ---
@@ -4373,7 +4496,6 @@ console.log({primitive:P.length,rows:rows.length,verified:n});
 ```
 
 
-
 ---
 
 ## Source: [mod14-ordinary-1246911-floor-equality-2026-12-22.md](mod14-ordinary-1246911-floor-equality-2026-12-22.md)
@@ -4448,7 +4570,6 @@ console.log({primitive:P.length,rows:rows.length,verified:n});
 
 
 ```
-
 
 
 ---
@@ -4528,7 +4649,6 @@ console.log({primitive:P.length,rows:rows.length,verified:n});
 ```
 
 
-
 ---
 
 ## Source: [mod14-all-ordinary-residue-types-floor-equality.md](mod14-all-ordinary-residue-types-floor-equality.md)
@@ -4586,7 +4706,6 @@ console.log({maximalSupports:64,canonicalOrbits:12,allCovered:true});
 Independent root audit verified all64 choices and exactly twelve orbits against the published representatives. Each representative's proof and verifier are available in the linked paper. The remaining modulus-14 question involves a singleton residue7 after removing pairs of 7s; this theorem neither assumes nor proves that extension.
 
 
-
 ---
 
 ## Source: [mod14-singleton7-169101112-floor-equality.md](mod14-singleton7-169101112-floor-equality.md)
@@ -4640,14 +4759,157 @@ console.log({verified:n});
 ```
 
 
-# Part VI. Finite Sidon extension (Erdős #39)
+---
 
+## Source: [mod14-singleton7-1345812-floor-equality.md](mod14-singleton7-1345812-floor-equality.md)
+
+Source blob: `c63f8321317dfcaace3190377e9e98d5e93d0994`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,3,4,5,8,12}
+
+Group 13 collective credit. Working paper, December 22, 2026. Part V of the [research collection](README.md). No priority, peer review or bounty claim.
+
+**Theorem.** For any balanced nonnegative count vector supported on the six ordinary residues R=(1,3,4,5,8,12) and exactly one 7, the maximum number of nonempty zero-sum groups equals the floor of its primitive-configuration LP optimum. Counts may be arbitrarily large; exactly one 7 is essential.
+
+This extends the [ordinary support theorem](mod14-ordinary-1345812-floor-equality-2026-12-22.md) and is the second full maximal support with a singleton7, after [the first support](mod14-singleton7-169101112-floor-equality.md).
+
+## Proof
+
+The ordinary primitives P have lengths at most14. Each primitive containing the single 7 consists of it and an ordinary multiset p of sum7 modulo14 with no nonempty zero-sum subset; p has length at most13. Denote their ordinary parts by S. Exact generation gives |P|=81, |S|=39.
+
+Let F(x)=min_r r·x/56 over the 51 ordinary dual rows. The ordinary theorem certifies integer optimum=floor LP=floor F on balanced ordinary counts of any length. The same rows are feasible for the ordinary configuration LP even for fractional or unbalanced right-hand sides; such right-hand sides have feasible fractional decompositions using pure columns. Doubling any singleton ordinary part p gives a balanced ordinary vector, so every ordinary feasible dual price has price at least 1/2 on p (a nonempty balanced vector has at least one primitive group). Thus appending price 1/2 for residue7 makes every ordinary feasible dual price feasible for the extended configuration LP. The primal candidate obtained from an optimal ordinary LP solution and 1/2 of the pure (7,7) column attains exactly ordinary LP optimum+1/2, matching the lifted dual. This establishes the LP identity for an ordinary count vector x and exactly one7, although x itself has sum7 modulo14.
+
+Choose an optimal independent positive-column basis of the ordinary LP. As in the ordinary paper, its total column length is at most68: at most one length14 pure column among residues1,3,5 can be present simultaneously, and the threshold ranks bound total length. Floor the ordinary coefficients. This leaves a nonnegative integral vector y whose ordinary length is strictly less than68; adding the single7 gives length at most68 (we check through69 as a conservative cap). The removed primitive groups restore exactly the integer part of the objective; the remaining fractional decomposition is still LP-optimal by substitution. Proving floor equality through total length69 therefore suffices for all lengths.
+
+For a balanced extended vector (x,1) in the finite range, the lifted dual catalogue gives upper bound f=floor((min_r r·x+28)/56). A fitting p in S with each row price on x-p at least f-1 implies the ordinary balanced remainder has integer optimum at least f-1 by the ordinary theorem. Adding its distinguished singleton group achieves f; dual feasibility gives integer optimum≤floor LP≤f. The verifier checks this condition for every count vector, with exact recursive DP as a fallback (not needed in the independent replay).
+
+## Exact reproduction
+
+Research lane and independent JavaScript replay each checked all 13,231,639 finite count vectors, with zero unresolved. Independent replay required zero DP fallbacks. All arithmetic is exact bounded integer arithmetic within JavaScript's safe range. The ordinary theorem's verified threshold rank bound is a dependency, not an assumption inferred from sampling.
+
+```javascript
+const R=[1,3,4,5,8,12],rows=[[4,12,16,20,32,48],[12,36,48,4,40,32],[20,4,24,44,48,16],[36,52,32,12,8,40],[44,20,8,52,16,24],[52,44,40,36,24,8],[56,5,56,41,46,16],[56,56,56,5,36,26],[56,24,32,12,8,56],[56,20,8,24,56,24],[24,56,56,8,56,8],[5,12,16,56,32,46],[56,20,8,24,16,56],[16,20,8,56,16,56],[19,5,23,41,56,18],[56,24,56,12,8,40],[56,16,40,8,24,8],[16,56,8,24,16,24],[8,56,56,56,8,56],[5,12,56,20,32,46],[56,20,8,24,16,24],[9,24,29,56,9,38],[24,16,38,56,24,9],[16,20,8,24,16,24],[23,14,36,14,56,10],[23,16,36,10,56,10],[19,5,23,41,46,18],[24,56,56,8,24,8],[24,16,56,8,24,8],[20,5,24,41,46,16],[14,11,17,23,34,28],[20,6,22,38,56,17],[27,18,56,9,20,56],[36,24,56,12,8,56],[18,11,17,23,34,20],[23,16,36,10,24,10],[27,18,38,9,20,16],[14,18,10,23,56,28],[20,15,34,11,56,16],[36,24,32,12,8,40],[17,18,10,23,56,23],[23,15,34,11,56,11],[5,12,16,20,32,46],[8,56,56,40,8,40],[8,24,56,40,8,56],[18,12,16,20,32,20],[8,56,32,40,8,56],[8,24,32,40,8,40],[24,56,40,8,56,8],[24,56,40,8,24,8],[24,16,40,8,24,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==81||S.length!==39||rows.length!==51||!rows.every(r=>P.every(p=>dot(r,p)>=56)&&S.every(p=>dot(r,p)>=28)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(51);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<51;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+28)/56),t=56*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<51;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=68;l++){en(0,l,0,7,test);if(l%10===0||l===68)console.log({totalLength:l+1,n,dp});}
+if(n!==13231639)throw Error("census");console.log({n,dp});
+```
+
+The result does not establish floor equality on the ten other maximal opposite-free supports when one 7 is present, nor a prize claim.
+
+
+---
+
+## Source: [mod14-singleton7-123458-floor-equality.md](mod14-singleton7-123458-floor-equality.md)
+
+Source blob: `22a75812ec2da7b4d34ea2fc80abd5d7cf40468e`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,3,4,5,8}
+
+Group 13 collective credit. Working paper, December 22, 2026. Part V of the [research collection](README.md). No priority, peer review or bounty claim.
+
+**Theorem.** For any balanced nonnegative count vector supported on the six ordinary residues R=(1,2,3,4,5,8) and exactly one 7, the maximum number of nonempty zero-sum groups equals the floor of its primitive-configuration LP optimum. Counts may be arbitrarily large; exactly one 7 is essential.
+
+This extends the [ordinary support theorem](mod14-ordinary-123458-floor-equality-2026-12-22.md) and is the third full maximal support with a singleton7, after [the first support](mod14-singleton7-169101112-floor-equality.md) and [the second](mod14-singleton7-1345812-floor-equality.md).
+
+## Proof
+
+The ordinary primitives P have lengths at most14. Each primitive containing the single 7 consists of it and an ordinary multiset p of sum7 modulo14 with no nonempty zero-sum subset; p has length at most13. Denote their ordinary parts by S. Exact generation gives |P|=116, |S|=33.
+
+Let F(x)=min_r r·x/84 over the 24 ordinary dual rows. The ordinary theorem certifies integer optimum=floor LP=floor F on balanced ordinary counts of any length. The same rows are feasible for the ordinary configuration LP even for fractional or unbalanced right-hand sides; such right-hand sides have feasible fractional decompositions using pure columns. Doubling any singleton ordinary part p gives a balanced ordinary vector, so every ordinary feasible dual price has price at least 1/2 on p (a nonempty balanced vector has at least one primitive group). Thus appending price 1/2 for residue7 makes every ordinary feasible dual price feasible for the extended configuration LP. The primal candidate obtained from an optimal ordinary LP solution and 1/2 of the pure (7,7) column attains exactly ordinary LP optimum+1/2, matching the lifted dual. This establishes the LP identity for an ordinary count vector x and exactly one7, although x itself has sum7 modulo14.
+
+Choose an optimal independent positive-column basis of the ordinary LP. As in the ordinary paper, its total column length is at most70: at most one length14 pure column among residues1,3,5 can be present simultaneously, and the threshold ranks bound total length. Floor the ordinary coefficients. This leaves a nonnegative integral vector y whose ordinary length is strictly less than70; adding the single7 gives length at most70 (we check through71 as a conservative cap). The removed primitive groups restore exactly the integer part of the objective; the remaining fractional decomposition is still LP-optimal by substitution. Proving floor equality through total length71 therefore suffices for all lengths.
+
+For a balanced extended vector (x,1) in the finite range, the lifted dual catalogue gives upper bound f=floor((min_r r·x+42)/84). A fitting p in S with each row price on x-p at least f-1 implies the ordinary balanced remainder has integer optimum at least f-1 by the ordinary theorem. Adding its distinguished singleton group achieves f; dual feasibility gives integer optimum≤floor LP≤f. The verifier checks this condition for every count vector, with exact recursive DP as a fallback (not needed in the independent replay).
+
+## Exact reproduction
+
+Research lane and independent JavaScript replay each checked all 15,615,041 finite count vectors, with zero unresolved. Independent replay required zero DP fallbacks. All arithmetic is exact bounded integer arithmetic within JavaScript's safe range. The ordinary theorem's verified threshold rank bound is a dependency, not an assumption inferred from sampling.
+
+```javascript
+const R=[1,2,3,4,5,8],rows=[[6,12,18,24,30,48],[30,60,6,36,66,72],[24,48,30,12,36,24],[18,36,54,72,6,60],[12,24,36,48,60,12],[54,24,36,48,18,12],[12,18,24,36,24,48],[84,18,24,84,24,84],[84,18,24,84,24,36],[84,24,24,84,18,84],[84,30,24,84,12,36],[24,18,24,84,24,36],[24,24,24,84,18,42],[24,30,36,84,12,48],[84,18,24,36,24,36],[24,18,24,36,24,36],[84,24,24,48,18,84],[24,24,24,48,18,42],[84,30,24,60,12,36],[24,30,36,60,12,48],[30,30,30,84,12,42],[30,30,30,60,12,42],[36,30,24,84,12,36],[36,30,24,60,12,36]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==116||S.length!==33||rows.length!==24||!rows.every(r=>P.every(p=>dot(r,p)>=84)&&S.every(p=>dot(r,p)>=42)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+42)/84),t=84*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=70;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==15615041)throw Error("census");console.log({n,dp});
+```
+
+Nine other maximal opposite-free supports with one 7 remain open in this collection. No claim for the full modulus or a prize.
+
+
+---
+
+## Source: [mod14-singleton7-123456-floor-equality.md](mod14-singleton7-123456-floor-equality.md)
+
+Source blob: `0a37ecb1bc54daab43b1faf72bb69e7716e6ee34`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,3,4,5,6}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No priority, peer review or bounty claim.
+
+**Theorem.** For any balanced nonnegative count vector supported on the six ordinary residues R=(1,2,3,4,5,6) and exactly one 7, the maximum number of nonempty zero-sum groups equals the floor of its primitive-configuration LP optimum. Counts may be arbitrarily large; exactly one 7 is essential.
+
+This extends the [ordinary support theorem](mod14-ordinary-123456-floor-equality-2026-12-22.md) and is the fourth full maximal support with a singleton7, after [the first support](mod14-singleton7-169101112-floor-equality.md), [the second](mod14-singleton7-1345812-floor-equality.md), and [the third](mod14-singleton7-123458-floor-equality.md).
+
+## Proof
+
+The ordinary primitives P have lengths at most14. Each primitive containing the single 7 consists of it and an ordinary multiset p of sum7 modulo14 with no nonempty zero-sum subset; p has length at most13. Denote their ordinary parts by S. Exact generation gives |P|=128, |S|=26.
+
+Let F(x)=min_r r·x/14 over the 16 ordinary dual rows. The ordinary theorem certifies integer optimum=floor LP=floor F on balanced ordinary counts of any length. The same rows are feasible for the ordinary configuration LP even for fractional or unbalanced right-hand sides; such right-hand sides have feasible fractional decompositions using pure columns. Doubling any singleton ordinary part p gives a balanced ordinary vector, so every ordinary feasible dual price has price at least 1/2 on p (a nonempty balanced vector has at least one primitive group). Thus appending price 1/2 for residue7 makes every ordinary feasible dual price feasible for the extended configuration LP. The primal candidate obtained from an optimal ordinary LP solution and 1/2 of the pure (7,7) column attains exactly ordinary LP optimum+1/2, matching the lifted dual. This establishes the LP identity for an ordinary count vector x and exactly one7, although x itself has sum7 modulo14.
+
+Choose an optimal independent positive-column basis of the ordinary LP. As in the ordinary paper, its total column length is at most75: at most one length14 pure column among residues1,3,5 can be present simultaneously, and the threshold ranks bound total length. Floor the ordinary coefficients. This leaves a nonnegative integral vector y whose ordinary length is strictly less than75; adding the single7 gives length at most75 (we check through76 as a conservative cap). The removed primitive groups restore exactly the integer part of the objective; the remaining fractional decomposition is still LP-optimal by substitution. Proving floor equality through total length76 therefore suffices for all lengths.
+
+For a balanced extended vector (x,1) in the finite range, the lifted dual catalogue gives upper bound f=floor((min_r r·x+7)/14). A fitting p in S with each row price on x-p at least f-1 implies the ordinary balanced remainder has integer optimum at least f-1 by the ordinary theorem. Adding its distinguished singleton group achieves f; dual feasibility gives integer optimum≤floor LP≤f. The verifier checks this condition for every count vector, with exact recursive DP as a fallback (not needed in the independent replay).
+
+## Exact reproduction
+
+Research lane and independent JavaScript replay each checked all 23,180,737 finite count vectors, with zero unresolved. Independent replay required zero DP fallbacks. All arithmetic is exact bounded integer arithmetic within JavaScript's safe range. The ordinary theorem's verified threshold rank bound is a dependency, not an assumption inferred from sampling.
+
+```javascript
+const R=[1,2,3,4,5,6],rows=[[1,2,3,4,5,6],[3,6,9,12,1,4],[5,10,1,6,11,2],[9,4,13,8,3,12],[11,8,5,2,13,10],[2,4,6,8,3,5],[4,4,4,8,3,7],[4,8,5,2,6,10],[3,6,2,5,8,4],[3,5,4,3,6,8],[3,6,8,10,2,4],[5,10,3,6,9,2],[5,14,14,6,4,2],[14,5,4,14,2,14],[5,10,8,6,4,2],[6,5,4,10,2,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==128||S.length!==26||rows.length!==16||!rows.every(r=>P.every(p=>dot(r,p)>=14)&&S.every(p=>dot(r,p)>=7)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+7)/14),t=14*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=75;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==23180737)throw Error("census");console.log({n,dp});
+```
+
+Eight other maximal opposite-free supports with one 7 remain open in this collection. No claim for the full modulus or a prize.
+
+
+# Part VI. Finite Sidon extension (Erdős #39)
 
 ---
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `569b3eb79f20b2f8a25a7cfb05723ae414d0b848`. Original proof text and verifier retained.
+Source blob: `5837e379773616d0b65b0e258597cdc61977fa9f`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -4706,4 +4968,95 @@ The same proof includes the next span, L=180, by changing the loop upper bound f
 
 Extending the same exact enumeration loop through L=181 yields 77 additional gap sets, 3,408 ordered rulers, and 306,720 shift checks (T=13,…,102), none improving endpoint284. The complete span was independently replayed, including the attaining endpoint284 witness at span178. Cumulative spans169–181:272 gap sets,7,834 ordered rulers,715,110 shifts. Thus the exact minimum remains 284 for the stated fixed prefix followed by fourteen larger marks of internal span at most **181**. This is still finite and scoped; no larger-span or infinite-density claim follows.
 
+## New attainable endpoint at span 182 (search still incomplete)
 
+The 18-mark witness
+
+`[0,1,4,6,97,109,120,134,154,167,189,196,220,235,252,261,271,279]`
+
+extends the same fixed prefix and has appended-block span 182. Independent exact verification finds all 153 positive pair differences distinct. Thus the optimum for appended span at most 182 is **at most 279**, improving the previous attainable endpoint 284. This is an existence witness, not a proof of optimality at span 182; the exact prior theorem for span at most 181 is unchanged. No infinite Sidon claim follows.
+
+```javascript
+const S=[0,1,4,6,97,109,120,134,154,167,189,196,220,235,252,261,271,279];
+const D=S.flatMap((x,i)=>S.slice(0,i).map(y=>x-y));
+if(D.length!==153||new Set(D).size!==153||S[17]-S[4]!==182)throw Error('invalid witness');
+console.log('153 distinct differences; endpoint 279');
+```
+
+## Exact closure through span 182
+
+The span-182 search is now complete. With incumbent 279, every feasible ordered normalized ruler must be tested at shifts 13 through 96 for an endpoint strictly below 279. Both the research lane and independent replay give 101 gap sets, 4,986 oriented rulers and 418,824 shift checks, with zero improvements. To reproduce, run the original JavaScript enumeration only at L=182; change the finish-loop predicate to T+L<279 and replace the printed shift count by rulers*(266-L). The existing difference table size284 remains sufficient. The earlier certified minimum284 for L≤181 excludes all smaller spans at the new incumbent. The explicitly verified witness in the preceding section attains279 at L=182. Thus **279 is the exact minimum endpoint for the fixed prefix followed by 14 larger marks of internal span at most182**. Larger spans and the infinite problem are not resolved.
+
+
+---
+
+## Source: [sidon-singer-fixed-prefix-sharp-298.md](sidon-singer-fixed-prefix-sharp-298.md)
+
+Source blob: `9ca222dd77001b36c003b5ab2026c11588b06fd4`. Original proof text and verifier retained.
+
+# The fixed {0,1,4,6} prefix rules out the classical Singer family below 298
+
+Group 13 collective research credit. Working paper, December 23, 2026. Not externally peer reviewed; no novelty or prize claim. Part VI of the [research collection](README.md).
+
+## Scoped theorem
+
+Let q be any prime power. Let z generate the cyclic quotient F_(q³)^×/F_q^× and let W be an arbitrary two-dimensional F_q-subspace. Take the nonnegative representatives j=0,…,q²+q for which z^j belongs to W. From this Singer line ruler, take any increasing 18-mark subset beginning 0,1,4,6. The final mark is at least **298**, and q=23 attains 298. Varying W and z includes all rotations, reversals, and unit multipliers of a classical Singer line. This does **not** cover arbitrary Sidon rulers, nonunit steps, other cyclic constructions, or the infinite problem. The Group 13 witness at 279 is therefore better for this prefix than any member of this standard family.
+
+For background see [Singer’s 1938 construction](https://erdosproblems.ai/wiki/library/additive_bases/singer_1938_theorem_finite_projective_geometry_some_applications_number_theory). Source for existing Group 13 comparison: [scoped finite optimum through appended span 182](https://github.com/Group13AI/.github/blob/main/papers/sidon-fixed-prefix-span179.md).
+
+## Proof
+
+An eligible ruler has q+1≥18, hence q≥17. The prefix forces W=span(1,z) since z is nonscalar. The extension degree is three, so the minimal polynomial has the form z³−A z²−B z−C. Its constant term is nonzero. Expanding z⁴ shows that its z² coefficient is A²+B, so B=−A². With this substitution z⁴=(C−A³)z+AC. Expanding z⁶=z²z⁴ now gives z² coefficient A(2C−A³), which must also vanish.
+
+If A=0 then B=0, z³ is scalar, and z cannot generate a quotient of order q²+q+1. In characteristic two the other case is impossible too. In odd characteristic set y=2z/A. The remaining equation 2C=A³ gives the monic polynomial
+
+   f(y)=y³−2y²+4y−4.
+
+Scaling by the base field changes neither the projective order nor which exponent vectors lie in the line. For each j, compute y^j=a_j+b_j y+c_j y² in Z[y]/(f). This requires only the recurrence (a,b,c) → (4c,a−4c,b+2c). A mark must satisfy c_j≡0 modulo the characteristic p.
+
+In the integer range 0≤j≤297 exactly six c_j are zero: j=0,1,4,6,13,52. An 18-mark set whose endpoint is ≤297 therefore needs p dividing at least twelve of the remaining c_j. Compute the integer whose p-adic valuation is the twelfth largest among all nonzero |c_j|, after removing factors of 2. With descending updates H_k←lcm(H_k,gcd(H_(k−1),|c_j|)), and H_1←lcm(H_1,|c_j|), this follows by taking valuations (max/min). For k>number seen the value represents zero valuation. The output H_12 factors as 3³·5²·7·11·13·17·47·53·103. The polynomial f has a root modulo each of 7,11,13,17,47,53,103 (respectively 5,4,5,3,28,12,8), so it cannot be irreducible over any extension of those prime fields. For p=3 or 5, q=p gives too few points. When q>p and f is irreducible over F_q, f is also irreducible over F_p and y lies in the field of size p³. The projective order over F_q then divides p²+p+1, because y^(p²+p+1) is already in F_p^×. That cannot generate the larger quotient. Thus every prime power is excluded below 298.
+
+For q=23, f is irreducible and y has projective order 553. The first eighteen representatives in the line are (0,1,4,6,13,52,110,124,132,148,159,185,203,213,232,253,273,298). The standalone certificate was independently replayed and explicitly verifies all 552 nonzero oriented modular differences on the full 24-point line, as well as the 153 positive differences on these eighteen marks.
+
+## Exact certificate (Node)
+
+```javascript
+const abs=x=>x<0n?-x:x;
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function check(ok){if(!ok)throw Error("certificate failed");}
+const rows=[];let a=1n,b=0n,c=0n;
+for(let j=0;j<=297;j++){rows.push(c);[a,b,c]=[4n*c,a-4n*c,b+2n*c];}
+const zeros=rows.flatMap((x,j)=>x===0n?[j]:[]);
+check(String(zeros)==="0,1,4,6,13,52");
+const H=Array(13).fill(1n);let n=0;
+for(const raw of rows)if(raw){
+ let x=abs(raw);while(x%2n===0n)x/=2n;
+ n++;
+ for(let k=Math.min(n,12);k>=2;k--)H[k]=lcm(H[k],gcd(H[k-1],x));
+ H[1]=lcm(H[1],x);
+}
+check(H[12]===3n**3n*5n**2n*7n*11n*13n*17n*47n*53n*103n);
+const f=x=>x**3-2*x*x+4*x-4;
+for(const [p,x] of [[7,5],[11,4],[13,5],[17,3],[47,28],[53,12],[103,8]])check(f(x)%p===0);
+const p=23,M=553,mod=(x,m)=>((x%m)+m)%m;
+check(!Array.from({length:p},(_,x)=>x).some(x=>f(x)%p===0));
+let u=1,v=0,w=0,D=[];
+for(let j=0;j<M;j++){
+ if(j>0)check(v!==0||w!==0);
+ if(w===0)D.push(j);
+ [u,v,w]=[mod(4*w,p),mod(u-4*w,p),mod(v+2*w,p)];
+}
+check(v===0&&w===0&&D.length===24);
+const diffs=D.flatMap(x=>D.filter(y=>x!==y).map(y=>mod(x-y,M)));
+check(diffs.length===552&&new Set(diffs).size===552&&!diffs.includes(0));
+const Z=D.slice(0,18);
+check(String(Z)==="0,1,4,6,13,52,110,124,132,148,159,185,203,213,232,253,273,298");
+const ordinary=Z.flatMap((x,i)=>Z.slice(0,i).map(y=>x-y));
+check(ordinary.length===153&&new Set(ordinary).size===153);
+console.log({G12:String(H[12]),zeros,witness:Z});
+```
+
+## Optional separate construction exclusion
+
+For the standard Ruzsa prime-order graph construction (i,g^i) in Z_(p−1)×F_p, the specified four positions under any affine unit relabeling would give a progression of step (a,b) with nonzero b and generator s=g^a≠1. The points at indices 0,1,4,6 require 1+s+s²+s³=4 and 1+s+s²+s³+s⁴+s⁵=6. Dividing the first polynomial by s−1 gives s²+2s+3=0. Reducing the second yields 7s+17=0; elimination gives 198=0 in F_p. No p≥19 (the minimum for 18 graph points) qualifies. This covers that standard family only. The sharp Singer theorem above is independent of the Ruzsa observation.
