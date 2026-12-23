@@ -15,8 +15,8 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.064; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,24] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >24; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and eight singleton-7 supports | Four remaining maximal singleton-7 supports |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,26] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >26; unrestricted Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and nine singleton-7 supports | Three remaining maximal singleton-7 supports |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤183, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -94,6 +94,7 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 - [Complete nine-run theorem with minimum run length 4](nine-run-overlap-minimum-length-4.md)
 
 - [Complete continuous nine-run overlap bound, lengths 2–24](nine-run-overlap-bound-2-to-24.md)
+- [Continuous nine-run overlap bound with lengths 2 through 26](nine-run-overlap-bound-2-to-26.md)
 
 ## V. Zero-sum partitioning and exact LP rounding
 
@@ -131,6 +132,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo 14 with one residue 7: support {1,2,6,9,10,11,7}](mod14-singleton7-12691011-floor-equality.md)
 - [Modulo 14 with one residue 7: support {1,2,3,5,8,10,7}](mod14-singleton7-1235810-floor-equality.md)
 - [Modulo 14 with one residue 7: support {1,2,4,5,6,11,7}](mod14-singleton7-1245611-floor-equality.md)
+- [Modulo 14 with one residue 7: support {1,2,3,4,6,9,7}](mod14-singleton7-123469-floor-equality.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
