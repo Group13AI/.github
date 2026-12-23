@@ -15,7 +15,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.0645; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
+| Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 and lengths in [2,24] at 25/64 | Remaining shorter/larger nine-run profiles and Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and four singleton-7 supports | Eight remaining maximal singleton-7 supports |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤182, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
@@ -92,6 +92,8 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 - [Continuous nine-run overlap bound, lengths 4–44](nine-run-overlap-bound-4-to-44.md)
 
 - [Complete nine-run theorem with minimum run length 4](nine-run-overlap-minimum-length-4.md)
+
+- [Complete continuous nine-run overlap bound, lengths 2–24](nine-run-overlap-bound-2-to-24.md)
 
 ## V. Zero-sum partitioning and exact LP rounding
 
