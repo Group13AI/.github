@@ -98,3 +98,21 @@ The next span L=185 is exhausted at incumbent279. The original reversal-reduced 
 ## Exact closure through span 186
 
 The next span L=186 has now been exhausted at incumbent279. The reversal-reduced research search and independent compiled C++ no-reversal enumeration both produced **290 gap sets, 33,890 ordered rulers and 2,711,200 shifts** (T=13 through92), zero improved joins. The existing no-reversal JavaScript verifier above can be run with `const H=186`; expected output `{sets:290,rulers:33890,tests:2711200,better:0}`. The independent compiled verifier exited successfully with exactly the same census. The preceding span182 witness still attains279, so the exact minimum endpoint for prefix {0,1,4,6} followed by 14 strictly later integer marks with appended internal span at most **186** remains279. Wider span187 and infinite Erdős #39 remain open. No prize or novelty claim.
+
+
+## Improved finite witness at span 187 (not an optimality claim)
+
+A new 18-mark Sidon set with the required prefix is
+
+```
+0,1,4,6,88,102,118,140,151,171,196,208,215,225,243,251,266,275
+```
+
+The appended span is 187 and endpoint 275, improving the previous incumbent 279 for the enlarged domain. All 153 positive differences are distinct, independently checked by direct enumeration. This does not affect the exact optimum 279 for span at most 186. At span 187 the remaining census is unfinished; neither optimality of 275 nor any infinite Sidon conjecture is asserted.
+
+```js
+const A=[0,1,4,6,88,102,118,140,151,171,196,208,215,225,243,251,266,275];
+const D=A.flatMap((x,i)=>A.slice(0,i).map(y=>x-y));
+if(A.length!==18||D.length!==153||new Set(D).size!==153||A.at(-1)-A[4]!==187||A.at(-1)!==275)throw Error("invalid witness");
+console.log("verified endpoint 275, span 187, all 153 differences distinct");
+```
