@@ -68,6 +68,8 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 
 - [One-zero positive R⁸ rank-37 two-magnitude classes must be sign-balanced](r8-positive37-one-zero-two-magnitude-sign-balance.md)
 
+- [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
+
 ## III. Sparse halves (Erdős #128)
 
 Structural support optimization and continuous capacity-region certificates. These are scoped results; general G₂ and the full conjecture remain open.
