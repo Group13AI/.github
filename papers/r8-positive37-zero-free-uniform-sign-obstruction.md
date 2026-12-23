@@ -105,3 +105,18 @@ For the three rational values the ratios \(x(1-x)/(y(1-y))\) are respectively \(
 Its coefficients must be proportional to those of the corresponding irreducible quadratic. Comparison of constant-to-linear ratios gives \(j=775/126\) in the first case and \(j=25/72\) in the second; neither is in the required list. Hence 27 is also impossible.
 
 Consequently, when exactly two defect magnitudes occur, each multiplicity lies between 11 and 26. This excludes the extremal multiplicity patterns, not the general two-level or unequal case.
+
+
+## Improvement of the two-magnitude limit to twenty-five
+
+The remaining 26-line magnitude class is also impossible. Its sign split is either 13 and 13, or 14 and 12. In the first case its trace cancels, leaving an odd number (eleven) of equal contributions of the other magnitude, which cannot cancel. In the second case the signed trace imbalance is two. If \(y=(1-26x)/11\), the trace identity requires
+\[
+x(1-x)=j y(1-y),\qquad j=m^2/4,\quad m\in\{1,3,5,7,9,11\}.
+\]
+The 14-line spectral restriction above applies. Its three rational squared defect values give ratios \(363/68,1573/1988,1331/8436\), none a rational square. In the two irrational cases compare the same minimal polynomials with
+\[
+(676j-121)x^2+(121+234j)x-10j=0.
+\]
+Comparison of constant-to-linear ratios gives \(j=3751/746\) or \(121/326\), neither a quarter of an odd square. Hence 26 is impossible too.
+
+In an exactly-two-magnitude, zero-free positive 37-term representation, each magnitude must occur between **12 and 25 times**. A class of 25 with sign split 13 and 12 is not covered by the preceding 14-line spectral classification.
