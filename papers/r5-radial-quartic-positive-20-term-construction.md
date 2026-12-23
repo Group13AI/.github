@@ -368,3 +368,49 @@ for(let m=0;m<64;m++){
 }
 console.log(JSON.stringify({hist,counts,edges}));
 ```
+
+
+### Zero-free 5:11 split: arbitrary equal five-side defects excluded
+
+The preceding fixed-value restriction extends to **any equal squared-defect magnitude on the five-line sign class**, with no equal sign-mass assumption. This is still a restricted positive symmetric rank-16 branch, not arbitrary rank 16.
+
+Let the five squared defects have common value x>0. Their normalized magnitude is a=sqrt(x/(1−x)); their pairwise absolute overlap is b=sqrt((1−6a²)/7), necessarily real. Thus 6a²=1−7b² and 0≤b<1/sqrt(7), with x=(1−7b²)/(7(1−b²)). The signed covariance balance shows that each sign's weighted covariance is positive definite: a common kernel vector would be orthogonal to every line, impossible since the radial identity spans the ambient space. The five anchors therefore form a basis. Their switched Gram matrix G=I+bS must be positive definite. There are 64 labeled switched S patterns, as before.
+
+For b=0, the anchors are orthonormal. Every opposite direction has absolute overlaps sqrt(q) with all anchors, so q=1/5, and its normalized defect t satisfies 6at=7q−1=2/5. Since a²=1/6, t²=2/75. For two distinct opposite projective sign patterns the squared mutual overlap is either 1/25 or 9/25, but the defect identity requires (1−6t²)/7=3/25. Thus the endpoint is impossible.
+
+For 0<b<1/sqrt(7), write D=det(G), B=adj(G), fε=εᵀBε and hεη=εᵀBη for the same sixteen switched projective sign patterns. Positive definiteness ensures D>0 and fε>0. The unique candidate has qε=D/fε and tε=(7D−fε)/(6afε)>0. Distinct candidates must satisfy
+\[
+P_{\varepsilon\eta}(b)=(1-7b^2)(7h_{\varepsilon\eta}^2-f_\varepsilon f_\eta)+(7D-f_\varepsilon)(7D-f_\eta)=0 .
+\]
+
+All polynomials have integer coefficients. The exact procedure below removes all factors shared with D or 1−7b² (neither may vanish in the domain), then squarefrees the remaining nonconstant pair polynomials. It partitions their roots into polynomial blocks by iteratively splitting common factors via exact gcd. The executable explicitly verifies that the blocks are pairwise coprime and that every edge polynomial is covered completely by the blocks. At any admissible b that is a root of a pair polynomial, there is therefore a block containing that root. Every edge whose polynomial vanishes at the same b has a nonconstant gcd with this block: the minimal polynomial of b over the rationals is a common divisor. (The all-identically-zero-edge case is included separately.) Constructing the compatibility graph with every edge having nonconstant gcd with the block can only add edges, never remove a true compatibility. Linear blocks have exactly one rational root; the implementation retains only roots strictly in the allowed interval, with D>0 and positive 7D−f for candidate vertices. Nonlinear blocks use no additional feasibility filters, a conservative overestimate.
+
+Across all 64 switched masks, the maximum clique sizes of these upper-bound graphs have histogram 5 (36 masks), 6 (27 masks), and 10 (one mask). There are 1,558 distinct squarefree edge polynomials counted across masks, and zero identically zero edges. The maximum is **10**, strictly smaller than the required eleven distinct opposite directions. The arbitrary equal-five-side subclass is impossible. Independent exact replay reproduced the complete histogram and coverage checks. Unequal-five-side defects and other sign splits remain open, as does general rank 16. No priority or peer-review claim.
+
+
+```javascript
+
+const tr=a=>{a=[...a];while(a.length>1&&a.at(-1)===0n)a.pop();return a};
+const zz=a=>a.length===1&&a[0]===0n;
+const ad=(a,b)=>tr(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0n)+(b[i]??0n)));
+const sc=(a,k)=>tr(a.map(x=>x*k));const su=(a,b)=>ad(a,sc(b,-1n));
+const mu=(a,b)=>{let c=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return tr(c)};
+const abs=x=>x<0n?-x:x;function gi(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a}
+function prim(a){a=tr(a);if(zz(a))return a;let g=a.reduce(gi,0n);if(a.at(-1)<0n)g=-g;return a.map(x=>x/g)}
+function rem(a,b){a=prim(a);b=prim(b);while(!zz(a)&&a.length>=b.length){let k=a.length-b.length;a=prim(su(sc(a,b.at(-1)),[...Array(k).fill(0n),...sc(b,a.at(-1))]));}return a}
+function gcd(a,b){a=prim(a);b=prim(b);while(!zz(b)){[a,b]=[b,rem(a,b)]}return prim(a)}
+function div(a,b){a=tr(a);b=tr(b);let q=Array(Math.max(1,a.length-b.length+1)).fill(0n);while(!zz(a)&&a.length>=b.length){let k=a.length-b.length;if(a.at(-1)%b.at(-1))throw Error('division');let t=a.at(-1)/b.at(-1);q[k]=t;a=su(a,[...Array(k).fill(0n),...sc(b,t)])}if(!zz(a))throw Error('remainder');return prim(q)}
+function det(A){if(A.length===1)return A[0][0];return A[0].reduce((s,a,j)=>ad(s,sc(mu(a,det(A.slice(1).map(r=>r.filter((_,k)=>j!==k)))),j%2?-1n:1n)),[0n])}
+function clique(adj){let best=0;function dfs(v,n){if(n+v.length<=best)return;best=Math.max(best,n);while(v.length){if(n+v.length<=best)return;const i=v.shift();dfs(v.filter(j=>adj[i][j]),n+1)}}dfs(Array.from({length:16},(_,i)=>i),0);return best}
+function sweep(start,stop){let hist={},total=0,max=0,zeroEdges=0;
+for(let mask=start;mask<stop;mask++){let M=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?[1n]:[0n,1n]));let k=0;for(let i=1;i<5;i++)for(let j=i+1;j<5;j++)M[i][j]=M[j][i]=[0n,mask>>k++&1?1n:-1n];const D=det(M);
+let B=M.map((_,i)=>M.map((_,j)=>sc(det(M.filter((_,l)=>l!==j).map(r=>r.filter((_,l)=>l!==i))),(i+j)%2?-1n:1n)));
+const vs=Array.from({length:16},(_,i)=>[1n,...Array.from({length:4},(_,j)=>i>>j&1?1n:-1n)]);
+const bil=(u,v)=>B.reduce((s,r,i)=>r.reduce((t,b,j)=>ad(t,sc(b,u[i]*v[j])),s),[0n]);
+let f=vs.map(v=>bil(v,v));let b=f.map(z=>su(sc(D,7n),z));let E=[],uni=new Map();for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){const h=bil(vs[i],vs[j]);let P=prim(ad(mu([1n,0n,-7n],su(sc(mu(h,h),7n),mu(f[i],f[j]))),mu(b[i],b[j])));if(zz(P)){zeroEdges++;E.push({i,j,p:P,key:'0'});continue};for(;;){let g=gcd(P,D);if(g.length<=1)break;P=div(P,g)}for(;;){let g=gcd(P,[1n,0n,-7n]);if(g.length<=1)break;P=div(P,g)}if(P.length>1)P=div(P,gcd(P,tr(P.slice(1).map((v,i)=>v*BigInt(i+1)))));let key=P.join(',');E.push({i,j,p:P,key});uni.set(key,P);}
+let factors=[];for(const p of uni.values()){if(p.length<=1)continue;let q=p;let i=0;while(i<factors.length&&q.length>1){let f=factors[i],g=gcd(f,q);if(g.length<=1){i++;continue;} if(g.length<f.length){factors[i]=g;factors.push(div(f,g));}while(q.length>1){let h=gcd(q,g);if(h.length<=1)break;q=div(q,h);}i++;}if(q.length>1)factors.push(q);}for(let i=0;i<factors.length;i++)for(let j=i+1;j<factors.length;j++)if(gcd(factors[i],factors[j]).length>1)throw Error('noncoprime');for(const p of uni.values()){let q=p;for(const f of factors){let g=gcd(q,f);if(g.length>1)q=div(q,g)}if(q.length>1)throw Error('uncovered');}let mm=0;for(const p of factors){if(p.length<=1)continue;const evalR=(p,n,d)=>p.reduce((a,z,i)=>a+z*n**BigInt(i)*d**BigInt(p.length-1-i),0n);let allowed=Array(16).fill(true);if(p.length===2){let n=-p[0],den=p[1];if(den<0n){n=-n;den=-den}if(n<=0n||7n*n*n>=den*den)continue;let de=evalR(D,n,den);if(de<=0n)continue;allowed=b.map(z=>evalR(z,n,den)>0n);}const ok=new Set([...uni].filter(([k,q])=>q.length>1&&gcd(p,q).length>1).map(([k])=>k));const Adj=Array.from({length:16},()=>Array(16).fill(false));for(const e of E)if((e.key==='0'||ok.has(e.key))&&allowed[e.i]&&allowed[e.j])Adj[e.i][e.j]=Adj[e.j][e.i]=true;mm=Math.max(mm,clique(Adj));}
+const Adj=Array.from({length:16},()=>Array(16).fill(false));for(const e of E)if(e.key==='0')Adj[e.i][e.j]=Adj[e.j][e.i]=true;mm=Math.max(mm,clique(Adj));hist[mm]=(hist[mm]??0)+1;max=Math.max(max,mm);total+=uni.size;}
+return {start,stop,hist,max,total,zeroEdges}}
+
+console.log(sweep(0,64));
+```
