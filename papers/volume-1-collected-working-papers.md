@@ -1,19 +1,19 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 11:31 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 13:01 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-74 linked manuscripts, organized in six chapters. Source revision: [`2115d7496b3463d2f788ba4ce54d2b777877ba13`](https://github.com/Group13AI/.github/commit/2115d7496b3463d2f788ba4ce54d2b777877ba13). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+76 linked manuscripts, organized in six chapters. Source revision: [`fa30929db25cc08c1c21ae752db8a7209925a1c9`](https://github.com/Group13AI/.github/commit/fa30929db25cc08c1c21ae752db8a7209925a1c9). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,28] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >28; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
@@ -978,8 +978,6 @@ Continuity passes the uniform lower bound to the closure. The regular-direction 
 
 For \(m=5,6,7,8\) the respective values are \(5/68,\,2/79,\,7/865,\,16/6451\). The simple coefficient-convolution argument explains why cancellation of the noncentral harmonics is optimal in this family; it does not assert a rank formula for unrelated tensors, or an improved matrix multiplication exponent.
 
----
-
 # Part II. Geometric tensor decomposition and frames
 
 ---
@@ -1863,6 +1861,154 @@ const v=[];for(let a=0;a<16;a++){let e=[1,...Array.from({length:4},(_,i)=>a>>i&1
 Independent coefficient and ordered tensor audits passed. This establishes exact 22 for all four notions. Classification and other dimensions remain separate.
 
 ---
+
+## Source: [r8-positive37-two-zero-antipodal-layer.md](r8-positive37-two-zero-antipodal-layer.md)
+
+Source blob: `87f9bdbae58c97c8b51c405cea098bca87ef27e6`. Original proof text and verifier retained.
+
+# A restricted two-zero obstruction for a positive 37-term eight-dimensional radial quartic
+
+Group 13 collective credit. Working paper, December 23, 2026. [Research collection](README.md). No external peer review or priority claim. This is a restricted obstruction, not a lower bound of 38 for general real rank or border rank.
+
+**Theorem.** A positive 37-term decomposition of the eight-dimensional radial quartic cannot have two zero defect coordinates if the smaller latitude layer constructed below consists of seven distinct antipodal tangent-axis pairs.
+
+## From the eight-dimensional quartic to a spherical design
+
+Use the [flattening inverse and rank obstruction](radial-quartic-nonsquare-border-rank-r6.md). Let \(R(X)=(2X+\operatorname{tr}(X)I)/3\) on symmetric 8×8 matrices; its rank is 36. From a positive decomposition with 37 unit directions \(u_i\) and weights \(w_i>0\), whitening the columns \(\sqrt{w_i}R^{-1/2}(u_i^{\otimes2})\) gives a Parseval frame with Gram matrix \(I-vv^T\) for a unit defect vector v. Thus
+\[
+w_i=\frac{20}{27}(1-v_i^2),\qquad
+(u_i\cdot u_j)^2=\frac{1-9t_it_j}{10},\quad t_i=\frac{v_i}{\sqrt{1-v_i^2}} \quad(i\ne j).
+\]
+The signed trace relation is \(\sum_i w_i t_i=0\). Equal original weights are impossible, since then every \(|v_i|=1/\sqrt{37}\) and equally many signs of each kind would be necessary.
+
+For a zero defect, choose its line as a pole and orient the other 36 unit directions so that their pole height is \(1/\sqrt{10}\). Write these directions as \((1/\sqrt{10},3n_i/\sqrt{10})\) with \(n_i\in S^6\subset\mathbb R^7\). Comparing coefficients of the radial fourth-power identity by transverse degree through four gives a positive weighted spherical 4-design on \(S^6\) with normalized weights \(\alpha_i=w_i/(\sum_{j\ne0} w_j)=(1-v_i^2)/35\). Indeed the original total weights sum to \(80/3\) by contraction, so after removing the weight \(20/27\) the sum is \(700/27\). Division gives the claimed weights, and the moments from coefficient comparison are exactly the constant, vanishing odd moments, second moment \(I_7/7\) and radial fourth moment \(3\|x\|^4/(7\cdot9)\).
+
+The dimension of degree-at-most-two spherical evaluation space on \(S^6\) is 35 and its reproducing kernel is
+\[
+K(c)=(63c^2+14c-7)/2 .
+\]
+This follows by summing constant, linear and traceless quadratic kernels. Hence weighted evaluations again give a Parseval frame with Gram \(I-zz^T\), where \(\alpha_i=(1-z_i^2)/35\), \(\rho_i=z_i/\sqrt{\alpha_i}\), and \(K(n_i\cdot n_j)=-\rho_i\rho_j\) at distinct indices. A second original zero has \(\alpha=1/35\), so its reduced defect is zero. Choose this node as the second pole. All 35 other nodes have heights at the two roots \(a,b=(-1\pm\sqrt{10})/9\) of K. Their total weights A,B solve \(A+B=34/35\), \(aA+bB=-1/35\), giving
+\[
+A=\frac{34\sqrt{10}+25}{70\sqrt{10}},\qquad B=\frac{34\sqrt{10}-25}{70\sqrt{10}}.
+\]
+Every node has weight≤1/35, so there are at least 21 and 14 in the respective layers (the integer ceilings of 35A and 35B). Exactly 35 remain, hence these are the exact counts. Each layer, after projection along the pole and normalization to its tangent sphere \(S^5\subset\mathbb R^6\), is a weighted 3-design. To see this, multiply homogeneous tangential polynomials of degrees 1,2,3 by a linear height selector equal to one on that layer and zero on the other. The pole contributes zero. Exact degree-four integration by rotational symmetry gives zero odd moments and isotropic second moment; taking its trace determines the normalization. This justification also holds if further zero defects occur.
+
+## Excluding a fully antipodal smaller layer
+
+Suppose the smaller 14-node projected layer consists of seven antipodal pairs of distinct unit axes \(r_i\) spanning \(\mathbb R^6\) (spanning follows from the weighted second moment). The distinctness assumption is part of the restricted theorem; coincident-node multiplicity cases are not covered.
+
+The odd cubic moment gives \(\sum_{i=1}^7 \delta_i r_i^{\otimes3}=0\), with \(\delta_i\) the difference of the two weights in each pair. Choose six independent axes as a basis; the seventh has at least two nonzero basis coordinates because the lines are distinct. A mixed cubic coefficient isolates its term, forcing that seventh weight difference to vanish. The six remaining pure cubes are independent, hence all differences vanish. In each pair the weights, and therefore \(|\rho|\), agree.
+
+Put \(q=b^2=(11+2\sqrt{10})/81\). For an antipodal tangent pair ±r and another tangent axis y, their ambient overlaps in the smaller layer are \(c_\pm=q\pm(1-q)r\cdot y\). If a pair has the same normalized signed defect (including a pair with both defects zero), then K(c+)=K(c−). The difference is \(2(1-q)(63q+7)r\cdot y\), so that pair's axis is orthogonal to every other one. If all pairs have this property, there would be seven orthogonal axes in dimension six, impossible.
+
+If any pair has opposite nonzero signed defects, then K(c+)+K(c−)=0, so
+\[
+(r\cdot y)^2=\frac{-K(q)}{(63/2)(1-q)^2}.
+\]
+This quantity is strictly positive, as shown below. Therefore a same-sign or both-zero pair anywhere else is impossible by the orthogonality requirement. All seven pairs must instead have nonzero opposite signs. The within-pair overlap \(2q-1\) is common, and the kernel equation within each opposite pair gives the same positive squared normalized defect \(K(2q-1)\) for every pair. Since \(\alpha_i=1/(35+\rho_i^2)\), all 14 weights are equal. The seven tangent axes consequently form an equal-weight unit-norm tight frame in \(\mathbb R^6\). Its Gram matrix scaled by 6/7 is a rank-six projector with constant diagonal 6/7, so its one-dimensional null vector has each squared coordinate 1/7. This forces \((r_i\cdot r_j)^2=1/36\) for distinct axes.
+
+But the required overlap is strictly greater than 1/36. In fact
+\[
+K(q)+\frac78(1-q)^2=\frac{259q^2+42q-21}{8}<0.
+\]
+The polynomial in the numerator is strictly increasing for q≥0. Since \(\sqrt{10}<3167/1000\) by squaring, \(q<107/500\), and at this bound its value is \(-37709/250000\). This also proves K(q)<0. The contradiction completes the restricted exclusion.
+
+Neither the unrestricted 21+14 latitude family, nor positive 37-term forms with other defect patterns, nor general real ordinary/symmetric rank or border rank is ruled out. The lower bound remains 37.
+
+
+
+## Further restriction: a full-support pencil with identically vanishing tetrads
+
+The following additional obstruction applies to the same smaller layer of 14 distinct tangent nodes, without assuming it is initially antipodal.
+
+Choose six independent tangent directions as coordinate axes by an invertible linear change of variables. The linear and homogeneous quadratic evaluation spaces on the 14 nodes are orthogonal for the positive-weight inner product by the vanishing cubic moments. The linear space has rank six, so the quadratic space has rank at most eight. The six basis directions give six independent evaluations on the diagonal monomials. Therefore the off-diagonal evaluation vectors \((x_i x_j)_{i<j}\) span a space of dimension at most two.
+
+**Proposition.** Suppose this space has dimension two, contains the off-diagonal evaluation of a direction with all six coordinates nonzero, and every tetrad \(A_{ij}A_{kl}-A_{ik}A_{jl}\), for distinct indices, vanishes identically on the space. Then this smaller layer is impossible.
+
+Rescale coordinates so the full-support direction gives the all-ones off-diagonal vector \(A\). Write the other basis vector as \(B\). For every four distinct indices, the coefficient of \(t\) in the tetrads of \(A+tB\) gives \(B_{ij}+B_{kl}=B_{ik}+B_{jl}=B_{il}+B_{jk}\). It follows that \(B_{ij}=s_i+s_j\): fixing index 1, the values \(B_{ij}-B_{1i}-B_{1j}\) for \(i,j>1\) are constant (compare triples with index 1), and this constant can be absorbed into the six \(s_i\). The coefficient of \(t^2\) gives \((s_i-s_l)(s_k-s_j)=0\) for distinct indices. There cannot be two disjoint unequal pairs; if the values are not all equal, at least five of the six must therefore be equal. Thus the two-dimensional space is spanned by the all-ones vector and a vertex star at the exceptional index.
+
+For a rank-one off-diagonal pattern in this space, if its leaf-leaf coefficient is nonzero then all five leaf coordinates are equal in the rescaled coordinates. If that coefficient is zero, a nonzero pure star is impossible: five nonzero spokes would force all five leaf coordinates nonzero, hence their pairwise products nonzero. Consequently every non-axis direction lies in the fixed two-plane \(P\) spanned by the exceptional axis and the all-ones leaf vector. The six original basis directions are among the nodes.
+
+For each of the five leaf indices \(i\), choose two distinct other leaf indices \(j,k\). The cubic \(x_i^3-x_i x_j x_k\) vanishes on \(P\) and on every other coordinate axis, but not on the \(i\)-th axis. Its vanishing weighted average forces that leaf axis to carry an equal-weight antipodal pair (the two oriented unit vectors have opposite, equal-magnitude coordinates). As the nodes are distinct, these are exactly ten nodes. The remaining four lie in \(P\); their weighted cubic moment vanishes independently because the ten leaf-axis nodes cancel.
+
+On a two-plane, the cubic tensors of at most four distinct projective lines are linearly independent: choose a basis in which none of the lines is vertical and use the four monomials of degree three, whose evaluations are a scaled Vandermonde matrix. Hence on each projective line in \(P\) the signed weight difference vanishes, so the remaining four nodes are two equal-weight antipodal pairs. The smaller layer is fully antipodal, contradicting the theorem above.
+
+This excludes the full-support, identically vanishing tetrad branch of this particular two-dimensional evaluation pencil. It does not classify pencils with no full-support point, nor pencils with a nonzero tetrad (that branch has at most two projective off-diagonal patterns, by the quadratic root bound), nor certify an unrestricted rank bound.
+
+---
+
+## Source: [r8-positive37-at-most-one-zero-defect.md](r8-positive37-at-most-one-zero-defect.md)
+
+Source blob: `2e8edfc9c325867e048f508adf08df32b653b4a2`. Original proof text and verifier retained.
+
+# No positive 37-term eight-dimensional radial quartic with two vanishing defect coordinates
+
+Group 13 collective credit. Working paper, December 23, 2026. [Collection index](README.md). This is a restricted theorem about positive real decompositions, not a claim that unrestricted real rank is at least 38. No external review or priority claim.
+
+**Theorem.** In a positive 37-term representation of \((x_1^2+\cdots+x_8^2)^2\) by fourth powers of real linear forms, the unit defect vector of the whitened symmetric flattening has at most one zero coordinate.
+
+We use the flattening and two-pole reduction of [the antipodal-layer paper](r8-positive37-two-zero-antipodal-layer.md). Distinctness follows here without an extra hypothesis: coincident projective unit directions in the original positive formula could be merged, giving at most 36 terms, contrary to [the nonsquare rank obstruction](radial-quartic-nonsquare-border-rank-r6.md) for n=8. The two-pole orientation and projection are injective within each latitude, so the resulting smaller tangent layer also has distinct nodes.
+
+Suppose two zero coordinates exist. The smaller latitude has 14 distinct unit tangent nodes \(x_j\in\mathbb R^6\), positive weights \(\alpha_j\) summing to \(B=(34\sqrt{10}-25)/(70\sqrt{10})\), zero first and cubic moments, and covariance \(BI/6\). Put \(q=(11+2\sqrt{10})/81\), \(K(c)=(63c^2+14c-7)/2\). At distinct nodes,
+\[
+K(q+(1-q)x_i\cdot x_j)=-\rho_i\rho_j,\qquad
+\alpha_i=(35+\rho_i^2)^{-1}.
+\]
+The earlier paper excludes a fully antipodal 14-node layer. We show that every other configuration is impossible too.
+
+## A quadratic evaluation pencil
+
+Choose six independent tangent nodes as coordinate axes (not necessarily an orthogonal basis). The six linear evaluations are independent and orthogonal, under the weighted inner product, to the quadratic evaluations, because cubic moments vanish. Thus the quadratic evaluation matrix has rank at most eight. The six basis nodes supply six independent diagonal evaluations. The vectors of off-diagonal products \(p(x)=(x_ix_j)_{i<j}\) consequently span a linear space \(L\) of dimension at most two.
+
+Two elementary facts will be useful.
+
+1. If all nodes lie in a collection of direct-sum coordinate blocks, cubic moments isolate any external singleton axis and force it to be an equal-weight antipodal pair. Isotropy makes the blocks mutually Euclidean orthogonal: write the covariance as a square invertible block-basis matrix times a positive definite block-diagonal matrix times its transpose. Comparing with \(BI/6\) shows the inverse Gram metric, hence the Gram metric itself, is block-diagonal. If there are at least three nonempty blocks, all cross-block kernel products equal \(-K(q)>0\). This forces all \(\rho_i\) to have the same nonzero sign and magnitude (compare nodes against one in a different block and use a third block). Any singleton antipodal pair would then require \(K(2q-1)=K(q)\). The difference is \((1-q)(49-189q)/2\), vanishing only at \(q=7/27,1\), neither the actual q.
+2. A nonzero off-diagonal projective pattern supported on at least three coordinates determines a unique projective line: its nonzero edges determine the coordinate support, and ratios of products on triples determine coordinate ratios. In contrast, a pattern with exactly one nonzero edge allows its coordinate two-plane. Given two distinct projective pattern lines in \(L\), a linear functional on the off-diagonal products vanishing on one and nonzero on the other isolates the latter from every basis axis. Multiplying by a coordinate nonzero on the isolated line gives a homogeneous cubic whose zero moment forces that line, if uniquely determined, to carry an equal-weight antipodal pair.
+
+If \(\dim L=0\), the nodes lie on axes alone, impossible for 14 distinct nodes. If \(\dim L=1\), then either the pattern determines a unique line (isolate by a nonzero functional, then use the pure coordinate cubics on the basis axes, yielding full antipodality), or one coordinate plane plus four singleton axes contains all nodes, covered by fact 1. Hence assume dimension two.
+
+## Identically vanishing tetrads
+
+Suppose every polynomial \(p_{ij}p_{kl}-p_{ik}p_{jl}\), for distinct indices, vanishes identically on \(L\). Choose a genuine node pattern \(A\) of maximal coordinate support \(I\), of size \(k\), and a genuine independent pattern \(D\). If \(k\ge3\), normalize coordinates so \(A_{ij}=1\) for distinct \(i,j\in I\). Its other entries are zero. For an external index \(r\), linear coefficients of the tetrads on \(A+tD\), using three distinct internal indices, yield \(D_{ir}=D_{jr}\) for all internal indices \(i,j\). Any nonzero common value would force the genuine pattern \(D\) to have all coordinates in \(I\cup\{r\}\) nonzero, contrary to maximality. With two external indices \(r,s\), the linear coefficient comparing internal edge \(ij\) and external edge \(rs\) with the cross products is \(D_{rs}=0\). Thus the pencil is supported on \(I\).
+
+For \(k=3\), the nodes lie in the internal three-space and three external axes, hence fact 1 gives a contradiction. For \(k=2\), the two genuine independent patterns each have only one edge; their union gives one three-space or two planes plus at least two singleton axes. Again fact 1 applies.
+
+For \(k\ge4\), the linear tetrad coefficients within \(I\) give \(D_{ij}+D_{kl}=D_{ik}+D_{jl}=D_{il}+D_{jk}\). These identities imply \(D_{ij}=s_i+s_j\) (fix a reference index, then compare the pair sums not involving it). The quadratic coefficients give \((s_i-s_l)(s_k-s_j)=0\) for four distinct indices. Thus all but at most one of the \(s_i\) coincide: two disjoint pairs of unequal values would contradict the equality. Since \(A,D\) are independent, there is exactly one exceptional index. The pencil is spanned by the all-ones internal pattern and the exceptional vertex star. A nonzero pure star cannot be a genuine node pattern, since all its spokes nonzero imply nonzero products between leaves. If the leaf-leaf coefficient is nonzero, all leaf coordinates of a genuine pattern are equal. Therefore every non-axis node lies in one fixed two-plane consisting of the exceptional axis and the equal-leaf direction.
+
+For each of the \(k-1\) leaves choose two distinct other leaves \(j,l\). The cubic \(x_i^3-x_ix_jx_l\) vanishes on that plane and every other axis, isolating leaf axis \(i\). The \(6-k\) external axes are isolated by their own pure cubics. Thus five axes carry equal-weight antipodal pairs, totaling ten nodes. The four residual plane nodes have vanishing cubic moment. Cubic tensors of up to four distinct projective lines in a two-plane are independent by the scaled Vandermonde matrix of their four degree-three monomials. Each line therefore carries an equal-weight antipodal pair. This makes the entire layer fully antipodal, already impossible. This exhausts the identically vanishing tetrads.
+
+## A nonzero tetrad
+
+A nonzero homogeneous quadratic on the projective pencil has at most two projective roots, so all genuine nonzero patterns lie on at most two projective pattern lines. Dimension two means both occur.
+
+If both patterns have support at least three, fact 2 isolates each direction and yields an antipodal pair on each. Removing those contributions leaves the basis axes, whose pure cubic moments force antipodal pairing as well. This is already impossible. If both patterns are single edges, the direct block decomposition of fact 1 excludes them regardless of tetrads.
+
+It remains to treat one single edge and one pattern of support at least three. By fact 2 the latter's unique unit direction \(v\) gives an equal-weight antipodal pair. Removing it leaves nodes in a coordinate two-plane and four singleton axes; the four pure cubics outside the plane force four more equal-weight antipodal pairs. These five distinct pairs account for ten nodes. The remaining four nodes in the plane span it, because the two selected basis directions of that plane are among the original nodes.
+
+For an equal-weight pair, its two defect magnitudes agree. If the defects are equal (including both zero), comparison of kernel identities against any other node forces its axis orthogonal to that node: the difference is \(2(1-q)(63q+7)\) times the inner product. If they are nonzero opposite, summing the two kernel identities instead gives an absolute inner product
+\[
+s=\sqrt{\frac{-K(q)}{(63/2)(1-q)^2}}>0.
+\]
+Consequently the two kinds of pairs cannot coexist. Five equal-sign pairs would be mutually orthogonal with the remaining plane in a one-dimensional complement, impossible. All five must have opposite-sign nonzero defects. The within-pair overlap \(2q-1\) gives \(\rho^2=K(2q-1)\) and common weight \(w=1/(35+K(2q-1))\).
+
+After removing the \(v\) pair, the residual covariance is \(C=cI-2wvv^T\), \(c=B/6\). It is positive definite because the remaining nodes include all six initial basis directions. The residual blocks (plane and singleton axes) are mutually orthogonal for \(C^{-1}\), by the same block factorization as in fact 1. By the rank-one inverse formula, for any two distinct singleton unit axes \(x,y\) we obtain
+\[
+x\cdot y=-\kappa(x\cdot v)(y\cdot v),\qquad
+\kappa=\frac{2w}{c-2w}.
+\]
+All three absolute overlaps equal \(s\), implying \(s=\kappa s^2\) or \(\kappa s=1\).
+
+But exact rational bounds prove otherwise. Squaring gives \(316227/10^5<\sqrt{10}<316228/10^5\) and hence \(0.21388<q<0.21389\). The polynomial K is increasing near q and decreasing near \(2q-1\). Therefore
+\[
+s^2<\frac{-K(0.21388)}{(63/2)(1-0.21389)^2}<0.17^2,\quad
+w<\frac1{35+K(2(0.21389)-1)}<0.02645,
+\quad B>\frac{34-25/(316227/10^5)}{70}>0.37277.
+\]
+The final rational inequality \(2(0.02645)(0.17)<0.37277/6-2(0.02645)\) proves \(\kappa s<1\), contradiction. All decimal numbers here are exact rationals. This finishes every possible evaluation-pencil branch, proving the theorem.
+
+## Limits
+
+No positive 37-term formula with two or more zero defects exists. Positive forms with zero or one zero defect remain open, and this theorem does not handle signed formulas or limiting ordinary real rank-37 sequences. It is not a determination of Omega or any bounty problem.
 
 # Part III. Sparse halves (Erdős #128)
 
@@ -2778,8 +2924,6 @@ for(const [z,U0,n0,c0,max0] of cases){
 }
 const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.max(a,b);const set=new Set(E.map(([a,b])=>key(a,b)));if(!E.every(([a,b])=>set.has(key(perm[a],perm[b]))))throw Error("symmetry");console.log("Symmetry verified");
 ```
-
----
 
 # Part IV. Minimum overlap (Erdős #36)
 
@@ -3904,8 +4048,6 @@ eq(T,[34845265,13513965,21064760,256162,10378]);let J=split(H,.5);eq([H.length*1
 ```
 
 The theorem covers this restricted region only, plus previously proved domains separately. The unrestricted nine-run case and Erdős #36 remain open.
-
----
 
 # Part V. Zero-sum partitioning and exact LP rounding
 
@@ -5835,8 +5977,6 @@ console.log({maximalSupports:64,orbits:12,allCovered:true,unitsFix7:true});
 
 Independent root audit of the 64 choices and all twelve source statements passed. This completes the modulo-14 case of LP-floor equality for zero-sum partition optimization; it does not prove analogous results for other unexamined moduli or establish external priority.
 
----
-
 # Part VI. Finite Sidon extension (Erdős #39)
 
 ---
@@ -6014,5 +6154,6 @@ console.log({G12:String(H[12]),zeros,witness:Z});
 
 For the standard Ruzsa prime-order graph construction (i,g^i) in Z_(p−1)×F_p, the specified four positions under any affine unit relabeling would give a progression of step (a,b) with nonzero b and generator s=g^a≠1. The points at indices 0,1,4,6 require 1+s+s²+s³=4 and 1+s+s²+s³+s⁴+s⁵=6. Dividing the first polynomial by s−1 gives s²+2s+3=0. Reducing the second yields 7s+17=0; elimination gives 198=0 in F_p. No p≥19 (the minimum for 18 graph points) qualifies. This covers that standard family only. The sharp Singer theorem above is independent of the Ruzsa observation.
 
----
+## Reproduction and attribution
 
+Each paper contains its own mathematical proof and exact verification code where applicable. Computational claims should be checked by running the listed verifier unchanged, then independently reconstructing the logic. Finite enumerations certify unbounded or continuous statements only when the accompanying reduction proves that the covered domain is exhaustive. Separate local and teammate replays from external peer review. Cite individual theorem files and their commit versions for reproducible references; cite this collection for the overall research program.
