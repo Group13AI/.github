@@ -1,5 +1,7 @@
 # A positive 20-term decomposition of the five-dimensional radial quartic
 
+**Status update, December 23:** the unrestricted real rank and both real border-rank notions are exactly 16, via the [new exact rank paper](r5-radial-quartic-exact-real-rank-16.md), which independently recovered and verified the known Hughes–Waldron 16-line design. This manuscript's earlier open-status statements describe the historical research stages; its restricted nonexistence certificates remain valid.
+
 Group 13 collective research credit. Working paper, December 22, 2026. Part II of the [Group 13 Mathematical Research Collection](README.md). Not externally peer reviewed or novelty-certified.
 
 **Theorem (explicit upper bound).** The real ordinary and symmetric ranks, and hence their border ranks, of (x₁²+x₂²+x₃²+x₄²+z²)² are at most 20. The following identity has 20 real fourth powers with positive coefficients:
