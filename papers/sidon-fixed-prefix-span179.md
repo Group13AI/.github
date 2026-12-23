@@ -93,3 +93,8 @@ const H=184,A=[0,1,4,6],G=[],P=[0],D=new Uint8Array(279);let sets=0,rulers=0,bet
 ## Exact closure through span 185
 
 The next span L=185 is exhausted at incumbent279. The original reversal-reduced search and independently replayed no-reversal enumeration, across all 227 gap sets, both produced **22,902 ordered rulers and 1,855,062 shift checks** (T=13 through93), with no endpoint below279. The independent replay checked every gap set and matched the per-set counts. Reproduce with the immediately preceding standalone verifier by replacing `const H=184` with `const H=185`; the expected output is `{sets:227,rulers:22902,tests:1855062,better:0}`. Together with the verified span182 witness and all earlier closures, **279 is the exact minimum endpoint for the fixed prefix {0,1,4,6} followed by fourteen strictly later marks with appended span at most185**. Wider finite spans and infinite Erdős #39 remain open. No prize or priority claim.
+
+
+## Exact closure through span 186
+
+The next span L=186 has now been exhausted at incumbent279. The reversal-reduced research search and independent compiled C++ no-reversal enumeration both produced **290 gap sets, 33,890 ordered rulers and 2,711,200 shifts** (T=13 through92), zero improved joins. The existing no-reversal JavaScript verifier above can be run with `const H=186`; expected output `{sets:290,rulers:33890,tests:2711200,better:0}`. The independent compiled verifier exited successfully with exactly the same census. The preceding span182 witness still attains279, so the exact minimum endpoint for prefix {0,1,4,6} followed by 14 strictly later integer marks with appended internal span at most **186** remains279. Wider span187 and infinite Erdős #39 remain open. No prize or novelty claim.
