@@ -197,3 +197,18 @@ The denominator is positive and \(D>F\), so
 t=\frac{E-u}{F}>F/B>0.
 \]
 Moreover \(B-F/t>0\), so all ten non-axis coefficients of the construction are strictly positive. The sole axis coefficient can have either sign in the positive-definite region; if the strict Motzkin obstruction holds it must be negative (otherwise all terms would be nonnegative on M). Therefore **every positive-definite member of this parity-symmetric six-parameter family has real signed symmetric rank at most eleven, and every such member satisfying \(2B+C<3F\) has exactly eleven for ordinary and symmetric real rank and both real border ranks.** This removes the additional construction restrictions, without claiming any general classification outside this family.
+
+
+### Exact rank ten on the zero-axis-residual locus
+
+With the same positive-definite parity family, write
+\[
+ R=C-Ft^2-2u^2/(D-F).
+\]
+If \(R=0\), the ten remaining positive powers provide a minimal decomposition because the middle catalecticant has rank ten. Hence ordinary/symmetric real rank and both real border ranks are all ten. For example
+\[
+ (A,B,C,D,E,F)=(7,2,52/25,3,2,1)
+\]
+satisfies the strict positive-definite inequalities: \(BE-F^2=3>0\), \(A>14/3\), and \(C(D+F)=208/25>8=2E^2\). Here \(u=4/5,\ t=6/5,\ p^2=5/2\) and \(R=52/25-36/25-16/25=0\). All 28 moments match by exact rational arithmetic as in the verifier above. This gives a rank-ten locus and explicit example within the same structural family as the Motzkin-separated rank-eleven examples.
+
+If \(R>0\), the construction gives a positive eleven-term representation, but does not exclude a different ten-term representation. If \(R<0\), this particular expression is signed, but that sign alone does not prove that another positive expression is impossible. Thus R is a sufficient zero-axis criterion for rank ten, not a proved rank classification. No literature novelty is asserted.
