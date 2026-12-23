@@ -43,3 +43,20 @@ x=\frac{h^2-10}{10(h^2-1)}.
 Since \(x>0\), \(h\ge4\), and since all other defects are nonzero, \(mx<1\). In particular \(x<1/17\), which leaves only \(h=4\); already at \(h=5\), \(x=1/16\), and the displayed expression increases with \(h^2\). Thus \(x=1/25\).
 
 The Seidel matrix would have even eigenvalue \(-4\) of multiplicity at least \(m-8\ge9\). Reducing its monic characteristic polynomial modulo two preserves at least that many zero factors. However \(S\equiv J-I\pmod2\), whose characteristic polynomial over \(\mathbb F_2\) is \((z+1)^{m-1}(z+1-m)\): the zero root has multiplicity at most one. This contradiction excludes every such class. This conclusion applies to rational squared defects only, and does not bound smaller classes or irrational equal magnitudes.
+
+
+## Removing rationality and lowering the forbidden class size to sixteen
+
+**Stronger proposition.** In a zero-free positive 37-term decomposition, every same-sign class of equal defect magnitudes has at most fifteen members, with no rationality assumption.
+
+Indeed let \(m\ge16\) and \(h=1/c\) for the common positive overlap magnitude. Zero overlap is again impossible in dimension eight. The integral Seidel eigenvalue \(-h\) has multiplicity at least \(m-8\). If its minimal polynomial over the rationals has degree \(d\), each conjugate has at least that multiplicity, so \(d(m-8)\le m\). At \(m\ge17\) this forces \(d=1\), making \(h\) an integer regardless of whether the squared defect was originally rational. The preceding unit-mass and parity argument then applies unchanged.
+
+At \(m=16\), one has \(d\le2\). For \(d=1\), the strict mass bound \(x<1/16\) again forces \(h=4\) because \(h=5\) would give exactly \(x=1/16\). Mod-two parity excludes this even integer eigenvalue of multiplicity at least eight.
+
+If \(d=2\), the characteristic polynomial of the order-16 Seidel matrix must equal the minimal polynomial to the eighth power. The trace being zero forces its two roots to be opposites. Also \(\operatorname{tr}S^2=16\cdot15\), so those roots are \(\pm\sqrt{15}\). As \(S\) is real symmetric it follows that \(S^2=15I\). Switch signs of coordinates to put all off-diagonal entries of the first row equal to \(+1\). Writing
+\[
+S=\begin{pmatrix}0&\mathbf1^T\\\mathbf1&C\end{pmatrix}
+\]
+with \(C\) symmetric of order 15, zero diagonal and off-diagonal \(\pm1\), the off-diagonal block of \(S^2=15I\) gives \(C\mathbf1=0\). Each row of \(C\) has fourteen nonzero entries, exactly seven \(+1\). Its positive entries therefore describe a 7-regular undirected graph on 15 vertices, impossible by the handshake identity (total degree 105 is odd). This also excludes \(d=2\).
+
+This proposition supersedes the rationality restriction in the preceding section and improves the threshold from 17 to 16. It does not imply that all smaller equal-magnitude classes, or all general zero-free positive decompositions, are impossible.
