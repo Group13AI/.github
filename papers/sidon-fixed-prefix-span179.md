@@ -149,3 +149,21 @@ void make(int k,int lo,int rem){
 }
 int main(){make(0,7,L);cout<<"sets="<<sets<<" rulers="<<rulers<<" tests="<<tests<<" better="<<better<<"\n";return !(sets==373&&rulers==54778&&tests==4108350&&better==0);}
 ```
+
+
+## Improved finite witness at span 188 (optimality open)
+
+The following 18-mark Sidon set improves the endpoint from 275 to **270** when the appended span is extended to 188:
+
+```
+0,1,4,6,82,91,101,116,133,145,166,190,204,212,239,252,259,270
+```
+
+The appended first mark is 82, span is 188, and all 153 positive pairwise differences are distinct, checked by direct enumeration in two independent implementations. The exact theorem at span at most 187 remains unchanged. The span-188 enumeration is not yet complete, so no assertion of optimality of 270 or solution of infinite Erdős #39 is made.
+
+```js
+const A=[0,1,4,6,82,91,101,116,133,145,166,190,204,212,239,252,259,270];
+const D=A.flatMap((x,i)=>A.slice(0,i).map(y=>x-y));
+if(A.length!==18||D.length!==153||new Set(D).size!==153||A.at(-1)-A[4]!==188||A.at(-1)!==270)throw Error('invalid witness');
+console.log('verified endpoint270, span188, all153 differences distinct');
+```
