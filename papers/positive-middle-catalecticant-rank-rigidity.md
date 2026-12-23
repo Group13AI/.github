@@ -103,3 +103,48 @@ F={}&\frac{1}{2t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
 Odd exponent moments cancel by reflection. The full orbit contributes \(2t^{k/2-1}\) to every even triple \((i,j,k)\). The xy pair contributes \(1-2/t\) when \(k=0\); the xz and yz pairs contribute \((u^2/98)(98/u)^{i/2}\) or \((u^2/98)(98/u)^{j/2}\) on their respective coordinate planes. These repair all mixed moments. The pure z moment is \(2t^2+u^2/49=1\) by the defining quadratic, so the z-axis power is no longer needed. The two remaining axis powers repair the pure x and y moments. This proves the identity, and all 28 moment equalities were independently checked using exact arithmetic in the quadratic field with reduction \(t^2=(10t+12)/51\). Positivity of \(t,u\) follows, for example, from \(0<t<1\).
 
 The upper bound is now twelve for each real rank notion, and the prior lower bound eleven still applies. Thus each of ordinary/symmetric real rank and border rank lies in [11,12]; whether eleven is attainable remains open. No novelty claim.
+
+
+## Exact rank eleven: closure of the explicit sextic example
+
+Use the same orbit and reflected-pair construction, but now put
+\[
+ t=\frac12(5-9604/99999)=490391/199998,\qquad
+ u=5-2t=9604/99999,\qquad p=\sqrt{98/u}.
+\]
+The two pure x and y corrections from the preceding construction vanish simultaneously since \(99999-9604/u=0\). Instead retain a single z-axis correction. The resulting exact identity is
+\[
+\begin{aligned}
+F={}&\frac{1}{2t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{1-2/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+(1-2t^2-u^2/49)z^6 .
+\end{aligned}
+\]
+There are eleven real signed powers. The last coefficient is negative, while the others are positive since \(2<t<5/2\). Odd moments vanish; the other corrections are exactly as above. In particular the pure z correction is \(-73495832549/6666533334\). All 28 moments were independently checked by exact rational arithmetic, using only the squares of the radicals. Here is a standalone replay:
+
+```python
+from fractions import Fraction as Q
+t=Q(490391,199998)
+u=5-2*t
+p2=98/u
+z=1-2*t*t-u*u/49
+assert z==Q(-73495832549,6666533334)
+for i in range(7):
+    for j in range(7-i):
+        k=6-i-j
+        v=Q(0)
+        if not(i%2 or j%2 or k%2):
+            v=2*t**(k//2-1)
+            if k==0: v+=1-2/t
+            if j==0: v+=u*u/98*p2**(i//2)
+            if i==0: v+=u*u/98*p2**(j//2)
+            if k==6: v+=z
+        expected=(0 if (i%2 or j%2 or k%2) else
+                  100000 if i==6 or j==6 else
+                  1 if k==6 or k==0 else
+                  (2 if i==j==2 else 100) if k==2 else 5)
+        assert v==expected
+```
+
+Combining this eleven-term upper bound with the already proved ordinary real border rank lower bound eleven gives exact equality of ordinary/symmetric real rank and both real border ranks, all eleven. This closes the rank question for the explicit example only. The tensor is not in the positive sixth-power cone, and the negative coefficient is essential to this construction. Existing rigidity and cone-separation results are credited above; novelty of this specific example is not claimed.
