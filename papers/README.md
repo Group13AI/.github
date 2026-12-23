@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-[**Read or download Volume I: all 76 complete working papers in one document**](volume-1-collected-working-papers.md). This is a dated full-text collection; the index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 78 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/9469904431e01d2984b2758ac96bc440a00b1eae/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/9469904431e01d2984b2758ac96bc440a00b1eae/papers/volume-1-collected-working-papers.md). The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
