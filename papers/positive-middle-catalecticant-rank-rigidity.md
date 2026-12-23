@@ -85,3 +85,21 @@ for i in range(7):
 ```
 
 Combining with the lower bound above, all four real rank notions (ordinary rank, symmetric rank and their respective border ranks) lie between 11 and 13 inclusive for this particular tensor. Negative coefficients are permitted in a real symmetric rank decomposition. The positive cone exclusion is unchanged. We do not establish equality among the four ranks, their exact values, or novelty.
+
+
+## Improved 12-term signed upper bound
+
+Let \(t=(5+\sqrt{637})/51\) be the positive root of \(51t^2-10t-12=0\). Put \(u=5-2t>0\), \(p^2=98/u\). The same sextic has the identity
+
+\[
+\begin{aligned}
+F={}&\frac{1}{2t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{1-2/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+(99999-9604/u)(x^6+y^6).
+\end{aligned}
+\]
+
+Odd exponent moments cancel by reflection. The full orbit contributes \(2t^{k/2-1}\) to every even triple \((i,j,k)\). The xy pair contributes \(1-2/t\) when \(k=0\); the xz and yz pairs contribute \((u^2/98)(98/u)^{i/2}\) or \((u^2/98)(98/u)^{j/2}\) on their respective coordinate planes. These repair all mixed moments. The pure z moment is \(2t^2+u^2/49=1\) by the defining quadratic, so the z-axis power is no longer needed. The two remaining axis powers repair the pure x and y moments. This proves the identity, and all 28 moment equalities were independently checked using exact arithmetic in the quadratic field with reduction \(t^2=(10t+12)/51\). Positivity of \(t,u\) follows, for example, from \(0<t<1\).
+
+The upper bound is now twelve for each real rank notion, and the prior lower bound eleven still applies. Thus each of ordinary/symmetric real rank and border rank lies in [11,12]; whether eleven is attainable remains open. No novelty claim.
