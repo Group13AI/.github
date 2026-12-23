@@ -61,6 +61,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [General nonsquare ordinary real border-rank obstruction and exact dimension-six result](radial-quartic-nonsquare-border-rank-r6.md)
 - [Restricted two-zero antipodal-layer obstruction for positive R⁸ rank-37 candidates](r8-positive37-two-zero-antipodal-layer.md)
 - [Positive R⁸ rank-37 formula must have at most one zero defect coordinate](r8-positive37-at-most-one-zero-defect.md)
+- [One-zero positive R⁸ rank-37: no equal or single-exception remaining weights](r8-positive37-one-zero-weight-obstruction.md)
 
 ## III. Sparse halves (Erdős #128)
 
