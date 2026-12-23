@@ -332,3 +332,39 @@ If both have four, both are squares and have the same q=2/9, α and tangent radi
 If occupancies are 4+2, both four-node fibers are squares, hence contribute scalar multiples of I₂ to the tangent second moment. The two-node fiber is antipodal in the tangent plane and has strictly positive equal weights and positive tangent radius, so contributes a nonzero positive rank-one matrix. Remaining zero-tangent nodes contribute nothing. Yet the exact spherical tangent second moment is I₂/4. The difference of scalar matrices cannot be a nonzero rank-one matrix in dimension two. Contradiction.
 
 Consequently **every interior circular fiber has at most three nodes** for such a nonantipodal opposite-sign equal-defect anchor pair. All cases of four or five on a single fiber are excluded. This is a conditional structural restriction, not an exclusion of all configurations with such an anchor pair or of the full one-zero branch.
+
+
+### Zero-free 5:11 split: exclusion at fixed five-side squared defect 1/10
+
+**Scope.** This restricts positive 16-term symmetric decompositions of the five-dimensional radial quartic. Assume five nonzero defects have one sign, the other eleven the other sign, and the squared defects of the five-line side are each exactly (1/10). This assumption is not implied by equal weights on that side alone. The signed trace relation only equates the sums of \\(\sqrt{v_i^2(1-v_i^2)}\\) on the two sides; it does not imply equal squared-defect mass. The general 5:11 split and general rank 16 remain open.
+
+The five anchor directions have same-sign normalized defects (t_i=1/3) in magnitude. Their pairwise squared overlaps equal (1/21). After switching signs to make the first row positive, their Gram matrix is (G=I+S/\sqrt{21}), with (S) symmetric zero diagonal and off-diagonal signs. There are exactly (2^6=64) possible switched matrices. Gershgorin gives (G\succ0), since (4/\sqrt{21}<1), so the five anchors are a basis.
+
+Any opposite line with normalized magnitude (a>0) has equal squared overlaps (q=(1+2a)/7>0) with the anchors. Switch the line sign so its overlap vector is (\sqrt q\,\varepsilon), with (\varepsilon=(1,\pm1,\pm1,\pm1,\pm1)). Unit norm yields (q\varepsilon^TG^{-1}\varepsilon=1). Each of the 16 patterns determines at most one projective opposite direction and its magnitude (a=(7q-1)/2). Distinct lines in the opposite class cannot coincide because equal unit directions would have squared overlap one, whereas their same-sign identity gives a value strictly less than (1/7).
+
+Put (H=21G=21I+\sqrt{21}S), (d=\det H>0), (B=\operatorname{adj}H). Write (f_\varepsilon=21\varepsilon^TB\varepsilon>0), (b_\varepsilon=7d-f_\varepsilon). Then (q=d/f_\varepsilon), (a=b_\varepsilon/(2f_\varepsilon)); keep only (b_\varepsilon>0). For distinct candidates set (h=21\varepsilon^TB\eta). Their squared overlap is (h^2/(f_\varepsilon f_\eta)). The same-sign requirement is (7h^2/(f_\varepsilon f_\eta)=1-6a_\varepsilon a_\eta), equivalent to the exact algebraic test
+
+```
+14 h² − 2 fε fη + 3 bε bη = 0.
+```
+
+The following enumeration uses integer coefficient pairs for the field (\mathbb Q(\sqrt{21})). It finds candidate counts 10 in 26 patterns, 11 in 27, 12 in 10, and 16 in one. Across 3,435 distinct retained-candidate pairs, **zero** satisfy the compatibility test; hence no anchor pattern permits even two opposite lines, whereas eleven are required. An independent replay used 6×6 block determinants to evaluate the bilinear forms, matching all counts with zero edges. No peer review or priority claim is made.
+
+```javascript
+const p=n=>n?p(n-1).flatMap(a=>Array.from({length:n},(_,i)=>[...a.slice(0,i),n-1,...a.slice(i)])):[[]];
+const pp=[0,...[1,2,3,4,5].map(n=>p(n).map(a=>[a,BigInt(a.reduce((s,x,i)=>s+a.slice(i+1).filter(y=>y<x).length,0)%2?-1:1)]))];
+const A=(x,y)=>[x[0]+y[0],x[1]+y[1]],M=(x,y)=>[x[0]*y[0]+21n*x[1]*y[1],x[0]*y[1]+x[1]*y[0]],S=(k,x)=>[k*x[0],k*x[1]],D=(x,y)=>A(x,S(-1n,y));
+const det=B=>pp[B.length].reduce((s,[v,k])=>A(s,S(k,v.reduce((t,j,i)=>M(t,B[i][j]),[1n,0n]))),[0n,0n]);
+const pos=([a,b])=>a>=0n&&b>=0n?a+b>0n:a<=0n&&b<=0n?false:a>0n?a*a>21n*b*b:21n*b*b>a*a;
+const zero=([a,b])=>a===0n&&b===0n; const hist={},counts={};let edges=0;
+for(let m=0;m<64;m++){
+ let H=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?[21n,0n]:[0n,1n]));let k=0;for(let i=1;i<5;i++)for(let j=i+1;j<5;j++)H[i][j]=H[j][i]=[0n,m>>k++&1?1n:-1n];
+ let d=det(H), B=H.map((_,i)=>H.map((_,j)=>S(BigInt((-1)**(i+j)),det(H.filter((_,l)=>l!==j).map(r=>r.filter((_,l)=>l!==i))))));
+ const z=(u,v)=>B.reduce((s,r,i)=>r.reduce((t,b,j)=>A(t,S(21n*u[i]*v[j],b)),s),[0n,0n]);
+ const V=Array.from({length:16},(_,i)=>[1n,...Array.from({length:4},(_,j)=>i>>j&1?1n:-1n)]).map(v=>{let f=z(v,v),a=D(S(7n,d),f);return {v,f,a};}).filter(e=>pos(e.a));
+ const G=V.map((u,i)=>V.map((v,j)=>{if(i===j)return false;let h=z(u.v,v.v);return zero(A(D(S(14n,M(h,h)),S(2n,M(u.f,v.f))),S(3n,M(u.a,v.a))));}));edges+=G.flat().filter(Boolean).length/2;
+ let mx=0;function dfs(i,Q){mx=Math.max(mx,Q.length);for(let j=i;j<V.length;j++)if(Q.every(k=>G[j][k]))dfs(j+1,[...Q,j]);}dfs(0,[]);
+ hist[mx]=(hist[mx]||0)+1;counts[V.length]=(counts[V.length]||0)+1;
+}
+console.log(JSON.stringify({hist,counts,edges}));
+```
