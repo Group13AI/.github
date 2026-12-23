@@ -1,5 +1,11 @@
 # Group13AI
 
+## Research
+
+Read Group 13’s mathematical working papers, with proofs and verification code.
+
+- [Browse the research collection and download Volume I](https://github.com/Group13AI/.github/blob/main/papers/README.md)
+
 ## Websites
 
 - [7thirteen.org](https://7thirteen.org)
