@@ -52,3 +52,8 @@ console.log({count,balanced,survivors:surv.length});if(count!==2022||balanced!==
 ## Limitations
 
 This proves the sign-balance restriction for the specified positive 37-term one-zero branch only. It does not establish a new matrix multiplication exponent or eliminate the remaining balanced cases, higher numbers of magnitudes, signed decompositions, or border rank. It is a working proof, not peer review or a priority claim.
+
+
+## Further exclusion: balanced sizes 4+32
+
+In the 32-node class each sign cell has size 16. Its squared defect t satisfies \(0<t<35/31\) by positivity of the other squared defect. Consequently \(10<z=4900/(490-126t)<151900/10780<  15\); in particular \(9<z<25\), so z cannot be an odd integer square. The eigenvalue \(\lambda=-1/2-\sqrt z/2\) of a 16-vertex simple graph has multiplicity at least eight. Its algebraic degree is at most two. If it is integral then z is an odd square, already impossible. If quadratic irrational its two distinct conjugates fill all sixteen eigenvalues with multiplicity eight each. Trace zero forces the other conjugate to be \(-\lambda\). Therefore the minimal polynomial is \(X^2-c\) for an integer c=λ²>1, and symmetry yields \(A_g^2=cI\). Each vertex has degree c>1, so two different neighbors of any vertex have a common neighbor, forcing a positive off-diagonal entry of \(A_g^2\). Contradiction. This excludes 4+32 as well; seven balanced counts remain, with smaller class sizes 6,8,...,18. No claim for these seven or arbitrary magnitudes.
