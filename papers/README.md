@@ -64,6 +64,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Positive R⁸ rank-37 formula must have at most one zero defect coordinate](r8-positive37-at-most-one-zero-defect.md)
 - [One-zero positive R⁸ rank-37: no equal or single-exception remaining weights](r8-positive37-one-zero-weight-obstruction.md)
 - [Zero-free positive R⁸ rank-37: no uniform magnitudes within each sign](r8-positive37-zero-free-uniform-sign-obstruction.md)
+- [Zero-free positive R⁸ rank-37 requires at least three defect magnitudes](r8-positive37-zero-free-two-magnitude-exclusion.md)
 
 ## III. Sparse halves (Erdős #128)
 
