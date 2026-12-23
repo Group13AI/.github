@@ -212,3 +212,14 @@ If \(R=0\), the ten remaining positive powers provide a minimal decomposition be
 satisfies the strict positive-definite inequalities: \(BE-F^2=3>0\), \(A>14/3\), and \(C(D+F)=208/25>8=2E^2\). Here \(u=4/5,\ t=6/5,\ p^2=5/2\) and \(R=52/25-36/25-16/25=0\). All 28 moments match by exact rational arithmetic as in the verifier above. This gives a rank-ten locus and explicit example within the same structural family as the Motzkin-separated rank-eleven examples.
 
 If \(R>0\), the construction gives a positive eleven-term representation, but does not exclude a different ten-term representation. If \(R<0\), this particular expression is signed, but that sign alone does not prove that another positive expression is impossible. Thus R is a sufficient zero-axis criterion for rank ten, not a proved rank classification. No literature novelty is asserted.
+
+
+### A second rank-ten locus; positive residual is not decisive
+
+Instead of choosing t to remove both pure x and y axes, choose \(t_0=F/B\) to remove the xy reflected pair. Set \(u_0=E-Ft_0>0\), \(p_0^2=(D-F)/u_0\). The strict PD Schur inequality guarantees that the two axis coefficients \(A-B-(D-F)^2/u_0\) are positive. If
+\[
+ C=Ft_0^2+2u_0^2/(D-F),
+\]
+the pure z axis is also absent. Four full-support sign powers, four xz/yz reflected powers and two x/y pure axes give ten positive powers. The PD flattening lower bound forces all four real ranks to equal ten.
+
+For example \((A,B,C,D,E,F)=(7,2,5/2,3,2,1)\) has \(t_0=1/2,u_0=3/2,p_0^2=4/3\); the full orbit coefficient is \(1/2\), the reflected pair coefficients \(9/16\), and each pure x/y axis coefficient \(7/3\). All 28 moments independently match by exact rational arithmetic. The original construction instead used \(t=6/5\) and has \(R=21/50>0\). Thus a positive R in the original construction cannot imply rank eleven: this explicit example has rank ten. Both loci are sufficient, not a complete classification of the family.
