@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 04:33 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 08:17 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-64 linked manuscripts, organized in six chapters. Source revision: [`da908987c510fa600bd02986dd10297245b82feb`](https://github.com/Group13AI/.github/commit/da908987c510fa600bd02986dd10297245b82feb). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+71 linked manuscripts, organized in six chapters. Source revision: [`9bd3bcd717262c42b7a6144aa954d55f80fe456b`](https://github.com/Group13AI/.github/commit/9bd3bcd717262c42b7a6144aa954d55f80fe456b). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -15,9 +15,9 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.064; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,24] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >24; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and seven singleton-7 supports | Five remaining maximal singleton-7 supports |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤183, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,26] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >26; unrestricted Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤184, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -1350,7 +1350,7 @@ Independent replay returned 32,768 positive definite checks.
 
 ## Source: [r5-radial-quartic-positive-20-term-construction.md](r5-radial-quartic-positive-20-term-construction.md)
 
-Source blob: `2acef1c3a2d60cddd55a407d27e1824e2b3c765f`. Original proof text and verifier retained.
+Source blob: `b8ff129b45662fdb382cfb166685bb5d1d7681df`. Original proof text and verifier retained.
 
 # A positive 20-term decomposition of the five-dimensional radial quartic
 
@@ -1662,6 +1662,30 @@ For the seven-node layer all weights are equal, so the normalized projected desi
 Write these overlaps as \(-1/3\pm s\). The centroid and second moment at a fixed node require the sum of its six other overlaps to equal \(-1\) and their squared sum \(7/3-1=4/3\). If \(m\) is the integer difference between the multiplicities of the two roots, the first equation gives \(ms=1\), and the second gives \(6s^2=4/3\) (the constant terms cancel using \(ms=1\)). Therefore \(m^2=9/2\), impossible for an integer. The argument also covers a repeated root, since it would yield \(ms=0\).
 
 Consequently **the entire reduced fifteen-node design is antipode-free**, by this and the preceding same-sign theorem. This is a new restriction within the one-zero positive branch only; neither the unrestricted rank nor the existence of non-antipodal designs follows.
+
+
+### At most three nodes on each circular fiber of an opposite-sign equal-defect pair
+
+The following restriction concerns the reduced fifteen-node positive weighted spherical 4-design on S³ in the one-zero branch, with the same normalization `K(t)=12t²+4t−2`, `K(n_i·n_j)=−ρ_iρ_j` for distinct nodes and `α_i=1/(14+ρ_i²)`. It does not exclude the anchor pair or rank16 globally.
+
+Take an opposite-sign anchor pair u,v with equal normalized defect magnitudes. By the previous antipode-free theorem and distinctness of nodes they are linearly independent. Let c=u·v and use orthonormal base axes along u+v and u−v, with orthogonal tangent plane of dimension two. For any other node n=(b,t), b=(x,y), the equal opposite anchor defect relation gives K(u·n)+K(v·n)=0, i.e.
+`12[(1+c)x²+(1−c)y²]+4√(2+2c)x−4=0`.
+For a fixed projected base b with q=||b||²<1, all nodes on its fiber are on a circle of tangent radius √(1−q). Their overlaps with u fix their signed normalized defects via the kernel identity, hence their weights also agree. Internal overlaps take at most two real values, the two distinct roots of one quadratic summing to −1/3 if both occur. For circular inner products d₁,d₂ this implies
+`d₁+d₂=(−1/3−2q)/(1−q)`.
+
+From a fixed circle point, each possible nontrivial cosine occurs at most twice, so at most five distinct nodes lie on one fiber. With five, each cosine occurs twice from each point. Their tangent unit-vector sum S then has identical inner product 1+2(d₁+d₂) with each of five unit vectors. If S≠0 these lie on a line, impossible, hence S=0 and d₁+d₂=−1/2. Therefore q=1/15. But the ellipse's left side before subtracting 4 is at most 24q+8√q=8/5+8/√15<4, impossible.
+
+Suppose a fiber has exactly four nodes. Color their six pairs by the two cosine values (both must occur); at every vertex each color has degree at least one and at most two. Up to interchanging colors the color graph is either a four-cycle or a four-vertex path (a matching is complementary to the cycle). In the cycle case, both angular rotations ±θ corresponding to its cosine map every vertex onto another vertex. The nontrivial rotation acts freely with common orbit length dividing four; degree two means θ≠π, so it is order four, giving a square. In the path case, along the three path edges the nodes are consecutive steps of the same angular increment θ: at each internal vertex distinct neighbors require opposite directions. The complementary edges at increments 2θ and 3θ have the same cosine, so cos2θ=cos3θ forces θ a nonzero multiple of 2π/5 modulo 2π. The four nodes are four vertices of a regular pentagon, whose two cosines sum to −1/2; the q=1/15 contradiction applies again. A four-node fiber must therefore be a square with tangent cosine values 0 and −1. Their sum is −1, yielding q=2/9 and full-space overlaps 2/9 and −5/9. Both have K=−14/27. Thus ρ²=14/27 (the defects within a fiber agree) and α=27/392.
+
+Write p for this square's projected base, R=√(1−||p||²), and its tangent coordinates as ±R e₁, ±R e₂. For any other nonanchor node (b,t), overlaps with the four square nodes are p·b±Rt₁,p·b±Rt₂. Their K values agree because the square nodes have equal defects. If t≠0, four numbers with at most two distinct values require |t₁|=|t₂|>0 (otherwise at least three distinct values), and the root sum requires p·b=−1/6. So nonzero tangential non-square nodes lie on the four diagonal rays and on one of at most two projected bases, by intersecting the line p·b=−1/6 with the nondegenerate ellipse. At most four nonanchor nodes have zero tangent: the ellipse intersects the unit circle at most four times, because both are quadratic and the nonzero linear term prevents coincidence (equivalently substitute y²=1−x² into the ellipse, obtaining a nonzero quadratic in x, each x gives at most two y). The two anchor nodes have zero tangent and are counted separately. Of fifteen nodes, after the two anchors, four square nodes and at most four zero-tangent nonanchors, at least five must belong to these two diagonal-base fibers. Both are occupied.
+
+Isolate either diagonal fiber's tangent first moment by multiplying t by two affine functions of b, one vanishing at the other diagonal base but nonzero at this base, the other vanishing at p but nonzero here. Normalize so the product equals one here. This polynomial has degree at most three and sphere integral zero by reflection in the tangent plane. All other nodes contribute zero; hence equal weights and common radius imply that occupied diagonal rays occur in opposite pairs. Each fiber has two or four nodes, at least five in total, so only 4+4 or 4+2 is possible.
+
+If both have four, both are squares and have the same q=2/9, α and tangent radius as the original square. The exact third moment E[b||t||²]=0 would give p+b₁+b₂=0 because zero-tangent nodes contribute zero and each square supplies identical total tangent mass. But p·(p+b₁+b₂)=2/9−1/6−1/6=−1/9, a contradiction.
+
+If occupancies are 4+2, both four-node fibers are squares, hence contribute scalar multiples of I₂ to the tangent second moment. The two-node fiber is antipodal in the tangent plane and has strictly positive equal weights and positive tangent radius, so contributes a nonzero positive rank-one matrix. Remaining zero-tangent nodes contribute nothing. Yet the exact spherical tangent second moment is I₂/4. The difference of scalar matrices cannot be a nonzero rank-one matrix in dimension two. Contradiction.
+
+Consequently **every interior circular fiber has at most three nodes** for such a nonantipodal opposite-sign equal-defect anchor pair. All cases of four or five on a single fiber are excluded. This is a conditional structural restriction, not an exclusion of all configurations with such an anchor pair or of the full one-zero branch.
 
 # Part III. Sparse halves (Erdős #128)
 
@@ -3580,6 +3604,40 @@ let U=split(J,.25);check("quarter",[J.length*128,U.length],[3072,0]);
 
 The argument is limited to the specified continuously varying run lengths, not every nine-run profile or the general infinite problem.
 
+---
+
+## Source: [nine-run-overlap-bound-2-to-26.md](nine-run-overlap-bound-2-to-26.md)
+
+Source blob: `2cb48655d330ff8ca19ba2ab710747d8fe597d66`. Original proof text and verifier retained.
+
+# Continuous nine-run overlap bound with lengths 2 through 26
+
+Group 13 collective credit. Working paper, December 23, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or priority claim.
+
+**Theorem.** For balanced alternating two-color nine-run partitions of an interval of length 128 with every run length in [2,26], maximum shifted cross-color overlap is at least 25, i.e. at least 25/64 in the previous normalization. Unrestricted nine-run and Erdős #36 remain open.
+
+## Proof
+
+The five and four run banks each sum to 64. Parameterize by seven internal cumulative prefixes. Round each prefix to its nearest even integer with a consistent translation-equivariant tie rule and preserve 0,64. The rounding map is monotone and commutes with adding 2 and 26, so each rounded gap remains in [2,26]. The actual prefix lies in a closed radius-one box about an enumerated center; each actual gap differs from its center gap by at most 2.
+
+The earlier [minimum-four theorem](nine-run-overlap-minimum-length-4.md) applies to feasible profiles in a box when all center gaps are at least 6. The [2–24 theorem](nine-run-overlap-bound-2-to-24.md) applies to feasible profiles in a box when all center gaps are at most 22, because the actual lengths are at least 2 by the domain assumption and at most 24. Use the union of these certified cases.
+
+For the remaining boxes the prior exact affine certificate applies without change: reconstruct the ten physical endpoints W from the seven prefixes. At each candidate alignment T=W[p]−W[r] the overlap of two opposite-colored intervals is the positive part of the minimum of four affine expressions (two lengths and two shifted endpoint differences). Subtract radius times the L1 coefficient norm from each affine form at center and sum the clipped minima. If at least25, the whole box is certified. The coupled certificate selects pair contributions at the center and drops remaining nonnegative terms; replace the selected positive-part minima by their unclipped minima, whose sum is concave and has minimum on the box at a corner. The selected shift varies affinely with the prefixes; choosing the shift and subset by center heuristics does not affect soundness. Test all128 corners. If neither bound succeeds, split into 128 closed half-radius boxes, and subdivide again where necessary. All arithmetic on the verifier's integer/dyadic values is exact.
+
+Complete worker and independent root replays matched: 20,933,565 centers, 6,812,335 union safe skips, 13,959,498 direct certificates, 154,707 coupled, 7,025 residual radius-one boxes. Of 899,200 half-radius children 186 remain; all 23,808 quarter-radius children pass. Zero unresolved. These are continuous boxes, not sample-only tests.
+
+```javascript
+// Node standalone. Safe skips require established [2,24] and minimum-4 bounds.
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=2;a<=26;a+=2)for(let b=2;b<=26;b+=2)for(let c=2;c<=26;c+=2){let d=64-a-b-c;if(d>=2&&d<=26)Q.push([a,b,c,d]);for(let d=2;d<=26;d+=2){let e=64-a-b-c-d;if(e>=2&&e<=26)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);for(let [p,r,L] of S){let T=W[p]-W[r],z=0;for(let l of L){let m=Infinity;for(let [a,b,h,w] of l){let u=W[a]-W[b]+h*T-R*w;if(u<m)m=u;if(m<=0)break;}if(m>0)z+=m;if(z>=25)return true}}return false}
+let skipped=0;let simple=0;let bad=[],worst=999;function couple(X,R){let W=V(X), ranked=[];for(let [p,r,L] of S){let T=W[p]-W[r],z=0,sel=[];for(let l of L){let m=Infinity;for(let [a,b,h] of l){let u=W[a]-W[b]+h*T;if(u<m)m=u;if(m<=0)break;}if(m>0){z+=m;sel.push(l)}}if(z>=25)ranked.push([p,r,sel,z]);}ranked.sort((a,b)=>b[3]-a[3]);for(let k=0;k<Math.min(4,ranked.length);k++){let [p,r,L]=ranked[k],ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,i)=>v+((m>>i&1)?R:-R))),T=Y[p]-Y[r],z=0;for(let l of L){let mn=Infinity;for(let [a,b,h] of l)mn=Math.min(mn,Y[a]-Y[b]+h*T);z+=mn}if(z<25){ok=false;break}}if(ok)return true}return false}
+let T=[0,0,0,0,0],H=[];for(const A of P)for(const B of Q){T[0]++;if(Math.min(...A,...B)>=6||Math.max(...A,...B)<=22){T[1]++;continue}let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(pass(X,1))T[2]++;else if(couple(X,1))T[3]++;else{T[4]++;H.push(X)}}
+function split(L,R){let U=[];for(let X of L)for(let m=0;m<128;m++){let Y=X.map((v,i)=>v+((m>>i&1)?R:-R));if(!pass(Y,R)&&!couple(Y,R))U.push(Y)}return U}function eq(g,e){console.log(g);if(String(g)!==String(e))throw Error('Census mismatch')}
+eq(T,[20933565,6812335,13959498,154707,7025]);let J=split(H,.5);eq([H.length*128,J.length],[899200,186]);let U=split(J,.25);eq([J.length*128,U.length],[23808,0]);
+```
+
+The theorem covers this restricted region only, plus previously proved domains separately; it is not a solution to the unrestricted nine-run or minimum-overlap problem.
+
 # Part V. Zero-sum partitioning and exact LP rounding
 
 ---
@@ -5218,13 +5276,303 @@ if(n!==18345879)throw Error("census");console.log({n,dp});
 
 This is the seventh of twelve maximal ordinary opposite-free supports with a singleton 7. Five remain; arbitrary multiplicities of 7 need a separate argument. It does not resolve Omega or a bounty problem.
 
+---
+
+## Source: [mod14-singleton7-1245611-floor-equality.md](mod14-singleton7-1245611-floor-equality.md)
+
+Source blob: `ec0ca645c6fb9b7cc36f0e369e4e9ff319b4a83f`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,4,5,6,11}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No novelty, peer review or bounty claim.
+
+**Theorem.** Every balanced nonnegative integral count vector on ordinary residues R=(1,2,4,5,6,11) plus exactly one 7 has zero-sum partition optimum equal to the floor of the primitive-configuration LP optimum at arbitrary length.
+
+## Proof
+
+Use the [ordinary support theorem](mod14-ordinary-1245611-floor-equality-2026-12-22.md) and the [preceding singleton certificate](mod14-singleton7-1235810-floor-equality.md).
+
+An extended minimal zero-sum multiset is either an ordinary primitive P, a singleton-7 primitive (p,1) with ordinary part p in S, or (7,7). Ordinary minimal zero-sum parts have length at most 14. Generate S by ordinary nonempty multisets of length at most 13 and weighted sum 7 modulo 14 containing no nonempty ordinary zero-sum part. There are 104 ordinary primitives and 35 singleton parts.
+
+For an arbitrary nonnegative ordinary right-hand side, the ordinary LP is feasible by fractional pure columns and bounded. Every feasible ordinary dual r in unscaled units has r·p≥1/2 for each p in S because 2p is balanced and has an ordinary primitive partition of at least one group. Appending price 1/2 for 7 therefore yields a feasible extended dual. The ordinary optimal primal solution plus half of the pure (7,7) column is extended-primal feasible, proving the extended LP optimum equals the ordinary optimum plus 1/2.
+
+The ordinary theorem bounds the total column length of an optimal independent positive basis by 73: at most one length-14 pure column by complementary slackness, with exact threshold ranks 6 for 1–11, 4 for 12, 2 for 13, 1 for 14 when one pure column is allowed. Flooring the ordinary coefficients leaves an integral ordinary remainder of sum 7 modulo 14 and length strictly below 73. The residual fractional coefficients remain optimal by substitution. Including the distinguished singleton gives length at most 73; we check through 74 as a conservative cap. Restoring removed integer groups extends the result to arbitrary length.
+
+For each bounded extended vector (x,1), the 45 ordinary numerator rows r/56 are feasible when lifted by price 28/56. Thus f=floor((min_r r·x+28)/56) bounds the integer optimum above. If a fitting p in S has r·(x−p)≥56(f−1) for every row, the remaining ordinary balanced vector is of length at most 72, within the ordinary theorem's bounded predecessor certificate. It has integer optimum at least f−1. Adding the distinguished group gives f; integer optimum≤floor LP≤f proves equality. Zero remainder is included. The exact verifier checks all vectors and includes exact partition DP fallback, never needed in independent replay.
+
+## Reproduction
+
+Research lane and independent root execution verified all 19,853,825 balanced vectors, no unresolved or DP fallbacks in root replay, no row repairs. Exact bounded integer arithmetic remains within JavaScript safe range. The ordinary theorem is an explicit proof dependency.
+
+```javascript
+const R=[1,2,4,5,6,11],rows=[[4,8,16,20,24,44],[12,24,48,4,16,20],[20,40,24,44,8,52],[36,16,32,12,48,4],[44,32,8,52,40,36],[52,48,40,36,32,12],[56,56,8,24,56,8],[56,8,16,20,24,16],[20,56,24,56,8,24],[5,56,16,56,56,41],[20,56,24,16,8,56],[5,56,16,20,24,41],[31,56,26,56,46,5],[5,10,17,56,23,41],[20,56,24,16,8,24],[16,56,8,56,40,8],[16,56,10,23,36,10],[19,38,24,16,9,24],[5,10,16,20,24,41],[18,36,23,17,10,23],[32,8,16,20,56,16],[32,8,56,20,24,16],[16,30,10,23,36,10],[5,10,17,20,23,41],[11,56,20,18,17,23],[35,16,30,13,46,5],[32,8,16,20,24,16],[14,28,21,18,14,21],[11,22,20,18,17,23],[15,30,11,23,34,11],[13,25,18,19,20,18],[12,24,20,18,16,20],[31,20,26,15,56,5],[21,28,14,21,56,7],[16,32,8,24,56,8],[20,40,56,16,8,24],[20,40,24,56,8,24],[20,40,24,16,8,56],[20,40,24,16,8,24],[56,56,26,15,46,5],[56,56,14,21,42,7],[56,56,8,24,40,8],[31,20,26,15,46,5],[21,28,14,21,42,7],[16,32,8,24,40,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==104||S.length!==35||rows.length!==45||!rows.every(r=>P.every(p=>dot(r,p)>=56)&&S.every(p=>dot(r,p)>=28)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+28)/56),t=56*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=73;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==19853825)throw Error("census");console.log({n,dp});
+```
+
+Eighth of twelve maximal opposite-free singleton-7 support families. Four remain. Arbitrary multiplicity of residue 7 needs separate proof. No general modulus or Omega claim.
+
+---
+
+## Source: [mod14-singleton7-123469-floor-equality.md](mod14-singleton7-123469-floor-equality.md)
+
+Source blob: `90de7880a2a184bb217361064934e4ce15021486`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,3,4,6,9}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No novelty, peer review or bounty claim.
+
+**Theorem.** Every balanced nonnegative integral count vector on ordinary residues R=(1,2,3,4,6,9) plus exactly one 7 has zero-sum partition optimum equal to the floor of the primitive-configuration LP optimum at arbitrary length.
+
+## Proof
+
+Use the [ordinary support theorem](mod14-ordinary-123469-floor-equality-2026-12-22.md) and the [preceding singleton certificate](mod14-singleton7-1245611-floor-equality.md).
+
+An extended minimal zero-sum multiset is either an ordinary primitive P, a singleton-7 primitive (p,1) with ordinary part p in S, or (7,7). Ordinary minimal zero-sum parts have length at most 14. Generate S by ordinary nonempty multisets of length at most 13 and weighted sum 7 modulo 14 containing no nonempty ordinary zero-sum part. There are 139 ordinary primitives and 36 singleton parts.
+
+For an arbitrary nonnegative ordinary right-hand side, the ordinary LP is feasible by fractional pure columns and bounded. Every feasible ordinary dual r in unscaled units has r·p≥1/2 for each p in S because 2p is balanced and has an ordinary primitive partition of at least one group. Appending price 1/2 for 7 therefore yields a feasible extended dual. The ordinary optimal primal solution plus half of the pure (7,7) column is extended-primal feasible, proving the extended LP optimum equals the ordinary optimum plus 1/2.
+
+The ordinary theorem bounds the total column length of an optimal independent positive basis by 77: at most one length-14 pure column by complementary slackness, with exact threshold ranks 6 for 1–12, 4 for 13, 1 for 14 when one pure column is allowed. Flooring the ordinary coefficients leaves an integral ordinary remainder of sum 7 modulo 14 and length strictly below 77. The residual fractional coefficients remain optimal by substitution. Including the distinguished singleton gives length at most 77; we check through 78 as a conservative cap. Restoring removed integer groups extends the result to arbitrary length.
+
+For each bounded extended vector (x,1), the 54 ordinary numerator rows r/14 are feasible when lifted by price 7/14. Thus f=floor((min_r r·x+7)/14) bounds the integer optimum above. If a fitting p in S has r·(x−p)≥14(f−1) for every row, the remaining ordinary balanced vector is of length at most 76, within the ordinary theorem's bounded predecessor certificate. It has integer optimum at least f−1. Adding the distinguished group gives f; integer optimum≤floor LP≤f proves equality. Zero remainder is included. The exact verifier checks all vectors and includes exact partition DP fallback, never needed in independent replay.
+
+## Reproduction
+
+Research lane and independent root execution verified all 26,959,755 balanced vectors, no unresolved or DP fallbacks in root replay, no row repairs. Exact bounded integer arithmetic remains within JavaScript safe range. The ordinary theorem is an explicit proof dependency.
+
+```javascript
+const R=[1,2,3,4,6,9],rows=[[1,2,3,4,6,9],[3,6,9,12,4,13],[5,10,1,6,2,3],[9,4,13,8,12,11],[11,8,5,2,10,1],[13,12,11,10,8,5],[14,2,14,14,6,2],[2,3,14,14,6,6],[14,2,14,4,6,2],[3,14,4,3,14,14],[2,3,4,14,6,7],[2,3,14,5,6,7],[2,4,14,14,5,4],[2,3,5,14,6,6],[3,14,4,3,8,14],[3,14,4,3,14,8],[3,5,4,3,14,14],[2,3,4,5,6,7],[2,4,5,14,5,5],[2,3,5,6,6,6],[3,14,4,3,8,8],[4,14,5,2,14,14],[3,5,4,3,8,14],[3,5,4,3,14,8],[2,4,5,7,5,5],[4,3,7,6,14,4],[2,4,6,14,5,4],[2,2,4,4,6,8],[3,4,6,7,5,4],[3,5,4,3,8,8],[5,3,8,14,14,3],[5,3,14,6,14,3],[5,3,8,6,6,3],[5,2,7,4,14,5],[4,14,5,2,10,14],[6,2,8,4,14,4],[4,14,5,2,14,8],[5,2,7,4,6,5],[6,3,8,5,14,3],[4,8,5,2,14,14],[6,2,8,4,6,4],[7,2,9,4,14,3],[6,3,8,5,6,3],[7,2,9,4,6,3],[4,8,5,2,10,8],[8,2,10,14,14,2],[2,14,14,8,5,4],[2,4,14,8,5,4],[2,14,6,8,5,4],[8,2,10,14,6,2],[8,2,14,4,6,2],[2,4,6,8,5,4],[14,2,10,4,6,2],[8,2,10,4,6,2]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==139||S.length!==36||rows.length!==54||!rows.every(r=>P.every(p=>dot(r,p)>=14)&&S.every(p=>dot(r,p)>=7)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+7)/14),t=14*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=77;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==26959755)throw Error("census");console.log({n,dp});
+```
+
+Ninth of twelve maximal opposite-free singleton-7 support families. Three remain. Arbitrary multiplicity of residue 7 needs separate proof. No general modulus or Omega claim.
+
+---
+
+## Source: [mod14-singleton7-123489-floor-equality.md](mod14-singleton7-123489-floor-equality.md)
+
+Source blob: `466b396a24c242e3613738924ae2e4391fc48f9c`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,3,4,8,9}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No novelty, peer review or bounty claim.
+
+**Theorem.** Every balanced nonnegative integral count vector on ordinary residues R=(1,2,3,4,8,9) plus exactly one 7 has zero-sum partition optimum equal to the floor of the primitive-configuration LP optimum at arbitrary length.
+
+## Proof
+
+Use the [ordinary support theorem](mod14-ordinary-123489-floor-equality-2026-12-22.md) and the [preceding singleton certificate](mod14-singleton7-123469-floor-equality.md).
+
+An extended minimal zero-sum multiset is either an ordinary primitive P, a singleton-7 primitive (p,1) with ordinary part p in S, or (7,7). Ordinary minimal zero-sum parts have length at most 14. Generate S by ordinary nonempty multisets of length at most 13 and weighted sum 7 modulo 14 containing no nonempty ordinary zero-sum part. There are 124 ordinary primitives and 48 singleton parts.
+
+For an arbitrary nonnegative ordinary right-hand side, the ordinary LP is feasible by fractional pure columns and bounded. Every feasible ordinary dual r in unscaled units has r·p≥1/2 for each p in S because 2p is balanced and has an ordinary primitive partition of at least one group. Appending price 1/2 for 7 therefore yields a feasible extended dual. The ordinary optimal primal solution plus half of the pure (7,7) column is extended-primal feasible, proving the extended LP optimum equals the ordinary optimum plus 1/2.
+
+The ordinary theorem bounds the total column length of an optimal independent positive basis by 75: at most one length-14 pure column by complementary slackness, with exact threshold ranks 6 for 1–11, 5 for 12, 3 for 13, 1 for 14 when one pure column is allowed. Flooring the ordinary coefficients leaves an integral ordinary remainder of sum 7 modulo 14 and length strictly below 75. The residual fractional coefficients remain optimal by substitution. Including the distinguished singleton gives length at most 75; we check through 76 as a conservative cap. Restoring removed integer groups extends the result to arbitrary length.
+
+For each bounded extended vector (x,1), the 65 ordinary numerator rows r/14 are feasible when lifted by price 7/14. Thus f=floor((min_r r·x+7)/14) bounds the integer optimum above. If a fitting p in S has r·(x−p)≥14(f−1) for every row, the remaining ordinary balanced vector is of length at most 74, within the ordinary theorem's bounded predecessor certificate. It has integer optimum at least f−1. Adding the distinguished group gives f; integer optimum≤floor LP≤f proves equality. Zero remainder is included. The exact verifier checks all vectors and includes exact partition DP fallback, never needed in independent replay.
+
+## Reproduction
+
+Research lane and independent root execution verified all 23,180,744 balanced vectors, no unresolved or DP fallbacks in root replay, no row repairs. Exact bounded integer arithmetic remains within JavaScript safe range. The ordinary theorem is an explicit proof dependency.
+
+```javascript
+const R=[1,2,3,4,8,9],rows=[[1,2,3,4,8,9],[3,6,9,12,10,13],[5,10,1,6,12,3],[9,4,13,8,2,11],[11,8,5,2,4,1],[13,12,11,10,6,5],[2,14,4,14,6,14],[2,3,14,14,5,6],[14,2,14,4,14,2],[2,14,14,14,2,4],[2,14,4,4,6,14],[3,14,4,3,6,14],[14,3,4,14,6,14],[14,3,4,14,6,7],[2,3,4,4,7,14],[2,3,4,14,6,7],[2,3,14,4,7,8],[2,14,4,4,6,8],[14,4,5,14,4,14],[14,4,5,14,4,5],[2,14,5,6,4,14],[2,14,5,14,4,5],[2,4,14,6,4,6],[2,4,5,14,4,5],[2,4,4,4,6,14],[14,14,6,14,2,14],[14,4,6,14,2,4],[3,14,5,4,4,14],[3,5,4,3,6,14],[3,14,4,3,6,8],[4,14,5,2,4,14],[2,3,4,4,7,8],[2,4,5,6,4,6],[2,4,14,14,2,14],[2,14,6,7,3,5],[2,4,14,7,3,5],[2,4,6,7,3,5],[3,5,4,3,6,8],[14,2,14,4,8,2],[2,2,4,4,14,8],[3,6,5,4,4,14],[4,3,7,6,14,4],[3,6,5,4,4,7],[4,7,5,3,4,14],[4,7,5,3,4,7],[4,8,5,2,4,14],[2,2,4,4,8,8],[2,14,6,14,2,4],[2,4,14,14,2,4],[5,3,8,14,14,3],[4,14,5,2,4,8],[5,3,14,6,14,3],[4,3,7,6,5,4],[2,4,6,8,2,4],[5,2,7,4,14,5],[5,3,8,14,5,3],[6,2,8,4,14,4],[5,3,8,6,5,3],[6,3,8,5,14,3],[7,2,9,4,14,3],[4,8,5,2,4,8],[6,3,8,5,6,3],[8,2,10,14,14,2],[7,2,9,4,8,3],[8,2,10,4,8,2]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==124||S.length!==48||rows.length!==65||!rows.every(r=>P.every(p=>dot(r,p)>=14)&&S.every(p=>dot(r,p)>=7)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+7)/14),t=14*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=75;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==23180744)throw Error("census");console.log({n,dp});
+```
+
+Tenth of twelve maximal opposite-free singleton-7 support families. Two remain. Arbitrary multiplicity of residue 7 needs separate proof. No general modulus or Omega claim.
+
+---
+
+## Source: [mod14-singleton7-1246911-floor-equality.md](mod14-singleton7-1246911-floor-equality.md)
+
+Source blob: `be59548de934b2daad085362ceced20cd0784a63`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,4,6,9,11}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No novelty, peer review or bounty claim.
+
+**Theorem.** Every balanced nonnegative integral count vector on ordinary residues R=(1,2,4,6,9,11) plus exactly one 7 has zero-sum partition optimum equal to the floor of the primitive-configuration LP optimum at arbitrary length.
+
+## Proof
+
+Use the [ordinary support theorem](mod14-ordinary-1246911-floor-equality-2026-12-22.md) and the [preceding singleton certificate](mod14-singleton7-123489-floor-equality.md).
+
+An extended minimal zero-sum multiset is either an ordinary primitive P, a singleton-7 primitive (p,1) with ordinary part p in S, or (7,7). Ordinary minimal zero-sum parts have length at most 14. Generate S by ordinary nonempty multisets of length at most 13 and weighted sum 7 modulo 14 containing no nonempty ordinary zero-sum part. There are 91 ordinary primitives and 47 singleton parts.
+
+For an arbitrary nonnegative ordinary right-hand side, the ordinary LP is feasible by fractional pure columns and bounded. Every feasible ordinary dual r in unscaled units has r·p≥1/2 for each p in S because 2p is balanced and has an ordinary primitive partition of at least one group. Appending price 1/2 for 7 therefore yields a feasible extended dual. The ordinary optimal primal solution plus half of the pure (7,7) column is extended-primal feasible, proving the extended LP optimum equals the ordinary optimum plus 1/2.
+
+The ordinary theorem bounds the total column length of an optimal independent positive basis by 73: at most one length-14 pure column by complementary slackness, by the exact threshold rank sums 70 without pure columns and 72,72,73 for pure residue 1,9,11 respectively. Flooring the ordinary coefficients leaves an integral ordinary remainder of sum 7 modulo 14 and length strictly below 73. The residual fractional coefficients remain optimal by substitution. Including the distinguished singleton gives length at most 73; we check through 74 as a conservative cap. Restoring removed integer groups extends the result to arbitrary length.
+
+For each bounded extended vector (x,1), the 123 ordinary numerator rows r/56 are feasible when lifted by price 28/56. Thus f=floor((min_r r·x+28)/56) bounds the integer optimum above. If a fitting p in S has r·(x−p)≥56(f−1) for every row, the remaining ordinary balanced vector is of length at most 72, within the ordinary theorem's bounded predecessor certificate. It has integer optimum at least f−1. Adding the distinguished group gives f; integer optimum≤floor LP≤f proves equality. Zero remainder is included. The exact verifier checks all vectors and includes exact partition DP fallback, never needed in independent replay.
+
+## Reproduction
+
+Research lane and independent root execution verified all 19,853,819 balanced vectors, no unresolved or DP fallbacks in root replay, no row repairs. Exact bounded integer arithmetic remains within JavaScript safe range. The ordinary theorem is an explicit proof dependency.
+
+```javascript
+const R=[1,2,4,6,9,11],rows=[[4,8,16,24,36,44],[12,24,48,16,52,20],[20,40,24,8,12,52],[36,16,32,48,44,4],[44,32,8,40,4,36],[52,48,40,32,20,12],[56,8,56,24,8,16],[20,56,24,8,56,24],[5,56,56,23,31,41],[5,56,16,56,56,41],[56,56,24,8,12,24],[20,56,56,8,12,24],[31,56,26,56,56,5],[9,56,56,56,16,29],[5,10,56,23,31,56],[56,56,8,56,56,8],[31,56,26,56,41,5],[41,26,10,36,5,31],[56,8,16,24,56,16],[32,8,16,56,8,16],[5,56,16,24,35,41],[5,10,17,23,56,41],[5,10,56,23,31,41],[20,56,24,8,12,24],[16,56,8,40,56,8],[16,56,56,38,29,9],[9,18,56,19,16,29],[9,56,31,56,16,29],[5,10,20,23,31,56],[32,8,16,24,8,16],[16,31,9,38,56,9],[5,10,16,24,35,41],[56,40,24,8,12,24],[14,27,56,26,14,15],[16,56,11,38,29,9],[9,18,31,19,16,29],[20,40,56,8,56,24],[20,40,24,8,56,24],[19,38,24,9,56,24],[16,31,9,38,31,9],[20,40,56,8,12,24],[20,40,24,8,12,24],[18,36,56,10,13,23],[14,27,28,26,14,15],[18,36,23,10,56,23],[19,38,24,9,13,24],[15,30,22,13,56,22],[18,36,25,10,13,23],[14,28,56,14,14,21],[6,12,17,22,33,38],[15,30,22,13,19,22],[13,26,17,22,56,17],[14,28,28,14,14,21],[23,16,56,22,11,17],[11,56,56,17,15,23],[11,22,56,17,15,23],[14,28,21,14,56,21],[13,26,17,22,26,17],[23,16,22,22,11,17],[12,56,56,16,15,20],[11,56,30,17,15,23],[13,25,56,20,15,18],[11,22,30,17,15,23],[12,24,56,16,15,20],[12,56,29,16,15,20],[13,25,28,20,15,18],[14,28,21,14,21,21],[27,12,17,22,56,17],[12,24,29,16,15,20],[29,9,56,24,9,56],[7,14,56,21,21,56],[5,9,18,24,33,42],[13,26,21,15,56,21],[29,9,18,24,9,56],[29,9,56,24,9,18],[7,14,28,21,21,56],[7,14,56,21,21,35],[13,26,21,15,22,21],[14,14,56,21,14,56],[5,10,20,23,31,41],[29,9,18,24,9,18],[8,16,56,20,16,56],[7,14,28,21,21,35],[10,20,19,18,56,26],[12,24,20,16,24,20],[14,14,28,21,14,56],[14,14,28,21,14,28],[8,16,32,20,16,56],[8,16,56,20,16,32],[16,31,56,56,29,9],[15,56,56,56,17,13],[16,31,56,38,29,9],[16,31,11,56,29,9],[8,16,32,20,16,32],[15,56,56,30,17,13],[15,56,24,56,17,13],[15,28,56,56,17,13],[16,31,11,38,29,9],[15,56,24,30,17,13],[15,28,56,30,17,13],[15,28,24,56,17,13],[14,56,56,56,14,14],[15,28,24,30,17,13],[14,56,56,28,14,14],[14,56,28,56,14,14],[14,28,56,56,14,14],[14,56,28,28,14,14],[14,28,56,28,14,14],[14,28,28,56,14,14],[14,28,28,28,14,14],[56,56,14,56,35,7],[56,56,8,56,32,8],[56,20,26,56,41,5],[56,28,14,56,35,7],[56,32,8,56,32,8],[21,56,14,56,35,7],[16,56,8,56,32,8],[31,20,26,56,56,5],[21,28,14,56,56,7],[16,32,8,56,56,8],[31,20,26,46,41,5],[21,28,14,42,35,7],[16,32,8,40,32,8]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==91||S.length!==47||rows.length!==123||!rows.every(r=>P.every(p=>dot(r,p)>=56)&&S.every(p=>dot(r,p)>=28)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+28)/56),t=56*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=73;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==19853819)throw Error("census");console.log({n,dp});
+```
+
+Eleventh of twelve maximal opposite-free singleton-7 support families. One remains. Arbitrary multiplicity of residue 7 needs separate proof. No general modulus or Omega claim.
+
+---
+
+## Source: [mod14-singleton7-1248911-floor-equality.md](mod14-singleton7-1248911-floor-equality.md)
+
+Source blob: `17ca2a8e980a2f7bc177284dd3cb70fd5b0fae13`. Original proof text and verifier retained.
+
+# Exact LP floor equality modulo 14 with one residue 7: support {1,2,4,8,9,11}
+
+Group 13 collective credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). No novelty, peer review or bounty claim.
+
+**Theorem.** Every balanced nonnegative integral count vector on ordinary residues R=(1,2,4,8,9,11) plus exactly one 7 has zero-sum partition optimum equal to the floor of the primitive-configuration LP optimum at arbitrary length.
+
+## Proof
+
+Use the [ordinary support theorem](mod14-ordinary-1248911-floor-equality-2026-12-22.md) and the [preceding singleton certificate](mod14-singleton7-1246911-floor-equality.md).
+
+An extended minimal zero-sum multiset is either an ordinary primitive P, a singleton-7 primitive (p,1) with ordinary part p in S, or (7,7). Ordinary minimal zero-sum parts have length at most 14. Generate S by ordinary nonempty multisets of length at most 13 and weighted sum 7 modulo 14 containing no nonempty ordinary zero-sum part. There are 110 ordinary primitives and 64 singleton parts.
+
+For an arbitrary nonnegative ordinary right-hand side, the ordinary LP is feasible by fractional pure columns and bounded. Every feasible ordinary dual r in unscaled units has r·p≥1/2 for each p in S because 2p is balanced and has an ordinary primitive partition of at least one group. Appending price 1/2 for 7 therefore yields a feasible extended dual. The ordinary optimal primal solution plus half of the pure (7,7) column is extended-primal feasible, proving the extended LP optimum equals the ordinary optimum plus 1/2.
+
+The ordinary theorem bounds the total column length of an optimal independent positive basis by 77: at most one length-14 pure column by complementary slackness, with exact threshold ranks 6 for 1–12, 4 for 13, 1 for 14 when one pure column is allowed. Flooring the ordinary coefficients leaves an integral ordinary remainder of sum 7 modulo 14 and length strictly below 77. The residual fractional coefficients remain optimal by substitution. Including the distinguished singleton gives length at most 77; we check through 78 as a conservative cap. Restoring removed integer groups extends the result to arbitrary length.
+
+For each bounded extended vector (x,1), the 56 ordinary numerator rows r/56 are feasible when lifted by price 28/56. Thus f=floor((min_r r·x+28)/56) bounds the integer optimum above. If a fitting p in S has r·(x−p)≥56(f−1) for every row, the remaining ordinary balanced vector is of length at most 76, within the ordinary theorem's bounded predecessor certificate. It has integer optimum at least f−1. Adding the distinguished group gives f; integer optimum≤floor LP≤f proves equality. Zero remainder is included. The exact verifier checks all vectors and includes exact partition DP fallback, never needed in independent replay.
+
+## Reproduction
+
+Research lane and independent root execution verified all 26,959,750 balanced vectors, no unresolved or DP fallbacks in root replay, no row repairs. Exact bounded integer arithmetic remains within JavaScript safe range. The ordinary theorem is an explicit proof dependency.
+
+```javascript
+const R=[1,2,4,8,9,11],rows=[[4,8,16,32,36,44],[12,24,48,40,52,20],[20,40,24,48,12,52],[36,16,32,8,44,4],[44,32,8,16,4,36],[52,48,40,24,20,12],[56,26,56,56,5,31],[56,8,16,56,8,16],[16,56,8,16,56,8],[8,16,56,8,16,56],[9,56,56,56,16,29],[29,56,56,31,9,16],[5,10,20,26,31,41],[9,56,31,56,16,29],[9,18,56,56,16,29],[41,26,10,20,5,31],[29,56,18,31,9,16],[16,31,56,18,29,9],[9,18,31,56,16,29],[8,16,32,8,16,32],[31,20,26,10,41,5],[35,16,30,10,41,5],[43,56,8,16,5,35],[16,32,8,16,32,8],[35,14,14,28,7,21],[32,8,56,56,8,16],[9,18,31,11,16,29],[32,8,16,32,8,16],[16,31,11,56,29,9],[29,11,56,56,9,16],[13,56,56,56,15,17],[16,31,11,18,29,9],[29,11,56,31,9,16],[29,11,18,56,9,16],[17,56,56,28,13,15],[13,56,28,56,15,17],[13,26,56,56,15,17],[29,11,18,31,9,16],[17,56,26,28,13,15],[15,28,56,26,17,13],[13,26,28,56,15,17],[13,26,28,24,15,17],[15,28,24,56,17,13],[17,24,56,56,13,15],[14,56,56,56,14,14],[15,28,24,26,17,13],[17,24,56,28,13,15],[17,24,26,56,13,15],[14,56,56,28,14,14],[14,56,28,56,14,14],[14,28,56,56,14,14],[17,24,26,28,13,15],[14,56,28,28,14,14],[14,28,56,28,14,14],[14,28,28,56,14,14],[14,28,28,28,14,14]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);let x=Array(6).fill(0),P=[],S=[];
+function en(i,left,s,r,fn){if(i===5){x[i]=left;if((s+left*R[5])%14===r)fn();return}for(let k=0;k<=left;k++){x[i]=k;en(i+1,left-k,s+k*R[i],r,fn)}}
+const fit=(p,x)=>p.every((v,i)=>v<=x[i]);
+for(let l=1;l<=14;l++)en(0,l,0,0,()=>{if(!P.some(p=>fit(p,x)))P.push([...x])});
+for(let l=1;l<=13;l++)en(0,l,0,7,()=>{if(!P.some(p=>fit(p,x)))S.push([...x])});
+if(P.length!==110||S.length!==64||rows.length!==56||!rows.every(r=>P.every(p=>dot(r,p)>=56)&&S.every(p=>dot(r,p)>=28)))throw Error("catalogue");
+const cuts=S.map(p=>rows.map(r=>dot(r,p))),v=new Int32Array(rows.length);let n=0,dp=0;const memo=new Map([["0,0,0,0,0,0",0]]);
+function opt(a){let key=a.join(","),z=memo.get(key);if(z!==undefined)return z;let b=-1;for(const p of P)if(fit(p,a))b=Math.max(b,1+opt(a.map((v,i)=>v-p[i])));if(b<0)throw Error("no partition");memo.set(key,b);return b;}
+function test(){n++;let mn=Infinity;for(let j=0;j<rows.length;j++){const r=rows[j],z=r[0]*x[0]+r[1]*x[1]+r[2]*x[2]+r[3]*x[3]+r[4]*x[4]+r[5]*x[5];v[j]=z;if(z<mn)mn=z;}let f=Math.floor((mn+28)/56),t=56*(f-1);
+outer:for(let k=0;k<S.length;k++){let p=S[k];for(let i=0;i<6;i++)if(p[i]>x[i])continue outer;for(let j=0;j<rows.length;j++)if(v[j]-cuts[k][j]<t)continue outer;return;}
+dp++;let best=-1;for(const p of S)if(fit(p,x))best=Math.max(best,1+opt(x.map((v,i)=>v-p[i])));if(best!==f)throw Error("failed "+x+" "+f+" "+best);}
+for(let l=1;l<=77;l++){en(0,l,0,7,test);if(l%10===0)console.log({totalLength:l+1,n,dp});}
+if(n!==26959750)throw Error("census");console.log({n,dp});
+```
+
+Twelfth of twelve maximal opposite-free singleton-7 support families. This completes the singleton support catalogue. The arbitrary-multiplicity extension follows separately by exact opposite-pair extraction and the ordinary theorem. No Omega or bounty claim.
+
+---
+
+## Source: [mod14-all-residue-types-floor-equality.md](mod14-all-residue-types-floor-equality.md)
+
+Source blob: `808141ee700c0307b71a2fcbd18d36baa59c85e4`. Original proof text and verifier retained.
+
+# Exact LP floor rounding for all balanced multisets modulo fourteen
+
+Group 13 collective research credit. Working paper, December 23, 2026. Part V of the [research collection](README.md). Not externally peer reviewed or novelty-certified. This is a zero-sum partition theorem, not a result on Omega or a bounty award.
+
+**Theorem.** For every finite multiset of residues modulo 14 with total zero, including arbitrary multiplicities of 0 and 7, the maximum number of nonempty zero-sum groups equals the floor of the primitive-configuration LP optimum.
+
+## Proof
+
+Use the definitions and exchange from the [ordinary modulo-14 theorem](mod14-all-ordinary-residue-types-floor-equality.md). Every primitive is a nonempty balanced multiset having no proper nonempty balanced submultiset; it has length at most 14. A maximum partition uses primitives. The LP maximizes their total multiplicity at matched input counts, with nonnegative real coefficients.
+
+Every zero occurs only in its singleton primitive, so each removed zero decreases both optima by exactly one. For any selected pair of nonzero inverse residues, including two copies of 7, the integer exchange is exact. If the selected atoms already belong to one primitive, it must be that pair. Otherwise remove them from their two primitives, reserve the inverse pair, and partition the union of the remaining atoms into primitives: it is balanced and nonempty because each original primitive had at least two atoms. Thus the replacement makes at least two groups, so reserving the pair does not reduce the original optimum. Removing the reserved pair decreases the optimum by exactly one, as adding it to any residual partition gives the reverse inequality.
+
+For the LP use a rational optimal basic solution and clear denominators D. Its scaled multiplicities are an integer partition of D copies of the original multiset. Extract and reserve D inverse pairs with the previous exchange, choosing unreserved atoms at each step, even when both selected residues are 7. After removing those reserved groups, the remaining partition has at least D times the original LP optimum minus D groups and exactly D times the reduced counts. Divide by D to obtain a feasible LP for the reduced input. Adding one inverse group to a feasible residual LP gives the reverse inequality, proving exact LP decrement one. This argument needs only one inverse pair in the original counts (two copies of the same residue for 7).
+
+Repeatedly remove zeros and inverse pairs. The remaining counts are opposite-free on the six ordinary pairs (1,13),(2,12),(3,11),(4,10),(5,9),(6,8), and contain either zero or exactly one residue 7. Every reduction subtracted the same integer from both optima, so floor equality is preserved and restored. In the no-7 case apply the ordinary theorem.
+
+For the singleton-7 case, embed the ordinary support in one of the 64 maximal opposite-free choices. Multiplication by each unit modulo 14 (1,3,5,9,11,13) fixes residue 7, preserves balance, and bijects primitive configurations and integer partitions; absent residues may be assigned count zero. The 64 choices fall into exactly twelve unit orbits, the same representatives as in the ordinary theorem. Each now has an all-length singleton certificate, with the older first certificate even allowing arbitrary multiplicity of 7 on its support.
+
+## Complete certificate catalogue
+
+- [1, 2, 3, 4, 5, 6 plus 7](mod14-singleton7-123456-floor-equality.md) (source blob `0a37ecb1bc54daab43b1faf72bb69e7716e6ee34`)
+- [1, 2, 3, 4, 5, 8 plus 7](mod14-singleton7-123458-floor-equality.md) (source blob `22a75812ec2da7b4d34ea2fc80abd5d7cf40468e`)
+- [1, 2, 3, 4, 6, 9 plus 7](mod14-singleton7-123469-floor-equality.md) (source blob `90de7880a2a184bb217361064934e4ce15021486`)
+- [1, 2, 3, 4, 8, 9 plus 7](mod14-singleton7-123489-floor-equality.md) (source blob `466b396a24c242e3613738924ae2e4391fc48f9c`)
+- [1, 2, 3, 5, 8, 10 plus 7](mod14-singleton7-1235810-floor-equality.md) (source blob `8d1e9f2eaf965a13d306433a6662181818d37f1b`)
+- [1, 2, 3, 8, 9, 10 plus 7](mod14-singleton7-1238910-floor-equality.md) (source blob `beba36de6c3d105175ffcd330df1be104b6f2d04`)
+- [1, 6, 9, 10, 11, 12 plus 7](mod14-singleton7-169101112-floor-equality.md) (source blob `90d4bd25be59a1ca0bc0b88975fe9bd6b3bbafe1`)
+- [1, 2, 4, 8, 9, 11 plus 7](mod14-singleton7-1248911-floor-equality.md) (source blob `17ca2a8e980a2f7bc177284dd3cb70fd5b0fae13`)
+- [1, 2, 6, 9, 10, 11 plus 7](mod14-singleton7-12691011-floor-equality.md) (source blob `ac322607b75ccdcb283e14b1ae6db98cf3105224`)
+- [1, 2, 4, 5, 6, 11 plus 7](mod14-singleton7-1245611-floor-equality.md) (source blob `ec0ca645c6fb9b7cc36f0e369e4e9ff319b4a83f`)
+- [1, 2, 4, 6, 9, 11 plus 7](mod14-singleton7-1246911-floor-equality.md) (source blob `be59548de934b2daad085362ceced20cd0784a63`)
+- [1, 3, 4, 5, 8, 12 plus 7](mod14-singleton7-1345812-floor-equality.md) (source blob `c63f8321317dfcaace3190377e9e98d5e93d0994`)
+
+The twelve component proofs give primitive catalogues, feasible dual rows, rigorous optimal-basic remainder size bounds, and independently replayed exact finite enumeration (details in the individual papers). Their combination with the extraction and orbit arguments establishes the full modulus theorem.
+
+## Exact orbit audit
+
+```javascript
+const units=[1,3,5,9,11,13];
+const canon=R=>units.map(u=>R.map(r=>r*u%14).sort((a,b)=>a-b).join(",")).sort()[0];
+const wanted=new Set(Array.from({length:64},(_,m)=>canon(Array.from({length:6},(_,i)=>m>>i&1?13-i:i+1))));
+const representatives=[[1,2,3,4,5,6],[1,2,3,4,5,8],[1,2,3,4,6,9],[1,2,3,4,8,9],[1,2,3,5,8,10],[1,2,3,8,9,10],[1,6,9,10,11,12],[1,2,4,8,9,11],[1,2,6,9,10,11],[1,2,4,5,6,11],[1,2,4,6,9,11],[1,3,4,5,8,12]];
+const got=new Set(representatives.map(canon));
+if(!units.every(u=>u*7%14===7)||got.size!==12||wanted.size!==12||[...wanted].some(k=>!got.has(k)))throw Error("orbit cover");
+console.log({maximalSupports:64,orbits:12,allCovered:true,unitsFix7:true});
+```
+
+Independent root audit of the 64 choices and all twelve source statements passed. This completes the modulo-14 case of LP-floor equality for zero-sum partition optimization; it does not prove analogous results for other unexamined moduli or establish external priority.
+
 # Part VI. Finite Sidon extension (Erdős #39)
 
 ---
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `d4e013365446efcea1e9e73f0083054706f5f3c6`. Original proof text and verifier retained.
+Source blob: `25dd540e7ce49e5f1007fbb833225d23adc41054`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -5305,6 +5653,17 @@ The span-182 search is now complete. With incumbent 279, every feasible ordered 
 ## Exact closure through span 183
 
 The next span L=183 has also been exhausted at incumbent279. Run the original JavaScript enumeration only at L=183, with finish-loop condition T+L<279 and printed shift count rulers*(266-L). The research lane and independent root replay both give **134 gap sets, 8,868 ordered rulers, 736,044 shift checks** (T=13 through95), zero improvements. Previous exact closure through182 and the attaining span182 witness therefore establish that **279 is the exact minimum endpoint for prefix {0,1,4,6} followed by 14 larger marks with appended internal span at most183**. Wider spans and the infinite Sidon density problem remain open.
+
+
+## Exact closure through span 184
+
+The next span L=184 is exhausted at incumbent279. The research lane used the reversal reduction and independent root ran a no-reversal finite verifier, both yielding **174 gap sets, 13,582 ordered rulers, 1,113,724 shifts** (T=13 through94), no better join. Thus with preceding exact closure through183 and the independently verified span182 witness, **279 is the exact minimum endpoint for the fixed prefix followed by 14 larger marks of appended internal span at most184**. Larger spans and infinite Erdős #39 remain open.
+
+Independent no-reversal verifier:
+
+```javascript
+const H=184,A=[0,1,4,6],G=[],P=[0],D=new Uint8Array(279);let sets=0,rulers=0,better=0;function f(m){if(!m){rulers++;for(let t=13;t+H<279;t++)if(P.every(y=>A.every(a=>!D[t+y-a])))better++;return}let k=P.length-1;for(let j=m;j;j&=j-1){let b=j&-j,v=P[k]+G[31-Math.clz32(b)],i=0;for(;i<k;i++)if(D[v-P[i]])break;if(i<k)continue;for(i=0;i<k;i++)D[v-P[i]]=1;P.push(v);f(m^b);P.pop();for(i=0;i<k;i++)D[v-P[i]]=0}}function g(a,n,s){if(!n){if(!s){sets++;G.forEach(x=>D[x]=1);f(8191);G.forEach(x=>D[x]=0)}return}for(let x=a;x*n+n*(n-1)/2<=s;x++){G.push(x);g(x+1,n-1,s-x);G.pop()}}g(7,13,H);console.log({sets,rulers,tests:rulers*(266-H),better});
+```
 
 ---
 
