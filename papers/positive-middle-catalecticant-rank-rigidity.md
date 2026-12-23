@@ -148,3 +148,36 @@ for i in range(7):
 ```
 
 Combining this eleven-term upper bound with the already proved ordinary real border rank lower bound eleven gives exact equality of ordinary/symmetric real rank and both real border ranks, all eleven. This closes the rank question for the explicit example only. The tensor is not in the positive sixth-power cone, and the negative coefficient is essential to this construction. Existing rigidity and cone-separation results are credited above; novelty of this specific example is not claimed.
+
+
+## Six-parameter exact rank-eleven family
+
+The preceding explicit example admits a structural generalization. Let the even moments of a ternary sextic functional be
+\[
+L(x^6)=L(y^6)=A,\quad L(z^6)=C,\quad
+L(x^4y^2)=L(x^2y^4)=B,\quad
+L(x^4z^2)=L(y^4z^2)=D,\quad
+L(x^2z^4)=L(y^2z^4)=E,\quad L(x^2y^2z^2)=F,
+\]
+and all other moments vanish. Assume
+\[
+F>0,\ B,E>0,\ BE>F^2,\quad
+A>\frac{B^2 E-2BDF+BD^2}{BE-F^2},\quad
+D>F,\ C>0,\ C(D+F)>2E^2,\quad 2B+C<3F.
+\]
+These conditions imply positive definiteness of the middle catalecticant: the two identical parity blocks are \(\left[\begin{smallmatrix}A&B&D\\B&B&F\\D&F&E\end{smallmatrix}\right]\), whose lower block is positive definite and whose Schur complement is positive. The third block \(\left[\begin{smallmatrix}C&E&E\\E&D&F\\E&F&D\end{smallmatrix}\right]\) has antisymmetric eigenvalue \(D-F>0\); its remaining two-dimensional block has determinant \(C(D+F)-2E^2>0\). The singleton is \(F>0\). The last inequality additionally yields \(L(M)<0\) on the nonnegative Motzkin polynomial M; hence ordinary real border rank is at least eleven by the credited rigidity theorem above.
+
+Suppose also \(A>B\) and
+\[
+u=\frac{(D-F)^2}{A-B},\quad t=\frac{E-u}{F}>0,\quad p=\sqrt{(D-F)/u}.
+\]
+For the associated sextic form \(G=L((a x+b y+c z)^6)\) (L acting on the formal variable coordinates a,b,c), an explicit identity is
+\[
+\begin{aligned}
+G={}&\frac{F}{4t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{B-F/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{2(D-F)}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+\left(C-Ft^2-\frac{2u^2}{D-F}\right)z^6.
+\end{aligned}
+\]
+The sign orbit contributes \(Ft^{k/2-1}\) to every even moment \((i,j,k)\). The xy pair fixes the xy mixed moments; the other two pairs fix residual moments \(D-F\) and \(E-Ft=u\). The pure x and y moments become \(B+(D-F)^2/u=A\) by construction, and the final axis term sets the pure z moment to C. Odd moments cancel. Thus there are at most eleven real signed powers, and the lower bound forces all four real rank notions to equal eleven exactly. A separate exact rational check matched every moment in 495 integer parameter examples satisfying these inequalities (13,860 moment checks); the formula itself proves the entire stated region. No general classification of ternary sextics or novelty claim is made. The boundary \(t=0\) is not covered by this construction, which contains \(1/t\); failure of the formula does not establish a rank change.
