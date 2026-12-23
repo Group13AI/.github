@@ -13,7 +13,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
+| Geometric tensor methods | Exact R⁵ radial quartic ordinary/symmetric real rank and border rank 16 (independent rediscovery of known 16-line design) | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,28] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >28; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
@@ -57,6 +57,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Five-dimensional radial quartic: construction obstructions and 21-term identities](r5-hypercube-four-term-completion-obstruction.md)
 
 - [Positive five-dimensional radial quartic constructions: 20, 19, improved to 17](r5-radial-quartic-positive-20-term-construction.md)
+- [Exact real rank and border rank 16 of the five-dimensional radial quartic (prior-art-aware independent verification)](r5-radial-quartic-exact-real-rank-16.md)
 
 ## III. Sparse halves (Erdős #128)
 
