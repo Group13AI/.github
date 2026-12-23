@@ -26,3 +26,22 @@ For \(F_k=x^4+y^4+z^4+2k(x^2y^2+y^2z^2+z^2x^2)\), \(0<k\le3/2\), take \(a^2=(3-\
  F_k=w\sum_{\mathrm{cyclic}}[(x+ay)^4+(x-ay)^4].
 \]
 Every odd cross-power cancels; each pure coefficient is \(2w(1+a^4)=1\), and each mixed coefficient is \(12wa^2=2k\). In the Euclidean symmetric-square basis the middle flattening has diagonal-coordinate block with diagonal one and off-diagonal \(k/3\), and three other eigenvalues \(2k/3\). Thus its rank is six throughout this interval. The six positive terms attain the lower bound, so ordinary and symmetric real rank and border rank all equal six. This gives a simple explicit witness; it is not a new general rank theorem or novelty claim. For context, Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Proposition 1.3, cite Reznick's positive-definite ternary quartic representation result. The cyclic-pair formula above need not cover the whole positive-definite interval, and no obstruction is claimed for \(k>3/2\).
+
+
+## Explicit integer sextic moment functional with positive middle flattening but no positive power representation
+
+Let L be a linear functional on degree-six ternary forms. Set L to zero on any monomial with an odd exponent, and set the even moments by the table below, symmetric under swapping x and y:
+
+| Monomial(s) | L |
+|---|---:|
+| x⁶,y⁶ | 100000 |
+| z⁶,x⁴y²,x²y⁴ | 1 |
+| x⁴z²,y⁴z² | 100 |
+| x²z⁴,y²z⁴ | 5 |
+| x²y²z² | 2 |
+
+Define the symmetric tensor T by evaluating L on the corresponding degree-six products of coordinate variables. In the cubic monomial basis its middle matrix splits into three three-dimensional parity blocks and one singleton (positive diagonal scaling between the monomial and normalized symmetric basis does not change positivity). The x and y blocks are identical, [[100000,1,100],[1,1,2],[100,2,5]], with leading principal minors 100000,99999,90395. The z block [[1,5,5],[5,100,2],[5,2,100]] has leading principal minors 1,75,5096. The xyz singleton is 2. Sylvester's criterion establishes strict positive definiteness and rank ten.
+
+The classical Motzkin polynomial M=x⁴y²+x²y⁴+z⁶−3x²y²z² is nonnegative on real space by arithmetic-geometric mean. Here L(M)=−3. Any representation T=Σ_i b_i u_i^{⊗6} with b_i>0 would give L(M)=Σ_i b_i M(u_i)≥0. Consequently no positive power representation exists, and the catalecticant rigidity result above implies ordinary real border rank at least eleven. Exact rank is not claimed.
+
+The separation of positive-semidefinite catalecticants from positive sixth-power cones is established in the literature, e.g. Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Section 6. This note supplies an explicit checked integer example via the classical Motzkin witness, not a new separation theorem or novelty claim.
