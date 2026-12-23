@@ -47,3 +47,22 @@ The polynomial in the numerator is strictly increasing for q≥0. Since \(\sqrt{
 
 Neither the unrestricted 21+14 latitude family, nor positive 37-term forms with other defect patterns, nor general real ordinary/symmetric rank or border rank is ruled out. The lower bound remains 37.
 
+
+
+## Further restriction: a full-support pencil with identically vanishing tetrads
+
+The following additional obstruction applies to the same smaller layer of 14 distinct tangent nodes, without assuming it is initially antipodal.
+
+Choose six independent tangent directions as coordinate axes by an invertible linear change of variables. The linear and homogeneous quadratic evaluation spaces on the 14 nodes are orthogonal for the positive-weight inner product by the vanishing cubic moments. The linear space has rank six, so the quadratic space has rank at most eight. The six basis directions give six independent evaluations on the diagonal monomials. Therefore the off-diagonal evaluation vectors \((x_i x_j)_{i<j}\) span a space of dimension at most two.
+
+**Proposition.** Suppose this space has dimension two, contains the off-diagonal evaluation of a direction with all six coordinates nonzero, and every tetrad \(A_{ij}A_{kl}-A_{ik}A_{jl}\), for distinct indices, vanishes identically on the space. Then this smaller layer is impossible.
+
+Rescale coordinates so the full-support direction gives the all-ones off-diagonal vector \(A\). Write the other basis vector as \(B\). For every four distinct indices, the coefficient of \(t\) in the tetrads of \(A+tB\) gives \(B_{ij}+B_{kl}=B_{ik}+B_{jl}=B_{il}+B_{jk}\). It follows that \(B_{ij}=s_i+s_j\): fixing index 1, the values \(B_{ij}-B_{1i}-B_{1j}\) for \(i,j>1\) are constant (compare triples with index 1), and this constant can be absorbed into the six \(s_i\). The coefficient of \(t^2\) gives \((s_i-s_l)(s_k-s_j)=0\) for distinct indices. There cannot be two disjoint unequal pairs; if the values are not all equal, at least five of the six must therefore be equal. Thus the two-dimensional space is spanned by the all-ones vector and a vertex star at the exceptional index.
+
+For a rank-one off-diagonal pattern in this space, if its leaf-leaf coefficient is nonzero then all five leaf coordinates are equal in the rescaled coordinates. If that coefficient is zero, a nonzero pure star is impossible: five nonzero spokes would force all five leaf coordinates nonzero, hence their pairwise products nonzero. Consequently every non-axis direction lies in the fixed two-plane \(P\) spanned by the exceptional axis and the all-ones leaf vector. The six original basis directions are among the nodes.
+
+For each of the five leaf indices \(i\), choose two distinct other leaf indices \(j,k\). The cubic \(x_i^3-x_i x_j x_k\) vanishes on \(P\) and on every other coordinate axis, but not on the \(i\)-th axis. Its vanishing weighted average forces that leaf axis to carry an equal-weight antipodal pair (the two oriented unit vectors have opposite, equal-magnitude coordinates). As the nodes are distinct, these are exactly ten nodes. The remaining four lie in \(P\); their weighted cubic moment vanishes independently because the ten leaf-axis nodes cancel.
+
+On a two-plane, the cubic tensors of at most four distinct projective lines are linearly independent: choose a basis in which none of the lines is vertical and use the four monomials of degree three, whose evaluations are a scaled Vandermonde matrix. Hence on each projective line in \(P\) the signed weight difference vanishes, so the remaining four nodes are two equal-weight antipodal pairs. The smaller layer is fully antipodal, contradicting the theorem above.
+
+This excludes the full-support, identically vanishing tetrad branch of this particular two-dimensional evaluation pencil. It does not classify pencils with no full-support point, nor pencils with a nonzero tetrad (that branch has at most two projective off-diagonal patterns, by the quadratic root bound), nor certify an unrestricted rank bound.
