@@ -75,3 +75,33 @@ If \(d=2\), the characteristic polynomial has the form \((z^2-Az+B)^7(z-C)\), wh
 so \(B=4A^2-15\). Two distinct real conjugate roots require discriminant \(60-15A^2>0\); with even \(A\), this leaves \(A=0\). Hence the spectrum is \(+\sqrt{15}\) and \(-\sqrt{15}\), each seven times, plus zero once. Consequently \(S^2=15(I-zz^T)\) for its unit null vector \(z\). Its diagonal entries are 14, so each \(z_i^2=1/15\). Switch signs to make \(z=\mathbf1/\sqrt{15}\). Then \(S\mathbf1=0\) and each row of \(S\) has exactly seven positive off-diagonal entries. Again this would be a 7-regular graph on 15 vertices, violating the handshake identity.
 
 This completes the exclusion of every equal-magnitude same-sign class of size at least fifteen, with no rationality assumption. Smaller classes and general positive or signed rank-37 candidates remain open.
+
+
+## Two defect magnitudes: each multiplicity is between eleven and twenty-six
+
+Suppose there are exactly two distinct nonzero defect magnitudes. The same-sign cap of fourteen implies each magnitude class has at most 28 lines. A class of 28 must have fourteen of each sign, canceling its contribution to the signed trace. Since the remaining nine lines share the other magnitude, their signed trace cannot vanish (an odd number of equal nonzero contributions). Thus 28 is impossible.
+
+For a magnitude class of 27, its sign split must be 14 and 13. Denote its squared defect by \(x\), the other class's by \(y=(1-27x)/10\). Trace balance requires
+\[
+x(1-x)=j\,y(1-y),\qquad j\in\{4,16,36,64,100\}.
+\]
+Here the signed count of the class of 27 is \(\pm1\), while that of the other ten is nonzero even.
+
+We record the spectral restriction for a same-sign class of fourteen. The Seidel eigenvalue \(-h\) has multiplicity at least six, minimal polynomial degree at most two. Degree one allows \(h=4,5\) by the strict mass bound \(x<1/14\). The first is excluded by parity, the second by signed trace balance: the class's trace contribution squared is \(14^2\cdot15/256=2940/256\), whereas the opposite class has total squared defect at most \(1-14/16=1/8\) and size at most 23, hence squared trace at most \(23/8\).
+
+For degree two the characteristic polynomial must be \((z^2-Az+B)^6(z^2+6Az+C)\) with integer coefficients, where trace and squared trace give \(C=21A^2-6B-91\). Modulo two, the Seidel characteristic polynomial is \((z+1)^{14}\), so \(A\) is even and \(B,C\) odd. Real roots of the residual quadratic give \(B\ge2A^2-91/6\). Positivity of the minimal-polynomial discriminant gives \(B<A^2/4\). These yield \(|A|\le2\). The negative root must have \(h>\sqrt{10}\) since \(x=(h^2-10)/(10(h^2-1))>0\). Substituting \(A=-2,0,2\) and the finite odd B range into these inequalities leaves
+\[
+(A,B)=(0,-15),(0,-13),(0,-11),(-2,-7),(-2,-5).
+\]
+(This is a necessary spectral list, not a claim these matrices exist.) Their squared defects are respectively
+\[
+1/28,\quad 1/40,\quad 1/100,\quad -1/8+(9/80)\sqrt2,\quad -7/20+(3/20)\sqrt6.
+\]
+
+For the three rational values the ratios \(x(1-x)/(y(1-y))\) are respectively \(300/31,\ 100/129,\ 1100/7519\), none an allowed even square. For the irrational values the minimal polynomial of x is respectively \(3200x^2+800x-31\) or \(400x^2+280x-5\). The required ratio equation, after substitution for y, is
+\[
+(729j-100)x^2+(100+216j)x-9j=0.
+\]
+Its coefficients must be proportional to those of the corresponding irreducible quadratic. Comparison of constant-to-linear ratios gives \(j=775/126\) in the first case and \(j=25/72\) in the second; neither is in the required list. Hence 27 is also impossible.
+
+Consequently, when exactly two defect magnitudes occur, each multiplicity lies between 11 and 26. This excludes the extremal multiplicity patterns, not the general two-level or unequal case.
