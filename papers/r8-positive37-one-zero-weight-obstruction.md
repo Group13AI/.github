@@ -38,3 +38,16 @@ m^2=35-34r^2.
 Thus m is one of 1,3,5. At m=1, \(r^2=R^2=1\), the already excluded equal-weight case. At m=3, \(r^2=13/17\), and the larger same-sign regular class has 19 nodes. At m=5, \(r^2=5/17\) and the larger class has 20 nodes. The discriminants are respectively \(6692/17\) and \(7700/17\), both reduced with prime denominator 17 and hence not rational squares. In both cases the two-distance obstruction applies, contradiction.
 
 This excludes the specified entire single-exception family. Unequal-weight patterns with at least two exceptions among the remaining weights, the zero-free case, and unrestricted signed or border rank all remain open.
+
+
+## Uniform magnitude within each sign is also impossible
+
+Suppose the positive and negative classes have respective counts \(m,n=36-m\), and magnitudes \(r,s>0\), with each class internally uniform. Interchange signs so \(8\le m\le18\le n\). Let \(A=m/(35+r^2)\) and \(B=n/(35+s^2)\) be their total weights. Then \(A+B=1\), \(Ar=Bs\) and \(Ar^2+Bs^2=1\), by the normalized null vector. Substitution gives \(rs=1\) and \(A=1/(1+r^2)\), so
+\[
+r^2=\frac{35-m}{m-1},\qquad s^2=\frac{m-1}{35-m}.
+\]
+In the larger class, \(D=490-126s^2\). For the eleven possible m from 8 through 18, respectively, the reduced rational discriminants are
+\[
+1372/3,\ 5866/13,\ 11116/25,\ 875/2,\ 9884/23,\ 4634/11,\ 412,\ 2009/5,\ 7420/19,\ 378,\ 364.
+\]
+All are positive nonsquares (a reduced rational square has both a square numerator and a square denominator). Since the larger class has at least 18 nodes, the two-distance adjacency argument above excludes every split. Therefore at least one sign class must itself contain unequal magnitudes. This does not exclude a two-level distribution if both magnitudes can occur within a sign class.
