@@ -275,3 +275,36 @@ Subtracting and adding, using \(K(c)=12c^2+4c-2\), gives \(8c_i=a_i\Delta\), \(2
 (3\Delta^2/8)a_i^2-Ta_i-4=0.
 \]
 If \(\Delta=0\), this is impossible for \(a_i>0\). Otherwise this quadratic has exactly one positive root (its leading coefficient is positive and its constant negative). Hence all \(a_i\) on the other sign side are equal, and all \(c_i=a_i\Delta/8\) are equal. All nodes of that side lie in a proper affine hyperplane perpendicular to \(n\), contrary to their affine spanning property. Thus **neither sign class can contain an antipodal pair**, regardless of weights or sign split. In particular, this excludes any proposed within-sign antipodal pairing in the unequal-weight five-node branch too. It does not exclude antipodal pairs that cross sign classes, all irregular configurations, or rank16 in general.
+
+
+### Opposite-sign antipodal pairs are also excluded
+
+Assume that a positive and a negative defect node are antipodal poles \(n,-n\), with respective normalized magnitudes \(p,q>0\). For a remaining positive node with magnitude \(r\) and height \(c=u\cdot n\), the off-diagonal identities are \(K(c)=-rp\) and \(K(-c)=rq\). For a remaining negative node the signs reverse: \(K(c)=rp,\ K(-c)=-rq\). Thus positive nodes have \(8c=-r(p+q)<0\), negative nodes have \(8c=r(p+q)>0\). Adding the equations gives respectively
+\[
+\tfrac38(p+q)^2r^2-(q-p)r-4=0,\qquad
+\tfrac38(p+q)^2r^2-(p-q)r-4=0.
+\]
+Each polynomial has exactly one positive root. Consequently the remaining nodes of each sign have common magnitude and common height; their weights are equal within that layer. All heights are interior because coinciding nodes would have \(K(1)=14>0\), inconsistent with same-sign kernel values, and the two already-present poles occupy the endpoints. A repeated node of opposite sign is also impossible in a positive decomposition with the stated full-rank evaluation Gram matrix: identical normalized directions produce proportional weighted columns, forcing their two-column dependence to be proportional to the unique full-support defect vector, which has fifteen nonzero coordinates. Denote the interior heights by \(a<0<b\).
+
+Each interior layer, projected orthogonally to the polar axis and normalized to the unit \(S^2\), is a positive weighted spherical 3-design. Indeed, for any homogeneous tangential monomial of degree one, two or three, multiply by an affine function of the axial height that is one at the chosen layer and zero at the other. The poles contribute zero. Exact weighted integration through degree four implies rotationally invariant tangential moments: odd moments vanish by symmetry and the quadratic moment is scalar, whose trace follows from the unit radius after normalization. The masses of each layer are positive. As shown above, the polynomial \(t^2(1+t)\) forces each normalized layer-node weight to be at most \(1/6\); hence each layer has at least six nodes. The thirteen nonpolar nodes split into sizes six and seven.
+
+Write \(a_6\) for the height of the six-node layer, \(a_7\) for the seven-node layer's height (either sign can be the six-node side). The six-node design is an equally weighted octahedron by the earlier argument. Its tangent-orthogonal and tangent-antipodal pairs have full-space inner products \(u=a_6^2\) and \(2u-1\), respectively. Because all six normalized defect magnitudes agree, the values of \(K\) must coincide. But
+\[
+K(u)-K(2u-1)=-4(9u-2)(u-1),
+\]
+and \(u<1\); therefore \(u=2/9\).
+
+Since the entire weighted design is supported at axial heights \(-1,1,a,b\), its exact univariate fourth moment gives
+\[
+0=\mathbb E[(z^2-1)(z-a)(z-b)]
+=\tfrac18-\tfrac14(1-ab)-ab.
+\]
+Here uniform \(S^3\) has axial second moment \(1/4\), fourth moment \(1/8\), and zero odd moments. Thus \(ab=-1/6\) and \(a_7^2=1/8\).
+
+For the seven-node layer all weights are equal, so the normalized projected design is equally weighted. Distinct full-space dot products have a common kernel value, hence at most two possible roots with sum \(-1/3\). Projecting to the tangent \(S^2\) gives two possible overlaps whose sum is
+\[
+\frac{-1/3-2(1/8)}{1-1/8}=-2/3.
+\]
+Write these overlaps as \(-1/3\pm s\). The centroid and second moment at a fixed node require the sum of its six other overlaps to equal \(-1\) and their squared sum \(7/3-1=4/3\). If \(m\) is the integer difference between the multiplicities of the two roots, the first equation gives \(ms=1\), and the second gives \(6s^2=4/3\) (the constant terms cancel using \(ms=1\)). Therefore \(m^2=9/2\), impossible for an integer. The argument also covers a repeated root, since it would yield \(ms=0\).
+
+Consequently **the entire reduced fifteen-node design is antipode-free**, by this and the preceding same-sign theorem. This is a new restriction within the one-zero positive branch only; neither the unrestricted rank nor the existence of non-antipodal designs follows.
