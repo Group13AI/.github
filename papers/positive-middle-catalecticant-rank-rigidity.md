@@ -223,3 +223,14 @@ Instead of choosing t to remove both pure x and y axes, choose \(t_0=F/B\) to re
 the pure z axis is also absent. Four full-support sign powers, four xz/yz reflected powers and two x/y pure axes give ten positive powers. The PD flattening lower bound forces all four real ranks to equal ten.
 
 For example \((A,B,C,D,E,F)=(7,2,5/2,3,2,1)\) has \(t_0=1/2,u_0=3/2,p_0^2=4/3\); the full orbit coefficient is \(1/2\), the reflected pair coefficients \(9/16\), and each pure x/y axis coefficient \(7/3\). All 28 moments independently match by exact rational arithmetic. The original construction instead used \(t=6/5\) and has \(R=21/50>0\). Thus a positive R in the original construction cannot imply rank eleven: this explicit example has rank ten. Both loci are sufficient, not a complete classification of the family.
+
+
+### Optimizing the Motzkin separator enlarges the exact rank-eleven region
+
+For positive real \(u,v,w\), AM–GM gives nonnegativity of
+\[
+u x^4y^2+v x^2y^4+w z^6-3(uvw)^{1/3}x^2y^2z^2.
+\]
+If the moment functional belongs to the positive power cone, its value must be nonnegative, so \(B(u+v)+Cw\ge3F(uvw)^{1/3}\). Choosing \(u=v=1/B,\ w=1/C\) shows the necessary condition \(B^2C\ge F^3\). Thus for every positive-definite member of our parity family satisfying \(B^2C<F^3\), positive power representation is impossible. The previously established signed eleven-term upper bound and rigidity lower bound give exact eleven for all four real rank notions. This includes the original strict unscaled Motzkin region by AM–GM.
+
+For an explicit rational example take \((A,B,C,D,E,F)=(100000,2,1/8,100,2,1)\). Its PD checks are \(BE-F^2=3>0\), \(A>19608/3\), and \(C(D+F)-2E^2=37/8>0\) with \(D>F\). The unscaled witness has value \(9/8>0\), but the scaled witness \(u=v=1,w=27\) gives \(2B+27C-9F=-13/8<0\), without any irrational arithmetic. Hence exact rank eleven follows even though the unscaled separator misses it. No general classification or novelty claim is made.
