@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
 | Sparse halves | G₂ floor 0.064; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,26] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >26; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and eleven singleton-7 supports | One remaining maximal singleton-7 support |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤184, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -98,7 +98,7 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 
 ## V. Zero-sum partitioning and exact LP rounding
 
-Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12 and 13; complete ordinary modulus-14 theorem, excluding residue 7. Residue 7 cases still separate.
+Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12, 13 and 14, including all multiples of residue 7 by inverse-pair extraction.
 
 - [Exact LP Rounding for Balanced Groups Modulo Ten](mod10-ordinary-1236-floor-equality.md)
 - [Exact LP Rounding for All Residue Types Modulo Ten](mod10-all-residue-types-floor-equality.md)
@@ -135,6 +135,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo 14 with one residue 7: support {1,2,3,4,6,9,7}](mod14-singleton7-123469-floor-equality.md)
 - [Modulo 14 with one residue 7: support {1,2,3,4,8,9,7}](mod14-singleton7-123489-floor-equality.md)
 - [Modulo 14 with one residue 7: support {1,2,4,6,9,11,7}](mod14-singleton7-1246911-floor-equality.md)
+- [Modulo 14 with one residue 7: support {1,2,4,8,9,11,7}](mod14-singleton7-1248911-floor-equality.md)
+- [Full modulo-14 theorem: all balanced multisets, including arbitrary residue 7](mod14-all-residue-types-floor-equality.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
