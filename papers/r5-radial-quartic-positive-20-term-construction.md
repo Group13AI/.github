@@ -260,3 +260,18 @@ for(let m=0;m<1024;m++){
 console.log(JSON.stringify({hist,hit,comb,psdN,aff,skip}));
 
 ```
+
+
+### No within-sign antipodal pair in any one-zero positive candidate
+
+In the reduced fifteen-node weighted spherical 4-design on \(S^3\), maintain the normalization \(\rho_i=z_i/\sqrt{\alpha_i}\), so for distinct nodes \(K(n_i\cdot n_j)=-\rho_i\rho_j\), and positive signed masses are \(d_i=\alpha_i|\rho_i|=\sqrt{\alpha_i}|z_i|\). Both sign classes affinely span \(\mathbb R^4\) by the earlier signed affine second-moment argument.
+
+Suppose a sign class contains an antipodal pair \(n,-n\), with positive defect magnitudes \(a_+,a_-\) respectively, where \(a=|\rho|\). For each node \(u_i\) in the other class, put \(c_i=u_i\cdot n\) and \(a_i=|\rho_i|>0\). Both cross-sign kernel values are positive:
+\[
+K(c_i)=a_i a_+,\qquad K(-c_i)=a_i a_-.
+\]
+Subtracting and adding, using \(K(c)=12c^2+4c-2\), gives \(8c_i=a_i\Delta\), \(24c_i^2-4=a_i T\), where \(\Delta=a_+-a_-\) and \(T=a_++a_->0\). Substitution yields
+\[
+(3\Delta^2/8)a_i^2-Ta_i-4=0.
+\]
+If \(\Delta=0\), this is impossible for \(a_i>0\). Otherwise this quadratic has exactly one positive root (its leading coefficient is positive and its constant negative). Hence all \(a_i\) on the other sign side are equal, and all \(c_i=a_i\Delta/8\) are equal. All nodes of that side lie in a proper affine hyperplane perpendicular to \(n\), contrary to their affine spanning property. Thus **neither sign class can contain an antipodal pair**, regardless of weights or sign split. In particular, this excludes any proposed within-sign antipodal pairing in the unequal-weight five-node branch too. It does not exclude antipodal pairs that cross sign classes, all irregular configurations, or rank16 in general.
