@@ -188,3 +188,18 @@ Indeed if the cofactor row is nonzero this is the scaled Gram determinant of fou
 **Exact reproduction recipe.** Work in the finite field of order 101. For each mask from 0 through 1023 assign its ten bits in lexicographic order to the edges (i<j), using (-1+t) for set bits, (-1-t) otherwise. Interpolate (det G) at integer points 0 through 5 by Lagrange interpolation. Skip unless degree 5. For each of the 16 sign vectors ((1,\pm1,\pm1,\pm1,\pm1)), for each (l=0,\ldots,4), compute the signed cofactors, (S,H,c,J), and the bordered determinant at points 0 through 12. Interpolate those 13 values. Compute polynomial gcd by Euclidean division in the same field. Mark a pattern excluded when any gcd with the determinant is constant. For the joint version, compute their successive gcd starting with the determinant. Count excluded patterns per mask and compare to the census above. All matrices are at most 5 by 5. No floating-point decisions enter the test.
 
 This excludes only those 360 labeled choices in the equal-weight five-node branch, not the remaining 664 choices, unequal-weight cases, other sign splits, or the general rank-16 possibility.
+
+### Strengthened shared-factor exclusion: 780 of 1,024 labeled graphs
+
+All ten required opposite-node patterns must be supported by the same real parameter t, not merely by some root of the Gram determinant individually. Let d be the integer polynomial det G. Compute its true degree from the six exact integer evaluations at 0 through 5 by forward differences. For 192 masks the degree is four; for 832 it is five. Reduction modulo 101 preserves the true degree in every case, so no masks need be skipped. Let D be the square-free part of the reduced determinant. For each pattern e let g_e be the joint gcd of D and the five interpolated bordered determinants from the preceding section. Any true parameter has a nonconstant minimal polynomial over the rationals, dividing d and all necessary bordered polynomials for the realized patterns. Its primitive integral representative preserves degree modulo 101 because the leading coefficient of d does. At least one irreducible factor of its reduction therefore divides D and every g_e for these patterns. Hence if no irreducible factor of D belongs to at least ten pattern gcds, the graph is impossible.
+
+No explicit polynomial factorization is necessary. Start with the list (D,0). For each pattern split each current pair (W,k) into (gcd(W,g_e),k+1) and (W/gcd(W,g_e),k), discarding constant factors. Since D is square-free, this partitions its irreducible factors according to how many patterns support them. Record the largest remaining counter. Use the exact interpolation and Euclidean arithmetic in the preceding recipe for all 1,024 masks, with the revised true-degree check. The independent exact replay matches the following histogram:
+
+| Maximum patterns sharing one factor | Labeled masks |
+|---:|---:|
+| 4 | 180 |
+| 6 | 120 |
+| 8 | 480 |
+| 16 | 244 |
+
+Therefore **780 labeled graphs are excluded**, and 244 survive this test. This is a strict strengthening of the prior 360 exclusions, with no skipped masks. It does not establish existence for surviving graphs or resolve general rank 16. The counts are labeled masks, not isomorphism classes.
