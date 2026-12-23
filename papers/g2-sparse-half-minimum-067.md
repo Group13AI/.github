@@ -478,3 +478,38 @@ while(stack.length){
 
 if(nodes!==471247||certified!==235092||prior!==532||empty!==0||maxCost!==1999998)throw Error('census');console.log({nodes,certified,empty,maxCost,prior});
 ```
+
+
+## Further improvement: minimum capacity 0.063
+
+**Theorem (extension).** Every normalized real weighting on G₂ whose twelve capacities are all at least 0.063 admits a fractional half of cost strictly less than 1/50. The two independently implemented exact continuous simplex-box replays exhausted **708,381 nodes**, with **353,098** directly certified leaves and **1,093** inherited leaves; no empty or unresolved boxes. Largest new directly certified cost is 1,999,998/100,000,000. The all-coordinate-floor region has expanded by (244/238)^11 relative to the 0.0635 certificate. This does not settle arbitrary G₂ weights or Erdős #128.
+
+The upper gates are rechecked using only lower capacities, and each directly accepted witness fits every member of its tightened box. Inherited leaves are justified by the already-proved .064 bound for the first 20,000 visits (three leaves) and .0635 thereafter (1,090 leaves). Both thresholds refer to previously complete theorems, not candidate assumptions. The bisection is of a closed continuous box; endpoints are covered by both children. All costs and coordinates are checked as integers at denominator 10,000. The independent verifier uses subset mass and edge-cost dynamic programming rather than the original per-mask arithmetic; it independently checks each explicit accepted half with the full edge list. The final counts match the original exactly. Invoke this standalone script with a standard JavaScript runtime; it may take substantial time.
+
+```js
+const run=(function(state,limit){
+const D=10000,T=5000,F=630, U0=[1198,1198,1002,1422,1002,1002,1002,1002,1002,1002,1422,1002];
+const edges=[];for(let i=0;i<5;i++){edges.push([i,(i+1)%5],[(i+1)%5,5+i],[(i+4)%5,5+i],[5+i,10]);}for(let i of [3,5,6,8])edges.push([i,11]);
+const neighbor=new Int32Array(12);for(const [i,j] of edges){neighbor[i]|=1<<j;neighbor[j]|=1<<i;}
+const pop=new Uint8Array(4096),bit=new Uint8Array(4096),ec=new Uint8Array(4096),order=[];
+for(let m=1;m<4096;m++){let k=31-Math.clz32(m&-m),rest=m&(m-1);bit[m]=k;pop[m]=pop[rest]+1;ec[m]=ec[rest]+pop[neighbor[k]&rest];if(pop[m]>=4&&pop[m]<=9)order.push(m);}
+order.sort((a,b)=>ec[a]-ec[b]||a-b);
+const mass=new Int32Array(4096),price=new Int32Array(4096);
+function witness(c){
+for(let m=1;m<4096;m++){let k=m&(m-1),i=bit[m];mass[m]=mass[k]+c[i];price[m]=price[k]+c[i]*mass[neighbor[i]&k];}
+let largest=Math.max(...c);for(let m of order){let r=T-mass[m];if(r<0||r>largest)continue;
+let q=price[m];
+if(q>=2000000)continue;
+for(let j=0;j<12;j++)if(!(m>>j&1)&&r<=c[j]){let z=q+r*mass[neighbor[j]&m];if(z<2000000){let h=c.map((x,i)=>m>>i&1?x:i===j?r:0);let chk=edges.reduce((a,[u,v])=>a+h[u]*h[v],0);if(chk!==z||h.reduce((a,b)=>a+b,0)!==T||h.some((x,i)=>x<0||x>c[i]))throw Error('bad witness');return z;}}
+}return -1;}
+for(let i=0;i<12;i++){let c=Array(12).fill(F);c[i]=U0[i];if(witness(c)<0)throw Error('gate');}
+let {nodes=0,direct=0,inherited=0,empty=0,max=0,stack=[[Array(12).fill(F),U0]]}=state||{};
+let end=nodes+limit;
+while(stack.length&&nodes<end){let [l,u]=stack.pop();nodes++;let sl=0,su=0;for(let i=0;i<12;i++){sl+=l[i];su+=u[i];}if(sl>D||su<D){empty++;continue;}let g=[],h=[];for(let i=0;i<12;i++){g[i]=Math.max(l[i],D-su+u[i]);h[i]=Math.min(u[i],D-sl+l[i]);}
+let z=witness(g);if(z>=0){direct++;max=Math.max(max,z);continue;}let bound=nodes<=20000?640:635;if(g.every(x=>x>=bound)){inherited++;continue;}let j=0;for(let i=1;i<12;i++)if(h[i]-g[i]>h[j]-g[j])j=i;if(h[j]-g[j]<=1)throw Error('unresolved');let p=Math.floor((g[j]+h[j])/2),l2=g.slice(),u1=h.slice();l2[j]=p;u1[j]=p;stack.push([l2,h],[g,u1]);}
+return {nodes,direct,inherited,empty,max,stack};
+});
+const r=run(null,1000000);
+if(r.nodes!==708381||r.direct!==353098||r.inherited!==1093||r.empty!==0||r.max!==1999998||r.stack.length)throw Error('census');
+console.log(r);
+```
