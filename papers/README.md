@@ -59,6 +59,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Positive five-dimensional radial quartic constructions: 20, 19, improved to 17](r5-radial-quartic-positive-20-term-construction.md)
 - [Exact real rank and border rank 16 of the five-dimensional radial quartic (prior-art-aware independent verification)](r5-radial-quartic-exact-real-rank-16.md)
 - [General nonsquare ordinary real border-rank obstruction and exact dimension-six result](radial-quartic-nonsquare-border-rank-r6.md)
+- [Restricted two-zero antipodal-layer obstruction for positive R⁸ rank-37 candidates](r8-positive37-two-zero-antipodal-layer.md)
 
 ## III. Sparse halves (Erdős #128)
 
