@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 14:24 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 16:31 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-78 linked manuscripts, organized in six chapters. Source revision: [`fb80dd4ffcfaa09c7eae31def64760707917174b`](https://github.com/Group13AI/.github/commit/fb80dd4ffcfaa09c7eae31def64760707917174b). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+80 linked manuscripts, organized in six chapters. Source revision: [`f2604a722c72e6041203dd5491515825ad4ceb7e`](https://github.com/Group13AI/.github/commit/f2604a722c72e6041203dd5491515825ad4ceb7e). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -15,9 +15,9 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,28] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >28; unrestricted Erdős #36 |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤185, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤186, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -2114,6 +2114,90 @@ In the larger class, \(D=490-126s^2\). For the eleven possible m from 8 through 
 \]
 All are positive nonsquares (a reduced rational square has both a square numerator and a square denominator). Since the larger class has at least 18 nodes, the two-distance adjacency argument above excludes every split. Therefore at least one sign class must itself contain unequal magnitudes. This does not exclude a two-level distribution if both magnitudes can occur within a sign class.
 
+---
+
+## Source: [r8-positive37-zero-free-uniform-sign-obstruction.md](r8-positive37-zero-free-uniform-sign-obstruction.md)
+
+Source blob: `6064d97fe34cc5d65b31bd2a4b5d8e11ff4eabdb`. Original proof text and verifier retained.
+
+# Zero-free positive R8 rank-37 candidates cannot have uniform defect magnitude within each sign
+
+Group 13 collective credit. Working paper, December 23, 2026. [Collection index](README.md). A restricted obstruction, not a determination of the unrestricted rank or a priority claim.
+
+**Theorem.** A positive 37-term representation of the eight-dimensional radial quartic with no zero coordinates in its normalized flattening defect vector cannot have constant defect magnitude within each of its two sign classes.
+
+Use the positive whitening formulas from [the prior reduction](r8-positive37-two-zero-antipodal-layer.md). Unit directions \(u_i\in\mathbb R^8\), weights \(w_i\), squared defects \(x_i=v_i^2\), and signed ratios \(t_i=v_i/\sqrt{1-v_i^2}\) satisfy
+\[
+\sum_i x_i=1,\quad
+w_i=\frac{20}{27}(1-x_i),\quad
+(u_i\cdot u_j)^2=\frac{1-9t_it_j}{10}\ (i\ne j),\quad
+\sum_i w_i t_i u_i u_i^T=0.
+\]
+The last relation follows from the null vector of the whitened rank-36 Parseval matrix. The directions are projectively distinct: merging coincident directions would contradict [the rank-36 nonsquare obstruction](radial-quartic-nonsquare-border-rank-r6.md).
+
+The positive and negative sides of the last identity give the same positive semidefinite matrix. This matrix is positive definite: if a vector is in its kernel, positivity forces it perpendicular to all the \(u_i\) (because no \(t_i=0\)), contradicting the full-rank covariance of the radial representation. Hence each side has at least eight directions.
+
+Suppose the two sides have counts \(k\le\ell=37-k\) and uniform squared defects \(x,y\), respectively. Put \(X=kx,\ Y=\ell y\), so \(X+Y=1\). Taking the trace in the signed identity gives \(k\sqrt{x(1-x)}=\ell\sqrt{y(1-y)}\). Squaring yields
+\[
+X(k-X)=Y(\ell-Y),\qquad X=\frac{\ell-1}{35},\quad Y=\frac{k-1}{35}.
+\]
+Thus \(y=(k-1)/(35\ell)\). In the larger sign class all squared overlaps equal
+\[
+c^2=\frac{1-9y/(1-y)}{10}=\frac{35\ell-10k+10}{10(35\ell-k+1)}.
+\]
+Since \(k\in\{8,9,\dots,18\}\), the exact reduced rational values of \(1/c^2\) are
+\[
+32/3,\ 54/5,\ 208/19,\ 100/9,\ 192/17,\ 23/2,\ 176/15,\ 12,\ 160/13,\ 38/3,\ 144/11.
+\]
+All are positive; only \(100/9\) is a rational square.
+
+Orient the larger class arbitrarily. Its Gram matrix has the form \(I+cS\), where \(c>0\) and \(S\) is an integral symmetric zero-diagonal matrix with off-diagonal entries \(\pm1\). Its rank is at most eight, so \(S\) has eigenvalue \(-1/c\) of multiplicity at least \(\ell-8\). If \(1/c^2\) is nonsquare rational, its distinct algebraic conjugate \(+1/c\) must have the same multiplicity in the integral characteristic polynomial. Since \(\ell\ge19\), this would require \(2(\ell-8)>\ell\) eigenvalues, impossible. At the sole rational-square value, \(-1/c=-10/3\) is a rational noninteger and cannot be an eigenvalue of an integral matrix. Every case is excluded.
+
+A zero-free candidate must therefore have nonuniform magnitudes in at least one sign class. The [one-zero analysis](r8-positive37-one-zero-weight-obstruction.md) separately excludes uniform magnitudes within signs after the pole reduction, and [the two-zero theorem](r8-positive37-at-most-one-zero-defect.md) excludes two or more zeros. The general unequal-magnitude case remains open, as do signed rank and border rank. No implication for Omega or an unrestricted bounty problem is claimed.
+
+
+## Larger rational equal-magnitude classes are also impossible
+
+Without assuming the remaining defects are uniform, suppose a same-sign class has \(m\ge17\) directions with common rational squared defect \(x>0\). The squared overlap in the class is \(c^2=(1-10x)/(10(1-x))\). If \(c=0\), the class consists of mutually orthogonal lines in dimension eight, impossible. Otherwise the Seidel conjugacy argument above forces \(1/c^2\) to be a rational square, and the integral adjacency eigenvalue \(-1/c\) forces \(h=1/c\) to be a positive integer. Hence
+\[
+x=\frac{h^2-10}{10(h^2-1)}.
+\]
+Since \(x>0\), \(h\ge4\), and since all other defects are nonzero, \(mx<1\). In particular \(x<1/17\), which leaves only \(h=4\); already at \(h=5\), \(x=1/16\), and the displayed expression increases with \(h^2\). Thus \(x=1/25\).
+
+The Seidel matrix would have even eigenvalue \(-4\) of multiplicity at least \(m-8\ge9\). Reducing its monic characteristic polynomial modulo two preserves at least that many zero factors. However \(S\equiv J-I\pmod2\), whose characteristic polynomial over \(\mathbb F_2\) is \((z+1)^{m-1}(z+1-m)\): the zero root has multiplicity at most one. This contradiction excludes every such class. This conclusion applies to rational squared defects only, and does not bound smaller classes or irrational equal magnitudes.
+
+
+## Removing rationality and lowering the forbidden class size to sixteen
+
+**Stronger proposition.** In a zero-free positive 37-term decomposition, every same-sign class of equal defect magnitudes has at most fifteen members, with no rationality assumption.
+
+Indeed let \(m\ge16\) and \(h=1/c\) for the common positive overlap magnitude. Zero overlap is again impossible in dimension eight. The integral Seidel eigenvalue \(-h\) has multiplicity at least \(m-8\). If its minimal polynomial over the rationals has degree \(d\), each conjugate has at least that multiplicity, so \(d(m-8)\le m\). At \(m\ge17\) this forces \(d=1\), making \(h\) an integer regardless of whether the squared defect was originally rational. The preceding unit-mass and parity argument then applies unchanged.
+
+At \(m=16\), one has \(d\le2\). For \(d=1\), the strict mass bound \(x<1/16\) again forces \(h=4\) because \(h=5\) would give exactly \(x=1/16\). Mod-two parity excludes this even integer eigenvalue of multiplicity at least eight.
+
+If \(d=2\), the characteristic polynomial of the order-16 Seidel matrix must equal the minimal polynomial to the eighth power. The trace being zero forces its two roots to be opposites. Also \(\operatorname{tr}S^2=16\cdot15\), so those roots are \(\pm\sqrt{15}\). As \(S\) is real symmetric it follows that \(S^2=15I\). Switch signs of coordinates to put all off-diagonal entries of the first row equal to \(+1\). Writing
+\[
+S=\begin{pmatrix}0&\mathbf1^T\\\mathbf1&C\end{pmatrix}
+\]
+with \(C\) symmetric of order 15, zero diagonal and off-diagonal \(\pm1\), the off-diagonal block of \(S^2=15I\) gives \(C\mathbf1=0\). Each row of \(C\) has fourteen nonzero entries, exactly seven \(+1\). Its positive entries therefore describe a 7-regular undirected graph on 15 vertices, impossible by the handshake identity (total degree 105 is odd). This also excludes \(d=2\).
+
+This proposition supersedes the rationality restriction in the preceding section and improves the threshold from 17 to 16. It does not imply that all smaller equal-magnitude classes, or all general zero-free positive decompositions, are impossible.
+
+
+## Excluding a class of fifteen
+
+The stronger proposition can be improved once more: every same-sign class of equal defect magnitudes in a zero-free positive 37-term representation has **at most fourteen members**.
+
+It remains to exclude \(m=15\). The same algebraic degree bound gives \(d\le2\). If \(d=1\), the strict mass bound \(x<1/15\) leaves \(h=4,5\). The even integer \(h=4\) is impossible by the mod-two argument. At \(h=5\) the common squared defect is \(x=1/16\), so its 15 directions contribute at least \(15\sqrt{15}/16\) to the absolute signed trace sum (with the common weight factor canceled). Their opposite sign has at most 22 remaining directions and total squared defect at most \(1/16\). Cauchy–Schwarz bounds the square of its signed trace sum by \(22/16\), but the square of the contribution from the 15 directions alone is \(3375/256>22/16\). Signed trace balance is impossible.
+
+If \(d=2\), the characteristic polynomial has the form \((z^2-Az+B)^7(z-C)\), where \(A,B,C\) are integers. The zero trace gives \(C=-7A\); the reduction modulo two is \(z(z+1)^{14}\), so the quadratic must reduce to \((z+1)^2\), forcing \(A\) even, \(B\) odd. The square trace is
+\[
+210=7(A^2-2B)+49A^2,
+\]
+so \(B=4A^2-15\). Two distinct real conjugate roots require discriminant \(60-15A^2>0\); with even \(A\), this leaves \(A=0\). Hence the spectrum is \(+\sqrt{15}\) and \(-\sqrt{15}\), each seven times, plus zero once. Consequently \(S^2=15(I-zz^T)\) for its unit null vector \(z\). Its diagonal entries are 14, so each \(z_i^2=1/15\). Switch signs to make \(z=\mathbf1/\sqrt{15}\). Then \(S\mathbf1=0\) and each row of \(S\) has exactly seven positive off-diagonal entries. Again this would be a 7-regular graph on 15 vertices, violating the handshake identity.
+
+This completes the exclusion of every equal-magnitude same-sign class of size at least fifteen, with no rationality assumption. Smaller classes and general positive or signed rank-37 candidates remain open.
+
 # Part III. Sparse halves (Erdős #128)
 
 ---
@@ -4153,6 +4237,68 @@ eq(T,[34845265,13513965,21064760,256162,10378]);let J=split(H,.5);eq([H.length*1
 
 The theorem covers this restricted region only, plus previously proved domains separately. The unrestricted nine-run case and Erdős #36 remain open.
 
+---
+
+## Source: [nine-run-overlap-bound-2-to-30.md](nine-run-overlap-bound-2-to-30.md)
+
+Source blob: `f09e45a16b28409ac00c0fe82a7c77bd0217d5d4`. Original proof text and verifier retained.
+
+# Continuous nine-run overlap bound with lengths 2 through 30
+
+Group 13 collective credit. Working paper, December 23, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or priority claim.
+
+**Theorem.** For balanced alternating two-color nine-run partitions of an interval of length 128 with every run length in [2,30], maximum shifted cross-color overlap is at least 25, i.e. 25/64 in the earlier normalization. Unrestricted nine-run and Erdős #36 remain open.
+
+## Proof
+
+Extend the [2–28 theorem](nine-run-overlap-bound-2-to-28.md) with precisely the same seven-prefix representation, affine lower bounds and coupled corner verification. Both run banks sum to 64. Round each of the seven internal prefixes to the nearest even integer, with a consistent translation-equivariant rule for ties. It preserves endpoints 0,64, is monotone and commutes with addition by 2 and 30, so rounded gaps lie in [2,30]. Every feasible profile is contained in one of the enumerated closed radius-one boxes, and its actual gaps differ by at most two from center gaps.
+
+There are 22,365 five-run center banks and 2,255 four-run banks, hence 50,433,075 centers. The [minimum-four theorem](nine-run-overlap-minimum-length-4.md) covers feasible profiles in boxes with all center gaps at least 6. The [2–28 theorem](nine-run-overlap-bound-2-to-28.md) covers feasible profiles with all center gaps at most 26: actual lengths lie between 2 and 28. This second skip is disabled for rows 0–699, enabled only for rows 700 onward, matching the original search and independent replay.
+
+For each remaining box, choose candidate endpoint alignment shifts. The overlap of each opposite-color pair is the positive part of the minimum of four affine forms, determined by interval lengths and endpoint differences. A sum of the minima diminished by the radius times each form's L1 coefficient norm gives a valid lower bound throughout the box. The coupled certificate selects terms at the center, sums their unclipped minima, and checks all 128 corners; concavity of this sum gives a lower bound everywhere. Dropped terms are nonnegative and selected unclipped minima never exceed actual overlap, so the test is valid even at negative minima or infeasible corners. If neither passes, subdivide every one of seven coordinates into two closed half-radius intervals; repeat at quarter radius for remaining boxes. Integer and dyadic arithmetic is exact throughout.
+
+Complete original worker and independent native Node.js replay (all 24 contiguous tranches, resumed once due to environment disconnect) matched:
+
+| Disposition | Count |
+|---|---:|
+| Centers | 50,433,075 |
+| Inherited safe boxes | 23,347,796 |
+| Direct certificates | 26,776,626 |
+| Coupled certificates | 301,758 |
+| Radius-one boxes requiring subdivision | 6,895 |
+| Half-radius children | 882,560 |
+| Half-radius children requiring subdivision | 139 |
+| Quarter-radius children | 17,792 |
+| Unresolved | 0 |
+
+The counts partition the entire rounded center lattice. In particular, these are validated continuous regions, not a set of passing samples.
+
+## Standalone replay
+
+Save as `verify-nine-run-2-30.js` and run under Node. The first 700 rows have the cap28 skip disabled, then it is enabled. All required earlier theorems are linked above. The verifier asserts every tranche count and residual census.
+
+```javascript
+// Node standalone. Safe skips require established [2,28] and minimum-4 bounds.
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=2;a<=30;a+=2)for(let b=2;b<=30;b+=2)for(let c=2;c<=30;c+=2){let d=64-a-b-c;if(d>=2&&d<=30)Q.push([a,b,c,d]);for(let d=2;d<=30;d+=2){let e=64-a-b-c-d;if(e>=2&&e<=30)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);for(let [p,r,L] of S){let T=W[p]-W[r],z=0;for(let l of L){let m=Infinity;for(let [a,b,h,w] of l){let u=W[a]-W[b]+h*T-R*w;if(u<m)m=u;if(m<=0)break;}if(m>0)z+=m;if(z>=25)return true}}return false}
+let skipped=0;let simple=0;let bad=[],worst=999;function couple(X,R){let W=V(X), ranked=[];for(let [p,r,L] of S){let T=W[p]-W[r],z=0,sel=[];for(let l of L){let m=Infinity;for(let [a,b,h] of l){let u=W[a]-W[b]+h*T;if(u<m)m=u;if(m<=0)break;}if(m>0){z+=m;sel.push(l)}}if(z>=25)ranked.push([p,r,sel,z]);}ranked.sort((a,b)=>b[3]-a[3]);for(let k=0;k<Math.min(4,ranked.length);k++){let [p,r,L]=ranked[k],ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,i)=>v+((m>>i&1)?R:-R))),T=Y[p]-Y[r],z=0;for(let l of L){let mn=Infinity;for(let [a,b,h] of l)mn=Math.min(mn,Y[a]-Y[b]+h*T);z+=mn}if(z<25){ok=false;break}}if(ok)return true}return false}
+// Set true only after independent verification of the cap-28 result.
+let CAP28_VERIFIED=false;
+function tranche(start,stop){
+ if(start<0||stop>P.length||start>stop)throw Error("Invalid row range");
+ let totals=[0,0,0,0,0],half=[],quarter=[],pending=[];
+ function splitOne(X,R){let U=[];for(let m=0;m<128;m++){let Y=X.map((v,i)=>v+((m>>i&1)?R:-R));if(!pass(Y,R)&&!couple(Y,R))U.push(Y)}return U}
+ for(let i=start;i<stop;i++)for(let B of Q){let A=P[i];totals[0]++;if(Math.min(...A,...B)>=6||(CAP28_VERIFIED && Math.max(...A,...B)<=26)){totals[1]++;continue}let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(pass(X,1))totals[2]++;else if(couple(X,1))totals[3]++;else {totals[4]++;half.push(...splitOne(X,.5));}}
+ for(let X of half)quarter.push(...splitOne(X,.25));
+ return {range:[start,stop],totals,halfResiduals:half.length,quarterResiduals:quarter};
+}
+
+for(const [r,v,T,h,q] of [[[0,300],false,[676500,0,676375,125,0],0,0],[[300,700],false,[902000,0,901547,453,0],0,0],[[700,1700],true,[2255000,948885,1303556,2493,66],0,0],[[1700,2700],true,[2255000,653246,1598657,3030,67],0,0],[[2700,3700],true,[2255000,919192,1333517,2239,52],0,0],[[3700,4700],true,[2255000,795256,1454924,4752,68],0,0],[[4700,5700],true,[2255000,1285458,967739,1791,12],0,0],[[5700,6700],true,[2255000,1091414,1157517,5987,82],0,0],[[6700,7700],true,[2255000,1208582,1044358,2059,1],0,0],[[7700,8700],true,[2255000,1129198,1118599,7113,90],0,0],[[8700,9700],true,[2255000,1194182,1056949,3864,5],0,0],[[9700,10700],true,[2255000,1157310,1090351,7225,114],1,0],[[10700,11700],true,[2255000,1201837,1046129,6951,83],0,0],[[11700,12700],true,[2255000,1127001,1122165,5739,95],0,0],[[12700,13700],true,[2255000,1298988,943645,12135,232],0,0],[[13700,14700],true,[2255000,1130364,1114907,9702,27],0,0],[[14700,15700],true,[2255000,1220478,1021119,13117,286],9,0],[[15700,16700],true,[2255000,1260662,970406,23526,406],12,0],[[16700,17700],true,[2255000,1184550,1043250,26669,531],22,0],[[17700,18700],true,[2255000,1224063,1004148,26207,582],18,0],[[18700,19700],true,[2255000,1267193,955403,31513,891],8,0],[[19700,20700],true,[2255000,1299341,939151,15798,710],6,0],[[20700,21700],true,[2255000,673136,1532848,46797,2219],63,0],[[21700,22365],true,[1499575,77460,1379366,42473,276],0,0]]){CAP28_VERIFIED=v;const o=tranche(...r);if(String(o.totals)!==String(T)||o.halfResiduals!==h||o.quarterResiduals.length!==q)throw Error('census mismatch '+r);console.log(r,o.totals,h,q);}
+
+```
+
+Combined with the earlier minimum-four theorem, this proves the union of the two certified domains, not an unrestricted nine-run theorem. Profiles with minimum run length below 2, or minimum below 4 and maximum above 30, remain outside the certified union. No global Erdős #36 result follows.
+
 # Part V. Zero-sum partitioning and exact LP rounding
 
 ---
@@ -6087,7 +6233,7 @@ Independent root audit of the 64 choices and all twelve source statements passed
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `d3196c40c2c885c0e9568b08078bf010c45d7aa2`. Original proof text and verifier retained.
+Source blob: `3499cec7a2e79c744dec2f8e2f2c1802df83c629`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -6184,6 +6330,11 @@ const H=184,A=[0,1,4,6],G=[],P=[0],D=new Uint8Array(279);let sets=0,rulers=0,bet
 ## Exact closure through span 185
 
 The next span L=185 is exhausted at incumbent279. The original reversal-reduced search and independently replayed no-reversal enumeration, across all 227 gap sets, both produced **22,902 ordered rulers and 1,855,062 shift checks** (T=13 through93), with no endpoint below279. The independent replay checked every gap set and matched the per-set counts. Reproduce with the immediately preceding standalone verifier by replacing `const H=184` with `const H=185`; the expected output is `{sets:227,rulers:22902,tests:1855062,better:0}`. Together with the verified span182 witness and all earlier closures, **279 is the exact minimum endpoint for the fixed prefix {0,1,4,6} followed by fourteen strictly later marks with appended span at most185**. Wider finite spans and infinite Erdős #39 remain open. No prize or priority claim.
+
+
+## Exact closure through span 186
+
+The next span L=186 has now been exhausted at incumbent279. The reversal-reduced research search and independent compiled C++ no-reversal enumeration both produced **290 gap sets, 33,890 ordered rulers and 2,711,200 shifts** (T=13 through92), zero improved joins. The existing no-reversal JavaScript verifier above can be run with `const H=186`; expected output `{sets:290,rulers:33890,tests:2711200,better:0}`. The independent compiled verifier exited successfully with exactly the same census. The preceding span182 witness still attains279, so the exact minimum endpoint for prefix {0,1,4,6} followed by 14 strictly later integer marks with appended internal span at most **186** remains279. Wider span187 and infinite Erdős #39 remain open. No prize or novelty claim.
 
 ---
 
