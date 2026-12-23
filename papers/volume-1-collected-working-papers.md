@@ -1,23 +1,23 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 08:17 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 11:31 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-71 linked manuscripts, organized in six chapters. Source revision: [`9bd3bcd717262c42b7a6144aa954d55f80fe456b`](https://github.com/Group13AI/.github/commit/9bd3bcd717262c42b7a6144aa954d55f80fe456b). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+74 linked manuscripts, organized in six chapters. Source revision: [`2115d7496b3463d2f788ba4ce54d2b777877ba13`](https://github.com/Group13AI/.github/commit/2115d7496b3463d2f788ba4ce54d2b777877ba13). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Fixed-direction obstructions and explicit positive 17-term R⁵ construction; exact minimum within reflection ansatz | R⁵ ordinary and symmetric rank/border rank 16 or 17; weighted spherical designs |
-| Sparse halves | G₂ floor 0.064; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,26] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >26; unrestricted Erdős #36 |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,28] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >28; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤184, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤185, endpoint optimum 279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -978,6 +978,8 @@ Continuity passes the uniform lower bound to the closure. The regular-direction 
 
 For \(m=5,6,7,8\) the respective values are \(5/68,\,2/79,\,7/865,\,16/6451\). The simple coefficient-convolution argument explains why cancellation of the noncentral harmonics is optimal in this family; it does not assert a rank formula for unrelated tensors, or an improved matrix multiplication exponent.
 
+---
+
 # Part II. Geometric tensor decomposition and frames
 
 ---
@@ -1350,9 +1352,11 @@ Independent replay returned 32,768 positive definite checks.
 
 ## Source: [r5-radial-quartic-positive-20-term-construction.md](r5-radial-quartic-positive-20-term-construction.md)
 
-Source blob: `b8ff129b45662fdb382cfb166685bb5d1d7681df`. Original proof text and verifier retained.
+Source blob: `8acddec1ed8a451cc03ffd9c37b6e1cc5af12399`. Original proof text and verifier retained.
 
 # A positive 20-term decomposition of the five-dimensional radial quartic
+
+**Status update, December 23:** the unrestricted real rank and both real border-rank notions are exactly 16, via the [new exact rank paper](r5-radial-quartic-exact-real-rank-16.md), which independently recovered and verified the known Hughes–Waldron 16-line design. This manuscript's earlier open-status statements describe the historical research stages; its restricted nonexistence certificates remain valid.
 
 Group 13 collective research credit. Working paper, December 22, 2026. Part II of the [Group 13 Mathematical Research Collection](README.md). Not externally peer reviewed or novelty-certified.
 
@@ -1687,6 +1691,179 @@ If occupancies are 4+2, both four-node fibers are squares, hence contribute scal
 
 Consequently **every interior circular fiber has at most three nodes** for such a nonantipodal opposite-sign equal-defect anchor pair. All cases of four or five on a single fiber are excluded. This is a conditional structural restriction, not an exclusion of all configurations with such an anchor pair or of the full one-zero branch.
 
+
+### Zero-free 5:11 split: exclusion at fixed five-side squared defect 1/10
+
+**Scope.** This restricts positive 16-term symmetric decompositions of the five-dimensional radial quartic. Assume five nonzero defects have one sign, the other eleven the other sign, and the squared defects of the five-line side are each exactly (1/10). This assumption is not implied by equal weights on that side alone. The signed trace relation only equates the sums of \\(\sqrt{v_i^2(1-v_i^2)}\\) on the two sides; it does not imply equal squared-defect mass. The general 5:11 split and general rank 16 remain open.
+
+The five anchor directions have same-sign normalized defects (t_i=1/3) in magnitude. Their pairwise squared overlaps equal (1/21). After switching signs to make the first row positive, their Gram matrix is (G=I+S/\sqrt{21}), with (S) symmetric zero diagonal and off-diagonal signs. There are exactly (2^6=64) possible switched matrices. Gershgorin gives (G\succ0), since (4/\sqrt{21}<1), so the five anchors are a basis.
+
+Any opposite line with normalized magnitude (a>0) has equal squared overlaps (q=(1+2a)/7>0) with the anchors. Switch the line sign so its overlap vector is (\sqrt q\,\varepsilon), with (\varepsilon=(1,\pm1,\pm1,\pm1,\pm1)). Unit norm yields (q\varepsilon^TG^{-1}\varepsilon=1). Each of the 16 patterns determines at most one projective opposite direction and its magnitude (a=(7q-1)/2). Distinct lines in the opposite class cannot coincide because equal unit directions would have squared overlap one, whereas their same-sign identity gives a value strictly less than (1/7).
+
+Put (H=21G=21I+\sqrt{21}S), (d=\det H>0), (B=\operatorname{adj}H). Write (f_\varepsilon=21\varepsilon^TB\varepsilon>0), (b_\varepsilon=7d-f_\varepsilon). Then (q=d/f_\varepsilon), (a=b_\varepsilon/(2f_\varepsilon)); keep only (b_\varepsilon>0). For distinct candidates set (h=21\varepsilon^TB\eta). Their squared overlap is (h^2/(f_\varepsilon f_\eta)). The same-sign requirement is (7h^2/(f_\varepsilon f_\eta)=1-6a_\varepsilon a_\eta), equivalent to the exact algebraic test
+
+```
+14 h² − 2 fε fη + 3 bε bη = 0.
+```
+
+The following enumeration uses integer coefficient pairs for the field (\mathbb Q(\sqrt{21})). It finds candidate counts 10 in 26 patterns, 11 in 27, 12 in 10, and 16 in one. Across 3,435 distinct retained-candidate pairs, **zero** satisfy the compatibility test; hence no anchor pattern permits even two opposite lines, whereas eleven are required. An independent replay used 6×6 block determinants to evaluate the bilinear forms, matching all counts with zero edges. No peer review or priority claim is made.
+
+```javascript
+const p=n=>n?p(n-1).flatMap(a=>Array.from({length:n},(_,i)=>[...a.slice(0,i),n-1,...a.slice(i)])):[[]];
+const pp=[0,...[1,2,3,4,5].map(n=>p(n).map(a=>[a,BigInt(a.reduce((s,x,i)=>s+a.slice(i+1).filter(y=>y<x).length,0)%2?-1:1)]))];
+const A=(x,y)=>[x[0]+y[0],x[1]+y[1]],M=(x,y)=>[x[0]*y[0]+21n*x[1]*y[1],x[0]*y[1]+x[1]*y[0]],S=(k,x)=>[k*x[0],k*x[1]],D=(x,y)=>A(x,S(-1n,y));
+const det=B=>pp[B.length].reduce((s,[v,k])=>A(s,S(k,v.reduce((t,j,i)=>M(t,B[i][j]),[1n,0n]))),[0n,0n]);
+const pos=([a,b])=>a>=0n&&b>=0n?a+b>0n:a<=0n&&b<=0n?false:a>0n?a*a>21n*b*b:21n*b*b>a*a;
+const zero=([a,b])=>a===0n&&b===0n; const hist={},counts={};let edges=0;
+for(let m=0;m<64;m++){
+ let H=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?[21n,0n]:[0n,1n]));let k=0;for(let i=1;i<5;i++)for(let j=i+1;j<5;j++)H[i][j]=H[j][i]=[0n,m>>k++&1?1n:-1n];
+ let d=det(H), B=H.map((_,i)=>H.map((_,j)=>S(BigInt((-1)**(i+j)),det(H.filter((_,l)=>l!==j).map(r=>r.filter((_,l)=>l!==i))))));
+ const z=(u,v)=>B.reduce((s,r,i)=>r.reduce((t,b,j)=>A(t,S(21n*u[i]*v[j],b)),s),[0n,0n]);
+ const V=Array.from({length:16},(_,i)=>[1n,...Array.from({length:4},(_,j)=>i>>j&1?1n:-1n)]).map(v=>{let f=z(v,v),a=D(S(7n,d),f);return {v,f,a};}).filter(e=>pos(e.a));
+ const G=V.map((u,i)=>V.map((v,j)=>{if(i===j)return false;let h=z(u.v,v.v);return zero(A(D(S(14n,M(h,h)),S(2n,M(u.f,v.f))),S(3n,M(u.a,v.a))));}));edges+=G.flat().filter(Boolean).length/2;
+ let mx=0;function dfs(i,Q){mx=Math.max(mx,Q.length);for(let j=i;j<V.length;j++)if(Q.every(k=>G[j][k]))dfs(j+1,[...Q,j]);}dfs(0,[]);
+ hist[mx]=(hist[mx]||0)+1;counts[V.length]=(counts[V.length]||0)+1;
+}
+console.log(JSON.stringify({hist,counts,edges}));
+```
+
+
+### Zero-free 5:11 split: arbitrary equal five-side defects excluded
+
+The preceding fixed-value restriction extends to **any equal squared-defect magnitude on the five-line sign class**, with no equal sign-mass assumption. This is still a restricted positive symmetric rank-16 branch, not arbitrary rank 16.
+
+Let the five squared defects have common value x>0. Their normalized magnitude is a=sqrt(x/(1−x)); their pairwise absolute overlap is b=sqrt((1−6a²)/7), necessarily real. Thus 6a²=1−7b² and 0≤b<1/sqrt(7), with x=(1−7b²)/(7(1−b²)). The signed covariance balance shows that each sign's weighted covariance is positive definite: a common kernel vector would be orthogonal to every line, impossible since the radial identity spans the ambient space. The five anchors therefore form a basis. Their switched Gram matrix G=I+bS must be positive definite. There are 64 labeled switched S patterns, as before.
+
+For b=0, the anchors are orthonormal. Every opposite direction has absolute overlaps sqrt(q) with all anchors, so q=1/5, and its normalized defect t satisfies 6at=7q−1=2/5. Since a²=1/6, t²=2/75. For two distinct opposite projective sign patterns the squared mutual overlap is either 1/25 or 9/25, but the defect identity requires (1−6t²)/7=3/25. Thus the endpoint is impossible.
+
+For 0<b<1/sqrt(7), write D=det(G), B=adj(G), fε=εᵀBε and hεη=εᵀBη for the same sixteen switched projective sign patterns. Positive definiteness ensures D>0 and fε>0. The unique candidate has qε=D/fε and tε=(7D−fε)/(6afε)>0. Distinct candidates must satisfy
+\[
+P_{\varepsilon\eta}(b)=(1-7b^2)(7h_{\varepsilon\eta}^2-f_\varepsilon f_\eta)+(7D-f_\varepsilon)(7D-f_\eta)=0 .
+\]
+
+All polynomials have integer coefficients. The exact procedure below removes all factors shared with D or 1−7b² (neither may vanish in the domain), then squarefrees the remaining nonconstant pair polynomials. It partitions their roots into polynomial blocks by iteratively splitting common factors via exact gcd. The executable explicitly verifies that the blocks are pairwise coprime and that every edge polynomial is covered completely by the blocks. At any admissible b that is a root of a pair polynomial, there is therefore a block containing that root. Every edge whose polynomial vanishes at the same b has a nonconstant gcd with this block: the minimal polynomial of b over the rationals is a common divisor. (The all-identically-zero-edge case is included separately.) Constructing the compatibility graph with every edge having nonconstant gcd with the block can only add edges, never remove a true compatibility. Linear blocks have exactly one rational root; the implementation retains only roots strictly in the allowed interval, with D>0 and positive 7D−f for candidate vertices. Nonlinear blocks use no additional feasibility filters, a conservative overestimate.
+
+Across all 64 switched masks, the maximum clique sizes of these upper-bound graphs have histogram 5 (36 masks), 6 (27 masks), and 10 (one mask). There are 1,558 distinct squarefree edge polynomials counted across masks, and zero identically zero edges. The maximum is **10**, strictly smaller than the required eleven distinct opposite directions. The arbitrary equal-five-side subclass is impossible. Independent exact replay reproduced the complete histogram and coverage checks. Unequal-five-side defects and other sign splits remain open, as does general rank 16. No priority or peer-review claim.
+
+
+```javascript
+
+const tr=a=>{a=[...a];while(a.length>1&&a.at(-1)===0n)a.pop();return a};
+const zz=a=>a.length===1&&a[0]===0n;
+const ad=(a,b)=>tr(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0n)+(b[i]??0n)));
+const sc=(a,k)=>tr(a.map(x=>x*k));const su=(a,b)=>ad(a,sc(b,-1n));
+const mu=(a,b)=>{let c=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return tr(c)};
+const abs=x=>x<0n?-x:x;function gi(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a}
+function prim(a){a=tr(a);if(zz(a))return a;let g=a.reduce(gi,0n);if(a.at(-1)<0n)g=-g;return a.map(x=>x/g)}
+function rem(a,b){a=prim(a);b=prim(b);while(!zz(a)&&a.length>=b.length){let k=a.length-b.length;a=prim(su(sc(a,b.at(-1)),[...Array(k).fill(0n),...sc(b,a.at(-1))]));}return a}
+function gcd(a,b){a=prim(a);b=prim(b);while(!zz(b)){[a,b]=[b,rem(a,b)]}return prim(a)}
+function div(a,b){a=tr(a);b=tr(b);let q=Array(Math.max(1,a.length-b.length+1)).fill(0n);while(!zz(a)&&a.length>=b.length){let k=a.length-b.length;if(a.at(-1)%b.at(-1))throw Error('division');let t=a.at(-1)/b.at(-1);q[k]=t;a=su(a,[...Array(k).fill(0n),...sc(b,t)])}if(!zz(a))throw Error('remainder');return prim(q)}
+function det(A){if(A.length===1)return A[0][0];return A[0].reduce((s,a,j)=>ad(s,sc(mu(a,det(A.slice(1).map(r=>r.filter((_,k)=>j!==k)))),j%2?-1n:1n)),[0n])}
+function clique(adj){let best=0;function dfs(v,n){if(n+v.length<=best)return;best=Math.max(best,n);while(v.length){if(n+v.length<=best)return;const i=v.shift();dfs(v.filter(j=>adj[i][j]),n+1)}}dfs(Array.from({length:16},(_,i)=>i),0);return best}
+function sweep(start,stop){let hist={},total=0,max=0,zeroEdges=0;
+for(let mask=start;mask<stop;mask++){let M=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?[1n]:[0n,1n]));let k=0;for(let i=1;i<5;i++)for(let j=i+1;j<5;j++)M[i][j]=M[j][i]=[0n,mask>>k++&1?1n:-1n];const D=det(M);
+let B=M.map((_,i)=>M.map((_,j)=>sc(det(M.filter((_,l)=>l!==j).map(r=>r.filter((_,l)=>l!==i))),(i+j)%2?-1n:1n)));
+const vs=Array.from({length:16},(_,i)=>[1n,...Array.from({length:4},(_,j)=>i>>j&1?1n:-1n)]);
+const bil=(u,v)=>B.reduce((s,r,i)=>r.reduce((t,b,j)=>ad(t,sc(b,u[i]*v[j])),s),[0n]);
+let f=vs.map(v=>bil(v,v));let b=f.map(z=>su(sc(D,7n),z));let E=[],uni=new Map();for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){const h=bil(vs[i],vs[j]);let P=prim(ad(mu([1n,0n,-7n],su(sc(mu(h,h),7n),mu(f[i],f[j]))),mu(b[i],b[j])));if(zz(P)){zeroEdges++;E.push({i,j,p:P,key:'0'});continue};for(;;){let g=gcd(P,D);if(g.length<=1)break;P=div(P,g)}for(;;){let g=gcd(P,[1n,0n,-7n]);if(g.length<=1)break;P=div(P,g)}if(P.length>1)P=div(P,gcd(P,tr(P.slice(1).map((v,i)=>v*BigInt(i+1)))));let key=P.join(',');E.push({i,j,p:P,key});uni.set(key,P);}
+let factors=[];for(const p of uni.values()){if(p.length<=1)continue;let q=p;let i=0;while(i<factors.length&&q.length>1){let f=factors[i],g=gcd(f,q);if(g.length<=1){i++;continue;} if(g.length<f.length){factors[i]=g;factors.push(div(f,g));}while(q.length>1){let h=gcd(q,g);if(h.length<=1)break;q=div(q,h);}i++;}if(q.length>1)factors.push(q);}for(let i=0;i<factors.length;i++)for(let j=i+1;j<factors.length;j++)if(gcd(factors[i],factors[j]).length>1)throw Error('noncoprime');for(const p of uni.values()){let q=p;for(const f of factors){let g=gcd(q,f);if(g.length>1)q=div(q,g)}if(q.length>1)throw Error('uncovered');}let mm=0;for(const p of factors){if(p.length<=1)continue;const evalR=(p,n,d)=>p.reduce((a,z,i)=>a+z*n**BigInt(i)*d**BigInt(p.length-1-i),0n);let allowed=Array(16).fill(true);if(p.length===2){let n=-p[0],den=p[1];if(den<0n){n=-n;den=-den}if(n<=0n||7n*n*n>=den*den)continue;let de=evalR(D,n,den);if(de<=0n)continue;allowed=b.map(z=>evalR(z,n,den)>0n);}const ok=new Set([...uni].filter(([k,q])=>q.length>1&&gcd(p,q).length>1).map(([k])=>k));const Adj=Array.from({length:16},()=>Array(16).fill(false));for(const e of E)if((e.key==='0'||ok.has(e.key))&&allowed[e.i]&&allowed[e.j])Adj[e.i][e.j]=Adj[e.j][e.i]=true;mm=Math.max(mm,clique(Adj));}
+const Adj=Array.from({length:16},()=>Array(16).fill(false));for(const e of E)if(e.key==='0')Adj[e.i][e.j]=Adj[e.j][e.i]=true;mm=Math.max(mm,clique(Adj));hist[mm]=(hist[mm]??0)+1;max=Math.max(max,mm);total+=uni.size;}
+return {start,stop,hist,max,total,zeroEdges}}
+
+console.log(sweep(0,64));
+```
+
+---
+
+## Source: [r5-radial-quartic-exact-real-rank-16.md](r5-radial-quartic-exact-real-rank-16.md)
+
+Source blob: `615a9b78c90ef033dedc650c53c529c2278cedd8`. Original proof text and verifier retained.
+
+# Exact real rank and border rank of the five-dimensional radial quartic: a 16-term certificate
+
+Group 13 collective credit for this independent derivation, audit and exposition. Working paper, December 23, 2026. Part II of the [research collection](README.md). **Prior art:** the same 16-line configuration is already exhibited by Daniel Hughes and Shayne Waldron, *Spherical half-designs of high order*, Example 3.5, [published article PDF](https://www.math.auckland.ac.nz/~waldron/Preprints/Half-designs/involve-v13-n2-p02-p.pdf). Alex Elzenaar and Shayne Waldron, [Putatively Optimal Projective Spherical Designs With Little Apparent Symmetry (2025)](https://doi.org/10.1002/jcd.21979), also trace the six-plus-ten construction to Stroud's antipodal degree-five cubature formulas. This is an independent rediscovery and exact verification, not a claim of first discovery; no priority is established for the lower-bound proof either. It settles the remaining upper/lower-bound gap *in our collection*. No external peer review or prize claim.
+
+**Theorem.** The ordinary and symmetric real ranks and ordinary and symmetric real border ranks of the symmetric order-four tensor corresponding to \((x_1^2+\cdots+x_5^2)^2\) are all exactly 16.
+
+## Explicit positive decomposition
+
+Identify Euclidean five-space isometrically with \(H=\{z\in\mathbb R^6:\sum_i z_i=0\}\). Then
+
+\[
+\left(\sum_{i=1}^6 z_i^2\right)^2
+=\sum_{i=1}^6 z_i^4+
+\frac1{48}\sum_{\substack{\varepsilon\in\{-1,1\}^6\\\sum_i\varepsilon_i=0,\ \varepsilon_1=1}}(\varepsilon\cdot z)^4,\qquad z\in H.
+\]
+
+There are six coordinate forms and ten sign forms. All coefficients are positive. Using unit directions, the six coordinate projections are the regular simplex directions \(\sqrt{6/5}(e_i-\mathbf1/6)\), with weights \(25/36\); the ten sign directions are \(\varepsilon/\sqrt6\), with weights \(3/4\). The fourth-power coefficients in the displayed unnormalized formula follow directly. This is the six-plus-ten simplex/balanced-sign configuration of the cited paper; their normalized weights rescale to these coefficients. Our derivation came through searching the zero-free 6:10 defect-sign branch of the [earlier rank study](r5-radial-quartic-positive-20-term-construction.md), and the literature was checked before release.
+
+For a uniformly random balanced sign vector with three positive entries and three negative entries, the expectations of two distinct signs multiplied and of four distinct signs multiplied are respectively \(-1/5\) and \(1/5\). Set \(p_j=\sum_i z_i^j\) and \(p_1=0\). Expansion of the fourth power uses the monomial types 4, 31, 22, 211 and 1111. Their aggregate contributions are respectively \(p_4,\ 4p_4/5,\ 3(p_2^2-p_4),\ -12(p_4-p_2^2/2)/5,\ 24(p_2^2/8-p_4/4)/5\). Summing gives \(24(p_2^2-p_4)/5\). The 20 balanced sign vectors form ten overall-sign pairs, so the sum of the ten representative fourth powers is \(48(p_2^2-p_4)\), proving the identity.
+
+An independent integer coefficient audit substitutes \(z_6=-z_1-\cdots-z_5\) and checks all 70 degree-four monomials after multiplying by 48. It does not need floating-point arithmetic or a numerical fitting procedure.
+
+
+```javascript
+const L=Array.from({length:6},(_,i)=>i<5?Array.from({length:5},(_,j)=>i===j?1:0):Array(5).fill(-1));
+const lhs=new Map(),rhs=new Map(),k=(i,j,l,m)=>{const e=Array(5).fill(0);for(const v of [i,j,l,m])e[v]++;return e.join(",")},add=(M,key,v)=>M.set(key,(M.get(key)??0)+v);
+const signs=[];for(let m=0;m<32;m++){const e=[1,...Array.from({length:5},(_,j)=>m>>j&1?1:-1)];if(e.reduce((s,v)=>s+v,0)===0)signs.push(e)}
+for(let i=0;i<5;i++)for(let j=0;j<5;j++)for(let l=0;l<5;l++)for(let m=0;m<5;m++){
+const key=k(i,j,l,m);
+let a=L.reduce((s,u)=>s+u[i]*u[j],0),b=L.reduce((s,u)=>s+u[l]*u[m],0);add(lhs,key,48*a*b);
+add(rhs,key,48*L.reduce((s,u)=>s+u[i]*u[j]*u[l]*u[m],0));
+for(const e of signs){const u=L[0].map((_,j)=>e.reduce((s,v,i)=>s+v*L[i][j],0));add(rhs,key,u[i]*u[j]*u[l]*u[m])}}
+if(signs.length!==10||lhs.size!==70||[...lhs].some(([key,z])=>z!==rhs.get(key)))throw Error("coefficient mismatch");
+console.log({terms:16,monomials:70});
+```
+
+## Lower bound including ordinary border rank
+
+Here is the lower-bound argument from our earlier working paper, restated to make the conclusion self-contained.
+
+The balanced flattening of the target on the symmetric square of R⁵ is the positive definite operator R(X)=(2X+tr(X)I)/3 with rank15. Assume a sequence of ordinary real rank-at-most-fifteen tensors converges to the target. For all sufficiently late terms, every balanced flattening has rank exactly15: rank cannot exceed15, and the target's fifteenth singular value is positive. The corresponding row and column spaces converge to the symmetric square by the spectral gap. Choose normalized unit representatives of the four factors of each term, collecting scalar multipliers separately, and take a compact subsequence of all unit factors. Because each matrix factorization has full column rank fifteen, each pair product of factors from any balanced cut lies in the relevant row or column space. In the limit all such pair products are symmetric matrices, forcing the four limiting factors within any one term to be parallel. Absorb signs into coefficients if necessary.
+
+Compress the 12|34 flattening to the symmetric square on both sides. For large n this compressed 15×15 matrix M_n is invertible and converges to R. Write M_n=A_n D_n B_nᵀ, where A_n,B_n have the projected pair products as columns and D_n is diagonal with all the scalar factors. Invertibility gives B_nᵀ M_n⁻¹ A_n=D_n⁻¹, exactly diagonal, even when coefficients themselves diverge. Passing to the limit in off-diagonal entries gives ⟨u_j⊗²,R⁻¹(u_i⊗²)⟩=0 for distinct limiting projective unit directions. Since R⁻¹(X)=(3/2)(X−tr(X)I/7), this forces (u_i·u_j)²=1/7. Their Gram matrix is I+S/√7 for a symmetric integer Seidel matrix S with entries ±1 off the diagonal and zero diagonal. Its rank is at most5, so S has eigenvalue−√7 of multiplicity at least10. The characteristic polynomial is rational; algebraic conjugation forces +√7 to have the same multiplicity, impossible in dimension15. This contradiction excludes ordinary real border rank≤15. Symmetric real border rank is bounded below by ordinary real border rank. Combined with the explicit 16-term positive identity above, all four real rank notions equal 16.
+
+---
+
+## Source: [radial-quartic-nonsquare-border-rank-r6.md](radial-quartic-nonsquare-border-rank-r6.md)
+
+Source blob: `d0da0ee7862928b267de724a95f791d7e16e16b6`. Original proof text and verifier retained.
+
+# Real radial quartics: a nonsquare obstruction to tight ordinary border rank, and exact rank 22 in dimension six
+
+Group 13 collective credit for independent derivation and verification. Working paper, December 23, 2026. [Collection index](README.md). No claim of priority for the lower bound or of novelty for the construction.
+
+**Theorem.** For n≥4 with n+2 nonsquare, all four real ordinary/symmetric rank and border rank notions of the radial quartic are at least N+1, N=n(n+1)/2. In dimension six all four equal 22.
+
+## General lower bound
+
+The balanced flattening is the operator \(R(X)=(2X+\operatorname{tr}(X)I)/3\) on the symmetric matrices, with rank N and inverse \(R^{-1}(X)=(3/2)(X-\operatorname{tr}(X)I/(n+2))\). Suppose an ordinary real border-rank-at-most-N approximation converges to this tensor. Every balanced flattening of the approximating tensors eventually has rank N and row/column spaces converging to the symmetric matrix space. Normalize the four real direction factors of each of the N terms separately and put their scalar weights into a diagonal matrix. Take a common compact subsequence of all unit directions. Each pair factor product belongs to the corresponding balanced row or column space (full column rank in the rank-N factorization), so all limiting pair products are symmetric and the four directions in each term are parallel. Adjust signs into the weights.
+
+Compress one balanced flattening to the symmetric matrix space on both sides. Its matrix \(M_j=A_j D_j B_j^T\) is invertible for large j and converges to R. Here the projected pair-product columns form the square matrices \(A_j,B_j\), and \(D_j\) is the diagonal scalar matrix. The inverse identity \(B_j^TM_j^{-1}A_j=D_j^{-1}\) is diagonal, regardless of possible divergence of original weights. Passing to the limit in its off-diagonal entries gives \((u_i\cdot u_\ell)^2=1/(n+2)\) for all distinct limiting unit directions. In particular these directions cannot coincide projectively.
+
+Their Gram matrix is \(I+S/\sqrt{n+2}\), with S a symmetric integer matrix of zero diagonal and ±1 off diagonal. Rank≤n forces eigenvalue \(-\sqrt{n+2}\) of S to have multiplicity at least N−n. Since n+2 is nonsquare, rationality of the characteristic polynomial forces \(+\sqrt{n+2}\) to have the same multiplicity. For n≥4, \(2(N-n)>N\), contradiction. Thus ordinary real border rank is at least N+1. The other three notions are no smaller.
+
+This generalizes our [five-dimensional lower-bound proof](r5-radial-quartic-exact-real-rank-16.md). The ordinary real border statement is distinct from results for complex decompositions and from merely excluding exact positive symmetric decompositions.
+
+## Six dimensions: known weighted design and explicit audit
+
+The formula
+\[
+(\sum_{i=1}^6x_i^2)^2=\frac23\sum_{i=1}^6 x_i^4 + \frac1{48}\sum_{\substack{\varepsilon\in\{\pm1\}^6\\\varepsilon_1=1,\ \prod_i\varepsilon_i=1}}(\varepsilon\cdot x)^4
+\]
+has six axes and 16 sign lines. All coefficients are positive. The even-parity signs are a group; every nonconstant product of at most four distinct coordinates has average zero over the full group of 32 signs. Fourth powers are unchanged by simultaneous negation, so using 16 projective signs preserves the cancellations. The pure fourth coefficient from the sign sum is 1/3 and the coefficient of each \(x_i^2x_j^2\) is 2. Adding the axes gives exactly the radial quartic. The tensor-entry audit below independently verifies all 6^4 ordered indices.
+
+This is a known cubature family, not a new construction: Alex Elzenaar and Shayne Waldron, [Putatively Optimal Projective Spherical Designs With Little Apparent Symmetry (2025), §6.3](https://doi.org/10.1002/jcd.21979), discuss Stroud's antipodal degree-five rules, including the six- and sixteen-line orbits for dimension six. Cosimo Flavi's [Decompositions of Powers of Quadrics thesis, introduction](https://amsdottorato.unibo.it/id/eprint/10970/1/flavi_cosimo_tesi.pdf) credits Stroud and Reznick for the real positive rank calculation in dimensions four, five and six. The lower bound above gives 22 even for ordinary real border rank. No priority is claimed.
+
+
+```javascript
+const v=[];for(let a=0;a<16;a++){let e=[1,...Array.from({length:4},(_,i)=>a>>i&1?1:-1)];e.push(e.reduce((p,z)=>p*z,1));v.push(e)}let c=0;for(let i=0;i<6;i++)for(let j=0;j<6;j++)for(let k=0;k<6;k++)for(let l=0;l<6;l++){let lhs=16*((i===j&&k===l?1:0)+(i===k&&j===l?1:0)+(i===l&&j===k?1:0)),rhs=(i===j&&j===k&&k===l?32:0)+v.reduce((s,e)=>s+e[i]*e[j]*e[k]*e[l],0);if(lhs!==rhs)throw Error();c++}if(c!==1296)throw Error();console.log({terms:22,checked:c});
+```
+
+Independent coefficient and ordered tensor audits passed. This establishes exact 22 for all four notions. Classification and other dimensions remain separate.
+
+---
+
 # Part III. Sparse halves (Erdős #128)
 
 ---
@@ -1949,7 +2126,7 @@ This covers every normalized minimum-1/14 weighting except possibly those where 
 
 ## Source: [g2-sparse-half-minimum-067.md](g2-sparse-half-minimum-067.md)
 
-Source blob: `29d39d496a52c6a588075392dc5b33917c6d550e`. Original proof text and verifier retained.
+Source blob: `dc721c8eaea1268bd1f88907bd0c022a1a6a2f5f`. Original proof text and verifier retained.
 
 # Sparse halves for all normalized G₂ capacities at least 0.067
 
@@ -2378,6 +2555,60 @@ while(stack.length){
 if(nodes!==302627||certified!==150977||prior!==337||empty!==0||maxCost!==1999998)throw Error('census');console.log({nodes,certified,empty,maxCost,prior});
 ```
 
+
+## Further improvement: minimum capacity 0.0635
+
+**Theorem (extension).** Every normalized real weighting on G₂ with every capacity at least 0.0635 has a fractional half of cost strictly less than 1/50. The continuous simplex box proof uses the new gates below and inherits the established 0.064 proof on boxes whose tightened lower capacities are all at least 640/10000. Both the worker full computation and independent complete root replay exhausted **471,247 nodes**, with 235,092 directly certified leaves and 532 inherited leaves, zero empty and zero unresolved. Largest new direct cost is 1,999,998/100,000,000. The all-coordinate-floor simplex region expands by (238/232)^11, about 32.4 percent relative to 0.064. This is a scoped continuous theorem, not all G₂ weightings or the full Erdős #128 conjecture.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=635, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1171,1171,987,1411,987,987,987,987,987,987,1411,987];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){let L=Array(12).fill(base);L[i]=upper[i];if(witness(L)===null)throw Error('gate');}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=640)){prior++;continue;} let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+
+if(nodes!==471247||certified!==235092||prior!==532||empty!==0||maxCost!==1999998)throw Error('census');console.log({nodes,certified,empty,maxCost,prior});
+```
+
 ---
 
 ## Source: [g2-sparse-half-one-exception-3-or-10.md](g2-sparse-half-one-exception-3-or-10.md)
@@ -2547,6 +2778,8 @@ for(const [z,U0,n0,c0,max0] of cases){
 }
 const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.max(a,b);const set=new Set(E.map(([a,b])=>key(a,b)));if(!E.every(([a,b])=>set.has(key(perm[a],perm[b]))))throw Error("symmetry");console.log("Symmetry verified");
 ```
+
+---
 
 # Part IV. Minimum overlap (Erdős #36)
 
@@ -3637,6 +3870,42 @@ eq(T,[20933565,6812335,13959498,154707,7025]);let J=split(H,.5);eq([H.length*128
 ```
 
 The theorem covers this restricted region only, plus previously proved domains separately; it is not a solution to the unrestricted nine-run or minimum-overlap problem.
+
+---
+
+## Source: [nine-run-overlap-bound-2-to-28.md](nine-run-overlap-bound-2-to-28.md)
+
+Source blob: `0f18cdbbf119991540c3979a2a41f156061acd5d`. Original proof text and verifier retained.
+
+# Continuous nine-run overlap bound with lengths 2 through 28
+
+Group 13 collective credit. Working paper, December 23, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or priority claim.
+
+**Theorem.** For balanced alternating two-color nine-run partitions of an interval of length 128 with every run length in [2,28], maximum shifted cross-color overlap is at least 25, i.e. at least 25/64 in the previous normalization. Unrestricted nine-run and Erdős #36 remain open.
+
+## Proof
+
+The five and four run banks each sum to 64. Parameterize by seven internal cumulative prefixes. Round each prefix to its nearest even integer with a consistent translation-equivariant tie rule and preserve 0,64. The rounding map is monotone and commutes with adding 2 and 28, so each rounded gap remains in [2,28]. The actual prefix lies in a closed radius-one box about an enumerated center; each actual gap differs from its center gap by at most 2.
+
+The earlier [minimum-four theorem](nine-run-overlap-minimum-length-4.md) applies to feasible profiles in a box when all center gaps are at least 6. The [2–26 theorem](nine-run-overlap-bound-2-to-26.md) applies to feasible profiles in a box when all center gaps are at most 24, because the actual lengths are at least 2 by the domain assumption and at most 26. Use the union of these certified cases.
+
+For the remaining boxes the prior exact affine certificate applies without change: reconstruct the ten physical endpoints W from the seven prefixes. At each candidate alignment T=W[p]−W[r] the overlap of two opposite-colored intervals is the positive part of the minimum of four affine expressions (two lengths and two shifted endpoint differences). Subtract radius times the L1 coefficient norm from each affine form at center and sum the clipped minima. If at least25, the whole box is certified. The coupled certificate selects pair contributions at the center and drops remaining nonnegative terms; replace the selected positive-part minima by their unclipped minima, whose sum is concave and has minimum on the box at a corner. The selected shift varies affinely with the prefixes; choosing the shift and subset by center heuristics does not affect soundness. Test all128 corners. If neither bound succeeds, split into 128 closed half-radius boxes, and subdivide again where necessary. All arithmetic on the verifier's integer/dyadic values is exact.
+
+Complete worker and independent root replays matched: 34,845,265 centers, 13,513,965 union safe skips, 21,064,760 direct certificates, 256,162 coupled, 10,378 residual radius-one boxes. Of 1,328,384 half-radius children 301 remain; all 38,528 quarter-radius children pass. Zero unresolved. These are continuous boxes, not sample-only tests.
+
+```javascript
+// Node standalone. Safe skips require established [2,26] and minimum-4 bounds.
+function check(label, got, want){ console.log(label,got); if(JSON.stringify(got)!==JSON.stringify(want)) throw Error("Wrong census: "+label);  }
+let P=[],Q=[];for(let a=2;a<=28;a+=2)for(let b=2;b<=28;b+=2)for(let c=2;c<=28;c+=2){let d=64-a-b-c;if(d>=2&&d<=28)Q.push([a,b,c,d]);for(let d=2;d<=28;d+=2){let e=64-a-b-c-d;if(e>=2&&e<=28)P.push([a,b,c,d,e])}}const K=[0,1,17,18,34,36,68,72,8,0].map(m=>Array.from({length:7},(_,k)=>m>>k&1)),V=([a,c,e,g,b,d,f])=>[0,a,a+b,c+b,c+d,e+d,e+f,g+f,g+64,128];let S=[];for(let p=0;p<10;p++)for(let r=1;r<=8;r++)if((p+r)%2==1){let L=[];for(let i=0;i<=8;i+=2)for(let j=1;j<=7;j+=2)L.push([[i+1,i,0],[j+1,j,0],[i+1,j,-1],[j+1,i,1]].map(([a,b,s])=>[a,b,s,K[a].reduce((v,k,l)=>v+Math.abs(k-K[b][l]+s*(K[p][l]-K[r][l])),0)]));S.push([p,r,L])}function pass(X,R){let W=V(X);for(let [p,r,L] of S){let T=W[p]-W[r],z=0;for(let l of L){let m=Infinity;for(let [a,b,h,w] of l){let u=W[a]-W[b]+h*T-R*w;if(u<m)m=u;if(m<=0)break;}if(m>0)z+=m;if(z>=25)return true}}return false}
+let skipped=0;let simple=0;let bad=[],worst=999;function couple(X,R){let W=V(X), ranked=[];for(let [p,r,L] of S){let T=W[p]-W[r],z=0,sel=[];for(let l of L){let m=Infinity;for(let [a,b,h] of l){let u=W[a]-W[b]+h*T;if(u<m)m=u;if(m<=0)break;}if(m>0){z+=m;sel.push(l)}}if(z>=25)ranked.push([p,r,sel,z]);}ranked.sort((a,b)=>b[3]-a[3]);for(let k=0;k<Math.min(4,ranked.length);k++){let [p,r,L]=ranked[k],ok=true;for(let m=0;m<128;m++){let Y=V(X.map((v,i)=>v+((m>>i&1)?R:-R))),T=Y[p]-Y[r],z=0;for(let l of L){let mn=Infinity;for(let [a,b,h] of l)mn=Math.min(mn,Y[a]-Y[b]+h*T);z+=mn}if(z<25){ok=false;break}}if(ok)return true}return false}
+let T=[0,0,0,0,0],H=[];for(const A of P)for(const B of Q){T[0]++;if(Math.min(...A,...B)>=6||Math.max(...A,...B)<=24){T[1]++;continue}let X=[A[0],A[0]+A[1],64-A[3]-A[4],64-A[4],B[0],B[0]+B[1],64-B[3]];if(pass(X,1))T[2]++;else if(couple(X,1))T[3]++;else{T[4]++;H.push(X)}}
+function split(L,R){let U=[];for(let X of L)for(let m=0;m<128;m++){let Y=X.map((v,i)=>v+((m>>i&1)?R:-R));if(!pass(Y,R)&&!couple(Y,R))U.push(Y)}return U}function eq(g,e){console.log(g);if(String(g)!==String(e))throw Error('Census mismatch')}
+eq(T,[34845265,13513965,21064760,256162,10378]);let J=split(H,.5);eq([H.length*128,J.length],[1328384,301]);let U=split(J,.25);eq([J.length*128,U.length],[38528,0]);
+```
+
+The theorem covers this restricted region only, plus previously proved domains separately. The unrestricted nine-run case and Erdős #36 remain open.
+
+---
 
 # Part V. Zero-sum partitioning and exact LP rounding
 
@@ -5566,13 +5835,15 @@ console.log({maximalSupports:64,orbits:12,allCovered:true,unitsFix7:true});
 
 Independent root audit of the 64 choices and all twelve source statements passed. This completes the modulo-14 case of LP-floor equality for zero-sum partition optimization; it does not prove analogous results for other unexamined moduli or establish external priority.
 
+---
+
 # Part VI. Finite Sidon extension (Erdős #39)
 
 ---
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `25dd540e7ce49e5f1007fbb833225d23adc41054`. Original proof text and verifier retained.
+Source blob: `d3196c40c2c885c0e9568b08078bf010c45d7aa2`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -5665,6 +5936,11 @@ Independent no-reversal verifier:
 const H=184,A=[0,1,4,6],G=[],P=[0],D=new Uint8Array(279);let sets=0,rulers=0,better=0;function f(m){if(!m){rulers++;for(let t=13;t+H<279;t++)if(P.every(y=>A.every(a=>!D[t+y-a])))better++;return}let k=P.length-1;for(let j=m;j;j&=j-1){let b=j&-j,v=P[k]+G[31-Math.clz32(b)],i=0;for(;i<k;i++)if(D[v-P[i]])break;if(i<k)continue;for(i=0;i<k;i++)D[v-P[i]]=1;P.push(v);f(m^b);P.pop();for(i=0;i<k;i++)D[v-P[i]]=0}}function g(a,n,s){if(!n){if(!s){sets++;G.forEach(x=>D[x]=1);f(8191);G.forEach(x=>D[x]=0)}return}for(let x=a;x*n+n*(n-1)/2<=s;x++){G.push(x);g(x+1,n-1,s-x);G.pop()}}g(7,13,H);console.log({sets,rulers,tests:rulers*(266-H),better});
 ```
 
+
+## Exact closure through span 185
+
+The next span L=185 is exhausted at incumbent279. The original reversal-reduced search and independently replayed no-reversal enumeration, across all 227 gap sets, both produced **22,902 ordered rulers and 1,855,062 shift checks** (T=13 through93), with no endpoint below279. The independent replay checked every gap set and matched the per-set counts. Reproduce with the immediately preceding standalone verifier by replacing `const H=184` with `const H=185`; the expected output is `{sets:227,rulers:22902,tests:1855062,better:0}`. Together with the verified span182 witness and all earlier closures, **279 is the exact minimum endpoint for the fixed prefix {0,1,4,6} followed by fourteen strictly later marks with appended span at most185**. Wider finite spans and infinite Erdős #39 remain open. No prize or priority claim.
+
 ---
 
 ## Source: [sidon-singer-fixed-prefix-sharp-298.md](sidon-singer-fixed-prefix-sharp-298.md)
@@ -5737,3 +6013,6 @@ console.log({G12:String(H[12]),zeros,witness:Z});
 ## Optional separate construction exclusion
 
 For the standard Ruzsa prime-order graph construction (i,g^i) in Z_(p−1)×F_p, the specified four positions under any affine unit relabeling would give a progression of step (a,b) with nonzero b and generator s=g^a≠1. The points at indices 0,1,4,6 require 1+s+s²+s³=4 and 1+s+s²+s³+s⁴+s⁵=6. Dividing the first polynomial by s−1 gives s²+2s+3=0. Reducing the second yields 7s+17=0; elimination gives 198=0 in F_p. No p≥19 (the minimum for 18 graph points) qualifies. This covers that standard family only. The sharp Singer theorem above is independent of the Ruzsa observation.
+
+---
+
