@@ -88,3 +88,8 @@ Independent no-reversal verifier:
 ```javascript
 const H=184,A=[0,1,4,6],G=[],P=[0],D=new Uint8Array(279);let sets=0,rulers=0,better=0;function f(m){if(!m){rulers++;for(let t=13;t+H<279;t++)if(P.every(y=>A.every(a=>!D[t+y-a])))better++;return}let k=P.length-1;for(let j=m;j;j&=j-1){let b=j&-j,v=P[k]+G[31-Math.clz32(b)],i=0;for(;i<k;i++)if(D[v-P[i]])break;if(i<k)continue;for(i=0;i<k;i++)D[v-P[i]]=1;P.push(v);f(m^b);P.pop();for(i=0;i<k;i++)D[v-P[i]]=0}}function g(a,n,s){if(!n){if(!s){sets++;G.forEach(x=>D[x]=1);f(8191);G.forEach(x=>D[x]=0)}return}for(let x=a;x*n+n*(n-1)/2<=s;x++){G.push(x);g(x+1,n-1,s-x);G.pop()}}g(7,13,H);console.log({sets,rulers,tests:rulers*(266-H),better});
 ```
+
+
+## Exact closure through span 185
+
+The next span L=185 is exhausted at incumbent279. The original reversal-reduced search and independently replayed no-reversal enumeration, across all 227 gap sets, both produced **22,902 ordered rulers and 1,855,062 shift checks** (T=13 through93), with no endpoint below279. The independent replay checked every gap set and matched the per-set counts. Reproduce with the immediately preceding standalone verifier by replacing `const H=184` with `const H=185`; the expected output is `{sets:227,rulers:22902,tests:1855062,better:0}`. Together with the verified span182 witness and all earlier closures, **279 is the exact minimum endpoint for the fixed prefix {0,1,4,6} followed by fourteen strictly later marks with appended span at most185**. Wider finite spans and infinite Erdős #39 remain open. No prize or priority claim.
