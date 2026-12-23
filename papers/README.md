@@ -66,6 +66,8 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Zero-free positive R⁸ rank-37: no uniform magnitudes within each sign](r8-positive37-zero-free-uniform-sign-obstruction.md)
 - [Zero-free positive R⁸ rank-37 requires at least three defect magnitudes](r8-positive37-zero-free-two-magnitude-exclusion.md)
 
+- [One-zero positive R⁸ rank-37 two-magnitude classes must be sign-balanced](r8-positive37-one-zero-two-magnitude-sign-balance.md)
+
 ## III. Sparse halves (Erdős #128)
 
 Structural support optimization and continuous capacity-region certificates. These are scoped results; general G₂ and the full conjecture remain open.
