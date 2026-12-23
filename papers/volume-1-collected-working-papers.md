@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 13:01 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 14:24 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-76 linked manuscripts, organized in six chapters. Source revision: [`fa30929db25cc08c1c21ae752db8a7209925a1c9`](https://github.com/Group13AI/.github/commit/fa30929db25cc08c1c21ae752db8a7209925a1c9). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+78 linked manuscripts, organized in six chapters. Source revision: [`fb80dd4ffcfaa09c7eae31def64760707917174b`](https://github.com/Group13AI/.github/commit/fb80dd4ffcfaa09c7eae31def64760707917174b). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -1862,6 +1862,50 @@ Independent coefficient and ordered tensor audits passed. This establishes exact
 
 ---
 
+## Source: [r7-exact-rank-28-r8-signed-45-verification.md](r7-exact-rank-28-r8-signed-45-verification.md)
+
+Source blob: `459506e65511d8ff560d5b69da6dd0dc609b7030`. Original proof text and verifier retained.
+
+# Known dimension-seven radial quartic rank 28 and signed dimension-eight bound 45: direct verification
+
+Group 13 collective credit for independent verification, December 23, 2026. [Collection index](README.md). Not a novelty or priority claim.
+
+Let \(H_N=\{x\in\mathbb R^N:\sum_i x_i=0\}\) with its induced Euclidean metric. On this hyperplane,
+\[
+\sum_{1\le i<j\le N}(x_i+x_j)^4
+=3\|x\|^4+(N-8)\sum_i x_i^4.
+\]
+Indeed the pure fourth powers contribute \((N-1)\sum x_i^4\), the cubic-linear terms contribute \(-4\sum x_i^4\), and the quadratic cross terms contribute \(3(\sum x_i^2)^2-3\sum x_i^4\).
+
+At \(N=8\) the correction vanishes, yielding a positive representation with 28 fourth powers on the dimension-seven hyperplane. The middle flattening of the radial quartic has rank \(7\cdot8/2=28\); a product term has flattening rank at most one and the rank-at-most-27 determinantal set is closed. Hence real ordinary/symmetric rank and border rank all equal 28. The 28 equiangular-line design is known, listed for example in [Elzenaar and Waldron, Table 1](https://doi.org/10.1002/jcd.21979); see also [Flavi, Decompositions of Powers of Quadrics](https://arxiv.org/abs/2411.03161). The following is an independent verification, not a discovery of the known rank.
+
+At \(N=9\) the same identity gives 36 positive pair terms and nine negative coordinate terms, hence a signed 45-term upper bound in dimension eight. It is not a 36-term formula or a positive 45-term formula. Combined with the [nonsquare obstruction](radial-quartic-nonsquare-border-rank-r6.md), the verified real rank interval is \(37\le r\le45\) (also for border rank and symmetric variants). The paper does not claim optimality of 45.
+
+## Exact tensor-entry replay
+
+Use the chart \(x_N=-\sum_{i=1}^{N-1}x_i\). Its induced Gram matrix \(G=I+J\) is not the identity. Comparing ordered coefficients of the fourth-order tensor of \(3(x^TGx)^2\) gives \(G_{ij}G_{kl}+G_{ik}G_{jl}+G_{il}G_{jk}\).
+
+```javascript
+for(const N of [8,9]){
+ const n=N-1,terms=[];for(let i=0;i<n;i++){const x=Array(n).fill(0);x[i]=1;terms.push(x)}terms.push(Array(n).fill(-1));
+ const G=(a,b)=>terms.reduce((s,x)=>s+x[a]*x[b],0);
+ let checked=0;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)for(let l=0;l<n;l++){
+   let lhs=0;
+   for(let p=0;p<N;p++)for(let q=p+1;q<N;q++)
+     lhs+=(terms[p][i]+terms[q][i])*(terms[p][j]+terms[q][j])*(terms[p][k]+terms[q][k])*(terms[p][l]+terms[q][l]);
+   lhs-=(N-8)*terms.reduce((s,x)=>s+x[i]*x[j]*x[k]*x[l],0);
+   if(lhs!==G(i,j)*G(k,l)+G(i,k)*G(j,l)+G(i,l)*G(j,k))throw Error("mismatch");
+   checked++;
+ }
+ console.log({dimension:n,checked});
+}
+```
+
+Exact checks pass for 2,401 and 4,096 ordered entries respectively. No numerical solver is needed. A better real R8 construction remains open in this research lane.
+
+---
+
 ## Source: [r8-positive37-two-zero-antipodal-layer.md](r8-positive37-two-zero-antipodal-layer.md)
 
 Source blob: `87f9bdbae58c97c8b51c405cea098bca87ef27e6`. Original proof text and verifier retained.
@@ -2009,6 +2053,66 @@ The final rational inequality \(2(0.02645)(0.17)<0.37277/6-2(0.02645)\) proves \
 ## Limits
 
 No positive 37-term formula with two or more zero defects exists. Positive forms with zero or one zero defect remain open, and this theorem does not handle signed formulas or limiting ordinary real rank-37 sequences. It is not a determination of Omega or any bounty problem.
+
+---
+
+## Source: [r8-positive37-one-zero-weight-obstruction.md](r8-positive37-one-zero-weight-obstruction.md)
+
+Source blob: `a825204679201613fe4ec12276b0a1df7b8fd269`. Original proof text and verifier retained.
+
+# One-zero positive R8 quartics: exclusion of equal and single-exception weights
+
+Group 13 collective credit. Working paper, December 23, 2026. [Collection index](README.md). No priority or external review claim.
+
+**Theorem.** Suppose a positive 37-term decomposition of the eight-dimensional radial quartic has exactly one zero defect coordinate in its whitened symmetric flattening. The remaining 36 normalized weights cannot all be equal, and cannot consist of 35 equal weights and one different weight. Moreover each sign of the remaining defect vector occurs at least eight times.
+
+By [the two-zero reduction](r8-positive37-at-most-one-zero-defect.md) and [its precursor](r8-positive37-two-zero-antipodal-layer.md), orient the remaining directions relative to the zero-defect pole to obtain a positive weighted spherical 4-design on \(S^6\subset\mathbb R^7\), with 36 distinct nodes \(n_i\) and normalized weights \(\alpha_i\). Degree-at-most-two spherical evaluations have dimension 35 and kernel \(K(c)=(63c^2+14c-7)/2\). The whitened Gram matrix is \(I-zz^T\), with \(\alpha_i=(1-z_i^2)/35\) and \(\rho_i=z_i/\sqrt{\alpha_i}\). Hence
+\[
+K(n_i\cdot n_j)=-\rho_i\rho_j\quad(i\ne j), \quad
+\alpha_i=(35+\rho_i^2)^{-1}.
+\]
+The null vector is orthogonal to every degree-at-most-two evaluation column: \(\sum_i\alpha_i\rho_i f(n_i)=0\) for such f. All \(\rho_i\) are nonzero by our assumption and the weight relation to the original defect coordinates.
+
+For each sign, the matrices
+\[
+\sum_{\rho_i>0}\alpha_i|\rho_i|(1,n_i)(1,n_i)^T
+=
+\sum_{\rho_i<0}\alpha_i|\rho_i|(1,n_i)(1,n_i)^T
+\]
+coincide. They are positive semidefinite and positive definite: if a nonzero affine coefficient vector annihilated this matrix, its affine function would vanish on all 36 nodes, contradicting exact integration of its positive square by the design. Each matrix thus has rank eight and each sign has at least eight nodes.
+
+## Two-distance obstruction
+
+If a class of \(k\) nodes has equal normalized defect magnitude \(r\) and the same sign, its two possible distinct-node inner products are
+\[
+a,b=\frac{-7\pm\sqrt{490-126r^2}}{63}.
+\]
+Assume the discriminant \(D=490-126r^2>0\) is rational and not a rational square. The Gram matrix of this class has the form \(G=(1-b)I+(a-b)A+bJ\), where A is an integer zero-diagonal adjacency matrix for the first inner product, and J is the all-ones matrix. Its rank is at most seven. The space \(\ker G\cap\mathbf1^\perp\) has dimension at least \(k-8\). On it A acts by the scalar \(-(1-b)/(a-b)=-1/2-35/\sqrt D\). Since A is integral, the distinct algebraic conjugate has the same algebraic multiplicity; hence \(2(k-8)\le k\). This is impossible for \(k>16\).
+
+## Equal weights and one exception
+
+If all 36 weights equal \(1/36\), then every \(\rho_i^2=1\). The constant null equation forces 18 of each sign. Here \(D=364\) is not a square, so the class of 18 contradicts the two-distance obstruction.
+
+Now suppose 35 weights equal \(\alpha=(35+r^2)^{-1}\), and one equals \(\alpha_*=(35+R^2)^{-1}\), with \(r,R>0\). From \(35\alpha+\alpha_*=1\) we get \(\alpha_*/\alpha=r^2\). Let \(m\) be the absolute difference of the two sign counts in the class of 35; m is positive odd. The constant null equation gives \(m\alpha r=\alpha_*R\), hence \(m=rR\). The two formulas for \(\alpha_*\) now imply
+\[
+m^2=35-34r^2.
+\]
+Thus m is one of 1,3,5. At m=1, \(r^2=R^2=1\), the already excluded equal-weight case. At m=3, \(r^2=13/17\), and the larger same-sign regular class has 19 nodes. At m=5, \(r^2=5/17\) and the larger class has 20 nodes. The discriminants are respectively \(6692/17\) and \(7700/17\), both reduced with prime denominator 17 and hence not rational squares. In both cases the two-distance obstruction applies, contradiction.
+
+This excludes the specified entire single-exception family. Unequal-weight patterns with at least two exceptions among the remaining weights, the zero-free case, and unrestricted signed or border rank all remain open.
+
+
+## Uniform magnitude within each sign is also impossible
+
+Suppose the positive and negative classes have respective counts \(m,n=36-m\), and magnitudes \(r,s>0\), with each class internally uniform. Interchange signs so \(8\le m\le18\le n\). Let \(A=m/(35+r^2)\) and \(B=n/(35+s^2)\) be their total weights. Then \(A+B=1\), \(Ar=Bs\) and \(Ar^2+Bs^2=1\), by the normalized null vector. Substitution gives \(rs=1\) and \(A=1/(1+r^2)\), so
+\[
+r^2=\frac{35-m}{m-1},\qquad s^2=\frac{m-1}{35-m}.
+\]
+In the larger class, \(D=490-126s^2\). For the eleven possible m from 8 through 18, respectively, the reduced rational discriminants are
+\[
+1372/3,\ 5866/13,\ 11116/25,\ 875/2,\ 9884/23,\ 4634/11,\ 412,\ 2009/5,\ 7420/19,\ 378,\ 364.
+\]
+All are positive nonsquares (a reduced rational square has both a square numerator and a square denominator). Since the larger class has at least 18 nodes, the two-distance adjacency argument above excludes every split. Therefore at least one sign class must itself contain unequal magnitudes. This does not exclude a two-level distribution if both magnitudes can occur within a sign class.
 
 # Part III. Sparse halves (Erdős #128)
 
