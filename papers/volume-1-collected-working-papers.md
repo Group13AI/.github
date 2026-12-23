@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 18:23 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 19:46 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-82 linked manuscripts, organized in six chapters. Source revision: [`492c03414a99da65d60502b3c2d3f9c5ce35f200`](https://github.com/Group13AI/.github/commit/492c03414a99da65d60502b3c2d3f9c5ce35f200). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+82 linked manuscripts, organized in six chapters. Source revision: [`a92e0795ff340497a5ce1a1cd7cd565fc4c916f2`](https://github.com/Group13AI/.github/commit/a92e0795ff340497a5ce1a1cd7cd565fc4c916f2). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤186, endpoint optimum 279; span187 witness endpoint275 (optimality open); classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum 275; span≤186 optimum279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -2335,7 +2335,7 @@ The zero-free case with three or more distinct magnitudes remains open, as does 
 
 ## Source: [r8-positive37-one-zero-two-magnitude-sign-balance.md](r8-positive37-one-zero-two-magnitude-sign-balance.md)
 
-Source blob: `e8596ecab4cdc7d2e45b30387eddc62bd3e313d0`. Original proof text and verifier retained.
+Source blob: `e5dfe75b376f2564e507ba6ed4345ea3abdccfb1`. Original proof text and verifier retained.
 
 # One-zero positive R8 quartics with two defect magnitudes: sign-balance obstruction
 
@@ -2396,6 +2396,15 @@ This proves the sign-balance restriction for the specified positive 37-term one-
 ## Further exclusion: balanced sizes 4+32
 
 In the 32-node class each sign cell has size 16. Its squared defect t satisfies \(0<t<35/31\) by positivity of the other squared defect. Consequently \(10<z=4900/(490-126t)<151900/10780<  15\); in particular \(9<z<25\), so z cannot be an odd integer square. The eigenvalue \(\lambda=-1/2-\sqrt z/2\) of a 16-vertex simple graph has multiplicity at least eight. Its algebraic degree is at most two. If it is integral then z is an odd square, already impossible. If quadratic irrational its two distinct conjugates fill all sixteen eigenvalues with multiplicity eight each. Trace zero forces the other conjugate to be \(-\lambda\). Therefore the minimal polynomial is \(X^2-c\) for an integer c=λ²>1, and symmetry yields \(A_g^2=cI\). Each vertex has degree c>1, so two different neighbors of any vertex have a common neighbor, forcing a positive off-diagonal entry of \(A_g^2\). Contradiction. This excludes 4+32 as well; seven balanced counts remain, with smaller class sizes 6,8,...,18. No claim for these seven or arbitrary magnitudes.
+
+
+## Further exclusion: balanced sizes 6+30
+
+For the 30-node magnitude class there are 15 nodes of each sign, and \(0<t<35/29\), giving \(10<z<29/2\). A same-sign cell of size 15 supplies an adjacency eigenvalue \(-5/2<\lambda<-2\) of multiplicity at least seven. It is not integral; its algebraic degree is at most two. Write its monic quadratic minimal polynomial as \(X^2-aX+b\) with integer coefficients, and conjugate \(\mu=a-\lambda\). Each conjugate occurs seven times; the remaining eigenvalue is \(c=-7a\) by trace zero. The squared trace is \(56a^2-14b\le210\), implying \(4a^2-b\le15\). Also \(c^2\le210\) gives \(|a|\le2\).
+
+If \(a=-2\), then \(0<\mu<1/2\) and b<0, whereas the squared trace gives b≥1. For \(a=-1\), \(1<\mu<3/2\) and \(-15/4<b<-2\), so b=-3. For \(a=0\), the interval for λ implies b=-5 or -6. If a=1 or 2, then c=-7 or -14, whose absolute value exceeds both positive conjugate μ and any other eigenvalue. This violates the Perron spectral-radius property of a nonnegative adjacency matrix. For a=-1,b=-3 the cubic trace is \(7(a^3-3ab)+(-7a)^3=273\), not divisible by six, impossible for a simple undirected graph.
+
+It remains to consider a=0 and b=-D for D=5 or 6. Its symmetric spectrum implies every odd closed-walk count is zero, hence the graph is bipartite. Its rank 14 on 15 vertices forces the two sides to have sizes 7 and 8. The 7×8 incidence block M has all seven singular values equal to \(\sqrt D\), so \(MM^T=DI_7\). The seven row supports must be disjoint and each have D entries, which requires 7D≤8, impossible. Thus balanced 6+30 is excluded, leaving six balanced count splits, 8+28 through 18+18. No claim for the remaining splits or for general rank.
 
 # Part III. Sparse halves (Erdős #128)
 
@@ -6432,7 +6441,7 @@ Independent root audit of the 64 choices and all twelve source statements passed
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `2e62ae385245b25ef4f72d6cf64cefe0521642cf`. Original proof text and verifier retained.
+Source blob: `6a3c131d272e95362d1e52f8a837166343546584`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -6551,6 +6560,39 @@ const A=[0,1,4,6,88,102,118,140,151,171,196,208,215,225,243,251,266,275];
 const D=A.flatMap((x,i)=>A.slice(0,i).map(y=>x-y));
 if(A.length!==18||D.length!==153||new Set(D).size!==153||A.at(-1)-A[4]!==187||A.at(-1)!==275)throw Error("invalid witness");
 console.log("verified endpoint 275, span 187, all 153 differences distinct");
+```
+
+
+## Exact closure through appended span 187
+
+**Theorem (extended finite domain).** For prefix {0,1,4,6} followed by exactly fourteen strictly later integer marks of internal appended span at most 187, the minimum possible endpoint is **275**. The span-187 witness above attains it. All smaller spans (through 186) already have minimum endpoint 279 in their combined domain. At span 187, T≥13 by the prefix constraint, and any endpoint strictly below 275 requires T≤87. The exhaustive worker search over all 373 gap sets and a separate compiled C++ implementation enumerating *both* orientations without reversal reduction yielded identical counts: 54,778 ordered rulers, 4,108,350 shift checks, zero improved joins. The independent compiled replay exited successfully. No wider finite spans or infinite Erdős #39 are settled.
+
+For independent reproduction of the new span, compile the following with a standard C++17 compiler, then run. It marks all thirteen gaps before DFS and verifies every newly formed nonconsecutive difference, so all valid internal rulers occur exactly once. The final cross-prefix collision test is sufficient by the original proof above. Expected output: `sets=373 rulers=54778 tests=4108350 better=0`.
+
+```cpp
+#include <iostream>
+#include <array>
+#include <chrono>
+using namespace std;
+const int L=187,H=275;
+int g[13], y[14]; bool used[H+1];
+long long sets=0,rulers=0,tests=0,better=0;
+void recurse(int mask,int k){
+ if(k==13){++rulers; for(int t=13;t+L<H;t++){++tests; bool collision=false;
+ for(int j=0;j<14&&!collision;j++)for(int a:{0,1,4,6})if(used[t+y[j]-a]){collision=true;break;}
+ if(!collision)++better;} return;}
+ for(int b=0;b<13;b++)if((mask>>b)&1){int p=y[k]+g[b]; bool ok=true;
+ for(int j=0;j<k;j++)if(used[p-y[j]]){ok=false;break;}
+ if(!ok)continue; for(int j=0;j<k;j++)used[p-y[j]]=true; y[k+1]=p;
+ recurse(mask^(1<<b),k+1); for(int j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void make(int k,int lo,int rem){
+ if(k==13){if(rem==0){++sets;for(int d:g)used[d]=true;recurse(8191,0);for(int d:g)used[d]=false;}return;}
+ int n=13-k;
+ for(int i=lo;n*i+n*(n-1)/2<=rem;i++){g[k]=i;make(k+1,i+1,rem-i);}
+}
+int main(){make(0,7,L);cout<<"sets="<<sets<<" rulers="<<rulers<<" tests="<<tests<<" better="<<better<<"\n";return !(sets==373&&rulers==54778&&tests==4108350&&better==0);}
 ```
 
 ---
