@@ -69,3 +69,7 @@ const D=S.flatMap((x,i)=>S.slice(0,i).map(y=>x-y));
 if(D.length!==153||new Set(D).size!==153||S[17]-S[4]!==182)throw Error('invalid witness');
 console.log('153 distinct differences; endpoint 279');
 ```
+
+## Exact closure through span 182
+
+The span-182 search is now complete. With incumbent 279, every feasible ordered normalized ruler must be tested at shifts 13 through 96 for an endpoint strictly below 279. Both the research lane and independent replay give 101 gap sets, 4,986 oriented rulers and 418,824 shift checks, with zero improvements. To reproduce, run the original JavaScript enumeration only at L=182; change the finish-loop predicate to T+L<279 and replace the printed shift count by rulers*(266-L). The existing difference table size284 remains sufficient. The earlier certified minimum284 for L≤181 excludes all smaller spans at the new incumbent. The explicitly verified witness in the preceding section attains279 at L=182. Thus **279 is the exact minimum endpoint for the fixed prefix followed by 14 larger marks of internal span at most182**. Larger spans and the infinite problem are not resolved.
