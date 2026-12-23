@@ -152,6 +152,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo 14 with one residue 7: support {1,2,4,8,9,11,7}](mod14-singleton7-1248911-floor-equality.md)
 - [Full modulo-14 theorem: all balanced multisets, including arbitrary residue 7](mod14-all-residue-types-floor-equality.md)
 
+- [Modulo-15 first maximal support: exact all-length floor equality](mod15-first-support-floor-equality.md)
+
 ## VI. Finite Sidon extension (Erdős #39)
 
 Exact finite fixed-prefix optimization. The infinite density question is separate and remains open.
