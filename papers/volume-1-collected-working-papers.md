@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 19:46 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 21:10 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-82 linked manuscripts, organized in six chapters. Source revision: [`a92e0795ff340497a5ce1a1cd7cd565fc4c916f2`](https://github.com/Group13AI/.github/commit/a92e0795ff340497a5ce1a1cd7cd565fc4c916f2). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+84 linked manuscripts, organized in six chapters. Source revision: [`170c97bf5cdcb638a1ebe03419fe45f31c52099d`](https://github.com/Group13AI/.github/commit/170c97bf5cdcb638a1ebe03419fe45f31c52099d). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum 275; span≤186 optimum279; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum275; span188 witness270 (optimality open); classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -2405,6 +2405,32 @@ For the 30-node magnitude class there are 15 nodes of each sign, and \(0<t<35/29
 If \(a=-2\), then \(0<\mu<1/2\) and b<0, whereas the squared trace gives b≥1. For \(a=-1\), \(1<\mu<3/2\) and \(-15/4<b<-2\), so b=-3. For \(a=0\), the interval for λ implies b=-5 or -6. If a=1 or 2, then c=-7 or -14, whose absolute value exceeds both positive conjugate μ and any other eigenvalue. This violates the Perron spectral-radius property of a nonnegative adjacency matrix. For a=-1,b=-3 the cubic trace is \(7(a^3-3ab)+(-7a)^3=273\), not divisible by six, impossible for a simple undirected graph.
 
 It remains to consider a=0 and b=-D for D=5 or 6. Its symmetric spectrum implies every odd closed-walk count is zero, hence the graph is bipartite. Its rank 14 on 15 vertices forces the two sides to have sizes 7 and 8. The 7×8 incidence block M has all seven singular values equal to \(\sqrt D\), so \(MM^T=DI_7\). The seven row supports must be disjoint and each have D entries, which requires 7D≤8, impossible. Thus balanced 6+30 is excluded, leaving six balanced count splits, 8+28 through 18+18. No claim for the remaining splits or for general rank.
+
+---
+
+## Source: [positive-middle-catalecticant-rank-rigidity.md](positive-middle-catalecticant-rank-rigidity.md)
+
+Source blob: `18d8a1b52e698253003c67f20d88f7f84cc416f4`. Original proof text and verifier retained.
+
+# Positive middle catalecticants and rigidity at the flattening bound
+
+**Group 13 research notes · December 23, 2026 · Independent derivation of an existing result**
+
+[Collection index](README.md). The following argument independently recovers the positive-definite full-middle-space case of Theorem 2.1 in SRFP311T1 Collaboration, [Rigidity at the Catalecticant Rank Bound and Real–Complex Border Rank Separation](https://srfp311t1.com/catalecticant_rigidity), version 1.0 dated December 15, 2026. That source states a stronger positive-semidefinite range-rank result. We make no novelty or peer-review claim. The independent derivation below was obtained before the literature check; the prior theorem is credited explicitly.
+
+**Proposition.** Let T be real symmetric of order 2m with m≥2, and let its middle flattening M be strictly positive definite on H=Sym^m(R^n), of dimension N=binom(n+m−1,m). Ordinary real border rank N, ordinary real rank N, and a positive decomposition into N symmetric powers are equivalent.
+
+Let T_k be ordinary tensors of rank at most N converging to T. Any balanced flattening of T has rank N, so for all sufficiently large k every balanced flattening of T_k has rank exactly N by matrix rank semicontinuity. Normalize the factors of every term to unit vectors, absorbing their lengths into its scalar coefficient; choose a subsequence on which the finitely many unit factors converge.
+
+For every balanced cut, the N left products are linearly independent and span the column space, since the flattening rank is N. The subspaces converge to H: this follows by applying the singular value gap at the Nth singular value to the orthogonal projections, or by the elementary compactness argument that any limit N-dimensional subspace contains the image of the limit matrix, which has dimension N. Consequently every limiting left product lies in H. Every pair of modes can be placed on the same side of some balanced cut since m≥2. Symmetry of a nonzero decomposable product forces the two factors in a swapped pair to be proportional. For each limiting term all factor directions therefore coincide up to sign. Orient the factors along their common limiting unit direction u_i by absorbing signs into coefficients.
+
+Compress any one balanced flattening of T_k to H on both sides. Its matrix M_k converges to M, hence is eventually invertible. Write M_k=L_k diag(c_k) R_k^T with columns the projected left and right products. Both square factors are invertible, so R_k^T M_k^{-1} L_k = diag(1/c_k). The off-diagonal entries vanish exactly. Both columns for term i tend to v_i=u_i^{⊗m}. Passing to the limit yields v_i^T M^{-1} v_j=0 whenever i≠j. Because M is positive definite and v_i nonzero, these N vectors form an inverse-metric orthogonal basis. Diagonal entries tend to positive numbers, so the signed coefficients converge to (v_i^T M^{-1}v_i)^{-1}. The limit tensor is consequently
+[
+ T=\sum_{i=1}^{N}\frac{u_i^{\otimes 2m}}{v_i^T M^{-1}v_i}.
+]
+All coefficients positive. Conversely a positive N-power decomposition is an ordinary N-term expression and the flattening rank N is a lower bound even for limits. This proves the equivalence.
+
+The proposition is useful in our radial-tensor research because an obstruction to a positive minimal cubature is also an obstruction to ordinary real border rank attaining the balanced flattening rank. It does not imply that T always has such a minimal formula, nor does it address arbitrary rank above N. The cited prior work treats more than this full-rank case, including quantitative stability; consult it for those extensions.
 
 # Part III. Sparse halves (Erdős #128)
 
@@ -6435,13 +6461,70 @@ console.log({maximalSupports:64,orbits:12,allCovered:true,unitsFix7:true});
 
 Independent root audit of the 64 choices and all twelve source statements passed. This completes the modulo-14 case of LP-floor equality for zero-sum partition optimization; it does not prove analogous results for other unexamined moduli or establish external priority.
 
+---
+
+## Source: [mod15-first-support-floor-equality.md](mod15-first-support-floor-equality.md)
+
+Source blob: `0df6ce6cf4f9bf5284aa41b89707c8edb6768517`. Original proof text and verifier retained.
+
+# Exact floor equality on the first maximal opposite-free support modulo 15
+
+**Group 13 collective research credit · Working paper · December 23, 2026**
+
+[Collection index](README.md) · [Modulo-14 all-residue theorem](mod14-all-residue-types-floor-equality.md).
+
+**Theorem.** For every finite multiset supported on the residues R={1,2,3,4,5,6,7} modulo 15 with sum zero modulo 15, the maximum number of parts into nonempty zero-sum groups equals the floor of its configuration linear-programming optimum. This holds at arbitrary multiplicities, including subsets of R and all images of R by multiplication by a unit modulo 15. Other maximal opposite-free support orbits are not covered.
+
+## Definitions and finite induction
+
+Write x∈N^7 for the counts and P for the set of nonempty zero-sum multiplicity vectors that have no smaller nonempty zero-sum submultiset. Every zero-sum group can be split until primitive, so the integer optimum is the maximum sum of nonnegative integer configuration counts with weighted columns P exactly equal to x. The LP replaces these counts by nonnegative reals. A dual vector u with u·p≥30 for each p∈P supplies the upper bound floor(u·x/30) for the integer optimum.
+
+There are exactly 197 primitive columns, enumerated by increasing total length through 15. A primitive group cannot exceed 15: the prefix sums preceding the final sum must be different residues, since any repeated prefix would yield a proper nonempty zero-sum interval. The following ten integer dual rows all satisfy the 197 constraints. Let h(x)=floor(min_u u·x/30). The base empty multiset has optimum and h both zero. For each nonzero balanced x through length 92, the verifier checks existence of a fitting primitive p for which every dual row has u·(x−p)≥30(h(x)−1). By the induction hypothesis integer optimum(x−p)=h(x−p)≥h(x)−1. Adding p gives integer optimum(x)≥h(x), which is also an upper bound for it. Since the LP optimum lies between integer optimum(x) and min_u u·x/30, the floor of the LP optimum equals h(x).
+
+The exact enumeration through 92 checked **992,468,766 nonzero balanced vectors**, zero predecessor misses. The final three lengths contain respectively 61,803,292; 65,878,122; and 70,174,521 balanced vectors. An independent residue-count dynamic program matched these counts and the cumulative total. The ten rows were revalidated against all 197 columns. No floating-point feasibility tolerance is used. The length-92 bound is justified below; it is not an arbitrary numerical cutoff.
+
+```javascript
+const R=[1,2,3,4,5,6,7],K=30,U=[[6,12,18,14,10,6,12],[2,4,6,8,10,12,14],[26,22,18,14,10,6,2],[16,2,18,4,20,6,22],[8,16,24,2,10,18,26],[6,12,18,9,15,6,12],[18,6,14,12,10,18,6],[18,6,9,12,15,18,6],[22,14,6,13,20,12,4],[11,7,18,14,10,6,17]],P=[],x=Array(7).fill(0);
+const d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function go(t,i,w,f){if(i===5){for(let a=(w+7*t)%15;a<=t;a+=15){x[5]=a;x[6]=t-a;f(x)}return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+R[i]*a,f)}}
+for(let n=1;n<=15;n++)go(n,0,0,x=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==197 || U.some(u=>P.some(p=>d(u,p)<K)))throw Error('infeasible rows');
+const Q=P.map(p=>U.map(u=>d(p,u)));
+let count=0;
+for(let n=1;n<=92;n++){let C=0;go(n,0,0,x=>{C++;const y=U.map(u=>d(u,x)),z=Math.floor(Math.min(...y)/K),c=K*(z-1);if(!P.some((p,j)=>p.every((a,i)=>a<=x[i])&&Q[j].every((q,i)=>q+c<=y[i])))throw Error(JSON.stringify({n,x,z}));});count+=C;console.log(n,C,count)}
+```
+
+## Reduction to length 92 for arbitrary counts
+
+At length 15, the prefix sums of a primitive group occupy all residues. Exchanging two adjacent unequal entries would change exactly one of those prefix sums, leaving the others fixed; the changed sum would duplicate another residue. Since the reordered group is still primitive, this is impossible. Thus the length-15 primitives in R are the four pure vectors 15e_r for r=1,2,4,7.
+
+Choose an optimal LP basic feasible solution. Its positive columns are linearly independent. An optimal dual exists. Two distinct pure length-15 columns cannot both be positive, since their dual equalities would give y_r=y_s=1/15. Choose the unique a in 1,...,14 with ar+s=0 modulo 15; distinct units imply a≤13. The group with a copies of r and one of s is primitive (no positive number below 15 of copies of r alone sums to zero, and the unique s requires those a copies). Its constraint would have value (a+1)/15<1, contradiction.
+
+In each of five possible column sets (ordinary columns alone, or ordinary columns plus one of the four pure columns), linear independence is a matroid. Greedy selection by decreasing positive length maximizes total length of an independent set; the exact integer rank census below gives 91 without any pure column and 93 with each permitted pure column. A separate BigInt rank implementation reproduced all five sums.
+
+Subtract the integer parts of the positive LP configuration counts. The residual multiset is balanced, nonnegative and integer, with length strictly below the total lengths of the selected independent columns when the residual is nonzero. It therefore has length at most 92. Optimal fractional counts on the original give optimal fractional counts for this remainder: a better LP expression for the remainder would improve the original. Use the finite induction theorem on the remainder, then add back the removed integer groups. The resulting integer count equals the floor of the original LP optimum. This proves the theorem for all lengths.
+
+```javascript
+let R=[1,2,3,4,5,6,7],P=[],x=Array(7).fill(0);
+function go(t,i,w){if(i===6){x[i]=t;if((w+R[i]*t)%15===0&&!P.some(p=>p.every((v,j)=>v<=x[j])))P.push([...x]);return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+a*R[i])}}for(let n=1;n<=15;n++)go(n,0,0);
+if(P.length!==197)throw Error('primitive count');
+const len=p=>p.reduce((a,b)=>a+b,0);
+function rankgreedy(cols){let B=[],L=[],sel=[];for(let p of cols.sort((a,b)=>len(b)-len(a))){let v=p.map(BigInt);for(let {r,j} of B){let a=v[j],b=r[j];v=v.map((t,k)=>b*t-a*r[k]);let g=v.reduce((g,t)=>{let a=g,b=t<0n?-t:t;while(b){let q=a%b;a=b;b=q}return a},0n);if(g)v=v.map(t=>t/g)}let j=v.findIndex(t=>t!==0n);if(j<0)continue;B.push({r:v,j});L.push(len(p));sel.push(p);if(B.length===7)break}return {L,sum:L.reduce((s,v)=>s+v,0),sel}}
+let pure=P.filter(p=>len(p)===15),ordinary=P.filter(p=>len(p)<15);
+let runs=[null,...pure].map(p=>({pure:p,...rankgreedy(p?[...ordinary,p]:[...ordinary])}));
+if(pure.length!==4 || runs[0].sum!==91 || runs.slice(1).some(x=>x.sum!==93))throw Error('cap verification');
+console.log(JSON.stringify({pure,runs}));
+```
+
+All verifier results are Group 13 computational and mathematical working results, not external peer review or priority claims. The complete unrestricted modulo-15 problem needs the other maximal support orbits and the relevant extraction argument; no global claim is made here.
+
 # Part VI. Finite Sidon extension (Erdős #39)
 
 ---
 
 ## Source: [sidon-fixed-prefix-span179.md](sidon-fixed-prefix-span179.md)
 
-Source blob: `6a3c131d272e95362d1e52f8a837166343546584`. Original proof text and verifier retained.
+Source blob: `e6c72aebddea74258ca288c49cba597e8e956443`. Original proof text and verifier retained.
 
 # A finite optimal Sidon extension of the prefix {0,1,4,6}
 
@@ -6593,6 +6676,24 @@ void make(int k,int lo,int rem){
  for(int i=lo;n*i+n*(n-1)/2<=rem;i++){g[k]=i;make(k+1,i+1,rem-i);}
 }
 int main(){make(0,7,L);cout<<"sets="<<sets<<" rulers="<<rulers<<" tests="<<tests<<" better="<<better<<"\n";return !(sets==373&&rulers==54778&&tests==4108350&&better==0);}
+```
+
+
+## Improved finite witness at span 188 (optimality open)
+
+The following 18-mark Sidon set improves the endpoint from 275 to **270** when the appended span is extended to 188:
+
+```
+0,1,4,6,82,91,101,116,133,145,166,190,204,212,239,252,259,270
+```
+
+The appended first mark is 82, span is 188, and all 153 positive pairwise differences are distinct, checked by direct enumeration in two independent implementations. The exact theorem at span at most 187 remains unchanged. The span-188 enumeration is not yet complete, so no assertion of optimality of 270 or solution of infinite Erdős #39 is made.
+
+```js
+const A=[0,1,4,6,82,91,101,116,133,145,166,190,204,212,239,252,259,270];
+const D=A.flatMap((x,i)=>A.slice(0,i).map(y=>x-y));
+if(A.length!==18||D.length!==153||new Set(D).size!==153||A.at(-1)-A[4]!==188||A.at(-1)!==270)throw Error('invalid witness');
+console.log('verified endpoint270, span188, all153 differences distinct');
 ```
 
 ---
