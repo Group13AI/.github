@@ -371,3 +371,56 @@ console.log({nodes,certified,prior,empty,maxCost});
 
 
 ```
+
+## Further improvement: minimum capacity 0.064
+
+**Theorem (extension).** Every normalized real weighting on G₂ with all capacities at least 0.064 has a fractional half of cost strictly less than 1/50. The same continuous simplex box certificate below has new upper gates and inherits the 0.0645 proof wherever all tightened lower bounds are at least 645/10000. The original and independent full replays both exhausted 302,627 nodes: 150,977 certified directly, 337 inherited, zero empty or unresolved. Maximum new direct cost 1,999,998/100,000,000. This expands the certified all-coordinate-floor region by (232/226)^11, about 33.4 percent, relative to 0.0645. It does not settle all G₂ weightings or general Erdős #128.
+
+```javascript
+// All coordinates use denominator 10000.
+const D=10000, base=640, target=D/2;
+const E=[];
+for(let i=0;i<5;i++) E.push([i,(i+1)%5],[5+i,(i+1)%5],[5+i,(i+4)%5],[10,5+i]);
+for(const i of [3,5,6,8]) E.push([11,i]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const cost=h=>E.reduce((s,[u,v])=>s+h[u]*h[v],0);
+const check=(h,w)=>sum(h)===target&&h.every((x,i)=>x>=0&&x<=w[i])&&50*cost(h)<D*D;
+const upper=[1144,1144,972,1399,972,972,972,972,972,972,1399,972];
+const adj=Array.from({length:12},(_,i)=>E.reduce((s,[a,b])=>s|(a===i?1<<b:b===i?1<<a:0),0));
+const masks=Array.from({length:4096},(_,m)=>m).map(m=>
+ [m,Array.from({length:12},(_,i)=>i).filter(i=>m>>i&1),E.filter(([a,b])=>(m>>a&1)&&(m>>b&1))])
+ .filter(([,I])=>I.length>=4&&I.length<=9).sort((a,b)=>a[2].length-b[2].length);
+function witness(L){
+ for(const [m,I,ed] of masks){
+  let d=target;for(const i of I)d-=L[i];if(d<0)continue;
+  let c=0;for(const [a,b] of ed)c+=L[a]*L[b];if(50*c>=D*D)continue;
+  for(let j=0;j<12;j++)if(!(m>>j&1)&&d<=L[j]){
+   let z=c,Y=adj[j]&m;for(;Y;Y&=Y-1)z+=d*L[31-Math.clz32(Y&-Y)];
+   if(50*z<D*D){
+    const h=L.map((v,i)=>m>>i&1?v:i===j?d:0);
+    if(!check(h,L)||cost(h)!==z)throw Error('box witness');
+    return z;
+   }
+  }
+ }
+ return null;
+}
+for(let i=0;i<12;i++){let L=Array(12).fill(base);L[i]=upper[i];if(witness(L)===null)throw Error('gate');}
+const stack=[[Array(12).fill(base),upper]];
+let nodes=0,certified=0,empty=0,maxCost=0,prior=0;
+while(stack.length){
+ const [L,U]=stack.pop();nodes++;
+ const l=sum(L),u=sum(U);
+ if(l>D||u<D){empty++;continue;}
+ const G=L.map((x,i)=>Math.max(x,D-u+U[i]));
+ const H=U.map((x,i)=>Math.min(x,D-l+L[i]));
+ const q=witness(G);
+ if(q!==null){certified++;maxCost=Math.max(maxCost,q);continue;}
+ if(G.every(x=>x>=645)){prior++;continue;} let j=0;for(let i=1;i<12;i++)if(H[i]-G[i]>H[j]-G[j])j=i;
+ if(H[j]-G[j]<=1)throw Error('unresolved box');
+ const mid=(G[j]+H[j])>>1,lo=G.slice(),hi=H.slice();lo[j]=mid;hi[j]=mid;
+ stack.push([lo,H],[G,hi]);
+}
+
+if(nodes!==302627||certified!==150977||prior!==337||empty!==0||maxCost!==1999998)throw Error('census');console.log({nodes,certified,empty,maxCost,prior});
+```
