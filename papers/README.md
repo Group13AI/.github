@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.0645; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; all nine-run profiles with minimum length 4 at 25/64 | Wider nine-run profiles and Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13; complete ordinary mod14 and three singleton-7 supports | Nine remaining maximal singleton-7 supports |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤181, endpoint optimum 284; span182 witness279 | Span182 optimality and wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤182, endpoint optimum 279 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -126,7 +126,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 
 Exact finite fixed-prefix optimization. The infinite density question is separate and remains open.
 
-- [Exact finite Sidon extension, current span at most 181](sidon-fixed-prefix-span179.md)
+- [Exact finite Sidon extension, current span at most 182](sidon-fixed-prefix-span179.md)
 
 ## Reproduction and attribution
 
