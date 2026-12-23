@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 21:10 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 23, 2026, 23:18 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-84 linked manuscripts, organized in six chapters. Source revision: [`170c97bf5cdcb638a1ebe03419fe45f31c52099d`](https://github.com/Group13AI/.github/commit/170c97bf5cdcb638a1ebe03419fe45f31c52099d). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+85 linked manuscripts, organized in six chapters. Source revision: [`13bf3019340aeece037d893dd30e593f120bedb6`](https://github.com/Group13AI/.github/commit/13bf3019340aeece037d893dd30e593f120bedb6). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -14,9 +14,9 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
-| Sparse halves | G₂ floor 0.0635; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Two of 16 modulo-15 support classes closed; remaining 14 and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum275; span188 witness270 (optimality open); classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -27,6 +27,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 - **Finite-to-unbounded proof:** the modular papers refine all partitions into primitive zero-sum groups, use dual LP witnesses, then reduce arbitrary multiplicity to a bounded balanced remainder. The finite Sidon proof uses exhaustive exact difference constraints and an attaining witness rather than LP rounding. The methods are analogous but do not imply one another's theorems.
 
 All proofs, machine-checkable scripts, and scope limitations remain accessible below. Read the newest result in each proof chain first for the statement, and follow earlier papers for dependencies. Historical intermediate papers are retained for reproducibility. This index is a living volume: new results extend the appropriate chapter rather than appearing as disconnected announcements.
+
 
 # Part I. Radial tensors and exact approximation
 
@@ -977,6 +978,7 @@ Continuity passes the uniform lower bound to the closure. The regular-direction 
 ## Arithmetic and interpretation
 
 For \(m=5,6,7,8\) the respective values are \(5/68,\,2/79,\,7/865,\,16/6451\). The simple coefficient-convolution argument explains why cancellation of the noncentral harmonics is optimal in this family; it does not assert a rank formula for unrelated tensors, or an improved matrix multiplication exponent.
+
 
 # Part II. Geometric tensor decomposition and frames
 
@@ -2410,7 +2412,7 @@ It remains to consider a=0 and b=-D for D=5 or 6. Its symmetric spectrum implies
 
 ## Source: [positive-middle-catalecticant-rank-rigidity.md](positive-middle-catalecticant-rank-rigidity.md)
 
-Source blob: `18d8a1b52e698253003c67f20d88f7f84cc416f4`. Original proof text and verifier retained.
+Source blob: `e65609ffcc0b35ccf51968e4ef6f34d4c9d46376`. Original proof text and verifier retained.
 
 # Positive middle catalecticants and rigidity at the flattening bound
 
@@ -2431,6 +2433,213 @@ Compress any one balanced flattening of T_k to H on both sides. Its matrix M_k c
 All coefficients positive. Conversely a positive N-power decomposition is an ordinary N-term expression and the flattening rank N is a lower bound even for limits. This proves the equivalence.
 
 The proposition is useful in our radial-tensor research because an obstruction to a positive minimal cubature is also an obstruction to ordinary real border rank attaining the balanced flattening rank. It does not imply that T always has such a minimal formula, nor does it address arbitrary rank above N. The cited prior work treats more than this full-rank case, including quantitative stability; consult it for those extensions.
+
+
+## A nonradial explicit six-term family
+
+For \(F_k=x^4+y^4+z^4+2k(x^2y^2+y^2z^2+z^2x^2)\), \(0<k\le3/2\), take \(a^2=(3-\sqrt{9-4k^2})/(2k)\) and \(w=1/(2(1+a^4))\). The six-term positive decomposition is
+\[
+ F_k=w\sum_{\mathrm{cyclic}}[(x+ay)^4+(x-ay)^4].
+\]
+Every odd cross-power cancels; each pure coefficient is \(2w(1+a^4)=1\), and each mixed coefficient is \(12wa^2=2k\). In the Euclidean symmetric-square basis the middle flattening has diagonal-coordinate block with diagonal one and off-diagonal \(k/3\), and three other eigenvalues \(2k/3\). Thus its rank is six throughout this interval. The six positive terms attain the lower bound, so ordinary and symmetric real rank and border rank all equal six. This gives a simple explicit witness; it is not a new general rank theorem or novelty claim. For context, Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Proposition 1.3, cite Reznick's positive-definite ternary quartic representation result. The cyclic-pair formula above need not cover the whole positive-definite interval, and no obstruction is claimed for \(k>3/2\).
+
+
+## Explicit integer sextic moment functional with positive middle flattening but no positive power representation
+
+Let L be a linear functional on degree-six ternary forms. Set L to zero on any monomial with an odd exponent, and set the even moments by the table below, symmetric under swapping x and y:
+
+| Monomial(s) | L |
+|---|---:|
+| x⁶,y⁶ | 100000 |
+| z⁶,x⁴y²,x²y⁴ | 1 |
+| x⁴z²,y⁴z² | 100 |
+| x²z⁴,y²z⁴ | 5 |
+| x²y²z² | 2 |
+
+Define the symmetric tensor T by evaluating L on the corresponding degree-six products of coordinate variables. In the cubic monomial basis its middle matrix splits into three three-dimensional parity blocks and one singleton (positive diagonal scaling between the monomial and normalized symmetric basis does not change positivity). The x and y blocks are identical, [[100000,1,100],[1,1,2],[100,2,5]], with leading principal minors 100000,99999,90395. The z block [[1,5,5],[5,100,2],[5,2,100]] has leading principal minors 1,75,5096. The xyz singleton is 2. Sylvester's criterion establishes strict positive definiteness and rank ten.
+
+The classical Motzkin polynomial M=x⁴y²+x²y⁴+z⁶−3x²y²z² is nonnegative on real space by arithmetic-geometric mean. Here L(M)=−3. Any representation T=Σ_i b_i u_i^{⊗6} with b_i>0 would give L(M)=Σ_i b_i M(u_i)≥0. Consequently no positive power representation exists, and the catalecticant rigidity result above implies ordinary real border rank at least eleven. Exact rank is not claimed.
+
+The separation of positive-semidefinite catalecticants from positive sixth-power cones is established in the literature, e.g. Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Section 6. This note supplies an explicit checked integer example via the classical Motzkin witness, not a new separation theorem or novelty claim.
+
+
+## Explicit 13-term signed upper bound for the sextic
+
+For the moment tensor above, put (F=L((a x+b y+c z)^6)), with L acting on the formal coordinates a,b,c. Set (p=\sqrt{98/3}). Then the following identity holds:
+
+\[
+\begin{aligned}
+F={}&\tfrac12\sum_{s,t\in\{-1,1\}}(x+s y+t z)^6
+-\tfrac12[(x+y)^6+(x-y)^6]\\
+&+\tfrac9{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+\tfrac{290393}{3}(x^6+y^6)-\tfrac{58}{49}z^6.
+\end{aligned}
+\]
+
+There are thirteen powers. Dividing polynomial coefficients by their multinomial factors gives the moment table. Every exponent triple with an odd entry cancels. The four full-support powers contribute 2 to each even moment. The xy pair contributes -1 to each even moment with z exponent zero. The xz pair contributes (9/98)(98/3)^{i/2} if the y exponent is zero; the yz pair contributes the analogous term. The pure-axis terms repair the remaining pure moments. These statements verify all 28 exponent triples exactly, without floating-point evaluation of the square root. An independent rational check of the 28 moments agrees.
+
+For reproducibility (Python 3):
+
+```python
+from fractions import Fraction as Q
+for i in range(7):
+    for j in range(7-i):
+        k=6-i-j
+        v=Q(0)
+        if not (i%2 or j%2 or k%2):
+            v=Q(2)
+            if k==0: v-=1
+            if j==0: v+=Q(9,98)*Q(98,3)**(i//2)
+            if i==0: v+=Q(9,98)*Q(98,3)**(j//2)
+            if i==6 or j==6: v+=Q(290393,3)
+            if k==6: v-=Q(58,49)
+        expected = (0 if (i%2 or j%2 or k%2) else
+                    100000 if i==6 or j==6 else
+                    1 if k==6 or k==0 else
+                    (2 if i==j==2 else 100) if k==2 else 5)
+        assert v==expected
+```
+
+Combining with the lower bound above, all four real rank notions (ordinary rank, symmetric rank and their respective border ranks) lie between 11 and 13 inclusive for this particular tensor. Negative coefficients are permitted in a real symmetric rank decomposition. The positive cone exclusion is unchanged. We do not establish equality among the four ranks, their exact values, or novelty.
+
+
+## Improved 12-term signed upper bound
+
+Let \(t=(5+\sqrt{637})/51\) be the positive root of \(51t^2-10t-12=0\). Put \(u=5-2t>0\), \(p^2=98/u\). The same sextic has the identity
+
+\[
+\begin{aligned}
+F={}&\frac{1}{2t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{1-2/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+(99999-9604/u)(x^6+y^6).
+\end{aligned}
+\]
+
+Odd exponent moments cancel by reflection. The full orbit contributes \(2t^{k/2-1}\) to every even triple \((i,j,k)\). The xy pair contributes \(1-2/t\) when \(k=0\); the xz and yz pairs contribute \((u^2/98)(98/u)^{i/2}\) or \((u^2/98)(98/u)^{j/2}\) on their respective coordinate planes. These repair all mixed moments. The pure z moment is \(2t^2+u^2/49=1\) by the defining quadratic, so the z-axis power is no longer needed. The two remaining axis powers repair the pure x and y moments. This proves the identity, and all 28 moment equalities were independently checked using exact arithmetic in the quadratic field with reduction \(t^2=(10t+12)/51\). Positivity of \(t,u\) follows, for example, from \(0<t<1\).
+
+The upper bound is now twelve for each real rank notion, and the prior lower bound eleven still applies. Thus each of ordinary/symmetric real rank and border rank lies in [11,12]; whether eleven is attainable remains open. No novelty claim.
+
+
+## Exact rank eleven: closure of the explicit sextic example
+
+Use the same orbit and reflected-pair construction, but now put
+\[
+ t=\frac12(5-9604/99999)=490391/199998,\qquad
+ u=5-2t=9604/99999,\qquad p=\sqrt{98/u}.
+\]
+The two pure x and y corrections from the preceding construction vanish simultaneously since \(99999-9604/u=0\). Instead retain a single z-axis correction. The resulting exact identity is
+\[
+\begin{aligned}
+F={}&\frac{1}{2t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{1-2/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+(1-2t^2-u^2/49)z^6 .
+\end{aligned}
+\]
+There are eleven real signed powers. The last coefficient is negative, while the others are positive since \(2<t<5/2\). Odd moments vanish; the other corrections are exactly as above. In particular the pure z correction is \(-73495832549/6666533334\). All 28 moments were independently checked by exact rational arithmetic, using only the squares of the radicals. Here is a standalone replay:
+
+```python
+from fractions import Fraction as Q
+t=Q(490391,199998)
+u=5-2*t
+p2=98/u
+z=1-2*t*t-u*u/49
+assert z==Q(-73495832549,6666533334)
+for i in range(7):
+    for j in range(7-i):
+        k=6-i-j
+        v=Q(0)
+        if not(i%2 or j%2 or k%2):
+            v=2*t**(k//2-1)
+            if k==0: v+=1-2/t
+            if j==0: v+=u*u/98*p2**(i//2)
+            if i==0: v+=u*u/98*p2**(j//2)
+            if k==6: v+=z
+        expected=(0 if (i%2 or j%2 or k%2) else
+                  100000 if i==6 or j==6 else
+                  1 if k==6 or k==0 else
+                  (2 if i==j==2 else 100) if k==2 else 5)
+        assert v==expected
+```
+
+Combining this eleven-term upper bound with the already proved ordinary real border rank lower bound eleven gives exact equality of ordinary/symmetric real rank and both real border ranks, all eleven. This closes the rank question for the explicit example only. The tensor is not in the positive sixth-power cone, and the negative coefficient is essential to this construction. Existing rigidity and cone-separation results are credited above; novelty of this specific example is not claimed.
+
+
+## Six-parameter exact rank-eleven family
+
+The preceding explicit example admits a structural generalization. Let the even moments of a ternary sextic functional be
+\[
+L(x^6)=L(y^6)=A,\quad L(z^6)=C,\quad
+L(x^4y^2)=L(x^2y^4)=B,\quad
+L(x^4z^2)=L(y^4z^2)=D,\quad
+L(x^2z^4)=L(y^2z^4)=E,\quad L(x^2y^2z^2)=F,
+\]
+and all other moments vanish. Assume
+\[
+F>0,\ B,E>0,\ BE>F^2,\quad
+A>\frac{B^2 E-2BDF+BD^2}{BE-F^2},\quad
+D>F,\ C>0,\ C(D+F)>2E^2,\quad 2B+C<3F.
+\]
+These conditions imply positive definiteness of the middle catalecticant: the two identical parity blocks are \(\left[\begin{smallmatrix}A&B&D\\B&B&F\\D&F&E\end{smallmatrix}\right]\), whose lower block is positive definite and whose Schur complement is positive. The third block \(\left[\begin{smallmatrix}C&E&E\\E&D&F\\E&F&D\end{smallmatrix}\right]\) has antisymmetric eigenvalue \(D-F>0\); its remaining two-dimensional block has determinant \(C(D+F)-2E^2>0\). The singleton is \(F>0\). The last inequality additionally yields \(L(M)<0\) on the nonnegative Motzkin polynomial M; hence ordinary real border rank is at least eleven by the credited rigidity theorem above.
+
+Suppose also \(A>B\) and
+\[
+u=\frac{(D-F)^2}{A-B},\quad t=\frac{E-u}{F}>0,\quad p=\sqrt{(D-F)/u}.
+\]
+For the associated sextic form \(G=L((a x+b y+c z)^6)\) (L acting on the formal variable coordinates a,b,c), an explicit identity is
+\[
+\begin{aligned}
+G={}&\frac{F}{4t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
+&+\frac{B-F/t}{2}[(x+y)^6+(x-y)^6]\\
+&+\frac{u^2}{2(D-F)}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+\left(C-Ft^2-\frac{2u^2}{D-F}\right)z^6.
+\end{aligned}
+\]
+The sign orbit contributes \(Ft^{k/2-1}\) to every even moment \((i,j,k)\). The xy pair fixes the xy mixed moments; the other two pairs fix residual moments \(D-F\) and \(E-Ft=u\). The pure x and y moments become \(B+(D-F)^2/u=A\) by construction, and the final axis term sets the pure z moment to C. Odd moments cancel. Thus there are at most eleven real signed powers, and the lower bound forces all four real rank notions to equal eleven exactly. A separate exact rational check matched every moment in 495 integer parameter examples satisfying these inequalities (13,860 moment checks); the formula itself proves the entire stated region. No general classification of ternary sextics or novelty claim is made. The boundary \(t=0\) is not covered by this construction, which contains \(1/t\); failure of the formula does not establish a rank change.
+
+
+### The extra parameter restriction is automatic
+
+In fact the preceding positive-definite region needs no additional assumption \(A>B\) or \(t>0\). Subtract B from the Schur complement inequality:
+\[
+A-B>
+\frac{B(D-F)^2}{BE-F^2}
+=\frac{(D-F)^2}{E-F^2/B}>0.
+\]
+The denominator is positive and \(D>F\), so
+\[
+0<u=\frac{(D-F)^2}{A-B}<E-F^2/B,\qquad
+t=\frac{E-u}{F}>F/B>0.
+\]
+Moreover \(B-F/t>0\), so all ten non-axis coefficients of the construction are strictly positive. The sole axis coefficient can have either sign in the positive-definite region; if the strict Motzkin obstruction holds it must be negative (otherwise all terms would be nonnegative on M). Therefore **every positive-definite member of this parity-symmetric six-parameter family has real signed symmetric rank at most eleven, and every such member satisfying \(2B+C<3F\) has exactly eleven for ordinary and symmetric real rank and both real border ranks.** This removes the additional construction restrictions, without claiming any general classification outside this family.
+
+
+### Exact rank ten on the zero-axis-residual locus
+
+With the same positive-definite parity family, write
+\[
+ R=C-Ft^2-2u^2/(D-F).
+\]
+If \(R=0\), the ten remaining positive powers provide a minimal decomposition because the middle catalecticant has rank ten. Hence ordinary/symmetric real rank and both real border ranks are all ten. For example
+\[
+ (A,B,C,D,E,F)=(7,2,52/25,3,2,1)
+\]
+satisfies the strict positive-definite inequalities: \(BE-F^2=3>0\), \(A>14/3\), and \(C(D+F)=208/25>8=2E^2\). Here \(u=4/5,\ t=6/5,\ p^2=5/2\) and \(R=52/25-36/25-16/25=0\). All 28 moments match by exact rational arithmetic as in the verifier above. This gives a rank-ten locus and explicit example within the same structural family as the Motzkin-separated rank-eleven examples.
+
+If \(R>0\), the construction gives a positive eleven-term representation, but does not exclude a different ten-term representation. If \(R<0\), this particular expression is signed, but that sign alone does not prove that another positive expression is impossible. Thus R is a sufficient zero-axis criterion for rank ten, not a proved rank classification. No literature novelty is asserted.
+
+
+### A second rank-ten locus; positive residual is not decisive
+
+Instead of choosing t to remove both pure x and y axes, choose \(t_0=F/B\) to remove the xy reflected pair. Set \(u_0=E-Ft_0>0\), \(p_0^2=(D-F)/u_0\). The strict PD Schur inequality guarantees that the two axis coefficients \(A-B-(D-F)^2/u_0\) are positive. If
+\[
+ C=Ft_0^2+2u_0^2/(D-F),
+\]
+the pure z axis is also absent. Four full-support sign powers, four xz/yz reflected powers and two x/y pure axes give ten positive powers. The PD flattening lower bound forces all four real ranks to equal ten.
+
+For example \((A,B,C,D,E,F)=(7,2,5/2,3,2,1)\) has \(t_0=1/2,u_0=3/2,p_0^2=4/3\); the full orbit coefficient is \(1/2\), the reflected pair coefficients \(9/16\), and each pure x/y axis coefficient \(7/3\). All 28 moments independently match by exact rational arithmetic. The original construction instead used \(t=6/5\) and has \(R=21/50>0\). Thus a positive R in the original construction cannot imply rank eleven: this explicit example has rank ten. Both loci are sufficient, not a complete classification of the family.
+
 
 # Part III. Sparse halves (Erdős #128)
 
@@ -2694,7 +2903,7 @@ This covers every normalized minimum-1/14 weighting except possibly those where 
 
 ## Source: [g2-sparse-half-minimum-067.md](g2-sparse-half-minimum-067.md)
 
-Source blob: `dc721c8eaea1268bd1f88907bd0c022a1a6a2f5f`. Original proof text and verifier retained.
+Source blob: `99576ac689002a2d85d5e6a082a55301aa5157bd`. Original proof text and verifier retained.
 
 # Sparse halves for all normalized G₂ capacities at least 0.067
 
@@ -3177,6 +3386,41 @@ while(stack.length){
 if(nodes!==471247||certified!==235092||prior!==532||empty!==0||maxCost!==1999998)throw Error('census');console.log({nodes,certified,empty,maxCost,prior});
 ```
 
+
+## Further improvement: minimum capacity 0.063
+
+**Theorem (extension).** Every normalized real weighting on G₂ whose twelve capacities are all at least 0.063 admits a fractional half of cost strictly less than 1/50. The two independently implemented exact continuous simplex-box replays exhausted **708,381 nodes**, with **353,098** directly certified leaves and **1,093** inherited leaves; no empty or unresolved boxes. Largest new directly certified cost is 1,999,998/100,000,000. The all-coordinate-floor region has expanded by (244/238)^11 relative to the 0.0635 certificate. This does not settle arbitrary G₂ weights or Erdős #128.
+
+The upper gates are rechecked using only lower capacities, and each directly accepted witness fits every member of its tightened box. Inherited leaves are justified by the already-proved .064 bound for the first 20,000 visits (three leaves) and .0635 thereafter (1,090 leaves). Both thresholds refer to previously complete theorems, not candidate assumptions. The bisection is of a closed continuous box; endpoints are covered by both children. All costs and coordinates are checked as integers at denominator 10,000. The independent verifier uses subset mass and edge-cost dynamic programming rather than the original per-mask arithmetic; it independently checks each explicit accepted half with the full edge list. The final counts match the original exactly. Invoke this standalone script with a standard JavaScript runtime; it may take substantial time.
+
+```js
+const run=(function(state,limit){
+const D=10000,T=5000,F=630, U0=[1198,1198,1002,1422,1002,1002,1002,1002,1002,1002,1422,1002];
+const edges=[];for(let i=0;i<5;i++){edges.push([i,(i+1)%5],[(i+1)%5,5+i],[(i+4)%5,5+i],[5+i,10]);}for(let i of [3,5,6,8])edges.push([i,11]);
+const neighbor=new Int32Array(12);for(const [i,j] of edges){neighbor[i]|=1<<j;neighbor[j]|=1<<i;}
+const pop=new Uint8Array(4096),bit=new Uint8Array(4096),ec=new Uint8Array(4096),order=[];
+for(let m=1;m<4096;m++){let k=31-Math.clz32(m&-m),rest=m&(m-1);bit[m]=k;pop[m]=pop[rest]+1;ec[m]=ec[rest]+pop[neighbor[k]&rest];if(pop[m]>=4&&pop[m]<=9)order.push(m);}
+order.sort((a,b)=>ec[a]-ec[b]||a-b);
+const mass=new Int32Array(4096),price=new Int32Array(4096);
+function witness(c){
+for(let m=1;m<4096;m++){let k=m&(m-1),i=bit[m];mass[m]=mass[k]+c[i];price[m]=price[k]+c[i]*mass[neighbor[i]&k];}
+let largest=Math.max(...c);for(let m of order){let r=T-mass[m];if(r<0||r>largest)continue;
+let q=price[m];
+if(q>=2000000)continue;
+for(let j=0;j<12;j++)if(!(m>>j&1)&&r<=c[j]){let z=q+r*mass[neighbor[j]&m];if(z<2000000){let h=c.map((x,i)=>m>>i&1?x:i===j?r:0);let chk=edges.reduce((a,[u,v])=>a+h[u]*h[v],0);if(chk!==z||h.reduce((a,b)=>a+b,0)!==T||h.some((x,i)=>x<0||x>c[i]))throw Error('bad witness');return z;}}
+}return -1;}
+for(let i=0;i<12;i++){let c=Array(12).fill(F);c[i]=U0[i];if(witness(c)<0)throw Error('gate');}
+let {nodes=0,direct=0,inherited=0,empty=0,max=0,stack=[[Array(12).fill(F),U0]]}=state||{};
+let end=nodes+limit;
+while(stack.length&&nodes<end){let [l,u]=stack.pop();nodes++;let sl=0,su=0;for(let i=0;i<12;i++){sl+=l[i];su+=u[i];}if(sl>D||su<D){empty++;continue;}let g=[],h=[];for(let i=0;i<12;i++){g[i]=Math.max(l[i],D-su+u[i]);h[i]=Math.min(u[i],D-sl+l[i]);}
+let z=witness(g);if(z>=0){direct++;max=Math.max(max,z);continue;}let bound=nodes<=20000?640:635;if(g.every(x=>x>=bound)){inherited++;continue;}let j=0;for(let i=1;i<12;i++)if(h[i]-g[i]>h[j]-g[j])j=i;if(h[j]-g[j]<=1)throw Error('unresolved');let p=Math.floor((g[j]+h[j])/2),l2=g.slice(),u1=h.slice();l2[j]=p;u1[j]=p;stack.push([l2,h],[g,u1]);}
+return {nodes,direct,inherited,empty,max,stack};
+});
+const r=run(null,1000000);
+if(r.nodes!==708381||r.direct!==353098||r.inherited!==1093||r.empty!==0||r.max!==1999998||r.stack.length)throw Error('census');
+console.log(r);
+```
+
 ---
 
 ## Source: [g2-sparse-half-one-exception-3-or-10.md](g2-sparse-half-one-exception-3-or-10.md)
@@ -3346,6 +3590,7 @@ for(const [z,U0,n0,c0,max0] of cases){
 }
 const perm=[1,0,4,3,2,6,5,9,8,7,10,11];const key=(a,b)=>Math.min(a,b)+":"+Math.max(a,b);const set=new Set(E.map(([a,b])=>key(a,b)));if(!E.every(([a,b])=>set.has(key(perm[a],perm[b]))))throw Error("symmetry");console.log("Symmetry verified");
 ```
+
 
 # Part IV. Minimum overlap (Erdős #36)
 
@@ -4532,6 +4777,7 @@ for(const [r,v,T,h,q] of [[[0,300],false,[676500,0,676375,125,0],0,0],[[300,700]
 ```
 
 Combined with the earlier minimum-four theorem, this proves the union of the two certified domains, not an unrestricted nine-run theorem. Profiles with minimum run length below 2, or minimum below 4 and maximum above 30, remain outside the certified union. No global Erdős #36 result follows.
+
 
 # Part V. Zero-sum partitioning and exact LP rounding
 
@@ -6517,6 +6763,73 @@ console.log(JSON.stringify({pure,runs}));
 ```
 
 All verifier results are Group 13 computational and mathematical working results, not external peer review or priority claims. The complete unrestricted modulo-15 problem needs the other maximal support orbits and the relevant extraction argument; no global claim is made here.
+
+---
+
+## Source: [mod15-second-support-floor-equality.md](mod15-second-support-floor-equality.md)
+
+Source blob: `140e55c2c22face61ed3578c1d21c7b1b1eda3e0`. Original proof text and verifier retained.
+
+# Exact LP-floor rounding on the second maximal support modulo 15
+
+**Group 13 collective working paper · December 23, 2026**
+
+[Collection index](README.md) · [First support theorem](mod15-first-support-floor-equality.md). Scoped computer-assisted result; no external peer review or novelty claim.
+
+## Theorem
+
+Let (R=\{1,2,3,4,5,6,8\}\) in the cyclic group of order 15. For every nonnegative integer multiplicity vector x supported in R with weighted sum zero modulo 15, the maximum number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. The same holds for subsets and unit multiples of R. This is the second of 16 maximal opposite-free supports up to multiplication by units; the other 14 remain open here.
+
+Let P denote the primitive nonempty balanced vectors (not containing a proper nonempty balanced subvector). Every optimal integer partition can be refined to primitive groups. The LP maximizes the sum of nonnegative variables λ_p subject to Σ λ_p p=x. Its dual minimizes y·x subject to y·p≥1. Thus the integer optimum is at most the floor of the LP optimum.
+
+## Finite certificate
+
+Enumerate primitive vectors in increasing total length through 15, rejecting every vector containing an earlier primitive. There are 245. Twelve integer rows U, divided by 30, are feasible dual solutions; all 2,940 constraints are checked exactly by the verifier.
+
+For integer x let z(x)=floor(min_u u·x/30). For every nonzero balanced x in the finite remainder domain, the verifier finds a primitive p≤x for which all u·(x−p)≥30(z(x)−1). This is equivalent to z(x−p)≥z(x)−1. Strong induction on total length then gives an integer partition of at least z(x) groups (base x=0). Since the LP upper bound is ≤ the minimum of these feasible dual evaluations, all three quantities agree after flooring. No completeness of this dual list is needed.
+
+The complete predecessor census through length 93 yielded 1,067,170,788 nonzero balanced vectors and no misses. The length-93 count is 74,702,022. Independently regenerated primitive count, all dual constraints, exact dynamic programming census, greedy basis ranks, and 7,751 predecessor cases through length 14 agree. The larger predecessor run completed in the research lane; the independent review did not repeat the billion-vector predecessor sweep.
+
+## Reduction to all lengths
+
+Let P be all primitive positive zero-sum multiplicity vectors. All such vectors have length at most 15: ordered prefix sums before the final term are distinct, otherwise a nonempty proper zero-sum subsequence exists. At length 15 these prefix sums exhaust C15. Swapping adjacent unequal terms in any ordering would change exactly one prefix sum, yet leave a complete set of residues, which is impossible; thus all terms are equal. Their orders must be 15. Therefore the only length-15 vectors are 15 e_r for r=1,2,4,8.
+
+Let x be balanced, and lambda an optimal configuration LP basic solution with linearly independent positive columns. The exact dual is feasible and attains optimum. At most one length-15 pure column can be positive: otherwise complementary slackness gives y_r=y_s=1/15. Distinct units r,s admit a unique a in {1,...,14} with ar+s=0 (mod 15); a=14 would imply r=s, hence a<=13. The group ar+s is primitive (r has order 15 and the unique occurrence of s requires all a copies of r), with length a+1<=14. Its dual constraint is then violated since (a+1)/15<1.
+
+For each of the five allowed families (no length-15 column, or include only one specified pure), independent column sets form a linear matroid. Greedy descending-length selection yields maximum length sum (extend independent sets to a basis since weights are positive). Regenerating all 245 primitive columns and applying exact rational/integer elimination gave lengths [14,14,14,14,13,13,11] without any length-15 column, sum 93. For each allowed pure column, lengths [15,14,14,14,13,13,11], sum 94. This verifies upper bound 94 for any optimal positive basis. Code below reproduces the enumeration, lengths and exact ranks.
+
+Put x' = x − sum_p floor(lambda_p)p. It is an integer balanced nonnegative vector, with total length strictly below sum of positive basis column lengths unless x' is zero, so |x'|<=93. Fractional remainders form a feasible solution for x'; in fact they are optimal because any better solution would improve lambda. Therefore a floor theorem for x' proves it for x by adding back the integral columns. This gives an all-length reduction for precisely this support. It requires all nonzero lengths 1–93 verified by the same feasible dual predecessor induction. No claim for any other support orbit.
+
+## Reproduction
+
+The following exact integer-arithmetic JavaScript enumerates every balanced vector through length 93, independently of numerical LP fitting. The rows were originally discovered with floating-point search but the verifier uses only exact small integers. Run with Node.js; the billion-vector sweep is substantial.
+
+```javascript
+const R=[1,2,3,4,5,6,8],K=30,U=[[2,4,6,8,10,12,16],[16,2,18,4,20,6,8],[8,16,24,2,10,18,4],[6,12,18,14,10,6,18],[4,8,12,16,20,24,2],[8,16,9,17,10,18,4],[12,14,6,18,10,12,6],[16,12,18,14,10,6,8],[12,9,6,18,15,12,6],[6,12,18,9,15,6,18],[11,7,18,14,10,6,13],[14,13,12,11,10,9,7]],P=[],x=Array(7).fill(0);
+const d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function go(t,i,w,f){if(i===5){for(let a=8*(w+8*t)%15;a<=t;a+=15){x[5]=a;x[6]=t-a;f(x)}return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+R[i]*a,f)}}
+for(let n=1;n<=15;n++)go(n,0,0,x=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==245 || U.some(u=>P.some(p=>d(u,p)<K)))throw Error('infeasible rows');
+const Q=P.map(p=>U.map(u=>d(p,u)));let count=0;
+for(let n=1;n<=93;n++){let C=0;go(n,0,0,x=>{C++;const y=U.map(u=>d(u,x)),z=Math.floor(Math.min(...y)/K),c=K*(z-1);if(!P.some((p,j)=>p.every((a,i)=>a<=x[i])&&Q[j].every((q,i)=>q+c<=y[i])))throw Error(JSON.stringify({n,x,z}));});count+=C;console.log(n,C,count)}
+```
+
+Expected total 1067170788; 245 primitives and 12 feasible rows. For the cap certificate run the independent exact BigInt rank script below separately.
+
+```javascript
+let R=[1,2,3,4,5,6,8],P=[],x=Array(7).fill(0);
+function go(t,i,w){if(i===6){x[i]=t;if((w+R[i]*t)%15===0&&!P.some(p=>p.every((v,j)=>v<=x[j])))P.push([...x]);return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+a*R[i])}}for(let n=1;n<=15;n++)go(n,0,0);
+if(P.length!==245)throw Error('primitive count');
+const len=p=>p.reduce((a,b)=>a+b,0);
+function rankgreedy(cols){let B=[],L=[],sel=[];for(let p of cols.sort((a,b)=>len(b)-len(a))){let v=p.map(BigInt);for(let {r,j} of B){let a=v[j],b=r[j];v=v.map((t,k)=>b*t-a*r[k]);let g=v.reduce((g,t)=>{let a=g,b=t<0n?-t:t;while(b){let q=a%b;a=b;b=q}return a},0n);if(g)v=v.map(t=>t/g)}let j=v.findIndex(t=>t!==0n);if(j<0)continue;B.push({r:v,j});L.push(len(p));sel.push(p);if(B.length===7)break}return {L,sum:L.reduce((s,v)=>s+v,0),sel}}
+let pure=P.filter(p=>len(p)===15),ordinary=P.filter(p=>len(p)<15);
+let runs=[null,...pure].map(p=>({pure:p,...rankgreedy(p?[...ordinary,p]:[...ordinary])}));
+if(pure.length!==4 || runs[0].sum!==93 || runs.slice(1).some(x=>x.sum!==94))throw Error('cap verification');
+console.log(JSON.stringify({pure,runs}));
+```
+
+Expected maximum basis length sums 93 without a pure length-15 column and 94 with any one allowed such pure column. As each fractional coefficient is strictly less than one, the integral remainder is at most 93. The preceding all-length proof applies. This paper does not prove the theorem on all modulo-15 residues.
+
 
 # Part VI. Finite Sidon extension (Erdős #39)
 
