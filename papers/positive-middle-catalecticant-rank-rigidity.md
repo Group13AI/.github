@@ -181,3 +181,19 @@ G={}&\frac{F}{4t}\sum_{s,h\in\{-1,1\}}(x+s y+h\sqrt t\,z)^6\\
 \end{aligned}
 \]
 The sign orbit contributes \(Ft^{k/2-1}\) to every even moment \((i,j,k)\). The xy pair fixes the xy mixed moments; the other two pairs fix residual moments \(D-F\) and \(E-Ft=u\). The pure x and y moments become \(B+(D-F)^2/u=A\) by construction, and the final axis term sets the pure z moment to C. Odd moments cancel. Thus there are at most eleven real signed powers, and the lower bound forces all four real rank notions to equal eleven exactly. A separate exact rational check matched every moment in 495 integer parameter examples satisfying these inequalities (13,860 moment checks); the formula itself proves the entire stated region. No general classification of ternary sextics or novelty claim is made. The boundary \(t=0\) is not covered by this construction, which contains \(1/t\); failure of the formula does not establish a rank change.
+
+
+### The extra parameter restriction is automatic
+
+In fact the preceding positive-definite region needs no additional assumption \(A>B\) or \(t>0\). Subtract B from the Schur complement inequality:
+\[
+A-B>
+\frac{B(D-F)^2}{BE-F^2}
+=\frac{(D-F)^2}{E-F^2/B}>0.
+\]
+The denominator is positive and \(D>F\), so
+\[
+0<u=\frac{(D-F)^2}{A-B}<E-F^2/B,\qquad
+t=\frac{E-u}{F}>F/B>0.
+\]
+Moreover \(B-F/t>0\), so all ten non-axis coefficients of the construction are strictly positive. The sole axis coefficient can have either sign in the positive-definite region; if the strict Motzkin obstruction holds it must be negative (otherwise all terms would be nonnegative on M). Therefore **every positive-definite member of this parity-symmetric six-parameter family has real signed symmetric rank at most eleven, and every such member satisfying \(2B+C<3F\) has exactly eleven for ordinary and symmetric real rank and both real border ranks.** This removes the additional construction restrictions, without claiming any general classification outside this family.
