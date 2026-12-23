@@ -203,3 +203,60 @@ No explicit polynomial factorization is necessary. Start with the list (D,0). Fo
 | 16 | 244 |
 
 Therefore **780 labeled graphs are excluded**, and 244 survive this test. This is a strict strengthening of the prior 360 exclusions, with no skipped masks. It does not establish existence for surviving graphs or resolve general rank 16. The counts are labeled masks, not isomorphism classes.
+
+
+### Full exclusion of the equal-weight five-node side in the one-zero 5:10 branch
+
+The remaining 244 labeled masks from the previous sieve can also be excluded. We strengthen the necessary common-parameter condition by removing affine-dependent roots over the rationals, then using a single regularized bordered determinant.
+
+At a valid parameter the five unit nodes are affinely independent in four-dimensional space (the rank-five affine moment condition already proved). Thus their scaled Gram matrix G has rank four and its one-dimensional nullspace is not orthogonal to the all-ones vector. Write J=11ᵀ, D(t)=det G(t), h=adj(G)1 and S=1ᵀh. Then S≠0 at any valid parameter. The determinant rank-one update gives S=det(G+J)−D. Remove all irreducible factors shared with S from D over Q, repeatedly dividing out the gcd. A root of a removed factor is a root of S and therefore cannot be valid. Rational polynomial gcd and quotient computation below uses primitive integer pseudo-division, so normalization does not change roots. Integer determinants at 0,…,5 and Newton forward differences recover the two degree-at-most-five polynomials, up to nonzero scalar multiples.
+
+For an opposite node with a projective sign pattern ε, write H=hᵀε, c=Sε−H1, as in the preceding argument. The scaled overlaps are c/H; the condition S≠0 implies H≠0 for a valid pattern. Indeed hᵀc=0. The matrix G+J is invertible at a valid parameter: a kernel vector x would satisfy hᵀ(G+J)x=S1ᵀx=0 and hence Gx=0, forcing x a multiple of h, then x=0. If (G+J)x=c then the same multiplication gives 1ᵀx=0, so Gx=c. Every solution of this last system gives the same quadratic value cᵀx because c is orthogonal to the kernel. The opposite unit node condition in scaled coordinates requires cᵀx=6H². Consequently
+$$
+F_\varepsilon(t)=\det\begin{pmatrix}G+J&c\\c^T&6H^2\end{pmatrix}=0 .
+$$
+The degree of F is at most 13: terms using H² have degree at most 8+5, and other terms use two degree-at-most-four entries of c and four linear entries of G+J. Fourteen samples determine it. A single polynomial per sign pattern suffices.
+
+For each retained primitive D, choose one of the primes 101,103,107,109,113 not dividing its leading coefficient; all nonconstant retained D admit such a prime in this enumeration. Every primitive integral factor of retained D preserves degree modulo that prime by Gauss's lemma. A true common algebraic root therefore yields an irreducible factor of the square-free reduction of retained D dividing all F polynomials corresponding to realized patterns. Partition its factors by the gcd splitting algorithm above. Ten distinct opposite unit directions demand at least ten sign patterns supported by one factor.
+
+**Exact census:** all 1,024 masks tested, no skipped graphs; 12 were removed entirely by affine screening. Maximum pattern counts per mask were 0 for 764, 1 for 120, 2 for 120 and 3 for 20. No mask reaches ten. The optional endpoint positive-definiteness screen independently excludes 208 masks, already included in the joint exclusion. Both the research lane and the independent root replay obtained this exact census.
+
+Thus no positive 16-term decomposition in the one-zero original-defect branch can induce a 5:10 split whose five-node side has equal weights. This closes the entire equal-weight five-node subclass, not the unequal-weight 5:10 branch, the 6:9 or 7:8 branches, the zero-free possibility, or overall rank 16.
+
+**Runnable exact verifier (Node.js):**
+
+
+```javascript
+
+const E=[]; for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)E.push([i,j]);
+const pm=n=>n?pm(n-1).flatMap(a=>Array.from({length:n},(_,i)=>[...a.slice(0,i),n-1,...a.slice(i)])):[[]];
+const P=Array.from({length:6},(_,n)=>pm(n).map(a=>[a,BigInt(a.reduce((s,x,i)=>s+a.slice(i+1).filter(y=>y<x).length,0)%2?-1:1)]));
+const trim=a=>{while(a.length&&!a.at(-1))a.pop();return a};
+const D=A=>P[A.length].reduce((s,[a,b])=>s+b*a.reduce((z,j,i)=>z*A[i][j],1n),0n);
+const abs=x=>x<0n?-x:x,gz=(a,b)=>b?gz(b,a%b):abs(a);
+const prim=a=>{let g=a.reduce(gz,0n);return g?a.map(x=>x/g):a};
+const ipz=y=>{let o=Array(y.length).fill(0n),b=[1n],fac=120n;for(let i=0;y.length;i++){b.forEach((x,j)=>o[j]+=x*y[0]*fac);y=y.slice(1).map((x,j)=>x-y[j]);fac/=BigInt(i+1);b=[0n,...b].map((x,j)=>x-BigInt(i)*(b[j]||0n));}return prim(trim(o))};
+const qz=(a,b)=>{a=a.slice();let q=Array(Math.max(0,a.length-b.length+1)).fill(0n);while(a.length>=b.length){let k=a.length-b.length,v=a.at(-1),w=b.at(-1);q=q.map(x=>x*w);q[k]=v;a=a.map(x=>x*w);b.forEach((x,j)=>a[j+k]-=v*x);trim(a);}return [prim(trim(q)),prim(a)]};
+const gg=(a,b)=>{while(b.length)[a,b]=[b,qz(a,b)[1]];return a};
+const raw=(m,t)=>{let G=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i===j?6:0));E.forEach(([i,j],k)=>G[i][j]=G[j][i]=-1+(m>>k&1?t:-t));return G};
+const hit={};let hist={},comb=0,psdN=0,aff=0,skip=0;
+for(let m=0;m<1024;m++){
+ const rawZ=Array.from({length:6},(_,t)=>raw(m,t).map(r=>r.map(BigInt)));
+ let d=ipz(rawZ.map(D)),s=ipz(rawZ.map(G=>D(G.map(r=>r.map(x=>x+1n)))-D(G)));
+ for(let g=gg(d,s);g.length>1;g=gg(d,s))d=qz(d,g)[0];
+ if(d.length===1)aff++;
+ let pd=true;for(let k=1;k<=5;k++){let a=0n,b=0n,g0=raw(m,0),g1=raw(m,1);for(let [v,w] of P[k]){let A=w,B=0n;v.forEach((j,i)=>{let C=BigInt(g0[i][j]),F=BigInt(g1[i][j])-C;[A,B]=[A*C+7n*B*F,A*F+B*C]});a+=A;b+=B;}if(!(a>=0n&&b>=0n?a+b>0n:a<=0n&&b<=0n?false:a>0n?a*a>7n*b*b:7n*b*b>a*a)){pd=false;break;}}if(pd)psdN++;
+ if(d.length<=1){hist[0]=(hist[0]||0)+1;let key=pd+':0';hit[key]=(hit[key]||0)+1;continue;}
+ let p=[101,103,107,109,113].find(p=>d.at(-1)%BigInt(p));if(!p){skip++;continue;}let md=x=>(x%p+p)%p,I=[0,1];for(let i=2;i<p;i++)I[i]=md(-Math.floor(p/i)*I[p%i]);
+ function det(A){A=A.map(r=>r.slice());let s=1;for(let i=0;i<A.length;i++){let j=i;while(j<A.length&&!A[j][i])j++;if(j===A.length)return 0;if(j!==i){[A[i],A[j]]=[A[j],A[i]];s=-s;}let q=A[i][i];s=md(s*q);for(let j=i+1;j<A.length;j++){let h=md(A[j][i]*I[q]);for(let k=i+1;k<A.length;k++)A[j][k]=md(A[j][k]-h*A[i][k]);}}return md(s);}
+ function ip(y){let a=y.slice(),b=[1],o=Array(y.length).fill(0);for(let j=0;j<y.length;j++){b.forEach((x,i)=>o[i]=md(o[i]+x*a[0]));a=a.slice(1).map((x,i)=>md((x-a[i])*I[j+1]));let c=Array(b.length+1).fill(0);b.forEach((x,i)=>{c[i]=md(c[i]-j*x);c[i+1]=md(c[i+1]+x)});b=c;}return trim(o);}
+ function div(a,b){a=a.slice();let q=[];while(a.length>=b.length){let k=a.length-b.length,z=md(a.at(-1)*I[b.at(-1)]);q[k]=z;b.forEach((x,j)=>a[j+k]=md(a[j+k]-z*x));trim(a);}return [Array.from(q,x=>x||0),a];}
+ function gcd(a,b){while(b.length)[a,b]=[b,div(a,b)[1]];return a;}
+ d=d.map(x=>md(Number(x%BigInt(p))));d=div(d,gcd(d,d.slice(1).map((x,i)=>md(x*(i+1)))))[0];let blocks=[[d,0]];
+ const sam=Array.from({length:14},(_,t)=>{let G=raw(m,t).map(r=>r.map(md)),h=G.map((_,l)=>md(G.reduce((s,_,i)=>s+(-1)**(i+l)*det(G.filter((_,k)=>k!==i).map(r=>r.filter((_,j)=>j!==l))),0)));return [G.map(r=>r.map(x=>md(x+1))),h];});
+ for(let e=0;e<16;e++){let eps=[1,...[0,1,2,3].map(i=>e>>i&1?1:-1)];let f=ip(sam.map(([G,h])=>{let S=h.reduce((s,x)=>s+x,0),H=md(h.reduce((s,x,i)=>s+x*eps[i],0)),c=eps.map(x=>md(S*x-H));return det([...G.map((r,i)=>[...r,c[i]]),[...c,md(6*H*H)]]);}));let g=gcd(d,f);if(g.length>1)blocks=blocks.flatMap(([w,k])=>{let h=gcd(w,g);return [[h,k+1],[div(w,h)[0],k]].filter(([v])=>v.length>1);});}
+ let k=Math.max(0,...blocks.map(x=>x[1]));hist[k]=(hist[k]||0)+1;let key=pd+':'+k;hit[key]=(hit[key]||0)+1;if(!pd&&k>=10)comb++;
+}
+console.log(JSON.stringify({hist,hit,comb,psdN,aff,skip}));
+
+```
