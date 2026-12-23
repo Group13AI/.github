@@ -116,3 +116,36 @@ const D=A.flatMap((x,i)=>A.slice(0,i).map(y=>x-y));
 if(A.length!==18||D.length!==153||new Set(D).size!==153||A.at(-1)-A[4]!==187||A.at(-1)!==275)throw Error("invalid witness");
 console.log("verified endpoint 275, span 187, all 153 differences distinct");
 ```
+
+
+## Exact closure through appended span 187
+
+**Theorem (extended finite domain).** For prefix {0,1,4,6} followed by exactly fourteen strictly later integer marks of internal appended span at most 187, the minimum possible endpoint is **275**. The span-187 witness above attains it. All smaller spans (through 186) already have minimum endpoint 279 in their combined domain. At span 187, T≥13 by the prefix constraint, and any endpoint strictly below 275 requires T≤87. The exhaustive worker search over all 373 gap sets and a separate compiled C++ implementation enumerating *both* orientations without reversal reduction yielded identical counts: 54,778 ordered rulers, 4,108,350 shift checks, zero improved joins. The independent compiled replay exited successfully. No wider finite spans or infinite Erdős #39 are settled.
+
+For independent reproduction of the new span, compile the following with a standard C++17 compiler, then run. It marks all thirteen gaps before DFS and verifies every newly formed nonconsecutive difference, so all valid internal rulers occur exactly once. The final cross-prefix collision test is sufficient by the original proof above. Expected output: `sets=373 rulers=54778 tests=4108350 better=0`.
+
+```cpp
+#include <iostream>
+#include <array>
+#include <chrono>
+using namespace std;
+const int L=187,H=275;
+int g[13], y[14]; bool used[H+1];
+long long sets=0,rulers=0,tests=0,better=0;
+void recurse(int mask,int k){
+ if(k==13){++rulers; for(int t=13;t+L<H;t++){++tests; bool collision=false;
+ for(int j=0;j<14&&!collision;j++)for(int a:{0,1,4,6})if(used[t+y[j]-a]){collision=true;break;}
+ if(!collision)++better;} return;}
+ for(int b=0;b<13;b++)if((mask>>b)&1){int p=y[k]+g[b]; bool ok=true;
+ for(int j=0;j<k;j++)if(used[p-y[j]]){ok=false;break;}
+ if(!ok)continue; for(int j=0;j<k;j++)used[p-y[j]]=true; y[k+1]=p;
+ recurse(mask^(1<<b),k+1); for(int j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void make(int k,int lo,int rem){
+ if(k==13){if(rem==0){++sets;for(int d:g)used[d]=true;recurse(8191,0);for(int d:g)used[d]=false;}return;}
+ int n=13-k;
+ for(int i=lo;n*i+n*(n-1)/2<=rem;i++){g[k]=i;make(k+1,i+1,rem-i);}
+}
+int main(){make(0,7,L);cout<<"sets="<<sets<<" rulers="<<rulers<<" tests="<<tests<<" better="<<better<<"\n";return !(sets==373&&rulers==54778&&tests==4108350&&better==0);}
+```
