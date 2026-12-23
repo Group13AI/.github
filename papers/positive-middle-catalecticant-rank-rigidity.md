@@ -45,3 +45,43 @@ Define the symmetric tensor T by evaluating L on the corresponding degree-six pr
 The classical Motzkin polynomial M=x⁴y²+x²y⁴+z⁶−3x²y²z² is nonnegative on real space by arithmetic-geometric mean. Here L(M)=−3. Any representation T=Σ_i b_i u_i^{⊗6} with b_i>0 would give L(M)=Σ_i b_i M(u_i)≥0. Consequently no positive power representation exists, and the catalecticant rigidity result above implies ordinary real border rank at least eleven. Exact rank is not claimed.
 
 The separation of positive-semidefinite catalecticants from positive sixth-power cones is established in the literature, e.g. Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Section 6. This note supplies an explicit checked integer example via the classical Motzkin witness, not a new separation theorem or novelty claim.
+
+
+## Explicit 13-term signed upper bound for the sextic
+
+For the moment tensor above, put (F=L((a x+b y+c z)^6)), with L acting on the formal coordinates a,b,c. Set (p=\sqrt{98/3}). Then the following identity holds:
+
+\[
+\begin{aligned}
+F={}&\tfrac12\sum_{s,t\in\{-1,1\}}(x+s y+t z)^6
+-\tfrac12[(x+y)^6+(x-y)^6]\\
+&+\tfrac9{196}[(p x+z)^6+(p x-z)^6+(p y+z)^6+(p y-z)^6]\\
+&+\tfrac{290393}{3}(x^6+y^6)-\tfrac{58}{49}z^6.
+\end{aligned}
+\]
+
+There are thirteen powers. Dividing polynomial coefficients by their multinomial factors gives the moment table. Every exponent triple with an odd entry cancels. The four full-support powers contribute 2 to each even moment. The xy pair contributes -1 to each even moment with z exponent zero. The xz pair contributes (9/98)(98/3)^{i/2} if the y exponent is zero; the yz pair contributes the analogous term. The pure-axis terms repair the remaining pure moments. These statements verify all 28 exponent triples exactly, without floating-point evaluation of the square root. An independent rational check of the 28 moments agrees.
+
+For reproducibility (Python 3):
+
+```python
+from fractions import Fraction as Q
+for i in range(7):
+    for j in range(7-i):
+        k=6-i-j
+        v=Q(0)
+        if not (i%2 or j%2 or k%2):
+            v=Q(2)
+            if k==0: v-=1
+            if j==0: v+=Q(9,98)*Q(98,3)**(i//2)
+            if i==0: v+=Q(9,98)*Q(98,3)**(j//2)
+            if i==6 or j==6: v+=Q(290393,3)
+            if k==6: v-=Q(58,49)
+        expected = (0 if (i%2 or j%2 or k%2) else
+                    100000 if i==6 or j==6 else
+                    1 if k==6 or k==0 else
+                    (2 if i==j==2 else 100) if k==2 else 5)
+        assert v==expected
+```
+
+Combining with the lower bound above, all four real rank notions (ordinary rank, symmetric rank and their respective border ranks) lie between 11 and 13 inclusive for this particular tensor. Negative coefficients are permitted in a real symmetric rank decomposition. The positive cone exclusion is unchanged. We do not establish equality among the four ranks, their exact values, or novelty.
