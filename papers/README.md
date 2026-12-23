@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Other unexamined moduli and general theory |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Two of 16 modulo-15 support classes closed; remaining 14 and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum275; span188 witness270 (optimality open); classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -153,6 +153,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Full modulo-14 theorem: all balanced multisets, including arbitrary residue 7](mod14-all-residue-types-floor-equality.md)
 
 - [Modulo-15 first maximal support: exact all-length floor equality](mod15-first-support-floor-equality.md)
+
+- [Modulo-15 second maximal support: exact all-length floor equality](mod15-second-support-floor-equality.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
