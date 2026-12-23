@@ -234,3 +234,18 @@ u x^4y^2+v x^2y^4+w z^6-3(uvw)^{1/3}x^2y^2z^2.
 If the moment functional belongs to the positive power cone, its value must be nonnegative, so \(B(u+v)+Cw\ge3F(uvw)^{1/3}\). Choosing \(u=v=1/B,\ w=1/C\) shows the necessary condition \(B^2C\ge F^3\). Thus for every positive-definite member of our parity family satisfying \(B^2C<F^3\), positive power representation is impossible. The previously established signed eleven-term upper bound and rigidity lower bound give exact eleven for all four real rank notions. This includes the original strict unscaled Motzkin region by AM–GM.
 
 For an explicit rational example take \((A,B,C,D,E,F)=(100000,2,1/8,100,2,1)\). Its PD checks are \(BE-F^2=3>0\), \(A>19608/3\), and \(C(D+F)-2E^2=37/8>0\) with \(D>F\). The unscaled witness has value \(9/8>0\), but the scaled witness \(u=v=1,w=27\) gives \(2B+27C-9F=-13/8<0\), without any irrational arithmetic. Hence exact rank eleven follows even though the unscaled separator misses it. No general classification or novelty claim is made.
+
+
+### A separate scaled Robinson separator
+
+The classical Robinson sextic follows from Schur's inequality. In nonnegative variables \(X,Y,Z\), the homogeneous cubic
+\[
+H=X^3+Y^3+Z^3-\sum_{\rm sym}X^2Y+3XYZ
+\]
+is nonnegative. By symmetry assume \(X\ge Y\ge Z\); then \(H=(X-Y)^2(X+Y-Z)+Z(X-Z)(Y-Z)\ge0\). Substitute \(X=x^2,Y=y^2,Z=t z^2\) with \(t\ge0\). A positive representation of the parity-family moment tensor consequently requires
+\[
+g(t)=Ct^3-2Et^2+(3F-2D)t+2(A-B)\ge0\qquad(t\ge0).
+\]
+Violation at any nonnegative t gives the same rank-eleven conclusion by the earlier rigidity lower bound and signed upper bound.
+
+For an explicit rational example, \((A,B,C,D,E,F)=(2,1,73/4,3,6,1)\) has \(BE-F^2=5\), Schur complement \(2-9/5=1/5\), \(D-F=2\) and \(C(D+F)-2E^2=1>0\), so the middle catalecticant is positive definite. The optimized original Motzkin test does not separate it since \(B^2C=73/4>F^3\). But \(g(1/2)=73/32-3-3/2+2=-7/32<0\). Thus all four real rank notions again equal exactly eleven. The Robinson/Schur polynomial is classical; no novelty or exhaustive classification is claimed.
