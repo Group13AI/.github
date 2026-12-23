@@ -17,3 +17,12 @@ Compress any one balanced flattening of T_k to H on both sides. Its matrix M_k c
 All coefficients positive. Conversely a positive N-power decomposition is an ordinary N-term expression and the flattening rank N is a lower bound even for limits. This proves the equivalence.
 
 The proposition is useful in our radial-tensor research because an obstruction to a positive minimal cubature is also an obstruction to ordinary real border rank attaining the balanced flattening rank. It does not imply that T always has such a minimal formula, nor does it address arbitrary rank above N. The cited prior work treats more than this full-rank case, including quantitative stability; consult it for those extensions.
+
+
+## A nonradial explicit six-term family
+
+For \(F_k=x^4+y^4+z^4+2k(x^2y^2+y^2z^2+z^2x^2)\), \(0<k\le3/2\), take \(a^2=(3-\sqrt{9-4k^2})/(2k)\) and \(w=1/(2(1+a^4))\). The six-term positive decomposition is
+\[
+ F_k=w\sum_{\mathrm{cyclic}}[(x+ay)^4+(x-ay)^4].
+\]
+Every odd cross-power cancels; each pure coefficient is \(2w(1+a^4)=1\), and each mixed coefficient is \(12wa^2=2k\). In the Euclidean symmetric-square basis the middle flattening has diagonal-coordinate block with diagonal one and off-diagonal \(k/3\), and three other eigenvalues \(2k/3\). Thus its rank is six throughout this interval. The six positive terms attain the lower bound, so ordinary and symmetric real rank and border rank all equal six. This gives a simple explicit witness; it is not a new general rank theorem or novelty claim. For context, Michałek, Moon, Sturmfels and Ventura, [Real rank geometry of ternary forms](https://doi.org/10.1007/s10231-016-0606-3), Proposition 1.3, cite Reznick's positive-definite ternary quartic representation result. The cyclic-pair formula above need not cover the whole positive-definite interval, and no obstruction is claimed for \(k>3/2\).
