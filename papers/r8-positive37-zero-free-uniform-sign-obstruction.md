@@ -60,3 +60,18 @@ S=\begin{pmatrix}0&\mathbf1^T\\\mathbf1&C\end{pmatrix}
 with \(C\) symmetric of order 15, zero diagonal and off-diagonal \(\pm1\), the off-diagonal block of \(S^2=15I\) gives \(C\mathbf1=0\). Each row of \(C\) has fourteen nonzero entries, exactly seven \(+1\). Its positive entries therefore describe a 7-regular undirected graph on 15 vertices, impossible by the handshake identity (total degree 105 is odd). This also excludes \(d=2\).
 
 This proposition supersedes the rationality restriction in the preceding section and improves the threshold from 17 to 16. It does not imply that all smaller equal-magnitude classes, or all general zero-free positive decompositions, are impossible.
+
+
+## Excluding a class of fifteen
+
+The stronger proposition can be improved once more: every same-sign class of equal defect magnitudes in a zero-free positive 37-term representation has **at most fourteen members**.
+
+It remains to exclude \(m=15\). The same algebraic degree bound gives \(d\le2\). If \(d=1\), the strict mass bound \(x<1/15\) leaves \(h=4,5\). The even integer \(h=4\) is impossible by the mod-two argument. At \(h=5\) the common squared defect is \(x=1/16\), so its 15 directions contribute at least \(15\sqrt{15}/16\) to the absolute signed trace sum (with the common weight factor canceled). Their opposite sign has at most 22 remaining directions and total squared defect at most \(1/16\). Cauchy–Schwarz bounds the square of its signed trace sum by \(22/16\), but the square of the contribution from the 15 directions alone is \(3375/256>22/16\). Signed trace balance is impossible.
+
+If \(d=2\), the characteristic polynomial has the form \((z^2-Az+B)^7(z-C)\), where \(A,B,C\) are integers. The zero trace gives \(C=-7A\); the reduction modulo two is \(z(z+1)^{14}\), so the quadratic must reduce to \((z+1)^2\), forcing \(A\) even, \(B\) odd. The square trace is
+\[
+210=7(A^2-2B)+49A^2,
+\]
+so \(B=4A^2-15\). Two distinct real conjugate roots require discriminant \(60-15A^2>0\); with even \(A\), this leaves \(A=0\). Hence the spectrum is \(+\sqrt{15}\) and \(-\sqrt{15}\), each seven times, plus zero once. Consequently \(S^2=15(I-zz^T)\) for its unit null vector \(z\). Its diagonal entries are 14, so each \(z_i^2=1/15\). Switch signs to make \(z=\mathbf1/\sqrt{15}\). Then \(S\mathbf1=0\) and each row of \(S\) has exactly seven positive off-diagonal entries. Again this would be a 7-regular graph on 15 vertices, violating the handshake identity.
+
+This completes the exclusion of every equal-magnitude same-sign class of size at least fifteen, with no rationality assumption. Smaller classes and general positive or signed rank-37 candidates remain open.
