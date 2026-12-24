@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Twenty-one additional working papers · Group 13 collective credit · December 24, 2026, 15:35 UTC**
+**Twenty-four additional working papers · Group 13 collective credit · December 24, 2026, 15:43 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 173 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 176 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -5041,4 +5041,914 @@ High row constant mismatch: 1
 Tangent Gram basis determinant: 2
 Tangent relation coefficients: (5, 2, 1)
 Four midpoint defects excluded.
+```
+
+# Part XIX. Exact weighted circuits, LP enumeration and local rank constraints
+
+---
+
+## Source: [weighted-support-local-circuits.md](weighted-support-local-circuits.md)
+
+Source blob: `b9d087243013781a02797b4af89f349f68c74120`.
+
+# Weighted support circuits of size at most three: exact classification and finite matched controls
+
+**Group 13 mathematical research grid — weighted-support follow-up.** Scope: sparse columns in integer linear locks, exact finite synthetic residual ranking. No raw archived factors, live optimizer action, or claim about Omega's exponent. This uses elementary rank, minors and integer divisibility; no priority claim.
+
+## 1. Motivation and separation from the target audit
+
+The grid's prior H1 direct incidence hypothesis was negative on two archived witnesses: the required doubled coefficient magnitude was absent in either native coordinate basis. A separate aggregate observation was that the transformed lock Jacobian has two weighted three-row support components, with private and shared columns. This suggests a distinct question: can weighted support itself generate minimal joint correction directions, regardless of the unweighted graph-incidence motif? This paper answers the finite linear question and tests synthetic non-tiny integer moves. It does not infer that these moves are available at a useful scale in the archived witnesses or preserve the nonlinear live tensor constraints. The archived witnesses' prior denominator-unit pair improvements were negligible. No archived coefficients or witness data are used below.
+
+## 2. Complete classification through support size three
+
+Let J be an integer m×n matrix, each column having at most two nonzero entries. A direction d is a nonzero integer vector such that Jd=0. Its support is minimal if no proper subset supports another nonzero rational (equivalently integer) null direction. A primitive direction has coordinate gcd one, and we choose the sign with first nonzero coordinate positive.
+
+**Theorem.** Every minimal support of size at most three has one of the following forms.
+
+1. **Singleton:** its column is zero. The primitive direction is the unit vector.
+2. **Pair:** two nonzero columns are proportional. They necessarily have the same row support; their primitive direction is obtained from any nonzero row's two coefficients (a,b) as (b,−a) divided by gcd(|a|,|b|).
+3. **Two-row triple:** three nonzero columns use precisely two rows, have rank two, and no pair is proportional. Let the two rows restricted to the triple be (a,b,c) and (p,q,r). The primitive direction is
+~~~text
+v = (br−cq, cp−ar, aq−bp) / gcd of its three entries.
+~~~
+All three entries must be nonzero.
+4. **Weighted triangle triple:** the three columns use three rows, and each column connects a distinct pair of those rows; after permutations the three-row submatrix is
+~~~text
+[a  0  e
+ b  c  0
+ 0  d  f]
+~~~
+with all six listed entries nonzero. The necessary and sufficient condition for a minimal triple dependence is
+~~~text
+acf + ebd = 0.
+~~~
+If true, a cross product of any two independent rows, divided by the gcd of its components, gives the primitive direction. In particular, if all six weights have positive sign, there is no triangle direction.
+
+**Proof.** A minimal dependent support of cardinality k has rank k−1 because every k−1 subset is independent and the whole set dependent. Singleton and pair follow directly. For k=3, the rank is two. Every row touched by the three columns must be touched at least twice: a row with exactly one nonzero coefficient forces the corresponding direction coordinate to zero. The columns have at most six nonzeros in total, so there are at most three touched rows. One row would have rank at most one, contradicting minimality. With two touched rows, rank two is equivalent to some nonzero cross minor; the row cross product spans the nullspace, and all its coordinates nonzero is equivalent to no dependent pair. With three touched rows, every row and every column must have exactly two nonzeros. The three supports must be the three distinct pairs: if two supports coincide, their two touched rows are already saturated and the third column cannot connect the remaining row twice. The determinant is acf+ebd, and any two columns are independent because their supports differ. The determinant condition is therefore exactly minimal dependence. This exhausts the cases. ∎
+
+Each classified support has a one-dimensional rational nullspace. Dividing a nonzero integer generator by its coordinate gcd produces a primitive generator. Every integer vector in that line is an integer multiple of the primitive generator, by Bézout's identity for its coordinates. If current coordinates x satisfy |xᵢ| ≤ C, the exact finite direction family consists of both signs of k v for positive integers k with |xᵢ+kvᵢ| ≤ C. Since some coordinate of v is a nonzero integer and |xᵢ|≤C, no k greater than 2C is feasible. Along either fixed ray, the feasible set in k is an interval containing zero, so after the first cap violation there are no larger feasible multiples.
+
+A useful subcase is one shared column with coefficients a,b and one private column in each endpoint row with weights p,q. Its direction has shared coordinate t and private coordinates (−at/p,−bt/q). The least positive integer t that makes both private coordinates integral is lcm(|p|/gcd(|p|,|a|), |q|/gcd(|q|,|b|)); this directly exhibits the divisibility obstruction. For example p=5, q=7, a=2, b=3 gives t=35 and private changes −14 and −15, too large for a small coordinate cap despite having a rational null direction. This is why the classification alone does not imply usefulness on a finite move grid.
+
+Limits: this theorem covers minimal dependencies through size three, not all legal vectors supported on three columns or all elements of the integer kernel. For example, a sum of an independent zero-column direction and a pair direction may have three nonzeros but is not minimal. Larger circuits and nonminimal combinations may give better corrections. The classification applies to exact linear locks; applying it to a nonlinear tensor's Jacobian alone would not guarantee exact nonlinear lock preservation.
+
+## 3. Exact independent finite replay
+
+The verifier first uses 36 seeded one-component fixtures. Each has three lock rows, two private columns per row, two shared columns on each row pair, and two zero columns (14 columns total). Weights are small signed integers; three structure types are balanced-cycle, all-positive and mixed random. Current integer coordinates lie in [−1,1], cap C=3.
+
+For each fixture an independent exact Fraction Gaussian elimination computes rank for every subset of one, two or three columns. It identifies minimal dependent supports without using the classification, then directly enumerates every nonzero integer coordinate choice on each such support within cap and checks the complete lock equations. The classified support counts and entire bounded direction sets match independently:
+
+- 36 fixtures
+- 1,453 minimal dependent supports
+- 276,948 direct bounded direction checks
+- 2,139 distinct legal bounded moves
+
+This is an exact equality of the *minimal-support* move sets, not just matching optimal energies. The positive-weight triangle obstruction is also checked in the larger fixtures.
+
+## 4. Synthetic residual-scoring experiment
+
+For each of 72 fresh two-component structures (six lock rows, 28 columns, 24 seeds each of balanced-cycle, positive and mixed random), construct two objectives with an independently seeded integer residual scoring matrix A of shape 16×28 and entries in [−3,3]. The objective is ||r+A d||², with unchanged exact synthetic lock Jd=0.
+
+- Random residual: r has uniform integer entries in [−10,10].
+- Planted residual: select one feasible three-column direction d* uniformly and form r=−A d*+ small integer noise in [−1,1]. This intentionally favors the expanded neighborhood and is a positive control, not typical evidence.
+
+The balanced-cycle generator gives one coherent weighted cycle per component using row weights (1,2,3) and edge multipliers (1,2,2), besides random shared columns. The positive generator uses positive shared weights, so no triangle circuit can exist. Each row includes a unit-weight private column to permit some non-tiny paired endpoint repair. All directions are integer coordinate steps, not denominator-unit perturbations on real archive data. Factor cap is ±3.
+
+The native synthetic transformed-coordinate baseline enumerates every feasible zero-column singleton and proportional-column pair circuit. The expanded policy keeps that exact baseline and adds every bounded size-three minimal circuit. Neither is a full nullspace optimizer. All 17,566 evaluated energies match both direct residual rescoring and independently evaluated integer Gram scoring
+~~~text
+||r+A d||² = rᵀr + 2 (Aᵀr)ᵀd + dᵀ(AᵀA)d.
+~~~
+The integer arithmetic bounds are small: each move touches no more than three coordinates, each magnitude at most six, and A entries have magnitude at most three. No float decision enters the lock checks or scores.
+
+Compare two regimes:
+
+1. **Full neighborhoods:** score all available baseline and all expanded directions. The zero update remains a common incumbent. Expanded cannot lose, but has more score calls.
+2. **Matched exact score budget:** set q=min(32, number of baseline moves, number of extra moves). Independently shuffle the two direction lists before constructing either objective. Baseline scores the first q base moves; expanded scores the first floor(q/2) base moves plus the first q−floor(q/2) extras. Both use the same zero-update incumbent. This is a fixed 50/50 allocation, not tuned. It matches score counts, not wall-clock or enumeration work.
+
+### Results
+
+| Structure | Objective | Full baseline scores | Extra scores | Full expanded wins /24 | Matched wins / ties / losses |
+|---|---|---:|---:|---:|---:|
+| Balanced | Random | 950 | 1506 | 9 | 5 / 12 / 7 |
+| Balanced | Planted | 950 | 1506 | 24 | 12 / 6 / 6 |
+| Positive | Random | 996 | 2235 | 13 | 3 / 10 / 11 |
+| Positive | Planted | 996 | 2235 | 24 | 13 / 4 / 7 |
+| Mixed | Random | 959 | 2137 | 13 | 5 / 10 / 9 |
+| Mixed | Planted | 959 | 2137 | 24 | 10 / 7 / 7 |
+| **Total** | | **5810** | **11756** | **107/144** | **48 / 49 / 47** |
+
+There were 4,602 exactly matched score calls per policy across the 144 objectives. On random objectives the expanded matched allocation won only 13/72, tied 32 and lost 27. On planted objectives it won 35, tied 17 and lost 20. Thus the full-neighborhood improvement is partly a larger-search effect, and the equal-count allocation does not establish a robust advantage. The planted control confirms the new circuit family can reach patterns missed by the restricted baseline, but does not establish their frequency outside constructed data.
+
+Positive fixtures produced zero triangle circuits and zero triangle moves as predicted. Balanced fixtures offered 56 primitive triangle supports and 143 legal triangle moves across the 24 structures; mixed random offered 12 primitive triangle supports, with 28 legal triangle moves. The bulk of extra moves are two-row circuits, not balanced graph cycles.
+
+### Timing and applicability
+
+One local NumPy run, median of three repetitions in fixed policy order. Baseline-only primitive generation, cap filtering, full primitive generation and cap filtering are timed separately. Score timings include direct residual generation and energy computation on already materialized direction arrays. Across the three structure groups, median baseline generation was roughly 0.35–0.36 ms and cap filtering 0.95–0.99 ms; expanded generation 13.79–15.44 ms and cap filtering 7.48–8.52 ms. Direct baseline full scoring took about 0.025–0.028 ms median; extended full scoring about 0.058–0.069 ms. These are local measurements; both enumeration and multiple candidate scoring contribute to overhead. Even a matched number of score calls does not pay for the additional generation, so no wall-time speedup is demonstrated.
+
+The mathematically justified output is the complete small minimal-support classification and exact integer enumeration. The computational evidence suggests two-row weighted repairs as a targeted optional route, only when a structural prior favors them. For generic synthetic objectives, direct singleton/pair search with its cheaper enumeration is a strong default. Returning to archived Omega would require a justified finite correction scale, exact nonlinear lock verification, cap and cancellation checks, and a matched transformed-basis control. None of those real-target claims is made here.
+
+## Appendix: self-contained verifier and recorded aggregate output
+
+Run Python 3 with NumPy. All generated matrices are synthetic. No archive input or network connection is needed.
+
+~~~python
+import itertools,math,json,time
+from collections import Counter
+from fractions import Fraction
+import numpy as np
+
+def primitive(v):
+    g=math.gcd(*map(int,v))
+    if not g:return None
+    v=tuple(int(x)//g for x in v)
+    return tuple(-x for x in v) if next(x for x in v if x)<0 else v
+
+def kernels(J,include_triples=True):
+    """Enumerate all primitive minimal-support integer null directions, support <=3."""
+    m,n=J.shape; support=[set(np.flatnonzero(J[:,i])) for i in range(n)]
+    ans=[];kind=Counter()
+    for i,s in enumerate(support):
+        if not s:ans.append(((i,),(1,), 'zero'));kind['zero']+=1
+    for q in itertools.combinations(range(n),2):
+        i,j=q
+        if not support[i] or support[i]!=support[j]:continue
+        z=next(iter(support[i]));v=primitive([J[z,j],-J[z,i]])
+        if all(v) and np.all(J[:,q]@np.array(v)==0): ans.append((q,v,'pair'));kind['pair']+=1
+    if not include_triples:return ans,kind
+    for q in itertools.combinations(range(n),3):
+        if any(not support[i] for i in q):continue
+        rows=set.union(*(support[i] for i in q))
+        if len(rows) not in (2,3) or any(sum(r in support[i] for i in q)<2 for r in rows):continue
+        a=J[:,q]
+        v=None
+        for i,j in itertools.combinations(sorted(rows),2):
+            x=a[i];y=a[j]
+            w=primitive([x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]])
+            if w is not None:v=w;break
+        if v is None or not all(v) or not np.all(a@np.array(v)==0):continue
+        # Rank 2 and all nonzero minors imply every pair independent.
+        if len(rows)==3:
+            assert all(len(support[i])==2 for i in q) and len(set(tuple(sorted(support[i])) for i in q))==3
+        typ='two_row' if len(rows)==2 else 'triangle'
+        ans.append((q,v,typ));kind[typ]+=1
+    return ans,kind
+
+def bounded(J,cirs,x,cap=3):
+    n=len(x); out={}
+    for q,v,typ in cirs:
+        for orient in (-1,1):
+            w=np.array(v,dtype=np.int64)*orient
+            # any move is integer multiple of primitive vector; max coefficient
+            # change is 2*cap, so enumerate up to 2*cap safely.
+            for k in range(1,2*cap+1):
+                d=np.zeros(n,dtype=np.int64);d[list(q)]=k*w
+                if np.any(np.abs(x+d)>cap):break
+                assert np.all(J@d==0)
+                t=tuple(map(int,d))
+                assert t not in out
+                out[t]=typ
+    return out
+
+def rank_fraction(M):
+    a=[[Fraction(int(x)) for x in row] for row in M]
+    r=0
+    for j in range(len(a[0])):
+        k=next((i for i in range(r,len(a)) if a[i][j]),None)
+        if k is None:continue
+        a[k],a[r]=a[r],a[k];z=a[r][j]
+        for i in range(r+1,len(a)):
+            if a[i][j]:
+                c=a[i][j]/z;a[i]=[v-c*w for v,w in zip(a[i],a[r])]
+        r+=1
+        if r==len(a):break
+    return r
+
+def independent_brute(J,x,cap):
+    n=len(x);out=set();checks=0;mins=0
+    dependent={}
+    for k in range(1,4):
+        for q in itertools.combinations(range(n),k):
+            dep=rank_fraction(J[:,q])<k;dependent[q]=dep
+            if not dep or (k>1 and any(dependent[sub] for sub in itertools.combinations(q,k-1))):continue
+            mins+=1
+            vals=[[v for v in range(-cap-int(x[i]),cap-int(x[i])+1) if v] for i in q]
+            # Enumerate every bounded move on minimal dependent support directly.
+            for v in itertools.product(*vals):
+                checks+=1
+                if all(sum(int(J[r,i])*d for i,d in zip(q,v))==0 for r in range(J.shape[0])):
+                    z=[0]*n
+                    for i,d in zip(q,v):z[i]=d
+                    out.add(tuple(z))
+    return out,checks,mins
+
+def gen(rng,components,mode):
+    cols=[]
+    def add(rowvals):
+        z=np.zeros(3*components,dtype=np.int64)
+        for j,v in rowvals:z[j]=v
+        cols.append(z)
+    for g in range(components):
+        off=3*g
+        for j in range(3):
+            add([(off+j,1)])
+            add([(off+j,int(rng.choice([-1,1])*rng.integers(1,5)))])
+        for e,(u,v) in enumerate([(0,1),(1,2),(2,0)]):
+            if mode=='balanced':
+                p=(1,2,3);k=(1,2,2)[e]
+                add([(off+u,p[u]*k),(off+v,-p[v]*k)])
+            elif mode=='positive':
+                add([(off+u,1),(off+v,2)])
+            else:
+                add([(off+u,int(rng.choice([-1,1]))),(off+v,int(2*rng.choice([-1,1])))])
+            a,b=rng.integers(1,5,2);sgn=(1,1) if mode=='positive' else rng.choice([-1,1],2)
+            add([(off+u,int(a*sgn[0])),(off+v,int(b*sgn[1]))])
+    for _ in range(2*components):add([])
+    return np.array(cols,dtype=np.int64).T
+
+def direct(A,r,moves):
+    X=np.asarray(moves,dtype=np.int64)
+    z=r+X@A.T
+    return np.sum(z*z,axis=1)
+
+def gram(A,r,moves):
+    X=np.asarray(moves,dtype=np.int64);G=A.T@A;g=A.T@r
+    return int(r@r)+2*(X@g)+np.sum((X@G)*X,axis=1)
+
+def run():
+    brute=dict(fixtures=0,checks=0,minimal_supports=0,bounded_moves=0)
+    for mode,seed in itertools.product(['balanced','positive','random'],range(12)):
+        rng=np.random.default_rng(20261224+seed+100*['balanced','positive','random'].index(mode))
+        J=gen(rng,1,mode);x=rng.integers(-1,2,J.shape[1]);c,k=kernels(J);actual=bounded(J,c,x)
+        expected,ch,mins=independent_brute(J,x,3)
+        assert set(actual)==expected and len(c)==mins
+        brute['fixtures']+=1;brute['checks']+=ch;brute['minimal_supports']+=mins;brute['bounded_moves']+=len(actual)
+    records=[]
+    for mode,seed in itertools.product(['balanced','positive','random'],range(24)):
+        rng=np.random.default_rng(20261225+seed+100*['balanced','positive','random'].index(mode));J=gen(rng,2,mode);n=J.shape[1];x=rng.integers(-1,2,n)
+        gb=[];ge=[];bb=[];be=[]
+        for repeat in range(3):
+            t=time.perf_counter_ns();cb,kb=kernels(J,False);gb.append((time.perf_counter_ns()-t)/1e6)
+            t=time.perf_counter_ns();baseonly=bounded(J,cb,x);bb.append((time.perf_counter_ns()-t)/1e6)
+            t=time.perf_counter_ns();c,k=kernels(J);ge.append((time.perf_counter_ns()-t)/1e6)
+            t=time.perf_counter_ns();moves=bounded(J,c,x);be.append((time.perf_counter_ns()-t)/1e6)
+        gen_ms=float(np.median(ge));bound_ms=float(np.median(be));base_gen_ms=float(np.median(gb));base_bound_ms=float(np.median(bb))
+        assert set(baseonly)=={z for z,v in moves.items() if v in ('zero','pair')}
+        base=list(z for z,v in moves.items() if v in ('zero','pair'));extra=list(z for z,v in moves.items() if v in ('two_row','triangle'))
+        assert base and extra
+        if mode=='positive':assert not any(v=='triangle' for v in moves.values()) and not k['triangle']
+        A=rng.integers(-3,4,(16,n))
+        q=min(len(base),len(extra),32)
+        # Same baseline ordering in both policies; allocation fixed before objectives.
+        base=[base[i] for i in rng.permutation(len(base))];extra=[extra[i] for i in rng.permutation(len(extra))]
+        for objective in ('random','planted'):
+            if objective=='random':r=rng.integers(-10,11,16)
+            else:r=-(A@np.array(extra[int(rng.integers(len(extra)))]))+rng.integers(-1,2,16)
+            b=direct(A,r,base);e=direct(A,r,extra)
+            assert np.array_equal(b,gram(A,r,base)) and np.array_equal(e,gram(A,r,extra))
+            incumbent=int(r@r)
+            # Include the zero update as shared incumbent, not an extra scored candidate.
+            full_base=min(incumbent,int(b.min()));full_extended=min(full_base,int(e.min()))
+            matched_base=min(incumbent,int(b[:q].min()))
+            matched_extended=min(incumbent,int(b[:q//2].min()) if q//2 else incumbent,int(e[:q-q//2].min()))
+            # Benchmark actual direct scoring only, with arrays already materialized;
+            # generation and bounded enumeration also separately recorded.
+            bm=np.array(base,dtype=np.int64);em=np.array(base+extra,dtype=np.int64)
+            ts=[];te=[]
+            for _ in range(3):
+                t=time.perf_counter_ns();direct(A,r,bm);ts.append((time.perf_counter_ns()-t)/1e6)
+                t=time.perf_counter_ns();direct(A,r,em);te.append((time.perf_counter_ns()-t)/1e6)
+            records.append(dict(mode=mode,objective=objective,seed=seed,circuits=dict(k),base=len(base),extra=len(extra),extra_triangle=sum(v=="triangle" for v in moves.values()),matched=q,full_base=full_base,full_extended=full_extended,matched_base=matched_base,matched_extended=matched_extended,incumbent=incumbent,gen_ms=gen_ms,bound_ms=bound_ms,base_gen_ms=base_gen_ms,base_bound_ms=base_bound_ms,base_score_ms=float(np.median(ts)),extended_score_ms=float(np.median(te))))
+    S=dict(brute=brute,structures=72,objectives=len(records),all_score_checks=sum(x['base']+x['extra'] for x in records),groups=[])
+    for mode,obj in itertools.product(['balanced','positive','random'],['random','planted']):
+        a=[x for x in records if x['mode']==mode and x['objective']==obj]
+        S['groups'].append(dict(mode=mode,objective=obj,fixtures=len(a),circuits={k:sum(x['circuits'].get(k,0) for x in a) for k in ['zero','pair','two_row','triangle']},base_scores=sum(x['base'] for x in a),extra_scores=sum(x['extra'] for x in a),triangle_scores=sum(x['extra_triangle'] for x in a),matched_scores=sum(x['matched'] for x in a),full_improvements=sum(x['full_extended']<x['full_base'] for x in a),matched_wins=sum(x['matched_extended']<x['matched_base'] for x in a),matched_ties=sum(x['matched_extended']==x['matched_base'] for x in a),matched_losses=sum(x['matched_extended']>x['matched_base'] for x in a),base_improved_incumbent=sum(x['full_base']<x['incumbent'] for x in a),extended_improved_incumbent=sum(x['full_extended']<x['incumbent'] for x in a),median_base_gen_ms=float(np.median([x['base_gen_ms'] for x in a])),median_base_bound_ms=float(np.median([x['base_bound_ms'] for x in a])),median_gen_ms=float(np.median([x['gen_ms'] for x in a])),median_bound_ms=float(np.median([x['bound_ms'] for x in a])),median_base_score_ms=float(np.median([x['base_score_ms'] for x in a])),median_extended_score_ms=float(np.median([x['extended_score_ms'] for x in a]))))
+    print(json.dumps(S,indent=2))
+if __name__=='__main__':run()
+~~~
+
+~~~json
+{
+  "brute": {
+    "fixtures": 36,
+    "checks": 276948,
+    "minimal_supports": 1453,
+    "bounded_moves": 2139
+  },
+  "structures": 72,
+  "objectives": 144,
+  "all_score_checks": 17566,
+  "groups": [
+    {
+      "mode": "balanced",
+      "objective": "random",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 148,
+        "two_row": 1712,
+        "triangle": 56
+      },
+      "base_scores": 950,
+      "extra_scores": 1506,
+      "triangle_scores": 143,
+      "matched_scores": 765,
+      "full_improvements": 9,
+      "matched_wins": 5,
+      "matched_ties": 12,
+      "matched_losses": 7,
+      "base_improved_incumbent": 24,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.35225,
+      "median_base_bound_ms": 0.9498235,
+      "median_gen_ms": 15.439643,
+      "median_bound_ms": 8.4851,
+      "median_base_score_ms": 0.028012000000000002,
+      "median_extended_score_ms": 0.058608
+    },
+    {
+      "mode": "balanced",
+      "objective": "planted",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 148,
+        "two_row": 1712,
+        "triangle": 56
+      },
+      "base_scores": 950,
+      "extra_scores": 1506,
+      "triangle_scores": 143,
+      "matched_scores": 765,
+      "full_improvements": 24,
+      "matched_wins": 12,
+      "matched_ties": 6,
+      "matched_losses": 6,
+      "base_improved_incumbent": 22,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.35225,
+      "median_base_bound_ms": 0.9498235,
+      "median_gen_ms": 15.439643,
+      "median_bound_ms": 8.4851,
+      "median_base_score_ms": 0.027807,
+      "median_extended_score_ms": 0.0580625
+    },
+    {
+      "mode": "positive",
+      "objective": "random",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 168,
+        "two_row": 1632,
+        "triangle": 0
+      },
+      "base_scores": 996,
+      "extra_scores": 2235,
+      "triangle_scores": 0,
+      "matched_scores": 768,
+      "full_improvements": 13,
+      "matched_wins": 3,
+      "matched_ties": 10,
+      "matched_losses": 11,
+      "base_improved_incumbent": 24,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.357593,
+      "median_base_bound_ms": 0.9564845,
+      "median_gen_ms": 13.793556500000001,
+      "median_bound_ms": 8.523818,
+      "median_base_score_ms": 0.0280825,
+      "median_extended_score_ms": 0.06854350000000001
+    },
+    {
+      "mode": "positive",
+      "objective": "planted",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 168,
+        "two_row": 1632,
+        "triangle": 0
+      },
+      "base_scores": 996,
+      "extra_scores": 2235,
+      "triangle_scores": 0,
+      "matched_scores": 768,
+      "full_improvements": 24,
+      "matched_wins": 13,
+      "matched_ties": 4,
+      "matched_losses": 7,
+      "base_improved_incumbent": 21,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.357593,
+      "median_base_bound_ms": 0.9564845,
+      "median_gen_ms": 13.793556500000001,
+      "median_bound_ms": 8.523818,
+      "median_base_score_ms": 0.027727,
+      "median_extended_score_ms": 0.06788749999999999
+    },
+    {
+      "mode": "random",
+      "objective": "random",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 153,
+        "two_row": 1692,
+        "triangle": 12
+      },
+      "base_scores": 959,
+      "extra_scores": 2137,
+      "triangle_scores": 28,
+      "matched_scores": 768,
+      "full_improvements": 13,
+      "matched_wins": 5,
+      "matched_ties": 10,
+      "matched_losses": 9,
+      "base_improved_incumbent": 24,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.3618945,
+      "median_base_bound_ms": 0.9933095000000001,
+      "median_gen_ms": 14.48417,
+      "median_bound_ms": 7.482476,
+      "median_base_score_ms": 0.0253935,
+      "median_extended_score_ms": 0.058077500000000004
+    },
+    {
+      "mode": "random",
+      "objective": "planted",
+      "fixtures": 24,
+      "circuits": {
+        "zero": 96,
+        "pair": 153,
+        "two_row": 1692,
+        "triangle": 12
+      },
+      "base_scores": 959,
+      "extra_scores": 2137,
+      "triangle_scores": 28,
+      "matched_scores": 768,
+      "full_improvements": 24,
+      "matched_wins": 10,
+      "matched_ties": 7,
+      "matched_losses": 7,
+      "base_improved_incumbent": 22,
+      "extended_improved_incumbent": 24,
+      "median_base_gen_ms": 0.3618945,
+      "median_base_bound_ms": 0.9933095000000001,
+      "median_gen_ms": 14.48417,
+      "median_bound_ms": 7.482476,
+      "median_base_score_ms": 0.0271705,
+      "median_extended_score_ms": 0.0620635
+    }
+  ]
+}
+~~~
+
+---
+
+## Source: [mod17-thirteen-entry-floor-equality.md](mod17-thirteen-entry-floor-equality.md)
+
+Source blob: `5a8269299d581f0a6152ae3b5b0b301e187de790`.
+
+# Modulo 17 configuration-LP floor equality through thirteen entries
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact finite extension, no global or external priority claim.
+
+## Theorem
+
+Every balanced multiset modulo 17 of total length at most thirteen has integer zero-sum partition optimum I equal to floor(L), where L is the real primitive-zero-sum configuration LP optimum.
+
+Earlier papers established the structural theorem through six entries and exact finite extensions through nine and eleven entries. This paper certifies the new lengths twelve and thirteen. No claim is made about length fourteen or greater.
+
+## Reduction
+
+An atom is a primitive nonempty balanced multiset. The configuration LP has nonnegative real atom coefficients, exact coordinatewise reproduction of the target, and objective equal to the sum of coefficients. Every balanced multiset partitions into atoms, and the finite atom catalog has length bound 17 by distinct partial sums.
+
+Remove zeros (which obligatorily occur as singleton atoms) and all possible distinct inverse pairs. This decreases both optima by exactly the number of extracted groups. For a pair P={r,−r}, choose an optimum maximizing its count or coefficient. If below min(x_r,x_{−r}), distinct atoms other than P contain r and −r separately; exchange them for P plus an atom partition of their nonempty balanced remainder. The exchange preserves constraints, cannot decrease objective and increases the pair coefficient, a contradiction. For the LP exchange a small common positive amount of the two atoms. Restriction of the saturated optimum and extension by the removed pairs establish exact additivity. There is no nonzero self-inverse residue modulo 17.
+
+The remaining balanced target has no zero or opposite pair, and all usable atoms have length at least three. Thus at lengths twelve and thirteen L≤n/3<5. If I=4 floor equality is automatic; if I≤3 it suffices to certify a dual cost strictly below I+1.
+
+Multiplication by any nonzero residue is a unit automorphism. It preserves balanced partitions and configuration LP constraints, so sorted target representatives under all sixteen units suffice. Dual catalogs can also be normalized under the unit action on the target support, independently of its multiplicities.
+
+## Rational dual criterion and catalog compression
+
+A price vector y on a support S is a feasible configuration-LP dual if every atom supported on S has y-weight at least one. We certify this by checking:
+- each coordinate y_r≥1/8;
+- every balanced multiset of lengths three to seven on S has y-weight at least one.
+
+All longer atoms then automatically have weight at least one. There are no usable atoms of lengths one or two. Consequently the price cost y·X bounds the entire configuration LP optimum, not just a short-atom restriction.
+
+The discovery procedure enumerated canonical targets by direct inverse-pair support selection, orientation, and positive multiplicity compositions. It computed integer optima by memoized multiset recursion and used numerical LP only to propose rational prices. All candidate prices and costs were independently checked as exact fractions. The resulting certificate rows were compressed: normalize their support under all units, deduplicate price vectors, and retain a finite subcatalog covering every required target. The resulting catalog contains **1,013 rational vectors on 409 support orbits** rather than a separate row for all 14,675 required targets.
+
+The verifier proves validity without trusting the numerical solver, the integer optima used in discovery, or the coverage algorithm. It checks every catalog vector against every relevant short balanced multiset, enumerates all reduced targets through an independent sorted-prefix recursion with inverse exclusion, computes the integer optimum on indexed masks, normalizes the support, and directly finds an exact rational cost below the relevant threshold.
+
+## Complete census
+
+| Reduced length | Balanced opposite-free multisets | Target unit orbits | I=1 | I=2 | I=3 | I=4 | Targets requiring dual |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 128,704 | 8,044 | 7 | 776 | 5,971 | 1,290 | 6,754 |
+| 13 | 219,536 | 13,721 | 5 | 645 | 7,271 | 5,800 | 7,921 |
+
+The original per-target rational dual rows have maximum costs at length twelve of 5/3, 11/4, 19/5 for I=1,2,3 respectively; at length thirteen they have maxima 7/4, 41/16, 23/6 respectively. All are strictly below the respective thresholds. The compressed replay below independently finds a covering price for every target, and reports its own maximum costs, which need not equal the uncompressed maxima.
+
+## Standalone exact replay
+
+The compressed certificate table has uncompressed SHA-256 32d545d6fb7181e7b4ce63d7775986c84bdb751d9c90ef29f75364e11b9b9009. This verifier uses only the Python standard library. All rational checking of atom inequalities is performed by clearing denominators and using integer comparisons.
+
+```python
+from itertools import combinations_with_replacement as cwr
+from functools import lru_cache
+from fractions import Fraction as F
+from math import lcm
+from pathlib import Path
+m=17
+def canonical(x):return min(tuple(sorted(a*r%m for r in x)) for a in range(1,m))
+def reduced(n):
+    # independently enumerate sorted residue prefixes, prohibiting inverse pairs as added.
+    def walk(p,total,used,last):
+        if len(p)==n-1:
+            r=(-total)%m
+            if r>=last and not (used>>(m-r)&1):
+                yield p+(r,)
+            return
+        for r in range(last,m):
+            if used>>(m-r)&1:continue
+            yield from walk(p+(r,),total+r,used|1<<r,r)
+    yield from walk((),0,0,1)
+def integer(x):
+    n=len(x);M=(1<<n)-1
+    sm=bytearray(M+1)
+    byfirst=[[] for _ in x]
+    for q in range(1,M+1):
+        b=q&-q;i=b.bit_length()-1
+        sm[q]=(sm[q-b]+x[i])%m
+        if sm[q]==0:byfirst[i].append(q)
+    for rows in byfirst:rows.sort(key=int.bit_count)
+    @lru_cache(None)
+    def f(q):
+        if not q:return 0
+        assert sm[q]==0
+        lim=q.bit_count()//3
+        if lim==1:return 1
+        b=q&-q;i=b.bit_length()-1
+        best=1
+        for t in byfirst[i]:
+            if t.bit_count()>q.bit_count()-3:break
+            if t&q==t:
+                best=max(best,1+f(q^t))
+                if best==lim:return best
+        return best
+    return f(M)
+@lru_cache(None)
+def columns(S):
+    return [tuple(a.count(r) for r in S) for k in range(3,8)
+            for a in cwr(S,k) if sum(a)%m==0]
+import base64,zlib,hashlib
+B64="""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"""
+raw=zlib.decompress(base64.b64decode(B64))
+assert hashlib.sha256(raw).hexdigest()=="32d545d6fb7181e7b4ce63d7775986c84bdb751d9c90ef29f75364e11b9b9009"
+catalog={}
+for line in raw.decode().splitlines():
+    ss,yy=line.split(':')
+    S=tuple(map(int,ss.split(','))); y=tuple(map(F,yy.split(',')))
+    assert len(y)==len(S) and S==canonical(S)
+    D=lcm(*(a.denominator for a in y));Y=tuple(int(a*D) for a in y)
+    assert min(Y)*8>=D
+    for a in columns(S):assert sum(u*v for u,v in zip(Y,a))>=D
+    row=(D,Y)
+    assert row not in catalog.setdefault(S,[])
+    catalog[S].append(row)
+assert len(catalog)==409 and sum(map(len,catalog.values()))==1013
+used=set()
+for n in (12,13):
+    tc=0;nc=0;hist={};need=0;maxcost={}
+    for x in reduced(n):
+        tc+=1
+        if x!=canonical(x):continue
+        nc+=1;I=integer(x);hist[I]=hist.get(I,0)+1
+        if I==n//3:continue
+        need+=1
+        S=tuple(sorted(set(x)))
+        a=min(range(1,17),key=lambda a:tuple(sorted(a*r%17 for r in S)))
+        SB=sorted((a*r%17,x.count(r)) for r in S)
+        S=tuple(r for r,c in SB);b=tuple(c for r,c in SB)
+        used.add(S)
+        cost=min(F(sum(u*v for u,v in zip(Y,b)),D) for D,Y in catalog[S])
+        assert cost<I+1
+        maxcost[I]=max(maxcost.get(I,F(0)),cost)
+    print(n,tc,nc,sorted(hist.items()),need,sorted(maxcost.items()),flush=True)
+assert used==set(catalog)
+print("all 1013 dual rows validated; every required target covered")
+```
+
+The two census rows must match the table, every needed target must have exact dual cost below its integer optimum plus one, and every catalog support must be encountered. The replay then prints its final successful validation line. This completes the finite length-thirteen theorem; the unrestricted modulus-17 equality question remains open.
+
+---
+
+## Source: [r8-positive37-one-zero-six-midpoint-valuations.md](r8-positive37-one-zero-six-midpoint-valuations.md)
+
+Source blob: `acd4d3b597b6c5c2fc54c0e0196fc65089ffe86c`.
+
+# At least six midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact local-field, feature-rank and pole obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Five-midpoint necessary condition](r8-positive37-one-zero-five-midpoint-valuations.md).
+
+**Theorem (restricted).** If a common real number field F contains all 36 signed nonzero defects in the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic, then at every place v above 7, with e=v(7) in integer normalization, at least six of the defects have valuation exactly e/2. The theorem advances the preceding bound of five midpoint defects, makes no sign-balance assumption, and does not resolve unrestricted positive rank 37.
+
+## 1. Setup, exact feature pairing and moments
+
+We use the notation and established reduction of the five-midpoint paper. Let x_i be the 36 seven-dimensional unit vectors in their reduced design, rho_i their signed defects, alpha_i=(35+rho_i²)^(-1) their weights of total one, t_i=rho_i/sqrt(7) and b_i=7alpha_i=(5+t_i²)^(-1). Extend the local field as needed to contain all Gram entries, roots used in scaling, and a root of −5. Denote its characteristic-seven residue field by k. Nodes are low, middle or high when v(rho_i) is respectively less than, equal to or greater than e/2, with counts l,m,h. Middle nodes have nonzero t_i residue u_i, while high nodes have t_i residue zero.
+
+The preceding residue-rank argument gives a low/high principal residue matrix with ranks r_L,r_H satisfying
+
+    l−[l≡1 (mod 7)] <= r_L(r_L+1)/2,
+    h <= r_H(r_H+3)/2,
+    r_L+r_H<=7.
+
+It also establishes zero low-high pairing and nonzero low-middle pairing after the low-node scaling. Suppose m=5, so l+h=31. The inequalities permit only (l,h)=(1,30),(0,31), each with r_H=7, as verified in Section 6. The low vector in the first case would pair to zero against a full rank-seven high span and nontrivially against middle nodes, impossible. Thus l=0,h=31. The entire ordinary Gram is integral at the place; the residue high block has rank seven. As in the previous paper we can choose seven high vectors whose principal Gram minor B has unit determinant and use them as a basis. All vectors x_i have integral coordinates, since the coordinate column is B^(-1)G[I,i], and their inner product is given by the integral nonsingular symmetric metric B. We retain the letter x for actual local coordinates and denote residue vectors by capital letters as needed.
+
+The real spherical feature identity from the reduction, for phi(x)=(1,sqrt(7)x,sqrt(63/2)(xx^T−I/7)) in Euclidean coordinates, is Phi^T Phi=W^(-1)−rho rho^T with W=diag(alpha_i). Since rho^T W rho=1, this gives Phi W rho=0 and Phi W Phi^T=I. In particular the following local identities hold in our chosen coordinates:
+
+    sum b_i=7,  sum b_i x_i=0,  sum b_i x_i⊗x_i=B^(-1),
+    sum t_i b_i=0,  sum t_i b_i x_i=0,  sum t_i b_i x_i⊗x_i=0.
+
+The second-moment identities are obtained from the constant-quadratic off-block of the feature covariance and the quadratic coordinates of Phi W rho=0. The original Euclidean second moment is I/7; expressing in the chosen basis and multiplying by 7 gives B^(-1).
+
+For z(x)=(x,x⊗x) use the exact block-diagonal bilinear form M_0 whose linear form is B and whose quadratic form is (9/2) times the induced tensor inner product minus (1/2) times the product of trace functionals relative to B. On unit vectors the pairing equals
+
+    M_0(z_i,z_j)=K(c_ij)/7=[i=j]/b_i−t_i t_j,
+    K(c)=(63c²+14c−7)/2.
+
+In the residue field, the corresponding polynomial on unit vectors is P(c)/2 where P(c)=2c²+2c−1. Thus every distinct pair involving a high node has c=(-1±eta)/2, eta²=3; for distinct middle nodes P(c_ij)=−2u_i u_j. The 31 high features are pairwise orthogonal of norm 5, span a nondegenerate subspace, and all middle features lie in its four-dimensional orthogonal complement.
+
+We will also use nonsingularity of the full feature pairing over k. The induced form on symmetric tensors is nondegenerate because B is nondegenerate and characteristic is not two: the symmetric and alternating subspaces of the tensor square are orthogonal complementary subspaces. The quadratic M_0 form reduces to the induced form minus (1/2) times the product of traces (9/2=1 in k). Its trace functional corresponds to tensor g=B^(-1), of squared norm 7=0 in k. The associated rank-one perturbation of the identity is therefore square-zero and its subtraction leaves an invertible operator. The linear part is nondegenerate as well. Consequently the four-dimensional complement of the high features is itself nondegenerate.
+
+## 2. At least two singular nodes of the same residue sign
+
+A middle node is singular if u_i²=2, equivalently its b_i has negative valuation. First suppose the five middle coordinate residue vectors are all distinct. There is a dependence among their five features in the four-dimensional complement. As shown in the previous paper, any three distinct unit-coordinate features z(X) are independent: a full-support dependence of three yields X diag(a_i)X^T=0 and hence rank X<=1 by the isotropic subspace dimension bound; a rank-one span has at most two unit vectors. Two proportional features have the same coordinates. Thus a minimal dependence among the five features has support q=4 or 5. From the dependence we get sum a_i x_i=0 and sum a_i x_i⊗x_i=0; contracting with the norm gives sum a_i=0. The row space of augmented columns (1,x_i) is totally isotropic for the nonsingular diagonal form diag(a_i) on k^q, of dimension at most floor(q/2)=2. The coordinate vectors in this support therefore lie on an affine line. At least four distinct unit points on it force its degree-two norm polynomial to be identically one. All mutual inner products equal one, so the residue equation P(1)=3=−2u_i u_j yields u_i u_j=2 on every pair of this support. Thus they have a common residue u with u²=2, at least four singular nodes of one sign.
+
+Otherwise two middle coordinate vectors coincide. Comparing their pairings with a different middle coordinate vector forces their u_i equal (the third u is nonzero). If all middle vectors coincide then the pair products 2 again force a common residue. Their mutual inner product is one, hence the repeated pair is singular with the same residue u. In all cases there are at least two singular nodes sharing one residue root u of 2.
+
+## 3. Sign-separated poles and exclusion of the one-sign case
+
+Choose t_0²=−5 with residue u. A singular node has residue epsilon*u for epsilon=+1 or −1. The exact identity
+
+    t_i b_i=epsilon*t_0 b_i+1/(t_i+epsilon*t_0)
+
+has an integral correction term reducing to 1/(2epsilon*u). For nonsingular middle residues w_i, b_i is integral with residue A_i=(5+w_i²)^(-1). For high nodes b_i reduces to 1/5 and t_i b_i to zero.
+
+For f_i successively equal to 1, x_i and x_i⊗x_i, let B_+(f),B_-(f) be the sign-group sums of b_i f_i over the singular nodes. The exact moment identities of Section 1 show their sum is integral. Applying the defect-weighted identities and the displayed pole formula shows their difference times t_0 is integral. Since t_0 and 2 are units, both sums are integral. A singular sign group therefore cannot have just one node (take f_i=1).
+
+Suppose all singular nodes have the same residue u; let their number be s>=2. Apply the scalar and linear moment equations with f_i the corresponding residue coordinate, or 1. Eliminating the aggregate B(f) via the defect equation gives
+
+    (1/5) sum_high f_i = (1/4) sum_singular f_i + sum_nonsingular c_i f_i,
+    c_i=1/[u(w_i+u)].
+
+Indeed the singular correction in the defect sum is sum f_i/(2u), and u²=2, 5=−u²; the nonsingular coefficient simplifies from (w_i/u−1)/(5+w_i²). The scalar case shows the total of the right-hand coefficients equals h/5 in F_7.
+
+Taking the inner product of the vector identity with any high vector gives a constant-term mismatch of 3/10=1 in F_7 after inserting the off-diagonal values (-1±eta)/2. More precisely, write s_j=±1 for the signs of its pairings with the nonsingular middle nodes; the identity implies
+
+    sum_nonsingular c_j s_j belongs to F_7 + kappa/eta,
+    kappa=3/5 !=0 in F_7.
+
+All contributions from high and singular nodes to the eta coefficient are in F_7. The displayed coset follows by doubling the constant-term mismatch; the eta-independent equality gives the stated shift. Because eta²=3 is nonsquare in F_7, the coset is disjoint from F_7. If there are at most one nonsingular node, each coefficient lies in F_7 by the scalar sum, impossible. If there are two, their coefficients sum to an element of F_7, hence their signs must be opposite on every high row. Their coordinate vectors A,B then satisfy <x,A+B>=−1 for every high x. For each of seven independent linear coordinate functionals q, the polynomial q(x)(<x,A+B>+1) vanishes on all high vectors. The resulting seven independent linear functionals on linear-plus-quadratic features (independent by their linear parts) force high feature rank<=28, contradicting 31.
+
+There can also be three nonsingular nodes, when s=2. Their coefficients c_1,c_2,c_3 have sum c_* in F_7. The signs on a high row cannot all agree. Let j be its unique minority index and epsilon its sign. The weighted sign sum is epsilon*(2c_j−c_*), so the coset above requires
+
+    c_j belongs to F_7 + epsilon*kappa/(2eta).
+
+For fixed j the two sign choices give disjoint cosets. If all three indices could occur, the sum c_* would lie in F_7 plus (epsilon_1+epsilon_2+epsilon_3)kappa/(2eta), impossible because the sum of three signs is ±1 or ±3, nonzero in F_7. Thus at most two sign patterns can occur. They cannot be complementary, since complementing preserves the minority index and switches its uniquely determined sign. Two non-complement patterns in three binary coordinates share at least one fixed sign. Consequently at least one nonsingular middle vector A pairs with every high x at a fixed nonzero value lambda=(-1±eta)/2 (neither is zero). The seven polynomial relations q(x)(<x,A>−lambda)=0 again force high feature rank<=28, contradiction. This excludes all one-sign cases, including the four-distinct affine-line support in Section 2 unless an opposite sign group exists; a singleton opposite pole is already impossible.
+
+## 4. Two opposite singular groups of sizes two and three
+
+If opposite singular groups exist, both contain at least two nodes. With five middle nodes there are only two possibilities: sizes two and three, all singular; or sizes two and two with one nonsingular node. Consider the first, naming the size-two group's residue u and the size-three group's residue −u.
+
+Within a two-node group the scalar and vector aggregates are integral. Both coefficients b_1,b_2 have negative valuation and b_1+b_2 is integral, so b_1/b_2 reduces to −1. Since b_1(x_1−x_2) is integral (subtract (b_1+b_2)x_2 from their vector sum), their residue coordinates coincide, say A. In a three-node group the scalar, linear and quadratic aggregates are integral. If all three residue features were distinct, they would be independent as in Section 2, giving an integral matrix of features with a unit three-column minor; solving its aggregate equation would force each b_i integral, contradiction. If exactly two residue coordinate vectors occur, let x_1,x_2 have common residue X and x_3 distinct residue Y. Divide the integral scalar, linear and quadratic aggregates by b_3, of negative valuation. Their reductions vanish. The scalar gives (b_1+b_2)/b_3 reducing to −1; the linear gives (b_1/b_3)(x_1−x_2) integral with residue X−Y. The quadratic then reduces to
+
+    −X⊗X + X⊗(X−Y)+(X−Y)⊗X + Y⊗Y = (X−Y)⊗(X−Y)=0,
+
+forcing X=Y. Thus all three coincide, say at B. Here A!=B because their opposite-sign feature pairing is 2, not the norm 5.
+
+The scalar mass and defect equations give the residues of the two scalar aggregates B_2=0 and B_3=5. Indeed high mass h/5=31/5=2 in k, so B_2+B_3=5; the correction terms give u(B_2−B_3)+(2−3)/(2u)=0, or B_2−B_3=2. The defect-weighted sum of b_i over the size-three group has residue S_3=−u B_3−3/(2u)=3u.
+
+As in the preceding five-midpoint proof define the tangent feature w as the residue of b_1(z(x_1)−z(x_2)) in the size-two group. Its linear component d is tangent to A, its quadratic component A⊗d+d⊗A, and b_1(t_1−t_2) reduces to 1/u. It is integral, and orthogonal to the high span, by the exact feature Gram. Let Z_3 be the residue of the integral size-three group aggregate sum b_i z(x_i), also orthogonal to the high span since its pairing with a high feature is −t_high times the integral defect-weighted scalar sum for the group.
+
+The exact feature pairing M_0 gives norms 5 for z_A,z_B and cross pairing 2. The tangent norm is −B_2−1/u²=3, with own-pairing zero and opposite-pairing one, by the exact difference calculation from the five-midpoint proof. The aggregate Z_3 has norm B_3−S_3²=1, pairings −u S_3=1 with z_A, 1+u S_3=0 with z_B, and −S_3/u=4 with w. Thus its four-feature pairing matrix in order z_A,z_B,w,Z_3 is
+
+    [[5,2,0,1], [2,5,1,0], [0,1,3,4], [1,0,4,1]]  (mod 7).
+
+The first three have determinant 2, while the full determinant is zero. Since the complement is nondegenerate of dimension four, the four features are dependent. Solving against the first three gives
+
+    Z_3 = 4 z_A + z_B + w.
+
+We need one more consequence of the three-node aggregate, a curvature rank bound. Choose nodes 1,2 with smallest valuations of b_i in that three-node group; these valuations coincide because a uniquely most singular coefficient could not cancel in the integral scalar sum. Use x_3 as reference, y_i=x_i−x_3, and p=b_1 y_1+b_2 y_2. It is integral by the aggregate vector equation; the y_i have strictly positive coordinate valuations. Let lambda=b_1/b_2 be a unit. Then y_2=−lambda y_1+p/b_2. The aggregate curvature matrix E=sum b_i(x_i−x_3)⊗(x_i−x_3) is integral because the scalar, vector and quadratic aggregates are. Expanding gives
+
+    E=(b_1+b_1²/b_2)y_1⊗y_1 − lambda(y_1⊗p+p⊗y_1)+(1/b_2)p⊗p.
+
+The last two terms have zero residue, so the first term is an integral matrix of rank at most one and the residue of E has rank at most one.
+
+On the other hand the relation Z_3=4z_A+z_B+w determines both the linear aggregate Y_3=4A+B+d and the quadratic aggregate 4A⊗A+B⊗B+A⊗d+d⊗A. The scalar aggregate is B_3=5. Subtracting the constant and first-order terms at B gives the curvature residue
+
+    E_bar=4V⊗V+V⊗d+d⊗V,    V=A−B!=0.
+
+If V,d were independent, this matrix would have rank two: in their span the coefficient matrix [[4,1],[1,0]] is nonsingular. Thus d is proportional to V. Tangency <A,d>=0 and <A,V>=1−<A,B>!=0 (otherwise their unit feature pairing would be 5, not 2) force d=0. Then w=0, contradicting its opposite pairing 1. This excludes the two-plus-three singular case.
+
+## 5. Two opposite singular pairs and one nonsingular midpoint
+
+Name the repeated residue coordinate vectors A,B for the groups of sign +u and −u. Their coincidences follow from the two-node pole argument in Section 4, and A!=B by their distinct feature pairing. Write the singleton's coordinate vector as C and its residue as w=k_0 u with k_0!=0,±1 (these conditions express a nonzero nonsingular midpoint). Set W_0=1/[2(k_0²−1)], the singleton b residue. Scalar mass and defect equations give pair aggregate residues
+
+    B_A=(5−(1+k_0)W_0)/2,
+    B_B=(5−(1−k_0)W_0)/2.
+
+Define tangent features w_A,w_B with linear components d_A,d_B, exactly as for w in Section 4. They are orthogonal to the high span; they have quadratic components A⊗d_A+d_A⊗A and B⊗d_B+d_B⊗B, and satisfy tangency. Their norms are −B_A−1/u²=4+2/(k_0−1) and −B_B−1/u²=4−2/(k_0+1), respectively. The exact feature Gram gives the other pairings just as in the previous midpoint proof: own pairing zero, opposite pairing one, tangent cross pairing 4. In the order z_A,z_B,w_A,w_B their matrix is
+
+    [[5,2,0,1], [2,5,1,0],
+     [0,1,4+2/(k_0−1),4], [1,0,4,4−2/(k_0+1)]].
+
+Its determinant is k_0²/(k_0²−1) in characteristic seven, nonzero. Thus these four vectors form a basis of the complement. The singleton z_C has pairings (−2k_0,2k_0,−k_0,k_0) with them, from the exact cross formula. Solving the resulting linear system gives
+
+    z_C=a z_A+b z_B+gamma(w_A−w_B),
+    a=k_0−3+3/k_0, b=−k_0−3−3/k_0, gamma=−2k_0+2/k_0.
+
+Here a+b=1 and gamma!=0. Section 6 verifies the determinant and coefficient identity symbolically in F_7(k_0), with denominators nonzero in every allowed specialization.
+
+Write V=A−B, D=d_A−d_B and T=C−B. The linear part gives T=aV+gamma D. The quadratic part, after subtracting the common constant B⊗B and cancelling B⊗T+T⊗B using the linear equation, gives
+
+    T⊗T=a V⊗V+gamma(V⊗d_A+d_A⊗V).
+
+The left side has rank at most one, and gamma!=0. If V,d_A were independent, the right side would have rank two, since its coefficient matrix [[a,gamma],[gamma,0]] has nonzero determinant. Thus d_A is proportional to V; tangency to A and <A,V>!=0 force d_A=0. Its tangent feature would be zero, contradicting its opposite pairing with z_B of one. This excludes the last case and proves the theorem.
+
+## 6. Exact reproduction and scope
+
+The proof uses only local-field identities, exact residue ranks and finite-dimensional tensor algebra, not a numerical search. It excludes five midpoint valuations, in addition to the earlier exclusions of zero through four. Hypothetical algebraic one-zero defects must therefore exhibit at least six exact half-valuations at every place above seven. It does not decide larger midpoint counts, nonalgebraic defects, the zero-free branch or unrestricted positive rank 37.
+
+The verifier below reproduces the integer size constraint, residue constants, aggregate pairing relations and symbolic rational determinant and solve. For the last symbolic calculation it clears denominators rowwise and checks the resulting polynomial identities in F_7[k_0]; no sampling of k_0 is used.
+
+```python
+from fractions import Fraction as F
+from itertools import permutations
+import sympy as s
+
+def mod7(x):
+    x=F(x)
+    return x.numerator*pow(x.denominator,-1,7)%7
+
+m=5;cases=[]
+for h in range(37-m):
+    l=36-m-h
+    rl=next(r for r in range(37) if r*(r+1)//2>=l-int(l%7==1))
+    rh=next(r for r in range(37) if r*(r+3)//2>=h)
+    if rl+rh<=7:cases.append((l,h,rl,rh))
+assert cases==[(1,30,0,7),(0,31,0,7)]
+assert mod7(F(31,5))==2 and mod7(F(3,10))==1
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert all(sum(t)%7!=0 for t in __import__('itertools').product((-1,1), repeat=3))
+# Pole groups of sizes 2 and 3: aggregate sum 5, difference 2.
+assert mod7(F(5+2,2))==0 and mod7(F(5-2,2))==5
+assert mod7(-F(1,2))==3
+assert mod7(-5-F(3,4))==3  # S_3/u
+M=s.Matrix([[5,2,0,1],[2,5,1,0],[0,1,3,4],[1,0,4,1]])
+Q=M[:3,:3]
+assert M.det()%7==0 and Q.det()%7==2
+assert all(int(x)%7==0 for x in Q*s.Matrix([4,1,1])-M[:3,3])
+# Remaining opposite pairs. Clear row denominators before the determinant.
+k=s.symbols('k')
+P=s.Matrix([[5,2,0,1],[2,5,1,0],
+            [0,k-1,4*(k-1)+2,4*(k-1)],
+            [k+1,0,4*(k+1),4*(k+1)-2]])
+def zero7(p):return s.Poly(s.expand(p),k,modulus=7).is_zero
+assert zero7(P.det()-k*k)
+num=s.Matrix([k*k-3*k+3,-k*k-3*k-3,-2*k*k+2,2*k*k-2])
+rhs=k*s.Matrix([-2*k,2*k,-k*(k-1),k*(k+1)])
+assert all(zero7(x) for x in P*num-rhs)
+assert zero7(num[0]+num[1]-k) and zero7(num[2]+num[3])
+print('Five-midpoint low/high size cases:',cases)
+print('High row constant mismatch:',mod7(F(3,10)))
+print('Two-plus-three aggregate basis determinant:',Q.det()%7)
+print('Two-plus-three aggregate relation: (4,1,1)')
+print('Opposite-pair cleared determinant: k^2; symbolic solve passed.')
+print('Five midpoint defects excluded.')
+
+```
+
+Exact output:
+
+```text
+Five-midpoint low/high size cases: [(1, 30, 0, 7), (0, 31, 0, 7)]
+High row constant mismatch: 1
+Two-plus-three aggregate basis determinant: 2
+Two-plus-three aggregate relation: (4,1,1)
+Opposite-pair cleared determinant: k^2; symbolic solve passed.
+Five midpoint defects excluded.
 ```
