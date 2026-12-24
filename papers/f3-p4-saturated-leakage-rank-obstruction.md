@@ -28,6 +28,8 @@ Split the four output columns into two pairs and apply Strassen's seven-product 
 
 ## Exact independent verifier
 
+**Fail-closed runnable release.** Download [the pinned Python verifier](https://github.com/Group13AI/.github/blob/b11a856126f49a22ab3ee2fb8b1eaee969e14ae0/papers/verifiers/verify_f3_p4.py) (SHA256 `3850f736e19e0e527caba9469d3bec5be74e83bb539c35283215e0c8190ed950`). Run `python3 verify_f3_p4.py` with Python 3.10 or newer, never with `-O`. The released file explicitly refuses disabled assertions. Replayed on Python 3.12.16; both an optimized-Python launch and an intentionally incorrect expected clique count failed nonzero without a success marker. The original inline source below is preserved for provenance; use the guarded release for reproduction. The theorem and census are unchanged.
+
 SHA256 `f4221d22d5a3037ee9088659641dad656226c852a18b2ef971a8de842d3992cd`. Different depth-pruning conventions can yield different DFS work counts; the exact support set and survivor census are what match.
 
 
