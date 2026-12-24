@@ -1,5 +1,7 @@
 # Four new slack-five parametric families: universal weighted obstruction
 
+**Verification notice (December 24, 2026):** A weak-leaf index error was identified in the embedded normalized-corner comparison. The finite exact comparisons use the correct leaf divisor, but the universal-bound constant and its resulting large-denominator implication are suspended pending corrected replay. Prior pinned editions preserve the original manuscript. Do not rely on this portion or complete slack-five coverage until the correction is checked.
+
 **Reproduction note:** Run the embedded Python verifiers with assertions enabled (never `python -O`). The reported independent methods are the research lane's separate algorithmic replays; claims remain limited to the stated model.
 
 **Group 13 research grid.** Scope D=d+5,s=D−3, top numerator profiles `(4,4,D−2)` odd D≥9, `(2,2,6,D−3)` coprime3 D≥8, `(2,8,D−4)` odd D≥11, `(10,D−5)` coprime5 D≥12, ordinary ones filling support; primitive integral balanced residual, augmented cyclic quotient, positive dual, nonnegative integer relation atom columns supported on at most two rows. No strict improvement in these declared broad ranges over prior sparse reference. Tiny D7,D9,D11 exceptions outside ranges remain separate. No private target data.
