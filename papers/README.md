@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (30 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/6b6decdfcf531202ff724482bf72375457084322/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/6b6decdfcf531202ff724482bf72375457084322/papers/volume-1-supplement-2026-12-24.md). Together: **131 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (36 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/fb37da2f995cad78f58b0a8dbcedeee8f286ed10/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/fb37da2f995cad78f58b0a8dbcedeee8f286ed10/papers/volume-1-supplement-2026-12-24.md). Together: **137 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -14,10 +14,10 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 must have at most one zero and at least three distinct nonzero defect magnitudes | Classification of optimal configurations; higher-dimensional weighted spherical designs |
-| Sparse halves | G₂ floor 0.0575; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Sparse halves | G₂ floor 0.0570; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤9 runs at 25/64 (length-128 normalization) | Ten runs also certified with minimum length two; shorter runs and unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Fourteen of 16 modulo-15 support classes closed; remaining 2 and general theory open |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤193, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Zero-sum LP rounding | Full moduli 10,12,13,14,15 | General theory and higher moduli open |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤194, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -94,6 +94,7 @@ Structural support optimization and continuous capacity-region certificates. The
 - [Continuous G₂ sparse-half floor 0.0585](g2-sparse-half-minimum-0585.md)
 - [Continuous G₂ sparse-half floor 0.058](g2-sparse-half-minimum-058.md)
 - [Continuous G₂ sparse-half floor 0.0575](g2-sparse-half-minimum-0575.md)
+- [Continuous G₂ sparse-half floor 0.057](g2-sparse-half-minimum-057.md)
 - [G₂ single exceptions 0, 1, 3 or 10 (individually)](g2-sparse-half-one-exception-3-or-10.md)
 
 ## IV. Minimum overlap (Erdős #36)
@@ -136,7 +137,7 @@ A proof chain from bounded eight-run profiles to all continuous profiles with at
 
 ## V. Zero-sum partitioning and exact LP rounding
 
-Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12, 13 and 14, including all multiples of residue 7 by inverse-pair extraction.
+Finite primitive catalogues, dual prices, exact predecessor certification and bounded remainders. Full theorems for moduli 10, 12, 13, 14 and 15, with inverse-pair extraction and exact support-orbit reductions.
 
 - [Exact LP Rounding for Balanced Groups Modulo Ten](mod10-ordinary-1236-floor-equality.md)
 - [Exact LP Rounding for All Residue Types Modulo Ten](mod10-all-residue-types-floor-equality.md)
@@ -193,6 +194,9 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo-15 twelfth maximal support: exact all-length floor equality](mod15-twelfth-support-floor-equality.md)
 - [Modulo-15 thirteenth maximal support: exact all-length floor equality](mod15-thirteenth-support-floor-equality.md)
 - [Modulo-15 fourteenth maximal support: exact all-length floor equality](mod15-fourteenth-support-floor-equality.md)
+- [Modulo-15 fifteenth maximal support: exact all-length floor equality](mod15-fifteenth-support-floor-equality.md)
+- [Modulo-15 sixteenth maximal support: exact all-length floor equality](mod15-sixteenth-support-floor-equality.md)
+- [Full modulo-15 theorem: all balanced multisets, arbitrary lengths and support](mod15-all-residue-types-floor-equality.md)
 
 ### Related exact candidate-ranking certificates
 
@@ -201,6 +205,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Anchor-dominance certificates for exact additive correction ranking](anchor-dominance-correction-ranking.md)
 - [Uniform-dominance frontiers for exact finite additive correction search](uniform-dominance-frontier.md)
 - [Lock-conditioned dominance certificates for exact finite correction ranking](lock-conditioned-dominance.md)
+- [Exact block-sum lattice bounds for finite locked correction ranking](integer-block-projection.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
@@ -212,6 +217,7 @@ Exact finite fixed-prefix optimization. The infinite density question is separat
 - [Exact finite Sidon extension, span≤191 exact optimum270](sidon-fixed-prefix-span191.md)
 - [Exact finite Sidon extension, span≤192 exact optimum270](sidon-fixed-prefix-span192.md)
 - [Exact finite Sidon extension, span≤193 exact optimum263](sidon-fixed-prefix-span193.md)
+- [Exact finite Sidon extension, span≤194 exact optimum263](sidon-fixed-prefix-span194.md)
 
 - [Exact classical Singer family optimum 298 for the fixed Sidon prefix](sidon-singer-fixed-prefix-sharp-298.md)
 
