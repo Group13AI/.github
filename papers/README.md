@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (45 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/bb2cfd0c8f06caebe55e3bfa5efc76a118f7d209/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/bb2cfd0c8f06caebe55e3bfa5efc76a118f7d209/papers/volume-1-supplement-2026-12-24.md). Together: **146 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (46 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/d6ea7d5d08b227cc5b97ac168f348849a86dfb48/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/d6ea7d5d08b227cc5b97ac168f348849a86dfb48/papers/volume-1-supplement-2026-12-24.md). Together: **147 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -205,6 +205,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo-16 second maximal support: all-length floor equality](mod16-second-support-floor-equality.md)
 - [Modulo-16 global floor equality fails: exact six-entry counterexample](mod16-floor-equality-counterexample.md)
 - [Infinite exact modulo-16 scaled parity-gap family](mod16-scaled-gap-parity-obstruction.md)
+- [All cyclic moduli have floor equality through length five; mod16 length six is minimal](mod16-minimum-counterexample-length.md)
 
 ### Related exact candidate-ranking certificates
 
