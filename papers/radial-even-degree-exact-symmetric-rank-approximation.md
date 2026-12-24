@@ -415,3 +415,12 @@ L_1=\tfrac{64}{81}b^4-\tfrac{32}{243}b^6+O(b^8),
 \qquad U-L_1=\tfrac{160}{2187}b^6+O(b^8).
 \]
 All displayed series are expansions of analytic algebraic functions near zero, with positive radicands and denominators there after removing the explicit powers of \(b\). The identified singular ordering is for sufficiently small \(b>0\). By squeezing, the true optimal squared error for ordinary real border rank two (also for symmetric border rank two, since the reflected upper is symmetric) is asymptotic to \((64/81)b^4\). In particular the reflected upper witness is asymptotically optimal in relative squared error as \(b\to0^+\); the exact coefficient of \(b^6\) in the unrestricted optimum and exact optimum at nonzero \(b\) remain undetermined. This is an analytic asymptotic theorem, not a numerical fit.
+
+
+## Classical Fourier diagonalization of the binary radial middle catalecticant
+
+For \(T=(x^2+y^2)^m\), use normalized circle measure \(d\theta/(2\pi)\) and unit directions \(u_\theta=(\cos\theta,\sin\theta)\). The tensor is \(4^m/\binom{2m}m\) times the circle average of \(u_\theta^{\otimes2m}\), as follows from the even-power integral. Its middle flattening acts on \(\mathrm{Sym}^m(\mathbb R^2)\). Complexify with the Hermitian orthonormal vectors \(e_\pm=(e_1\pm i e_2)/\sqrt2\) and normalized symmetric basis \(w_j=\sqrt{\binom mj}\operatorname{sym}(e_+^{\otimes j}\otimes e_-^{\otimes(m-j)})\), \(0\le j\le m\), where \(\operatorname{sym}\) is the average over all slot permutations. The coordinates of \(u_\theta^{\otimes m}\) in this basis are \(2^{-m/2}\sqrt{\binom mj}\) times distinct unit phases with integer frequencies \(m-2j\) (up to simultaneous sign convention). Integrating their Hermitian outer products leaves precisely the diagonal Fourier energies. Consequently the nonzero eigenvalues are
+\[
+\lambda_j=\frac{2^m\binom mj}{\binom{2m}m},\quad j=0,\ldots,m.
+\]
+Real eigenvectors can be chosen as real and imaginary combinations of conjugate frequency pairs. On the symmetric subspace the determinant equals \([2^m/\binom{2m}m]^{m+1}\prod_{j=0}^m\binom mj\) and the spectral condition number is \(\binom m{\lfloor m/2\rfloor}\). The full flattening is zero on the orthogonal nonsymmetric subspace. Positive eigenvalues recover the classical rank lower bound \(m+1\); \(m+1\) equally spaced projective powers attain it by cancellation of harmonics of frequencies \(2k,\ 1\le |k|\le m\). This is a direct classical moment and Fourier calculation, not a novelty or unrestricted rank-approximation assertion.
