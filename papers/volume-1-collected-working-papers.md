@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 08:45 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 10:23 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-91 linked manuscripts, organized in six chapters. Source revision: [`074376cb024a4fda6c06efebfa8368a952baf530`](https://github.com/Group13AI/.github/commit/074376cb024a4fda6c06efebfa8368a952baf530). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+92 linked manuscripts, organized in six chapters. Source revision: [`94af6ba5aaabfb6f9ab55aa07d6bf98939b07285`](https://github.com/Group13AI/.github/commit/94af6ba5aaabfb6f9ab55aa07d6bf98939b07285). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,32] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >32; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Seven of 16 modulo-15 support classes closed; remaining 9 and general theory open |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Eight of 16 modulo-15 support classes closed; remaining 8 and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤188, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -736,7 +736,7 @@ console.log("Exact relative-error identities passed.");
 
 ## Source: [radial-even-degree-exact-symmetric-rank-approximation.md](radial-even-degree-exact-symmetric-rank-approximation.md)
 
-Source blob: `9183c7af0a1e89b974da7eee8893ced5071afdde`. Original proof text and reproduction code follow.
+Source blob: `4896258ec78bc7155491acac6dc2a6fbd73952bd`. Original proof text and reproduction code follow.
 
 # Exact symmetric rank-m approximation of every binary radial form of degree 2m
 
@@ -1139,6 +1139,54 @@ The first block is positive definite: the original retained middle diagonal bloc
 The singular values of \(O\) are \(2h+\beta,\beta\). Consequently \(d_\times^2\) is exactly the sum of the two smallest members of \(\{\mu_+^2,\mu_-^2,(2h+\beta)^2,\beta^2\}\), equivalently the minimum over six pairwise sums. This evaluates the improved lower bound \(\ell^2+(4h^2-\ell^2)d_\times^2/(8h^2)\) without deciding the spectral ordering by cases.
 
 For illustration, the resulting bare/sharpened/reflected upper squared-error values, rounded (not certified decimal intervals), are: at \(b=1/4\), \(0.003041546/0.003052220/0.003071772\); at \(b=1/2\), \(0.046066434/0.046698500/0.048365812\); at \(b=3/4\), \(0.201653036/0.205648350/0.236284427\). The algebraic expressions above, not the rounded table, are the rigorous bounds. They remain separate lower and upper bounds rather than an exact unrestricted optimum.
+
+
+### Asymptotic optimality of the reflected construction near rank one
+
+Let \(b\to0^+\). Denote the bare middle-flattening squared lower bound by \(L_0\), the improved crossed lower bound by \(L_1\), and the reflected squared upper by \(U\). Exact binomial series of the radical and reflected energy give
+\[
+\lambda_-=\tfrac89 b^2-\tfrac8{81}b^4-\tfrac{56}{729}b^6+O(b^8),\quad
+L_0=\tfrac{64}{81}b^4-\tfrac{128}{729}b^6+O(b^8),
+\quad U=\tfrac{64}{81}b^4-\tfrac{128}{2187}b^6+O(b^8).
+\]
+For the crossed correction, \(\beta=\lambda_-h/\Delta=(8/27)b^3+O(b^5)\), and the determinant of its diagonal block is \(2h\beta+\beta^2=(16/81)b^4+O(b^6)\). Since its largest eigenvalue tends to one, \(\mu_-=(16/81)b^4+O(b^6)\). For sufficiently small positive \(b\), the two smallest crossed singular values are \(\mu_-\) and \(\beta\) by their orders, while the remaining two have orders \(1,b\). Therefore \(d_\times^2=(64/729)b^6+O(b^8)\). The improved gap multiplier \((4h^2-\lambda_-^2)/(8h^2)=1/2+O(b^2)\) now yields
+\[
+L_1=\tfrac{64}{81}b^4-\tfrac{32}{243}b^6+O(b^8),
+\qquad U-L_1=\tfrac{160}{2187}b^6+O(b^8).
+\]
+All displayed series are expansions of analytic algebraic functions near zero, with positive radicands and denominators there after removing the explicit powers of \(b\). The identified singular ordering is for sufficiently small \(b>0\). By squeezing, the true optimal squared error for ordinary real border rank two (also for symmetric border rank two, since the reflected upper is symmetric) is asymptotic to \((64/81)b^4\). In particular the reflected upper witness is asymptotically optimal in relative squared error as \(b\to0^+\); the exact coefficient of \(b^6\) in the unrestricted optimum and exact optimum at nonzero \(b\) remain undetermined. This is an analytic asymptotic theorem, not a numerical fit.
+
+
+## Classical Fourier diagonalization of the binary radial middle catalecticant
+
+For \(T=(x^2+y^2)^m\), use normalized circle measure \(d\theta/(2\pi)\) and unit directions \(u_\theta=(\cos\theta,\sin\theta)\). The tensor is \(4^m/\binom{2m}m\) times the circle average of \(u_\theta^{\otimes2m}\), as follows from the even-power integral. Its middle flattening acts on \(\mathrm{Sym}^m(\mathbb R^2)\). Complexify with the Hermitian orthonormal vectors \(e_\pm=(e_1\pm i e_2)/\sqrt2\) and normalized symmetric basis \(w_j=\sqrt{\binom mj}\operatorname{sym}(e_+^{\otimes j}\otimes e_-^{\otimes(m-j)})\), \(0\le j\le m\), where \(\operatorname{sym}\) is the average over all slot permutations. The coordinates of \(u_\theta^{\otimes m}\) in this basis are \(2^{-m/2}\sqrt{\binom mj}\) times distinct unit phases with integer frequencies \(m-2j\) (up to simultaneous sign convention). Integrating their Hermitian outer products leaves precisely the diagonal Fourier energies. Consequently the nonzero eigenvalues are
+\[
+\lambda_j=\frac{2^m\binom mj}{\binom{2m}m},\quad j=0,\ldots,m.
+\]
+Real eigenvectors can be chosen as real and imaginary combinations of conjugate frequency pairs. On the symmetric subspace the determinant equals \([2^m/\binom{2m}m]^{m+1}\prod_{j=0}^m\binom mj\) and the spectral condition number is \(\binom m{\lfloor m/2\rfloor}\). The full flattening is zero on the orthogonal nonsymmetric subspace. Positive eigenvalues recover the classical rank lower bound \(m+1\); \(m+1\) equally spaced projective powers attain it by cancellation of harmonics of frequencies \(2k,\ 1\le |k|\le m\). This is a direct classical moment and Fourier calculation, not a novelty or unrestricted rank-approximation assertion.
+
+
+### Classical harmonic spectrum in general dimension
+
+For \(n\ge2\), decompose \(\mathrm{Sym}^m(\mathbb R^n)\), represented by homogeneous degree-\(m\) polynomials, into the orthogonal Fischer summands \(|x|^{2k}\mathcal H_\ell\), with \(\ell=m-2k\), \(0\le k\le\lfloor m/2\rfloor\), and \(\mathcal H_\ell\) the harmonic homogeneous polynomials of degree \(\ell\). The normalized tensor inner product is the polynomial Fischer inner product divided by \(m!\) (monomial squared norm \(\alpha!\) in the Fischer convention). The middle flattening of \(T=\|x\|^{2m}\) is the positive spherical moment operator multiplied by \((n/2)_m/(1/2)_m\).
+
+For a harmonic \(h_\ell\), Gaussian expectation of \(h_\ell^2\) equals its Fischer squared norm: by Wick pairing, contractions inside a harmonic factor vanish, leaving cross pairings alone. Gaussian radial independence then gives
+\[
+\int_{S^{n-1}}h_\ell(u)^2\,d\sigma(u)
+=\frac{\|h_\ell\|_{\mathrm{Fischer}}^2}{2^\ell(n/2)_\ell}.
+\]
+Multiplication by \(|x|^2\) is adjoint to the Laplacian in the Fischer product, and \(\Delta(|x|^{2j}h_\ell)=4j(\ell+n/2+j-1)|x|^{2j-2}h_\ell\). Thus
+\[
+\||x|^{2k}h_\ell\|_{\mathrm{Fischer}}^2
+=4^k k!(\ell+n/2)_k\|h_\ell\|_{\mathrm{Fischer}}^2.
+\]
+Different harmonic degrees are orthogonal both in the Fischer decomposition and on the sphere; on the sphere \(|u|=1\). Polarizing the ratio of the two norms and including the moment multiplier yields the exact middle-flattening eigenvalues
+\[
+\lambda_k=\frac{m!}{2^m(1/2)_m k!}\frac{(n/2)_m}{(n/2)_{m-k}},
+\qquad
+\operatorname{mult}(\lambda_k)=\binom{n+\ell-1}{\ell}-\binom{n+\ell-3}{\ell-2},
+\]
+where the second binomial term is zero for \(\ell<2\). All are strictly positive, with determinant given by their product counting multiplicities. The full flattening is zero on the nonsymmetric complement. In dimension one the symmetric space is one-dimensional and its eigenvalue is simply one. For \(n=2\), this formula reproduces the classical Fourier spectrum above, with paired harmonic multiplicities except the central even mode. For \(m=2\), it gives \(2/3\) on traceless symmetric matrices and \((n+2)/3\) on the trace direction. This is a classical harmonic and moment diagonalization; no novelty claim.
 
 
 ---
@@ -8071,6 +8119,132 @@ if(count!==992468583)throw Error('census');
 Seven of sixteen maximal opposite-free support classes are now closed. The nine others and unrestricted modulo15 remain open.
 
 
+---
+
+## Source: [mod15-eighth-support-floor-equality.md](mod15-eighth-support-floor-equality.md)
+
+Source blob: `743defe88a0a2a9351b3683c278d538c11b44d19`. Original proof text and reproduction code follow.
+
+# Modulo-15 eighth maximal support: exact all-length floor equality
+
+Group 13 · December 24, 2026 · Working paper, finite certificate plus exact reduction
+
+## Statement
+For every nonnegative integer multiplicity vector x supported on R={1,2,3,5,6,8,11} whose weighted residue sum is zero modulo 15, let I(x) be the maximum number of nonempty zero-sum groups in a partition of x. Let L(x) be the configuration LP maximizing Σ_p λ_p subject to Σ_p λ_p p=x and λ_p≥0 over all primitive nonempty zero-sum vectors p on R. Then I(x)=floor(L(x)). This also covers subsets and unit multiples of R. It does not cover all modulo-15 supports, nor assert a new general theorem unreviewed by others.
+
+## Proof of the finite region
+Every nonempty balanced vector can be partitioned into primitives by successive removal of minimal nonempty balanced subvectors. Let U(x)=min_u u·x/180 for the seventeen feasible integer dual numerator rows below. Weak duality gives I(x)≤floor(L(x))≤floor(U(x)). For each nonzero balanced vector of length ≤92, the verifier finds a primitive p≤x such that every row satisfies u·(x−p)≥180(floor(U(x))−1). Thus floor(U(x−p))≥floor(U(x))−1. Induction on length, with empty vector base, gives I(x)≥floor(U(x)) by adding p to a certified predecessor. The verifier also checks exact dual feasibility. Hence all three integers coincide on the finite region. The finite verification uses integer arithmetic; the exact reduction below extends to arbitrary length.
+
+## Remainder cap proof and independent basis certificate
+
+Let P be all primitive positive zero-sum multiplicity vectors. All such vectors have length at most 15: ordered prefix sums before the final term are distinct, otherwise a nonempty proper zero-sum subsequence exists. At length 15 these prefix sums exhaust C15. Swapping adjacent unequal terms in any ordering would change exactly one prefix sum, yet leave a complete set of residues, which is impossible; thus all terms are equal. Their orders must be 15. Therefore the only length-15 vectors are 15 e_r for r=1,2,8,11.
+
+Let x be balanced, and lambda an optimal configuration LP basic solution with linearly independent positive columns. The exact dual is feasible and attains optimum. At most one length-15 pure column can be positive: otherwise complementary slackness gives y_r=y_s=1/15. Distinct units r,s admit a unique a in {1,...,14} with ar+s=0 (mod 15); a=14 would imply r=s, hence a<=13. The group ar+s is primitive (r has order 15 and the unique occurrence of s requires all a copies of r), with length a+1<=14. Its dual constraint is then violated since (a+1)/15<1.
+
+For each of the five allowed families (no length-15 column, or include only one specified pure), independent column sets form a linear matroid. Greedy descending-length selection yields maximum length sum (extend independent sets to a basis since weights are positive). Regenerating all 184 primitive columns and applying exact rational/integer elimination gave lengths [14,14,13,13,13,13,11] without any length-15 column, sum 91. For each allowed pure column, lengths [15,14,14,13,13,13,11], sum 93. This verifies upper bound 93 for any optimal positive basis. Code below reproduces the enumeration, lengths and exact ranks.
+
+Put x' = x − sum_p floor(lambda_p)p. It is an integer balanced nonnegative vector, with total length strictly below sum of positive basis column lengths unless x' is zero, so |x'|<=92. Fractional remainders form a feasible solution for x'; in fact they are optimal because any better solution would improve lambda. Therefore a floor theorem for x' proves it for x by adding back the integral columns. This gives an all-length reduction for precisely this support. It requires all nonzero lengths 1–92 verified by the same feasible dual predecessor induction. No claim for any other support orbit.
+
+```javascript
+let R=[1,2,3,5,6,8,11],P=[],x=Array(7).fill(0);
+function go(t,i,w){if(i===6){x[i]=t;if((w+R[i]*t)%15===0&&!P.some(p=>p.every((v,j)=>v<=x[j])))P.push([...x]);return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+a*R[i])}}for(let n=1;n<=15;n++)go(n,0,0);
+if(P.length!==184)throw Error('primitive count');
+const len=p=>p.reduce((a,b)=>a+b,0);
+function rankgreedy(cols){let B=[],L=[],sel=[];for(let p of cols.sort((a,b)=>len(b)-len(a))){let v=p.map(BigInt);for(let {r,j} of B){let a=v[j],b=r[j];v=v.map((t,k)=>b*t-a*r[k]);let g=v.reduce((g,t)=>{let a=g,b=t<0n?-t:t;while(b){let q=a%b;a=b;b=q}return a},0n);if(g)v=v.map(t=>t/g)}let j=v.findIndex(t=>t!==0n);if(j<0)continue;B.push({r:v,j});L.push(len(p));sel.push(p);if(B.length===7)break}return {L,sum:L.reduce((s,v)=>s+v,0),sel}}
+let pure=P.filter(p=>len(p)===15),ordinary=P.filter(p=>len(p)<15);
+let runs=[null,...pure].map(p=>({pure:p,...rankgreedy(p?[...ordinary,p]:[...ordinary])}));
+if(pure.length!==4 || runs[0].sum!==91 || runs.slice(1).some(x=>x.sum!==93))throw Error('cap verification');
+console.log(JSON.stringify({pure,runs}));
+```
+
+## Complete finite verification and census
+Exact 184 primitive groups, 17 dual numerator rows /180, all exact feasibility. Initial checkpoint lengths 1–60: 57,976,915 nonzero balanced vectors, zero misses. Final results below complete lengths 61–92. Fingerprint n1–7 independently counted by naive compositions [0,0,7,14,30,65,111]. Exact greedy independent basis: ordinary lengths [14,14,13,13,13,13,11], sum91; each pure1/2/8/11 allowed [15,14,14,13,13,13,11] sum93. At most one pure15 positive by R1 proof; optimal basic LP remainder length <93, cap92. 
+```javascript
+const R=[1,2,3,5,6,8,11],K=180,U=[[72,54,36,90,72,36,72],[36,72,108,60,36,108,36],[72,84,36,60,72,36,72],[24,48,72,120,144,12,84],[96,72,108,60,36,48,66],[84,78,72,60,54,132,24],[12,24,36,60,72,96,132],[84,60,36,60,72,60,60],[96,12,108,120,36,48,156],[96,57,108,75,36,48,66],[132,84,36,120,72,156,12],[48,96,54,60,108,24,78],[102,69,36,60,72,96,42],[84,60,108,60,36,60,60],[66,42,108,60,36,78,96],[30,60,90,60,90,60,60],[60,60,60,60,60,60,60]],P=[],x=Array(7).fill(0);
+const d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function go(t,i,w,f){if(i===5){let h=(w+11*t)%15;if(h%3)return;for(let a=h/3;a<=t;a+=5){x[5]=a;x[6]=t-a;f(x)}return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+R[i]*a,f)}}
+for(let n=1;n<=15;n++)go(n,0,0,x=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==184 || U.some(u=>P.some(p=>d(u,p)<K)))throw Error('infeasible rows');
+const Q=P.map(p=>U.map(u=>d(p,u)));let count=0;
+for(let n=1;n<=92;n++){let C=0;go(n,0,0,x=>{C++;const y=U.map(u=>d(u,x)),z=Math.floor(Math.min(...y)/K),c=K*(z-1);if(!P.some((p,j)=>p.every((a,i)=>a<=x[i])&&Q[j].every((q,i)=>q+c<=y[i])))throw Error(JSON.stringify({n,x,z}));});count+=C;console.log(n,C,count)}
+```
+Tail enumeration: 8a+11(t−a)+w divisible15 iff 3a≡w+11t mod15. If h=(w+11t) mod15 divisible3, a≡h/3 mod5, else no tail solutions. Candidate rows proposed by numerical LP but exact feasibility and all predecessor checks integer; no dual completeness needed.
+
+Exact length 61: 3314733 sparse + 3338322 full, zero misses. Cumulative 64629970. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 62: 3594042 sparse + 3701700 full, zero misses. Cumulative 71925712. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 63: 3895524 sparse + 4097435 full, zero misses. Cumulative 79918671. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 64: 4210524 sparse + 4530555 full, zero misses. Cumulative 88659750. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 65: 4548487 sparse + 4998300 full, zero misses. Cumulative 98206537. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 66: 4911485 sparse + 5505722 full, zero misses. Cumulative 108623744. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 67: 5290314 sparse + 6058231 full, zero misses. Cumulative 119972289. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 68: 5695824 sparse + 6652921 full, zero misses. Cumulative 132321034. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 69: 6129535 sparse + 7295890 full, zero misses. Cumulative 145746459. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 70: 6581660 sparse + 7992955 full, zero misses. Cumulative 160321074. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 71: 7063686 sparse + 8741079 full, zero misses. Cumulative 176125839. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 72: 7578108 sparse + 9546782 full, zero misses. Cumulative 193250729. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 73: 8113815 sparse + 10417050 full, zero misses. Cumulative 211781594. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 74: 8682960 sparse + 11348715 full, zero misses. Cumulative 231813269. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 75: 9289120 sparse + 12348741 full, zero misses. Cumulative 253451130. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 76: 9918710 sparse + 13425425 full, zero misses. Cumulative 276795265. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 77: 10586440 sparse + 14574610 full, zero misses. Cumulative 301956315. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 78: 11296247 sparse + 15804585 full, zero misses. Cumulative 329057147. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 79: 12031839 sparse + 17125085 full, zero misses. Cumulative 358214071. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 80: 12810720 sparse + 18530860 full, zero misses. Cumulative 389555651. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 81: 13636040 sparse + 20031675 full, zero misses. Cumulative 423223366. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 82: 14490671 sparse + 21637855 full, zero misses. Cumulative 459351892. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 83: 15394206 sparse + 23343930 full, zero misses. Cumulative 498090028. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 84: 16348915 sparse + 25161272 full, zero misses. Cumulative 539600215. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 85: 17336793 sparse + 27100827 full, zero misses. Cumulative 584037835. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 86: 18378376 sparse + 29156924 full, zero misses. Cumulative 631573135. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 87: 19477331 sparse + 31341574 full, zero misses. Cumulative 682392040. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 88: 20613663 sparse + 33667482 full, zero misses. Cumulative 736673185. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 89: 21808887 sparse + 36128775 full, zero misses. Cumulative 794610847. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 90: 23068194 sparse + 38738131 full, zero misses. Cumulative 856417172. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 91: 24367992 sparse + 41510187 full, zero misses. Cumulative 922295351. Seventeen rows /180, revalidated all 184 primitives.
+
+Exact length 92: 25733493 sparse + 44437614 full, zero misses. Cumulative 992466458. Seventeen rows /180, revalidated all 184 primitives.
+
+CLOSED R8: all lengths1–92 exact predecessor induction, total 992,466,458 nonzero balanced vectors, zero misses. Original unchanged17 /180 rows feasible against all184 primitive vectors. Together with the remainder cap proof above this proves arbitrary-length LP floor equality for R8 {1,2,3,5,6,8,11}, its subsets and unit multiples only. Independently regenerated primitive catalog and max basis sum 93 using the cap proof script. Independently confirmed census and fingerprint by generating-function residue-count DP below, matching final sweep counts for n89–92 = [57937662,61806325,65878179,70171107]. Counting DP verifies census, not predecessor validity. Full source above uses unchanged library.
+```javascript
+let R=[1,2,3,5,6,8,11],N=92,a=Array.from({length:N+1},()=>Array(15).fill(0n));a[0][0]=1n;for(let r of R){let b=a.map(row=>[...row]);for(let n=1;n<=N;n++)for(let s=0;s<15;s++)b[n][s]+=b[n-1][(s-r+15)%15];a=b}let count=0n;for(let n=1;n<=N;n++)count+=a[n][0];if(count!==992466458n)throw Error('census');console.log(a.slice(1,8).map(v=>String(v[0])),String(count));
+```
+
+## Independent replay status and limits
+Separate generating-function census matched all 92 lengths and 992,466,458 nonzero balanced vectors, including the four final counts. Exact primitive enumeration and basis ranks reproduced 184 columns and cap 92; all 3,128 row-column products were at least 180. A second short predecessor check through length 14 matched 7,737 vectors. The complete sweep of the primary predecessor verifier is recorded above; independent census does not independently replay every predecessor. Eight of the 16 maximal opposite-free support orbits are now covered by the collection, with the remaining eight open. No bounty or external review claim.
+
+See [the collection index](README.md) and [seventh support](mod15-seventh-support-floor-equality.md).
+
+
 # Part VI. Finite Sidon extension (Erdős #39)
 
 ---
@@ -8361,8 +8535,3 @@ console.log({G12:String(H[12]),zeros,witness:Z});
 For the standard Ruzsa prime-order graph construction (i,g^i) in Z_(p−1)×F_p, the specified four positions under any affine unit relabeling would give a progression of step (a,b) with nonzero b and generator s=g^a≠1. The points at indices 0,1,4,6 require 1+s+s²+s³=4 and 1+s+s²+s³+s⁴+s⁵=6. Dividing the first polynomial by s−1 gives s²+2s+3=0. Reducing the second yields 7s+17=0; elimination gives 198=0 in F_p. No p≥19 (the minimum for 18 graph points) qualifies. This covers that standard family only. The sharp Singer theorem above is independent of the Ruzsa observation.
 
 
----
-
-## Reproduction and scope
-
-Each manuscript preserves its own proof assumptions and verification procedures. Reproduce the indicated checks against the pinned source revision; the [living index](README.md) tracks subsequent updates. No manuscript implies results outside its stated scope or an external prize or peer review.
