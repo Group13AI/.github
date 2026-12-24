@@ -286,3 +286,25 @@ are nonnegative for \(S,Z\ge0\).
 Dually, whenever a tensor in this parity-symmetric family admits a finite positive power representation, it admits one using only real directions with \(x=0\), \(y=0\), or \(x^2=y^2\). To see this without invoking a closure theorem, average each atom in the original finite representation over the symmetries. The resulting orbit functional evaluated on the six-dimensional invariant polynomial space is affine in P at fixed S,Z, as above. When S>0 it equals a convex combination of the two endpoint orbit functionals with weights \(1-4P/S^2,\ 4P/S^2\). When S=0 the point already lies on an endpoint. All three orbit functionals vanish on the kernel of averaging, so the equality holds on every degree-six polynomial. Replacing every symmetrized atom by this combination retains a finite positive representation (omitting zero weights). The other implication is immediate. An independent integer check matched all six invariant moments on 2,184 nontrivial triples \(0\le X,Y,Z\le12,\ S>0\), clearing denominators. The affine identities prove the whole region exactly.
 
 This is a complete support-direction reduction for the positive cone within the specified family, not merely a necessary separator. It may increase the number of powers, so it does not establish a rank-ten classification or a literature novelty claim.
+
+
+### An exact scalar criterion for membership in the positive cone
+
+The two endpoint orbit families above give a complete, explicit positivity criterion in the positive-definite six-parameter family. Let \(a_j,b_j\) for \(0\le j\le3\) denote the degree-three moments \(S^{3-j}Z^j\) carried by the zero-xy and equal-xy endpoint measures respectively. The invariant moments enforce
+\[
+a_0=2(A-B),\quad a_1=2(D-F),\quad b_0=8B,\quad b_1=4F,\quad
+a_2+b_2=2E,\quad a_3+b_3=C .
+\]
+For any real vector \(m=(m_0,m_1,m_2,m_3)\), a finite nonnegative measure on the nonnegative quadrant with these homogeneous moments exists exactly when
+\[
+\begin{pmatrix}m_0&m_1\\m_1&m_2\end{pmatrix}\succeq0,\qquad
+\begin{pmatrix}m_1&m_2\\m_2&m_3\end{pmatrix}\succeq0 .
+\]
+Necessity follows by evaluating \(S\ell(S,Z)^2\) and \(Z\ell(S,Z)^2\) for every linear form \(\ell\). For sufficiency, the cone of finite nonnegative sums of moment vectors is closed: normalize \(S+Z=1\), absorb cubic scaling in weights and use compactness of the convex hull; total weight is the linear functional \(m_0+3m_1+3m_2+m_3\). Its dual comprises precisely binary cubics \(p(S,Z)\) nonnegative on the quadrant. Every such cubic is of the form \(S\sum_i\ell_i^2+Z\sum_i h_i^2\): the real homogeneous binary sextic \(p(u^2,v^2)\) is globally nonnegative, so by factoring real even-multiplicity and complex-conjugate factors it is a sum of two squares of real homogeneous cubics. Average their squares over sign changes of u and v. Each cubic has parity components \(u\ell(u^2,v^2)\), \(v h(u^2,v^2)\); cross terms cancel. This yields the asserted representation including boundary points. Therefore the two PSD matrices make the moment vector nonnegative on every member of the dual cone, which by closedness proves the criterion. This is the elementary univariate truncated-moment argument; no novelty claim is made.
+
+For the PD family all \(a_0,a_1,b_0,b_1>0\). Consequently the four PSD conditions for a and b are equivalent to existence of \(z=b_2\) with
+\[
+\ell=\frac{b_1^2}{b_0}\le z\le h=2E-\frac{a_1^2}{a_0}, \qquad
+C\ge \frac{z^2}{b_1}+\frac{(2E-z)^2}{a_1}.
+\]
+Indeed \(b_3\) can be any number between \(z^2/b_1\) and \(C-(2E-z)^2/a_1\), with \(a_3=C-b_3\). The minimum of the right-hand side is obtained by clamping \(z_* =2Eb_1/(a_1+b_1)\) to \([\ell,h]\), provided the interval is nonempty. Thus checking feasibility and this single explicit quadratic value is **necessary and sufficient for a finite positive power representation** of the PD parity-symmetric tensor. Pure-axis directions are included by the homogeneous moment formulation. This is stronger than the individual Motzkin and Robinson necessary tests. Failure implies exact real ordinary and symmetric rank and border rank eleven by the established signed upper bound; passing does not distinguish ten from eleven. In particular, the three negative-cone examples and the two positive rank-ten examples above have the expected respective outcomes under this criterion. No unrestricted rank classification or literature novelty is claimed.
