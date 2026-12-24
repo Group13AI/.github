@@ -389,3 +389,34 @@ For example take columns \((1,2,3,0),(2,0,0,1),(0,3,0,2),(0,0,4,3)\). Their Gram
 M=\begin{pmatrix}5&2&3&2\\2&13&6&6\\3&6&25&12\\2&6&12&14\end{pmatrix}.
 \]
 The columns are independent (the determinant is nonzero by direct elimination), and off-diagonals are positive. With the fourth coordinate omitted, \(e=(4,9,16)\) and the central equality is \(14=1+4+9\). This independently checked example has rank ten. Failure of the four tests excludes only sign-invariant positive ten-line decompositions, not symmetry-breaking rank ten. No novelty is asserted.
+
+
+### All remaining sign-invariant eleven-line patterns
+
+At length eleven without full-support orbits, the same three counting constraints, with \(a+2b+4c=11\), give \((a,b,c)=(1,3,1),(1,1,2),(3,0,2)\). The last fails edge coverage. A full-support orbit leaves room for exactly three pure axes, since four matrix factors are required. Its existence is tested by a positive column v with \(M_{ij}=v_iv_j\) for all off-diagonal entries and exactly three positive diagonal residuals, the fourth zero.
+
+For \((1,3,1)\), one triple and three spokes plus an axis are feasible precisely when some omitted r has all earlier \(e_i>0\) and positive residual \(M_{rr}-\sum M_{ir}^2/e_i>0\). Adding the axis at r proves sufficiency; if it is at a triple vertex, its spoke diagonal is strictly smaller than e there, thus the same inequality is necessary.
+
+The remaining \((1,1,2)\) case genuinely matters: two distinct triples share an edge and cover five pairs, so the pair orbit must fill the missing sixth. Label the triples 123 and 124, and the pair 34, without loss under relabeling. Then feasible nonnegative columns have the form
+\[
+v=(M_{13}/\sqrt u,M_{23}/\sqrt u,\sqrt u,0),\quad
+w=(M_{14}/\sqrt z,M_{24}/\sqrt z,0,\sqrt z),\quad
+p=(0,0,\sqrt h,M_{34}/\sqrt h)
+\]
+for positive u,z,h. The shared-edge equation is
+\[
+M_{13}M_{23}/u+M_{14}M_{24}/z=M_{12}.
+\]
+The diagonal remainders are
+\[
+R_1=M_{11}-M_{13}^2/u-M_{14}^2/z,\quad
+R_2=M_{22}-M_{23}^2/u-M_{24}^2/z,\quad
+R_3=M_{33}-u-h,\quad R_4=M_{44}-z-M_{34}^2/h.
+\]
+Exactly one remainder must be positive, the others zero, supplying the single axis. Thus feasibility of these scalar equations, for any relabeling, is necessary and sufficient for this pattern. Together with the ten-line classification and the preceding two eleven-line patterns, this accounts for every sign-invariant positive representation of length at most eleven under the PD assumptions.
+
+For instance nonnegative factors \((1,1,1,0),(1,2,0,1),(0,0,1,1),(1,0,0,0)\) give the matrix
+\[
+M=\begin{pmatrix}3&3&1&1\\3&5&1&2\\1&1&2&1\\1&2&1&2\end{pmatrix}.
+\]
+The factor columns are independent (expanding along the pure axis gives a \(3\times3\) minor of determinant \(-3\) up to sign). All off-diagonal entries are positive, so the parity tensor has PD middle catalecticant. The two triple orbits and pair/axis give eleven positive powers. Applying the ten-line criterion to each omitted coordinate: r=1 has \(e_4=0\); r=2 has \(e=(2,1,1)\) and central residual \(-9/2\); r=3 has \(e_2=-1\); r=4 has \(e_1=0\). Every choice fails. This proves invariant positive minimum eleven for this explicit matrix. Ordinary/symmetric real rank and border rank remain in [10,11]; no symmetry-breaking rank-ten exclusion follows. No novelty claim.
