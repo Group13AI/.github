@@ -447,3 +447,20 @@ Different harmonic degrees are orthogonal both in the Fischer decomposition and 
 \operatorname{mult}(\lambda_k)=\binom{n+\ell-1}{\ell}-\binom{n+\ell-3}{\ell-2},
 \]
 where the second binomial term is zero for \(\ell<2\). All are strictly positive, with determinant given by their product counting multiplicities. The full flattening is zero on the nonsymmetric complement. In dimension one the symmetric space is one-dimensional and its eigenvalue is simply one. For \(n=2\), this formula reproduces the classical Fourier spectrum above, with paired harmonic multiplicities except the central even mode. For \(m=2\), it gives \(2/3\) on traceless symmetric matrices and \((n+2)/3\) on the trace direction. This is a classical harmonic and moment diagonalization; no novelty claim.
+
+### All-cut singular spectra and strongest quartic flattening bound
+
+Take \(a+b=2m,\ a\le b\). In source harmonic degree \(\ell=a-2k\) let \(j=k+(b-a)/2\). The corresponding target component is \(|x|^{2j}\mathcal H_\ell\). With Fischer-unit harmonic \(h\), the two unit tensor polynomials are \(\sqrt{a!/[4^k k!(\ell+n/2)_k]}|x|^{2k}h\) and the analogous expression with \(b,j\). Their spherical pairing uses the same harmonic squared sphere norm \(1/[2^\ell(n/2)_\ell]\) and the moment multiplier \((n/2)_m/(1/2)_m\). Orthogonality of different degrees, and polarization within each degree, yield the exact nonzero singular values
+\[
+\sigma_\ell=\frac{\sqrt{a!b!}}{2^m(1/2)_m\sqrt{k!j!}}
+\frac{(n/2)_m}{\sqrt{(n/2)_{\ell+k}(n/2)_{\ell+j}}},
+\]
+with multiplicity \(\dim\mathcal H_\ell\). Every cut has full rank on its smaller symmetric source, \(\binom{n+a-1}{a}\), and vanishes on its nonsymmetric source complement. Each cut's squared singular-value tail is an Eckart–Young lower bound for squared error of ordinary or symmetric rank-\(r\) tensor approximations and their closures.
+
+For the middle cut, write \(q_k=\dim\mathcal H_{m-2k}\), \(K=\lfloor m/2\rfloor\), \(R_k=\sum_{j\ge k}q_j=\binom{n+m-2k-1}{m-2k}\), with \(R_{K+1}=0\). Since \(\lambda_k/\lambda_{k-1}=(n/2+m-k)/k>1\) for \(n\ge2\), the exact squared tail for \(R_{k+1}\le r\le R_k\) is \(\sum_{j<k}q_j\lambda_j^2+(R_k-r)\lambda_k^2\). The spectral condition number on the symmetric subspace is \(\binom{n/2+m-1}{K}\) (generalized binomial), and its minimum eigenvalue is \(2^m/\binom{2m}m\). Error smaller than this minimum requires full middle-flattening rank.
+
+The middle cut need not dominate. For radial quartics \(m=2\), the \(1\mid3\) cut has \(n\) singular squares \((n+2)/3\), which also follows directly from the squared norm of a tensor slice. The \(2\mid2\) cut has squared eigenvalues \((n+2)^2/9\) once and \(4/9\) with multiplicity \(N-1,\ N=\binom{n+1}2\). For \(1\le r\le n\), their squared tail difference is
+\[
+L_{1\mid3}-L_{2\mid2}=\frac{n(n+4)-r(3n+2)}9.
+\]
+Thus the unbalanced lower bound is stronger exactly when \(r<n(n+4)/(3n+2)\); equality is at the threshold if integral. For \(r\ge n\) its tail is zero and the middle bound is nonnegative. For \(n=2,r=1\) the two squared tails are respectively \(4/3\) and \(8/9\). This establishes the strongest single-cut flattening bound for quartics, not its attainability by tensors. These are direct classical moment and matrix approximation consequences, not novelty claims.
