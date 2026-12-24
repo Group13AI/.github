@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Thirty-eight additional working papers · Group 13 collective credit · December 24, 2026, 16:10 UTC**
+**Forty-three additional working papers · Group 13 collective credit · December 24, 2026, 16:17 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 190 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 195 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -9029,5 +9029,1214 @@ Exact output:
 Cleared principal minor: 2*k**2*(l**2 - 1)**2
 Symbolic null relation and trace sum passed over GF(7)(k,l).
 Two opposite singular pairs plus two nonsingular midpoints excluded.
+```
+
+
+---
+
+## Source: [r8-positive37-one-zero-seven-midpoint-valuations.md](r8-positive37-one-zero-seven-midpoint-valuations.md)
+
+Source blob: `407c3f861a6b8a88bbff2a815a3e8abf08988b1a`.
+
+# At least seven midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact local-field pole cancellation and residue geometry; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Six-midpoint necessary condition](r8-positive37-one-zero-six-midpoint-valuations.md) · [Six-midpoint residue restrictions](r8-positive37-one-zero-six-midpoint-residue-restrictions.md) · [Two opposite pairs plus two nonsingular midpoints exclusion](r8-positive37-one-zero-six-midpoint-two-pairs-exclusion.md).
+
+**Theorem (restricted).** If a common real number field F contains all 36 signed nonzero defects in the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic, then at every place v above 7, with e=v(7) in integer normalization, at least seven defects have valuation exactly e/2. This advances the proved lower bound from six, by excluding the remaining two all-singular six-midpoint cases. It makes no sign-balance assumption and does not resolve unrestricted positive rank 37.
+
+## 1. Setup and previously proved reductions
+
+Use the preceding papers' one-zero reduction and local notation. The 36 defects rho_i are nonzero; the ordinary Gram G of unit vectors in dimension seven has rank at most seven, diagonal one and distinct entries
+
+    G_ij = (-7 ± sqrt(14(35−9rho_i rho_j)))/63.
+
+Set t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1), where alpha_i=(35+rho_i²)^(-1). Work in a finite extension of the local field containing all required radicals, with residue field k of characteristic seven. Node types low, middle, high correspond to negative, zero, positive valuation of t_i. A middle node of residue u_i is singular when u_i²=2, so b_i has negative valuation. The scalar, vector and quadratic mass and defect identities established in the earlier papers include
+
+    sum b_i=7,   sum t_i b_i=0,
+    sum b_i x_i=0,   sum t_i b_i x_i=0,
+    sum b_i x_i⊗x_i=B^(-1),   sum t_i b_i x_i⊗x_i=0,
+
+in integral coordinates with unit metric B when the high residue span has rank seven and there are no low nodes.
+
+The prior six-midpoint theorem excludes fewer than six midpoint nodes. For exactly six midpoint nodes, the two subsequent linked papers prove that there must be zero low and thirty high nodes, high rank seven, and that the only remaining middle count patterns are (2,4) or (3,3) opposite-sign singular nodes, with all six middle nodes singular. In particular all six t_i residues are either u or −u, where u²=2, and each sign occurs at least twice. We exclude precisely these last two cases.
+
+As in the preceding reductions, choose seven high nodes with a unit principal Gram minor B and express all vectors in that basis. Their coordinate entries are integral, and their residue high span is the full seven-dimensional coordinate space. Let z(x)=(x,x⊗x) be the 35-dimensional linear-plus-quadratic feature. Its block-diagonal pairing M_0 has exact Gram
+
+    M_0(z(x_i),z(x_j))=[i=j]/b_i−t_i t_j.
+
+Its residue pairing is nondegenerate (the quadratic trace perturbation is square-zero in ambient coordinate dimension seven, as proved in the six-midpoint paper). The 30 high residue features are pairwise orthogonal of norm 5, leaving a nondegenerate orthogonal complement of dimension five which contains every middle feature. For any distinct pair involving a high node the ordinary residue inner product is one of (-1±eta)/2, eta²=3. Since 3 is nonsquare in F_7, eta does not belong to its prime field.
+
+Choose t_0²=−5 with residue u. All middle nodes partition into the two singular groups of residue epsilon*u, epsilon=±1. The exact identity
+
+    t_i b_i=epsilon*t_0 b_i+1/(t_i+epsilon*t_0)
+
+has integral correction of residue 1/(2epsilon*u). Applying the scalar, linear and quadratic mass and defect moment identities shows that each singular sign group's separate aggregates of b_i, b_i x_i and b_i x_i⊗x_i are integral: their sum is integral and their difference times the unit t_0 is integral, hence both are integral. In particular solving the two scalar residue equations shows that the two sign-group scalar aggregate residues B_+,B_- lie in the prime field F_7. Explicitly, if the group sizes are n_+,n_-, then
+
+    B_++B_-=−30/5,
+    B_+−B_-=−(n_+−n_-)/(2u²)=−(n_+−n_-)/4.
+
+These equations have prime-field right sides and 2 is invertible.
+
+## 2. Exact cancellation of the pairing correction for high rows
+
+Fix a high node j, so v(t_j)>0. For any singular residue sign epsilon*u and any ordinary pairing sign with this high node, choose in a finite field extension a root R_0 of
+
+    R_0²=10−18 t_j epsilon*t_0,
+
+whose residue is the desired eta or −eta. This choice is possible: the expression is a unit of residue 3 and its two roots have opposite nonzero residues. For each singular node i in that sign subgroup, put R_i=9G_ji+1. From the Gram equation,
+
+    R_i²=10−18 t_j t_i.
+
+If R_i has the selected residue R_0, then R_i+R_0 is a unit (their equal nonzero residues sum to twice that residue). Likewise t_i+epsilon*t_0 is a unit. Consequently the following identity is exact:
+
+    b_i(R_i−R_0)
+      =−18 t_j b_i(t_i−epsilon*t_0)/(R_i+R_0)
+      =−18 t_j/[(t_i+epsilon*t_0)(R_i+R_0)].
+
+The right side has strictly positive valuation. It follows that
+
+    b_i G_ji = ((R_0−1)/9)b_i + a term of strictly positive valuation.
+
+This applies termwise even when b_i has negative valuation. For any subset of a given singular residue sign sharing the same high pairing sign, its weighted pairing sum differs from c_0 times its scalar pole aggregate by a sum of positive-valuation terms, where c_0=(R_0−1)/9 is integral and reduces to (-1±eta)/2. In particular if its scalar aggregate is integral, its reduced weighted pairing is the product of that aggregate residue with the common reduced pairing. This is an exact local cancellation, not a linearization or assumption about pole orders.
+
+### High-row mass contradiction when all relevant coefficients are prime-field
+
+The exact vector identity sum b_i x_i=0 gives sum_i b_i G_ji=0 on every high row. High coefficients reduce to q=1/5, and their diagonal ordinary pairing is one, with all other pairings of the stated two values. Suppose the singular nodes on the row can be grouped into integral scalar aggregates whose residues are in F_7, each sharing one pairing sign (or can be merged into such aggregates when several have the same pairing). By Section 2 the reduced row equation has the form
+
+    0 = q [1−(h−1)/2 + a eta/2] + sum_g B_g[-1/2+s_g eta/2],
+
+where h=30, a is an integer sign difference, s_g=±1, and B_g are prime-field aggregate residues. The scalar mass equation gives sum_g B_g=−q h. The coefficient of 1 in the displayed row is therefore
+
+    q(1−(h−1)/2)+q h/2=3q/2=3/10=1 in F_7.
+
+All remaining terms are in F_7 times eta. Since 1 and eta are linearly independent over F_7, this is impossible.
+
+## 3. Three singular nodes of each residue sign
+
+Each size-three sign group consists of three coinciding residue coordinate vectors, as shown in the linked six-midpoint residue-restrictions paper. For clarity, the separate scalar, linear and quadratic pole aggregates are integral. Three distinct unit features are linearly independent (if a minimal three-term dependence existed, its coordinate row space would be totally isotropic for a nonsingular diagonal form on a three-dimensional space, hence rank at most one, allowing at most two proportional unit coordinate vectors). Therefore three distinct residues would force the individual pole coefficients integral. If exactly two coordinate residues coincide at A and the third is B, divide the integral scalar, vector and quadratic group sums by the singleton pole b_3; their reductions vanish. As in the earlier proof, (b_1+b_2)/b_3 reduces to −1, the scaled coordinate difference reduces to A−B, and the quadratic identity yields (A−B)⊗(A−B)=0, forcing A=B. Thus all three coincide.
+
+Each sign group therefore shares a single pairing sign with any high row. Its scalar aggregate is integral with prime-field residue by Section 1 (here both residues are 4). The high-row contradiction of Section 2 applies immediately, excluding the (3,3) pattern.
+
+## 4. The sign-group geometry in the two-plus-four case
+
+The size-two sign group has coinciding coordinate residues by its integral scalar and vector sums: its two pole coefficients have equal negative valuation, and the vector equation makes b_1(x_1−x_2) integral, forcing the difference's residue zero. We show the size-four sign group has at most two distinct coordinate residues.
+
+Normalize the six singular residue features by their signed t_i residues, writing y_i=z(X_i)/u_i in the nondegenerate five-dimensional high complement. Their pairings are all −1, including the diagonal: indeed 1/b_i vanishes in residue and M_0(z_i,z_j)=−u_i u_j. Fix any one y_0. Its norm is nonzero. The difference space D=span{y_i−y_0} is totally isotropic and perpendicular to y_0, because all normalized pairings are equal. Within the high complement, y_0^perp is a nondegenerate four-dimensional space. Thus dim D<=2 by the dimension bound for a totally isotropic subspace. All y_i lie in y_0+D.
+
+Let tau denote the linear functional which contracts the quadratic feature component with the unit-norm metric. Then tau(y_i)=1/u_i, and the two distinct values ±1/u occur. The restriction of tau to D is nonzero. Each fixed-sign intersection of the affine space y_0+D with a tau level has dimension at most one. Three distinct y_i in any such sign group would therefore be linearly dependent. Upon their common scaling by u_i this would give three dependent distinct unit features z(X_i), impossible by the preceding independence fact. Each sign group has at most two distinct residue coordinate vectors.
+
+If the size-four group's residue coordinate vectors all coincide, both groups share a single pairing sign on every high row; their scalar aggregate residues are prime-field, and Section 2 already contradicts the row mass.
+
+Otherwise denote its two distinct residue coordinate vectors A and B. Some high vector must pair differently with A and B, because the high vectors span all seven coordinate dimensions. For this row the two possibilities (-1±eta)/2 are therefore distinct, corresponding to the two geometry classes within the size-four sign group. Let M_A,M_B denote their scalar pole aggregates (over the actual nodes with corresponding coordinate residues). The sum M_A+M_B is integral by sign-group integrality. The size-two group shares one pairing sign and has integral aggregate. All high coefficients are integral. Section 2's exact correction identity, applied separately to the two distinct geometry classes, shows that c_A M_A+c_B M_B is integral, where c_A,c_B are integral units with distinct residues. Their difference is a unit because its residue is ±eta!=0. Together the two integral linear combinations imply each of M_A and M_B is integral: subtract c_B(M_A+M_B), then divide by c_A−c_B. Neither class can contain just one node of negative-valuation coefficient; hence the classes each have two nodes.
+
+Let mu,nu be the residues of M_A,M_B. They are independent of which high row is used, since the geometry classes are fixed and these are now established integral aggregates. Their sum is the scalar residue of the size-four sign group and belongs to F_7. For any high row on which the pairings with A and B coincide, the two geometry-class aggregates can be merged into a single prime-field coefficient with common pairing sign. The size-two sign aggregate also has prime-field residue, so Section 2 again gives the impossible constant-term mismatch. Therefore for every high vector x its pairings with A and B have opposite signs. This gives the affine equation
+
+    <x,A+B>=−1
+
+for all thirty high residue vectors. For each of seven independent linear coordinate functionals q, the polynomial q(x)(<x,A+B>+1) vanishes at them. These are seven independent linear constraints on their linear-plus-quadratic feature vectors, because the linear parts q are independent. This forces their feature span to have dimension at most 35−7=28, contradicting the thirty mutually orthogonal nonzero high features. Thus (2,4) is also impossible.
+
+Together with the previously proved exclusions, this rules out all exactly-six-midpoint configurations and raises the lower bound to seven at every place above seven. No condition of sign balance was used.
+
+## 5. Scope and exact reproduction
+
+The important high-row identity above uses only local valuations and the existing Gram formula; it avoids any truncation of a pole expansion. The prime-field residue obstruction is valid in arbitrary residue extensions. The following exact arithmetic check records the scalar residues for the two cases, the nonzero row mismatch and the dimension counts. The cancellation and affine-geometry arguments themselves are symbolic.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x);return x.numerator*pow(x.denominator,-1,7)%7
+
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert mod7(F(3,10))==1
+q=F(1,5);h=30
+rows=[]
+for plus,minus in ((3,3),(2,4)):
+    total=-h*q
+    diff=-F(plus-minus,4)
+    bp,bm=(total+diff)/2,(total-diff)/2
+    assert mod7(q*h+bp+bm)==0
+    rows.append((plus,minus,mod7(bp),mod7(bm)))
+assert rows==[(3,3,4,4),(2,4,6,2)]
+assert 35-30==5 and (5-1)//2==2 and 35-7==28<30
+# In the high-row equation all common-sign group residues lie in F_7.
+# Eliminate their sum using the scalar mass identity.
+assert mod7(q*(1-F(h-1,2))+q*h/2)==1
+for row in rows:print('Singular counts and aggregate residues:',row)
+print('High-row mismatch: 1 in F_7; eta is not in F_7.')
+print('Normalized singular difference dimension at most 2; affine high span at most 28.')
+print('Both remaining six-midpoint cases excluded.')
+
+```
+
+Exact output:
+
+```text
+Singular counts and aggregate residues: (3, 3, 4, 4)
+Singular counts and aggregate residues: (2, 4, 6, 2)
+High-row mismatch: 1 in F_7; eta is not in F_7.
+Normalized singular difference dimension at most 2; affine high span at most 28.
+Both remaining six-midpoint cases excluded.
+```
+
+
+---
+
+## Source: [r8-positive37-one-zero-eight-midpoint-valuations.md](r8-positive37-one-zero-eight-midpoint-valuations.md)
+
+Source blob: `a1840f8fc1e5870d03ced33cfb63747ccf8d23ad`.
+
+# At least eight midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact isotropic feature rank, local pole separation and residue affine-hyperplane obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Six-midpoint residue restrictions](r8-positive37-one-zero-six-midpoint-residue-restrictions.md) · [Seven-midpoint necessary condition](r8-positive37-one-zero-seven-midpoint-valuations.md).
+
+**Theorem (restricted).** If a common real number field F contains all 36 signed nonzero defects in the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic, then at every place v above 7, with e=v(7) in integer normalization, at least eight defects have valuation exactly e/2. This excludes exactly seven midpoint nodes and advances the proved lower bound from seven. The statement has no sign-balance hypothesis and does not decide unrestricted positive rank 37.
+
+## 1. Local setup and a stronger low-block rank bound
+
+Use the established one-zero reduction and previous papers' notation. There are 36 unit vectors with Gram G (rank at most seven), signed defects rho_i and weights alpha_i=(35+rho_i²)^(-1). Set t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1) in a finite local extension containing the Gram entries and the required radicals; write k for its residue field of characteristic seven. Count nodes as low, middle or high when v(t_i)<0, =0 or >0, with sizes l,m,h. A middle node is singular if its residue u_i has square 2, making b_i have negative valuation; otherwise its b_i is integral. The two singular residue signs are roots ±u of 2. Nonsingular high nodes have b_i residue 1/5 and t_i residue zero.
+
+The preceding residue calculation uses low-node scaling delta_i=7^(1/4)/sqrt(rho_i) and no scaling on middle/high nodes. It gives an integral scaled Gram whose reduction R has rank at most seven, low block S with diagonal zero and S∘S=6(J−I), zero low-high block, and nonzero low-middle pairing squares 6u_i. The high block satisfies the degree-two polynomial feature constraint P(c)=2c²+2c−1, giving the exact rank bounds
+
+    l−[l≡1 (mod 7)] <= r_L(r_L+1)/2,
+    h <= r_H(r_H+3)/2,    r_L+r_H<=7.
+
+We improve the low bound when r_L>0. Factor the symmetric rank-r_L matrix S as U^T B_L U with B_L a nondegenerate symmetric form of dimension r_L. Its coordinate columns have norm zero because S_ii=0. Thus all homogeneous quadratic feature tensors u_i⊗u_i lie in the kernel of the nonzero norm/trace functional on Sym²(k^{r_L}), a hyperplane of dimension r_L(r_L+1)/2−1. Their induced tensor Gram is S∘S, whose rank cannot exceed the span of the features. Consequently
+
+    l−[l≡1 (mod 7)] <= r_L(r_L+1)/2−1    (r_L>0).
+
+The trace functional is nonzero for any nondegenerate form in characteristic not two (if x^TB_Lx were identically zero, polarization would give B_L=0). The tensor span bound does not assume positivity after reduction. For r_L=0, S=0 allows l<=1, since every distinct low-entry square is nonzero.
+
+The prior paper excludes m<=6. Suppose m=7. For l+h=29 the original bounds permit (l,h)=(29,0),(1,28),(0,29), with r_L=7 in the first, r_H=7 in the other two. The strengthened low bound excludes (29,0): rank(S∘S)=28 while the trace-zero feature dimension is at most 27. The case (1,28) is impossible because the low vector pairs to zero with all high vectors, which span a nondegenerate rank-seven space, but has nonzero middle pairings. Thus necessarily l=0,h=29,r_H=7.
+
+## 2. Integral coordinates and the singular feature geometry
+
+As there are no low nodes, G is integral. Choose a nonsingular seven-node high residue principal Gram minor and lift it to a unit-determinant minor B of G. All x_i can be expressed with integral coordinates relative to this basis (x_i=B^(-1)G[I,i]), with metric B and unit norm. Their residue high span is the entire seven-dimensional coordinate space. The exact mass and defect moment identities of the preceding papers include
+
+    sum b_i=7,   sum b_i x_i=0,
+    sum t_i b_i=0,   sum t_i b_i x_i=0.
+
+They follow from the constant and linear coordinates of the 35-dimensional spherical feature identities. We also retain the exact linear-plus-quadratic feature z(x)=(x,x⊗x) and its block-diagonal pairing M_0, with
+
+    M_0(z_i,z_j)=[i=j]/b_i−t_i t_j.
+
+This pairing reduces to a nondegenerate form on the 35-dimensional feature space, as shown previously: its quadratic part is the induced tensor form minus a square-zero trace rank-one perturbation because the trace tensor has norm seven, hence zero in k. On unit vectors its residue pairing equals P(c)/2=(2c²+2c−1)/2. The 29 high features have Gram 5I and span a nondegenerate 29-dimensional subspace, leaving a nondegenerate orthogonal complement of dimension six which contains every middle feature. For every distinct pair involving a high node, the ordinary residue pairing is (-1±eta)/2 where eta²=3; eta is not in the prime field F_7.
+
+Suppose both singular residue signs occur. For every singular middle node let y_i=z(X_i)/u_i, where X_i is its residue coordinate vector. Their mutual M_0 pairings are all −1, including diagonals, because 1/b_i vanishes in residue. Fix y_0 among them. The difference space D=span{y_i−y_0} is totally isotropic and perpendicular to y_0. Since y_0 has nonzero norm, its perpendicular space within the six-dimensional nondegenerate high complement is nondegenerate of dimension five. Thus dim D<=2. The normalized features lie in the affine space y_0+D. The norm/trace functional on the quadratic component gives tau(y_i)=1/u_i, taking two distinct values ±1/u on the two singular signs. Its restriction to D is nonzero, so each fixed-sign subset of these normalized features lies in an affine space of dimension at most one.
+
+Any three distinct unit-coordinate features z(X) are linearly independent, as proved in the earlier midpoint papers. Briefly, two proportional such features have equal coordinates (the linear and quadratic scaling factors agree only at one). A minimal dependence of three distinct features has all coefficients nonzero, and the quadratic relation X diag(a_i) X^T=0 makes its coordinate row space totally isotropic in a nonsingular three-dimensional diagonal form, hence rank at most one. This permits at most two proportional unit vectors. Therefore three distinct normalized features of the same singular sign cannot lie on an affine line, as their unnormalized features all have the same nonzero scale u_i. Each singular sign group has at most two distinct residue coordinate vectors.
+
+## 3. Scalar pole aggregates separate by each residue geometry
+
+Choose a square root t_0 of −5 with residue u, extending the local field if necessary. For a singular node of sign epsilon=±1, the exact pole identity is
+
+    t_i b_i=epsilon*t_0 b_i + 1/(t_i+epsilon*t_0),
+
+with integral correction (denominator a unit). The scalar mass and defect identities show that the total scalar b aggregate for each singular sign group is integral: their sum and their difference times the unit t_0 are integral, so each is integral. We now show that for each sign group with at most two residue geometries, the separate geometry-class scalar aggregates are integral as well, even if both singular signs split geometrically on a high row.
+
+Fix a high row j. Let P_+ and P_- be the sums of b_i G_ji over the two singular signs. Since the high and nonsingular-middle b_i are integral, the exact mass row equation sum_i b_i G_ji=0 gives P_++P_- integral. The defect row sum_i t_i b_i G_ji=0 gives t_0(P_+−P_-) integral by the displayed pole identity, since each correction is integral and the whole ordinary Gram is integral. Thus P_+ and P_- are separately integral.
+
+For each singular sign epsilon and each selected ordinary pairing sign on the high row, take a root R_0 of 10−18 t_j epsilon*t_0 with the corresponding residue eta or −eta. This is a unit root because t_j has positive valuation. For any node i in that subgroup set R_i=9G_ji+1. The Gram equation gives R_i²=10−18 t_j t_i, and the shared nonzero residue gives R_i+R_0 a unit. Then the exact identity proved in the seven-midpoint paper is
+
+    b_i(R_i−R_0) = −18 t_j /[(t_i+epsilon*t_0)(R_i+R_0)],
+
+which has strictly positive valuation. Therefore its weighted pairing b_i G_ji differs from [(R_0−1)/9] b_i by a positive-valuation term, even if b_i is a pole.
+
+If a sign group has just one residue geometry, its geometry aggregate is the integral total sign aggregate. If it has two distinct residue coordinate vectors A,B, some high row distinguishes their pairings, because otherwise A−B would be orthogonal to the full high span and hence zero. On this row the two pairings reduce to opposite values (-1±eta)/2. Let their respective scalar aggregates be M_A,M_B over the actual nodes having these geometries. The sum M_A+M_B is the integral sign aggregate. The sign-specific weighted pairing P_epsilon is integral by the first paragraph, and the exact cancellation identity expresses it as c_A M_A+c_B M_B plus positive-valuation error, with integral c_A,c_B reducing to the two distinct pairings. Thus this linear combination is integral. Since c_A−c_B is a unit, solving the two combinations gives M_A and M_B individually integral. This holds independently for each sign group even when the other sign group has a distinct split on the selected high row.
+
+Consequently, whenever both singular signs occur, the scalar aggregates by their residue coordinate geometries are all integral, since Section 2 guarantees at most two geometries per sign. This integrality allows the next uniform high-span obstruction.
+
+## 4. A general high-row affine obstruction for integral geometry aggregates
+
+We state the obstruction without imposing a bound on the number of nonsingular middle nodes. Suppose l=0,h>28 and the high residue span has rank seven, and suppose each singular sign-and-residue-geometry class has integral scalar b aggregate. If no singular nodes occur, the latter condition is vacuous. Include each nonsingular middle node as its own class, with integral b coefficient. Let X_g be the residue coordinate vector of each class and B_g its aggregate coefficient residue (singular aggregate or individual nonsingular b). By the scalar mass equation,
+
+    sum_g B_g=−h/5 in F_7.
+
+Fix any high residue vector x. For every singular class all its coordinate pairings with x have the same residue, and Section 3's cancellation identity reduces its weighted high-row pairing to B_g times that pairing. For nonsingular classes this is immediate by integrality. Thus the high row of the exact mass vector identity reduces to
+
+    0 = q[1−(h−1)/2 + a eta/2] + sum_g B_g[-1/2+s_g eta/2],
+    q=1/5,   s_g in {+1,−1},
+
+where a is an integer sign difference across the other high nodes. Using the scalar sum, the constant-term mismatch is 3q/2=3/10 in the prime field. Equivalently,
+
+    sum_g B_g s_g belongs to F_7 + kappa/eta,
+    kappa=−3/5 !=0 in F_7.
+
+The sign of kappa is immaterial for the argument; it follows here by moving the constant term to the other side of the displayed row equality. Since eta is not in F_7, its class in the F_7-vector space k/F_7 is nonzero. Choose an F_7-linear functional L on k/F_7 with L([kappa/eta])!=0; this exists by extending the nonzero class to a vector space basis. Put a_g=L([B_g]) in F_7. The scalar coefficient sum gives sum_g a_g=0, and the coset equation gives sum_g a_g s_g=L([kappa/eta]) for every high row. Consequently every high vector x satisfies
+
+    <x,sum_g a_g X_g> = (eta/2)L([kappa/eta]) !=0,
+
+an affine hyperplane equation with fixed nonzero constant. For each of seven independent linear coordinate functionals q_*, its product with the hyperplane equation minus the constant is a linear constraint on the linear-plus-quadratic features of x. These seven constraints are independent, because their linear components are nonzero constant multiples of the independent q_*; hence the high features span dimension at most 35−7=28. This contradicts h>28 independent high features. The obstruction covers arbitrary residue-field extension degrees and does not require the aggregate residues to be individually in the prime field.
+
+## 5. Complete seven-midpoint exclusion
+
+We have l=0,h=29 by Section 1. If no singular middle nodes occur, all midpoint coefficients b_i are integral and the obstruction of Section 4 applies directly. If singular nodes of both signs occur, Sections 2–3 establish the integral aggregate hypothesis, so Section 4 again applies. Finally, if singular nodes occur but all have one residue sign, the general one-sign affine obstruction proved in Section 2 of the six-midpoint residue-restrictions paper applies whenever l=0,h>28: eliminating the singular aggregate via the defect moment gives the same type of fixed nonzero coset condition on the nonsingular coefficients, yielding an affine hyperplane containing all high nodes. Thus this last alternative is impossible too.
+
+Every possibility for exactly seven midpoint defects is excluded. Together with the preceding bound of seven, this proves the asserted minimum of eight exact half-valuation defects at every place above seven. Larger midpoint counts, nonalgebraic defects, the zero-free branch and unrestricted positive rank 37 are not decided.
+
+## 6. Exact reproduction
+
+The local pole identities, rank inequalities and affine-span arguments are symbolic. The following exact finite arithmetic verifier independently checks the initial size table, trace-zero quadratic bound and high-row constants/dimension inequalities. In particular the argument does not sample only the prime field; the quotient-linear-functional step applies to any residue-field extension.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x);return x.numerator*pow(x.denominator,-1,7)%7
+
+def old_low_bound(r):return r*(r+1)//2
+
+def new_low_bound(r):return 0 if r==0 else r*(r+1)//2-1
+
+def cases(m,lb):
+    out=[]
+    for h in range(37-m):
+        l=36-m-h
+        need=l-int(l%7==1)
+        rl=next(r for r in range(37) if lb(r)>=need)
+        rh=next(r for r in range(37) if r*(r+3)//2>=h)
+        if rl+rh<=7:out.append((l,h,rl,rh))
+    return out
+old=cases(7,old_low_bound);new=cases(7,new_low_bound)
+assert old==[(29,0,7,0),(1,28,0,7),(0,29,0,7)]
+assert new==[(1,28,0,7),(0,29,0,7)]
+assert new_low_bound(7)==27<28
+assert 35-29==6 and (6-1)//2==2 and 35-7==28<29
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert mod7(F(3,10))==1 and mod7(F(-3,5))!=0
+print('Old low/high size cases:',old)
+print('Trace-zero refined cases:',new)
+print('Low trace-zero bound:',new_low_bound(7))
+print('Normalized-isotropic bound: 2; high affine rank bound: 28<29.')
+print('Exact high-row constant mismatch:',mod7(F(3,10)))
+print('Exactly seven midpoint defects excluded.')
+
+```
+
+Exact output:
+
+```text
+Old low/high size cases: [(29, 0, 7, 0), (1, 28, 0, 7), (0, 29, 0, 7)]
+Trace-zero refined cases: [(1, 28, 0, 7), (0, 29, 0, 7)]
+Low trace-zero bound: 27
+Normalized-isotropic bound: 2; high affine rank bound: 28<29.
+Exact high-row constant mismatch: 1
+Exactly seven midpoint defects excluded.
+```
+
+
+---
+
+## Source: [four-column-weighted-circuits.md](four-column-weighted-circuits.md)
+
+Source blob: `3d54e50320ac84615f3f3b5e9cf5543347281783`.
+
+# Four-column minimal integer null circuits in two-row-supported matrices
+
+**Group 13 mathematical research grid — structural synthetic proof.** Scope: exact finite linear lock matrices with at most two nonzero entries in each column. This extends the grid's previous size-three classification. It uses elementary graph support, gain identities and determinants. No raw Omega artifacts, live solver changes, nonlinear feasibility or priority claim.
+
+## 1. Definitions and elementary facts
+
+Let J be an integer matrix. Each column has at most two nonzeros. A column subset is a minimal dependent support if it supports a nonzero rational null vector, but no proper subset does. Rational and integer dependence are equivalent, by clearing denominators. A minimal support of k columns has rank k−1, because all proper subsets are independent and the whole set dependent; its nullspace is one-dimensional and every nonzero vector in it uses every column.
+
+Represent a column with two nonzeros as a weighted edge between its two row indices, allowing parallel edges. A column with one nonzero is a private column at that row (a half-edge, with no second row). A zero column cannot appear in a minimal support of size greater than one. The support graph is on the touched lock rows, joining only the shared columns. All shared-edge coefficients and private coefficients are assumed nonzero by their definition.
+
+Three facts are useful.
+
+1. Every touched row in a minimal dependent support must contain at least two nonzero coefficients, since a row with exactly one would force that direction coordinate to vanish. Its shared-edge support graph must be connected: otherwise each separate component receives disjoint column variables, and restricting a full-support null vector to any one component gives a nonzero proper null direction.
+2. Columns of a weighted tree with nonzero endpoint weights are independent: repeatedly eliminate leaf rows. If exactly one private column is added at any tree vertex, the resulting square matrix is invertible by removing leaves other than the private root; the last coefficient is the nonzero private weight. The same argument works componentwise for a forest with one private root per component.
+3. For a weighted cycle, orient its edges consecutively. If edge j has coefficient a_j at its tail and b_j at its head, let g_j=−b_j/a_j. The cycle columns are dependent exactly when the product of gains is one. Indeed, at each vertex the incoming and outgoing contributions cancel, so d_j=−b_(j−1)/a_j times d_(j−1). Propagating around the cycle gives the product condition. Any proper subset of a simple cycle is a forest, so a balanced cycle is a minimal dependence. A nonzero pair of parallel columns is independent exactly when its two-by-two determinant is nonzero (equivalently its oriented gains differ).
+
+Call a cycle **balanced** when its gain product is one, **unbalanced** otherwise. Reversing orientation replaces gains by their reciprocals and leaves balance unchanged. For nonzero coefficients this terminology refers solely to rational dependence, not to coefficient magnitude or objective improvement.
+
+## 2. Complete support-four classifier
+
+**Theorem.** A minimal dependent support consisting of four columns, all with at most two nonzero row entries, must have one of the following six support motifs. Conversely each motif, with the listed exact coefficient criterion, is a minimal dependent support.
+
+| Touched rows | Shared support and private columns | Necessary and sufficient condition |
+|---|---|---|
+| 3 | Two-edge path; one private column at each endpoint | Always |
+| 3 | Simple triangle; one private column at any vertex | Triangle unbalanced |
+| 3 | Two-edge path with one edge doubled; one private column at the terminal vertex of the undoubled edge | Doubled pair independent |
+| 3 | Two-edge path with both edges doubled, no private columns | Both doubled pairs independent |
+| 3 | Triangle with one edge doubled, no private columns | Doubled pair independent and both constituent triangles unbalanced |
+| 4 | Simple four-cycle, no private columns | Cycle balanced |
+
+### Exhaustion of support motifs
+
+A minimal support of four has rank three and at least three touched rows. Every touched row has at least two nonzero entries and there are at most eight nonzeros in the four columns, so at most four touched rows exist. Connectivity is necessary by Fact 1.
+
+**Four touched rows.** All four columns have size two, and all four rows have degree two. A connected degree-two multigraph on four distinct vertices is a simple four-cycle: any parallel pair would saturate its two endpoints and separate them from the other rows. Fact 3 is precisely the balance condition. Deletion of any column leaves an independent three-edge path.
+
+**Three touched rows.** Let s be the number of shared columns. Total nonzeros are 4+s, at least six, so s≥2.
+
+- If s=2, connectivity forces two distinct edges forming a path. Both terminal vertices have degree one from shared edges and must receive a private column. There are exactly two private columns, giving the first motif.
+- If s=3, one private column is present. The connected edge multiplicities are either (1,1,1), a triangle, or (2,1,0), a path with one edge doubled. In the doubled path, only the terminal vertex of the undoubled edge has shared degree one; the private must be there.
+- If s=4, no private columns are present. Every row must have shared degree at least two. The connected edge multiplicities can only be (2,2,0) or (2,1,1), up to relabeling. The alternative (3,1,0) leaves a terminal row of degree one. Other multiplicities either disconnect the row graph or touch fewer rows. This gives the last two three-row motifs.
+
+This exhausts the possible supports without using coefficient values.
+
+### Coefficient criteria
+
+With three touched rows, a four-column matrix is minimal dependent exactly when every three-column deletion is independent. Rank is then three and the four-column set is dependent automatically.
+
+- **Path with two private endpoints.** Deleting a private leaves a spanning tree with one private root. Deleting a shared edge splits the path into two tree components, each containing exactly one private root. All deletions are independent by Fact 2.
+- **Triangle with one private.** Deleting the private leaves the triangle; its independence is equivalent to unbalance. Deleting a shared edge leaves a tree with a root private, independent by Fact 2.
+- **Doubled path with terminal private.** Deleting either doubled edge leaves a tree with one rooted private. Deleting the single edge leaves the doubled pair on two rows and a separate private on the third, independent exactly when the doubled pair is independent. Deleting the private leaves the doubled pair and a bridge to the third row; expanding the resulting determinant at the terminal row gives a nonzero endpoint weight times the pair determinant. The same condition is therefore necessary and sufficient.
+- **Double-double path.** Every deletion leaves a doubled edge plus a bridge to the remaining row. Each pair occurs as the doubled edge in one of these deletions. Terminal-row expansion makes each determinant nonzero exactly when the remaining doubled pair is independent. Both must be so.
+- **Doubled triangle.** Deleting one doubled edge leaves one constituent triangle; both must be unbalanced. Deleting either other edge leaves the doubled pair and a bridge, independent exactly when the doubled pair is independent. Together these are precisely the stated conditions.
+
+The four-row condition was established by Fact 3. This proves necessity and sufficiency in all cases. ∎
+
+### General cycle subcase
+
+The same count gives a useful restricted statement beyond four: if any minimal support of k≥3 columns touches exactly k rows, every column and row degree must be two, and connectivity forces a simple k-cycle. Its coefficient condition is exactly gain balance. This is not a full classification for larger circuits with fewer touched rows.
+
+## 3. The unit-sign consequence
+
+For coefficients all of magnitude one, each gain is +1 or −1. If the doubled pair in a doubled triangle is independent, its two gains must differ, hence are the two values +1 and −1. The other two edge gains fix exactly one required gain (also +1 or −1) for a balanced triangle. Therefore **exactly one** of the two constituent triangles balances, contradicting the requirement that both be unbalanced. A doubled triangle is impossible as a minimal four-column support over the unit-sign alphabet.
+
+This does not hold for arbitrary integer weights, because more than two gains are then available. Also note the contrast between all-positive triangles and four-cycles: a triangle of positive endpoint weights has three negative gains and is necessarily unbalanced, whereas a four-cycle has four negative gains and can balance (all endpoint weights one is a simple example, with an alternating null vector).
+
+## 4. Primitive generator and finite cap
+
+On any classified support, choose any three independent rows of its four-column restriction M. The vector with coordinates
+~~~text
+v_j = (−1)^j det(M with column j deleted),   j=0,…,3
+~~~
+is nonzero and spans its rational kernel by determinant expansion. Because the full restriction has rank three, the other rows annihilate this vector too. Minimality makes all four coordinates nonzero. Divide by the gcd of their absolute values and choose a fixed overall sign; the primitive generator is then unique. By Bézout's identity every integer vector in its line is an integer multiple of the primitive generator.
+
+For integer current coordinates x with |x_i|≤C, every bounded direction on this support is ±k v for positive integer k≤2C, provided all updated coordinates remain within the cap. Each ray's feasible interval contains zero, so no k after its first cap violation can be feasible. This is an exact finite enumeration, not merely a necessary divisibility check. It covers the classified **minimal** support family; larger or nonminimal kernel moves are not classified. A valid rational circuit can have primitive magnitudes too large for any finite cap move.
+
+## 5. Independent synthetic verification
+
+All verifier inputs are generated synthetically and contain no archive data.
+
+**Exhaustive unit signs.** On four labeled rows there are ten nonempty row supports of size one or two. Enumerate all 715 multisets of four such supports (with repetitions), and every ±1 coefficient assignment after normalizing the first nonzero coefficient of each column to +1. Independent column sign flips preserve minimal dependence, so this exhausts normalized unit-sign assignments on these support representatives. Assignments to repeated support positions are included, not further quotiented by permutations. Independent Fraction Gaussian elimination checks whether the whole restriction is dependent and every three-column deletion independent. The classifier agrees for all 4,923 matrices. Counts of minimal supports in this enumerated family:
+
+| Motif | Unit-sign minimal matrices |
+|---|---:|
+| Path, two private endpoints | 48 |
+| Triangle, private | 48 |
+| Doubled path, private | 96 |
+| Double-double path | 48 |
+| Doubled triangle | 0 |
+| Balanced four-cycle | 24 |
+| Total | 264 |
+
+The zero doubled-triangle count is consistent with the exact alphabet proof, not the basis of the proof.
+
+**Weighted motif microcases.** For each of the six motifs, test 16 seeds in each of four weight modes (random signs and magnitudes, all-positive, coherent edge gains, forced proportional repeated supports). Of 384 microcases, 199 are minimal by the independent rank oracle, all matching the theorem. On every minimal support, independently enumerate every cap-feasible nonzero coefficient choice on its four variables and test the full lock. All 50,944 direction checks match the primitive enumeration, with 47 legal directions.
+
+**Mixed sparse fixtures.** On each of 36 additional five-row matrices, include five private columns, a ring of four rows with diagonal, repeated edges and a connection to the fifth row, plus a zero column. There are 15 columns, 1,365 four-column subsets per fixture. Twelve seeds each for random signed, positive and coherent weight modes. The independent exact rank oracle checks every triple subset and every four-column set as needed. On every minimal support, directly enumerate the four signed increments within cap 2 and verify the full lock, independently of the primitive generator.
+
+| Motif | Structural candidates | Minimal supports | Legal oriented moves |
+|---|---:|---:|---:|
+| Path, two private endpoints | 684 | 684 | 146 |
+| Triangle, private | 540 | 351 | 47 |
+| Doubled path, private | 360 | 192 | 39 |
+| Double-double path | 36 | 15 | 1 |
+| Doubled triangle | 144 | 70 | 3 |
+| Four-cycle | 144 | 62 | 67 |
+| Total of six valid topology classes | 1908 | 1374 | 303 |
+
+Of the remaining 47,232 subsets, 47,160 fail row-degree/touched-row/zero-column criteria and 72 fail connectivity. Across all 49,140 mixed subsets, the classifier matches the independent oracle exactly. There are 351,744 direct bounded increment checks, with the complete sets of 303 legal moves matching exactly. **1,146 of the 1,374 genuine minimal supports have no feasible cap-2 oriented direction from the tested starting coordinates**; only 228 have at least one. This is an important finite-scale obstruction. The total mixed-signed, positive and coherent mode results are recorded in the appendix.
+
+These counts are about synthetic sparse matrices. No objective improvement was tested and no timing advantage is claimed. The mathematical classifier gives a targeted exact enumerator; a future performance study could index the six support motifs by edge groups and cycle gains, but finite meaningful moves must be tested before extrapolating to any real correction search. No live or archived optimizer state is modified.
+
+## Appendix: complete synthetic replay
+
+Run with Python 3 and NumPy. Fraction ranks and determinant/cap decisions are exact integers or rationals. The full source and recorded aggregate output are below.
+
+~~~python
+import itertools,math,json
+from fractions import Fraction
+from collections import Counter
+import numpy as np
+
+def det3(a):
+    x,y,z=a
+    return x[0]*(y[1]*z[2]-y[2]*z[1])-x[1]*(y[0]*z[2]-y[2]*z[0])+x[2]*(y[0]*z[1]-y[1]*z[0])
+
+def canon(v):
+    g=math.gcd(*v)
+    if not g:return None
+    v=tuple(x//g for x in v)
+    return tuple(-x for x in v) if next(x for x in v if x)<0 else v
+
+def classify4(cols,q):
+    # cols is a list of integer column tuples, each support size <=2.
+    supp=[tuple(i for i,x in enumerate(cols[j]) if x) for j in q]
+    if any(not s for s in supp):return None,'invalid'
+    rows=set().union(*supp)
+    if len(rows) not in (3,4) or any(sum(i in s for s in supp)<2 for i in rows):return None,'invalid'
+    edge=Counter(s for s in supp if len(s)==2)
+    private=[s[0] for s in supp if len(s)==1]
+    adj={r:set() for r in rows}
+    for a,b in edge:adj[a].add(b);adj[b].add(a)
+    reached={next(iter(rows))}
+    while True:
+        new=reached|set().union(*(adj[x] for x in reached))
+        if new==reached:break
+        reached=new
+    if reached!=rows:return None,'disconnected'
+    def subset(s):return [q[i] for i,t in enumerate(supp) if t==s]
+    def indep(s):
+        a,b=subset(s);u,v=s
+        return cols[a][u]*cols[b][v]!=cols[a][v]*cols[b][u]
+    def triangle(indices):
+        return det3([[cols[j][r] for j in indices] for r in sorted(rows)])!=0
+    if len(rows)==4:
+        assert not private and len(edge)==4 and all(len(adj[r])==2 for r in rows)
+        start=min(rows);v0=start;v1=min(adj[start]);verts=[v0,v1]
+        while len(verts)<4:
+            nextv=next(x for x in adj[verts[-1]] if x!=verts[-2]);assert nextv not in verts;verts.append(nextv)
+        gain=Fraction(1)
+        for u,v in zip(verts,verts[1:]+verts[:1]):
+            j=subset(tuple(sorted((u,v))))[0]
+            gain*=Fraction(-cols[j][v],cols[j][u])
+        typ='cycle4';ok=gain==1
+    else:
+        s=sorted(edge.values())
+        if len(private)==2:
+            assert s==[1,1]
+            typ='path_two_private';ok=True
+        elif len(private)==1:
+            if s==[1,1,1]:
+                typ='triangle_private';ok=triangle([q[i] for i,t in enumerate(supp) if len(t)==2])
+            else:
+                assert s==[1,2];typ='doubled_path_private'
+                ok=indep(next(e for e,n in edge.items() if n==2))
+        else:
+            if s==[2,2]:
+                typ='double_double_path';ok=all(indep(e) for e in edge)
+            else:
+                assert s==[1,1,2];typ='double_triangle'
+                double=next(e for e,n in edge.items() if n==2)
+                unique=[q[i] for i,t in enumerate(supp) if t!=double]
+                ok=indep(double) and all(triangle(unique+[j]) for j in subset(double))
+    if not ok:return None,typ
+    # Cofactors of any three independent rows. Every primitive direction entry
+    # is nonzero, because support is minimal.
+    for rr in itertools.combinations(sorted(rows),3):
+        M=[[cols[j][i] for j in q] for i in rr]
+        v=canon(tuple((-1)**k*det3([[x[j] for j in range(4) if j!=k] for x in M]) for k in range(4)))
+        if v:
+            assert all(v) and all(sum(cols[j][i]*a for j,a in zip(q,v))==0 for i in rows)
+            return v,typ
+    raise AssertionError('classified circuit lacks rank 3')
+
+def rank(M):
+    a=[[Fraction(int(x)) for x in row] for row in M];r=0
+    for j in range(len(a[0])):
+        k=next((i for i in range(r,len(a)) if a[i][j]),None)
+        if k is None:continue
+        a[k],a[r]=a[r],a[k];z=a[r][j]
+        for i in range(r+1,len(a)):
+            if a[i][j]:
+                f=a[i][j]/z;a[i]=[v-f*w for v,w in zip(a[i],a[r])]
+        r+=1
+        if r==len(a):break
+    return r
+
+def legal(q,v,x,cap):
+    out=set()
+    for sign in (-1,1):
+        for k in range(1,2*cap+1):
+            a=tuple(sign*k*d for d in v)
+            if any(abs(int(x[j])+d)>cap for j,d in zip(q,a)):break
+            out.add((q,a))
+    return out
+
+def brute_legal(J,q,x,cap):
+    out=set();checks=0
+    for v in itertools.product(*[[a for a in range(-cap-int(x[j]),cap-int(x[j])+1) if a] for j in q]):
+        checks+=1
+        if all(sum(int(J[r,j])*a for j,a in zip(q,v))==0 for r in range(J.shape[0])):out.add((q,v))
+    return out,checks
+
+shapes={
+    'path_two_private':[(0,),(0,1),(1,2),(2,)],
+    'triangle_private':[(0,1),(1,2),(0,2),(1,)],
+    'doubled_path_private':[(0,1),(0,1),(1,2),(2,)],
+    'double_double_path':[(0,1),(0,1),(1,2),(1,2)],
+    'double_triangle':[(0,1),(0,1),(1,2),(0,2)],
+    'cycle4':[(0,1),(1,2),(2,3),(0,3)]
+}
+def micro(rng,typ,mode):
+    supp=shapes[typ];m=4 if typ=='cycle4' else 3
+    J=np.zeros((m,4),dtype=np.int64)
+    for j,s in enumerate(supp):
+        for i in s:J[i,j]=int(rng.integers(1,4)*rng.choice([-1,1]))
+    if mode=='positive':J=np.abs(J)
+    if mode=='coherent':
+        p=rng.integers(1,3,m)
+        for j,s in enumerate(supp):
+            if len(s)==2:
+                u,v=s;w=int(rng.integers(1,3));J[u,j]=p[u]*w;J[v,j]=-p[v]*w
+    if mode=='degenerate_pairs':
+        for s in set(supp):
+            ids=[j for j,t in enumerate(supp) if s==t]
+            for j in ids[1:]:J[:,j]=J[:,ids[0]]*int(rng.choice([-1,1]))
+    return J
+
+def fixture(rng,mode):
+    m=5;cols=[]
+    for i in range(m):
+        z=np.zeros(m,dtype=np.int64);z[i]=int(rng.choice([-1,1])*rng.integers(1,4));cols.append(z)
+    p=rng.integers(1,3,m)
+    # Ring of four plus diagonal, connecting path to fifth row and parallel edges.
+    for u,v in [(0,1),(0,1),(1,2),(1,2),(2,3),(0,3),(0,2),(3,4),(3,4)]:
+        z=np.zeros(m,dtype=np.int64)
+        if mode=='coherent':
+            w=int(rng.integers(1,3));z[u]=int(p[u]*w);z[v]=-int(p[v]*w)
+        elif mode=='positive':z[u],z[v]=rng.integers(1,4,2)
+        else:z[u],z[v]=rng.integers(1,4,2)*rng.choice([-1,1],2)
+        cols.append(z)
+    cols.append(np.zeros(m,dtype=np.int64))
+    return np.array(cols).T
+
+def exhaustive_signed_patterns():
+    # All unordered 4-column support multisets on four labeled rows,
+    # nonzero supports size 1 or 2. Each nonzero magnitude is 1.
+    # Normalize first nonzero coefficient positive (column sign flips).
+    supports=[(i,) for i in range(4)]+list(itertools.combinations(range(4),2))
+    stats=Counter();types=Counter()
+    for S in itertools.combinations_with_replacement(supports,4):
+        stats['support_patterns']+=1
+        shared=[j for j,q in enumerate(S) if len(q)==2]
+        for signs in itertools.product([-1,1],repeat=len(shared)):
+            J=np.zeros((4,4),dtype=np.int64)
+            for j,q in enumerate(S):J[q[0],j]=1
+            for j,sg in zip(shared,signs):J[S[j][1],j]=sg
+            q=tuple(range(4));cols=[tuple(map(int,v)) for v in J.T]
+            v,t=classify4(cols,q)
+            expected=rank(J)<4 and all(rank(J[:,r])==3 for r in itertools.combinations(q,3))
+            assert bool(v)==expected
+            stats['sign_normalized_matrices']+=1
+            if v:stats['minimal']+=1;types[t]+=1
+    return dict(stats),dict(types)
+
+def main():
+    signed_patterns,signed_types=exhaustive_signed_patterns()
+    modes=['random','positive','coherent','degenerate_pairs']
+    micro_stats={}
+    for typ,mode in itertools.product(shapes,modes):
+        valid=0;legal_count=0;checks=0
+        for seed in range(16):
+            rng=np.random.default_rng(20261224+1000*list(shapes).index(typ)+100*modes.index(mode)+seed)
+            J=micro(rng,typ,mode);q=tuple(range(4));cols=[tuple(map(int,v)) for v in J.T]
+            v,t=classify4(cols,q);assert t==typ
+            expected=rank(J)<4 and all(rank(J[:,s])==3 for s in itertools.combinations(q,3))
+            assert bool(v)==expected
+            if v:
+                valid+=1;x=rng.integers(-1,2,4);a=legal(q,v,x,2);b,c=brute_legal(J,q,x,2)
+                assert a==b;checks+=c;legal_count+=len(a)
+        micro_stats[typ+':'+mode]=dict(tests=16,valid=valid,legal=legal_count,checks=checks)
+    stats=Counter();types=Counter();valid_types=Counter();legal_types=Counter();shape_modes={}
+    for mode,seed in itertools.product(['random','positive','coherent'],range(12)):
+        rng=np.random.default_rng(7024+seed+100*['random','positive','coherent'].index(mode));J=fixture(rng,mode);n=J.shape[1];x=rng.integers(-1,2,n);cols=[tuple(map(int,v)) for v in J.T]
+        dep={q:rank(J[:,q])<3 for q in itertools.combinations(range(n),3)}
+        mode_stats=Counter()
+        for q in itertools.combinations(range(n),4):
+            v,t=classify4(cols,q);types[t]+=1
+            # A minimal support size four requires all triple subsets independent
+            # and the full four columns dependent.
+            expected=not any(dep[s] for s in itertools.combinations(q,3)) and rank(J[:,q])<4
+            assert bool(v)==expected
+            stats['subsets']+=1;mode_stats['subsets']+=1
+            if v:
+                valid_types[t]+=1;stats['supports']+=1;mode_stats['supports']+=1
+                a=legal(q,v,x,2);b,c=brute_legal(J,q,x,2)
+                assert a==b
+                stats['brute_checks']+=c;mode_stats['brute_checks']+=c
+                stats['legal_moves']+=len(a);mode_stats['legal_moves']+=len(a);legal_types[t]+=len(a)
+                if not a:stats['cap_empty_supports']+=1
+        d=shape_modes.setdefault(mode,Counter());d.update(mode_stats)
+    print(json.dumps(dict(exhaustive_unit_sign_patterns=signed_patterns,exhaustive_unit_sign_valid_types=signed_types,micro_tests=sum(x['tests'] for x in micro_stats.values()),micro_valid=sum(x['valid'] for x in micro_stats.values()),micro_legal=sum(x['legal'] for x in micro_stats.values()),micro_brute_checks=sum(x['checks'] for x in micro_stats.values()),micro=micro_stats,fixtures=36,full=dict(stats),topology_tests=dict(types),valid_types=dict(valid_types),legal_types=dict(legal_types),modes=shape_modes),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "exhaustive_unit_sign_patterns": {
+    "support_patterns": 715,
+    "sign_normalized_matrices": 4923,
+    "minimal": 264
+  },
+  "exhaustive_unit_sign_valid_types": {
+    "path_two_private": 48,
+    "triangle_private": 48,
+    "doubled_path_private": 96,
+    "double_double_path": 48,
+    "cycle4": 24
+  },
+  "micro_tests": 384,
+  "micro_valid": 199,
+  "micro_legal": 47,
+  "micro_brute_checks": 50944,
+  "micro": {
+    "path_two_private:random": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 2,
+      "checks": 4096
+    },
+    "path_two_private:positive": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 5,
+      "checks": 4096
+    },
+    "path_two_private:coherent": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 7,
+      "checks": 4096
+    },
+    "path_two_private:degenerate_pairs": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 2,
+      "checks": 4096
+    },
+    "triangle_private:random": {
+      "tests": 16,
+      "valid": 15,
+      "legal": 0,
+      "checks": 3840
+    },
+    "triangle_private:positive": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 0,
+      "checks": 4096
+    },
+    "triangle_private:coherent": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "triangle_private:degenerate_pairs": {
+      "tests": 16,
+      "valid": 15,
+      "legal": 1,
+      "checks": 3840
+    },
+    "doubled_path_private:random": {
+      "tests": 16,
+      "valid": 14,
+      "legal": 2,
+      "checks": 3584
+    },
+    "doubled_path_private:positive": {
+      "tests": 16,
+      "valid": 12,
+      "legal": 2,
+      "checks": 3072
+    },
+    "doubled_path_private:coherent": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "doubled_path_private:degenerate_pairs": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "double_double_path:random": {
+      "tests": 16,
+      "valid": 9,
+      "legal": 0,
+      "checks": 2304
+    },
+    "double_double_path:positive": {
+      "tests": 16,
+      "valid": 12,
+      "legal": 1,
+      "checks": 3072
+    },
+    "double_double_path:coherent": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "double_double_path:degenerate_pairs": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "double_triangle:random": {
+      "tests": 16,
+      "valid": 11,
+      "legal": 0,
+      "checks": 2816
+    },
+    "double_triangle:positive": {
+      "tests": 16,
+      "valid": 12,
+      "legal": 0,
+      "checks": 3072
+    },
+    "double_triangle:coherent": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "double_triangle:degenerate_pairs": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "cycle4:random": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    },
+    "cycle4:positive": {
+      "tests": 16,
+      "valid": 3,
+      "legal": 6,
+      "checks": 768
+    },
+    "cycle4:coherent": {
+      "tests": 16,
+      "valid": 16,
+      "legal": 19,
+      "checks": 4096
+    },
+    "cycle4:degenerate_pairs": {
+      "tests": 16,
+      "valid": 0,
+      "legal": 0,
+      "checks": 0
+    }
+  },
+  "fixtures": 36,
+  "full": {
+    "subsets": 49140,
+    "supports": 1374,
+    "brute_checks": 351744,
+    "legal_moves": 303,
+    "cap_empty_supports": 1146
+  },
+  "topology_tests": {
+    "invalid": 47160,
+    "path_two_private": 684,
+    "doubled_path_private": 360,
+    "triangle_private": 540,
+    "double_double_path": 36,
+    "double_triangle": 144,
+    "disconnected": 72,
+    "cycle4": 144
+  },
+  "valid_types": {
+    "path_two_private": 684,
+    "doubled_path_private": 192,
+    "triangle_private": 351,
+    "double_double_path": 15,
+    "double_triangle": 70,
+    "cycle4": 62
+  },
+  "legal_types": {
+    "path_two_private": 146,
+    "doubled_path_private": 39,
+    "triangle_private": 47,
+    "double_double_path": 1,
+    "double_triangle": 3,
+    "cycle4": 67
+  },
+  "modes": {
+    "random": {
+      "subsets": 16380,
+      "supports": 552,
+      "brute_checks": 141312,
+      "legal_moves": 93
+    },
+    "positive": {
+      "subsets": 16380,
+      "supports": 546,
+      "brute_checks": 139776,
+      "legal_moves": 103
+    },
+    "coherent": {
+      "subsets": 16380,
+      "supports": 276,
+      "brute_checks": 70656,
+      "legal_moves": 107
+    }
+  }
+}
+~~~
+
+
+---
+
+## Source: [g2-sparse-half-minimum-0535.md](g2-sparse-half-minimum-0535.md)
+
+Source blob: `9f78a12bdb98f69fcd93399cee3607edd2f16a6a`.
+
+# Continuous G₂ sparse-half certificate at capacity floor 0.0535
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+**Theorem.** Let G₂ be the twelve-vertex graph previously studied in [the support-census paper](g2-independent-deletion-sparse-half-coverage.md) and [the prior floor-0.054 paper](g2-sparse-half-minimum-054.md). For every real vector $w$ with $w_v ≥ 107/2000 = 0.0535$ for each coordinate and total mass one, there exists a fractional half $h$ with $0 ≤ h_v ≤ w_v$ and total mass $1/2$, whose induced edge cost satisfies
+
+`c(h) = Σ_(uv∈E(G₂)) h_u h_v < 1/50.`
+
+This strengthens the independently checked continuous floor **0.054**, whose 75,622,091-node complete proof is in the predecessor paper. The normalized all-coordinate-floor region expands by $(358/352)^{11} ≈ 1.2043$, roughly 20.4%, relative to that floor. This is a theorem on the specified twelve-vertex graph and a restricted continuous capacity region. It does not settle arbitrary G₂ weights or [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Graph and continuous certificate
+
+The vertices 0–4 form a cycle; shadow $5+i$ meets the outer vertices $i+1$ and $i-1$ modulo 5; vertex 10 meets all shadows; vertex 11 meets 3, 5, 6, 8. The verifier lists all 24 edges.
+
+Scale capacities and half coordinates by 10,000. The normalized capacity sum is 10,000, the half sum is 5,000, and a strict half-cost certificate is an integer numerator below 2,000,000, over the denominator 100,000,000. Input capacities may remain arbitrary real numbers; integrality applies only to box bounds and explicitly constructed half witnesses.
+
+Set the common lower bound to 535 and use the upper gates
+
+```
+U = (1614,1614,1258,1688,1258,1258,1258,1258,1258,1258,1688,1258).
+```
+
+For each coordinate $i$, form the integer capacity vector having $U_i$ in that coordinate and 535 elsewhere. The verifier constructs an explicit feasible half for this vector and checks its mass, nonnegativity, componentwise bounds, and all edge products. The maximum gate witness cost numerator is 1,999,830. Any real capacity vector at or above that coordinate gate and the common floor admits the same half. Therefore only the closed box $[535,U]$ intersected with the normalized simplex remains.
+
+For each closed capacity box $[l,u]$, reject it as empty if its lower-bound sum exceeds 10,000 or its upper-bound sum is less than 10,000. Otherwise tighten each lower and upper bound using normalization. Write $L$ for the sum of the lower bounds and $H$ for the sum of the upper bounds:
+
+```
+g_i = max(l_i, 10000 - H + u_i)
+b_i = min(u_i, 10000 - L + l_i)
+```
+
+Every feasible point remains in the tightened box. Whenever all entries of $g$ are at least 540, apply the prior floor-0.054 theorem.
+
+Otherwise the direct verifier searches for a half $x$ under the tightened lower vector $g$. Each candidate fills a set of four to nine saturated coordinates and at most one additional partial coordinate. Four-to-nine is a sufficient search family, not an assumption of optimality. Masks with at least 7 edges have cost at least 7 × 535² = 2,003,575, at or above the strict threshold; 6 edges give only 1,717,350, so 6-edge masks remain admitted. Filtering by the actual bound retains 2,167 candidate masks. Each accepted witness is independently checked against all edges, its mass, and the lower capacities. It fits every real capacity in the box.
+
+When neither inheritance nor a direct witness applies, split on the first longest tightened coordinate at the integer midpoint, retaining the midpoint in both children. This covers the continuous box without discretizing the underlying capacity vector. A completed binary tree obeys `nodes + 1 = 2 × (direct + inherited + empty)`.
+
+## Exact outcome
+
+The subset-mass/edge-cost dynamic programming verifier completed the entire tree:
+
+| Measure | Verified count |
+|---|---:|
+| Visited boxes | 89,661,187 |
+| Directly certified leaves | 32,232,316 |
+| Leaves inherited from previous 0.054 theorem | 12,598,278 |
+| Empty leaves | 0 |
+| Unresolved/pending boxes | 0 |
+| Largest directly certified cost numerator | 1,999,999 |
+| Largest single-coordinate gate cost numerator | 1,999,830 |
+
+The direct-sum replay below reconstructs all witnesses by direct sums over saturated vertices and the edge list, independent of the subset DP implementation. It uses the same deterministic bisection and ordering. Both completed with exact matching counts. Both runs started from the root; the independent implementation additionally wrote atomic frontier checkpoints and recomputed the upper gates from its own direct-sum witness routine. Those gates matched the primary gates exactly. This is independent computational reconstruction, not external peer review.
+
+## Reproduction
+
+Save the following as `verify-g2-minimum-0535.cpp`; compile `g++ -O3 -std=c++17 verify-g2-minimum-0535.cpp -o verifier` and execute `./verifier`. No external library is required. The only logical proof dependency is the previous floor-0.054 theorem. Re-run its standalone verifier when independently checking the full proof chain.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <numeric>
+#include <cassert>
+#include <chrono>
+using W=std::array<int,12>;
+struct Interval{W lower,upper;};
+struct Choice{int mask;std::vector<int> saturated;std::vector<std::pair<int,int>> internal;};
+const int threshold=2000000,total=10000,half=5000,base=535,previous=540;
+const std::vector<std::pair<int,int>> edges={{0,1},{1,2},{2,3},{3,4},{0,4},{5,1},{5,4},{6,2},{6,0},{7,3},{7,1},{8,4},{8,2},{9,0},{9,3},{10,5},{10,6},{10,7},{10,8},{10,9},{11,3},{11,5},{11,6},{11,8}};
+int main(){
+ bool A[12][12]={}; for(auto [i,j]:edges){assert(i!=j&&!A[i][j]);A[i][j]=A[j][i]=true;}
+ std::vector<Choice> all;
+ for(int m=0;m<4096;++m){
+  Choice c;c.mask=m;for(int i=0;i<12;++i)if(m>>i&1)c.saturated.push_back(i);
+  if(c.saturated.size()<4||c.saturated.size()>9)continue;
+  for(auto [i,j]:edges)if((m>>i&1)&&(m>>j&1))c.internal.emplace_back(i,j);
+  if(c.internal.size()*base*base<threshold)all.push_back(c);
+ }
+ std::sort(all.begin(),all.end(),[](auto&a,auto&b){return a.internal.size()!=b.internal.size()?a.internal.size()<b.internal.size():a.mask<b.mask;});
+ auto feasible=[&](const W&w){
+  int maxw=*std::max_element(w.begin(),w.end());
+  if(std::accumulate(w.begin(),w.end(),0)<half)return -1;
+  for(const auto &c:all){
+   int r=half;for(auto i:c.saturated)r-=w[i];
+   if(r<0||r>maxw)continue;
+   int q=0;for(auto [i,j]:c.internal)q+=w[i]*w[j];
+   if(q>=threshold)continue;
+   for(int p=0;p<12;++p)if(!(c.mask>>p&1)&&r<=w[p]){
+    int d=0;for(auto i:c.saturated)if(A[i][p])d+=w[i];
+    if(q+r*d>=threshold)continue;
+    W x{};for(int i:c.saturated)x[i]=w[i];x[p]=r;
+    int check=0;for(auto [i,j]:edges)check+=x[i]*x[j];
+    assert(check==q+r*d&&std::accumulate(x.begin(),x.end(),0)==half);
+    for(int i=0;i<12;++i)assert(x[i]>=0&&x[i]<=w[i]);
+    return check;
+   }
+  }return -1;
+ };
+ W lower,upper={1614,1614,1258,1688,1258,1258,1258,1258,1258,1258,1688,1258}; lower.fill(base);
+ int max_gate=0;
+ for(int i=0;i<12;++i){W w=lower;w[i]=upper[i];int c=feasible(w);assert(c>=0&&c<threshold);max_gate=std::max(max_gate,c);}
+ std::vector<Interval> queue{{lower,upper}};
+ long long nodes=0,direct=0,inherited=0,empty=0;
+ int largest=0;
+ while(queue.size()){
+  auto box=queue.back();queue.pop_back();++nodes;
+  auto a=box.lower,b=box.upper;
+  int L=std::accumulate(a.begin(),a.end(),0),H=std::accumulate(b.begin(),b.end(),0);
+  if(L>total||H<total){++empty;continue;}
+  W g,h;
+  for(int i=0;i<12;++i){g[i]=std::max(a[i],total-H+b[i]);h[i]=std::min(b[i],total-L+a[i]);}
+  if(*std::min_element(g.begin(),g.end())>=previous){++inherited;continue;}
+  int z=feasible(g);if(z>=0){largest=std::max(largest,z);++direct;continue;}
+  int j=0;for(int i=1;i<12;++i)if(h[i]-g[i]>h[j]-g[j])j=i;
+  assert(h[j]-g[j]>1);
+  int mid=(h[j]+g[j])/2;
+  Interval right={g,h},left={g,h};right.lower[j]=mid;left.upper[j]=mid;
+  queue.push_back(right);queue.push_back(left);
+ }
+ assert(nodes==89661187&&direct==32232316&&inherited==12598278&&empty==0&&largest==1999999&&max_gate==1999830);
+ std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
+}
+```
+
+
+---
+
+## Source: [sharp-support-gap-hierarchy.md](sharp-support-gap-hierarchy.md)
+
+Source blob: `a16d8922baa3e071ccbe70a0f558a94eb08302a6`.
+
+# Sharp support hierarchy for cyclic configuration-LP floor gaps
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact general construction and matching upper bound. No external priority claim.
+
+## Main theorem
+
+For each integer s≥4, there is an explicit cyclic modulus m and a balanced multiset X with exactly s distinct nonzero support residues such that
+\[
+I(X)=1,\qquad L(X)=s-2,
+\qquad \lfloor L(X)\rfloor-I(X)=s-3.
+\]
+
+Together with the complementary fractional-pigeonhole upper bound max(0,s−3) for targets on s distinct nonzero support residues, this proves that **the smallest possible support size for a floor gap of at least g is exactly g+3, for every positive integer g**. Indeed the construction attains gap g exactly on g+3 support residues.
+
+Here I is the maximum integer partition count into primitive zero-sum multisets, and L is the corresponding real atom-configuration LP optimum. The modulus varies with s. There is no claim of unbounded gap at any fixed modulus.
+
+For s=5 this gives an explicit primitive gap-two witness in modulus 667:
+- support residues (400,587,16,663,1);
+- corresponding counts (4,4,4,3,2);
+- I=1, L=3.
+
+Thus five support residues do suffice for gap two, and the general support upper bound is sharp.
+
+## 1. Explicit matrix, modulus and target
+
+Write d=s−2≥2. Set
+\[
+D_1=\cdots=D_{s-2}=2d-1,\qquad D_{s-1}=D_s=d+1.
+\]
+Let A be the s×s integer matrix having diagonal entries D_i, entries 1 immediately above the diagonal cyclically (including A_{s,1}=1), and zeros elsewhere. Its row equations have the form
+\[
+(A\lambda)_i=D_i\lambda_i+\lambda_{i+1},
+\]
+where subscripts are taken cyclically.
+
+Put P=∏_i D_i. The only nonzero determinant permutation terms are the identity and the full cyclic shift, so
+\[
+\det A=P+(-1)^{s-1}>0.
+\]
+Since the first s−2 diagonal entries are −1 modulo d and the final two are 1 modulo d, this determinant is divisible by d. Define
+\[
+m=\frac{P+(-1)^{s-1}}{d}.
+\]
+
+Let r_s=1 and recursively r_j=−D_{j+1}r_{j+1} for j=s−1,...,1 as signed integers, then reduce all r_j modulo m. For every j≥2 we have r·A_j=D_jr_j+r_{j-1}=0, where A_j is column j of A. At j=1,
+\[
+r\cdot A_1=D_1r_1+r_s=(-1)^{s-1}P+1=(-1)^{s-1}\det A.
+\]
+Thus every column is balanced modulo m.
+
+The residue values r_j are distinct and nonzero. Their signed magnitudes are strictly decreasing products, and the largest two satisfy
+\[
+|r_1|+|r_2|
+=\frac{2dP}{(2d-1)^2}
+<m.
+\]
+For the last inequality, note (2d−1)^2−2d^2=2d^2−4d+1≥1 for d≥2. Moreover P>(2d−1)^2 because the remaining factors are larger than one. Hence P[1−2d²/(2d−1)²]>1, which proves the inequality even when m=(P−1)/d. In particular each magnitude is below m, and every nonzero difference of distinct signed r_j has magnitude below m as well. Reduction yields exactly s distinct nonzero support residues.
+
+Define the rational vector f by
+\[
+f_1=\cdots=f_{s-1}=\frac{d-1}{d},\qquad
+f_s=\frac1d.
+\]
+Its coefficient sum is s−2=d. Let x=Af. A direct row calculation gives the positive integer multiplicities
+\[
+x=(\underbrace{2d-2,\ldots,2d-2}_{d\text{ entries}},\ d,\ 2).
+\]
+The total length is 2d²−d+2. It is balanced: using the signed dot products above, r·x=f_1(-1)^{s-1}\det A=(-1)^{s-1}(d−1)m.
+
+Let X denote the multiset with counts x on residues r modulo m.
+
+## 2. Exact description of the congruence lattice
+
+Define the full congruence lattice
+\[
+\Lambda=\{b\in\mathbb Z^s:r\cdot b\equiv0\pmod m\}.
+\]
+Since r_s=1, the map to Z/mZ is surjective, so Λ has index m in Z^s.
+
+Every integer column of A is in Λ, as is x. The lattice AZ^s has index det A=dm. The order of x modulo AZ^s is exactly d, since A is invertible over the rationals and x=Af, and t f is integral precisely when d divides t. In particular the augmented lattice AZ^s+Zx has index (dm)/d=m. It is contained in Λ and has the same finite index, so
+\[
+\Lambda=AZ^s+\mathbb Zx.
+\]
+
+Consequently, for any balanced integer vector y on our support, its unique rational coordinate vector λ=A^{-1}y satisfies
+\[
+\lambda\in\mathbb Z^s+\mathbb Z f.
+\]
+Thus every coordinate is an integer multiple of 1/d. Modulo the integer coordinate lattice there are exactly d possible fractional classes, indexed by t=0,...,d−1.
+
+This lattice identity is obtained from the explicit congruence map, not from a heuristic assumption that the selected columns generate all relations.
+
+## 3. Primitivity of X
+
+Suppose y is a balanced integer submultiset of X:
+\[
+0\le y_i\le x_i\quad(1\le i\le s),
+\]
+and write λ=A^{-1}y. We first prove λ≥0 coordinatewise.
+
+Let D_min=min_i D_i>d, and F=(d−1)/d, the largest coordinate of f. If min_i λ_i=−t<0, then at an index i minimizing λ, the row inequality y_i=D_iλ_i+λ_{i+1}≥0 gives λ_{i+1}≥D_min t. Thus the maximum coordinate of λ is at least D_min t.
+
+At an index j maximizing λ, we have
+\[
+D_j\lambda_j+\lambda_{j+1}=y_j\le x_j
+=D_j f_j+f_{j+1}\le F(D_j+1).
+\]
+Since λ_{j+1}≥−t,
+\[
+\max_i\lambda_i\le F(1+1/D_{min})+t/D_{min}.
+\]
+Combining the lower and upper bounds gives
+\[
+t\le\frac{F}{D_{min}-1}<\frac1d.
+\]
+But every coordinate of λ is an integer multiple of 1/d, so no negative coordinate can have magnitude strictly below 1/d. Contradiction. Hence λ≥0.
+
+We now examine its d fractional classes.
+
+- **Class t=0.** Here λ is a nonnegative integer vector. If nonzero, some λ_i≥1 and y_i≥D_i>x_i, because x_i=D_if_i+f_{i+1} and D_i>d≥2. Thus this class permits only λ=0 and y=0.
+- **Class t=1.** Here λ has fractional parts f. Since it is nonnegative, λ≥f coordinatewise. If any integer part is positive, then by the corresponding positive diagonal entry of A we obtain y_i>x_i. Thus λ=f and y=x.
+- **Classes 2≤t≤d−1.** The fractional parts are 1−t/d on coordinates i<s and t/d on the final coordinate. Nonnegativity implies λ is at least this fractional vector coordinatewise. The last row therefore satisfies
+  \[
+  y_s\ge D_s(t/d)+(1-t/d)=1+(D_s-1)t/d
+  >1+(D_s-1)/d =x_s,
+  \]
+  contradiction. For d=2 there are no classes in this range.
+
+Only y=0 and y=x are possible. Hence X is primitive and I(X)=1.
+
+## 4. Exact LP value by a positive integer-valued dual
+
+Choose the rational vector z uniquely solving
+\[
+A^Tz=\mathbf1.
+\]
+Its coordinates are strictly positive. If min_j z_j=−t≤0, the equation at that index gives z_{j−1}=1+D_jt≥1+D_min t, so the maximum coordinate is at least 1+D_min t. At a maximizing index, the equation D_i z_i+z_{i−1}=1 and z_{i−1}≥−t imply max z≤(1+t)/D_min. Combining would force
+\[
+D_{min}+D_{min}^2t\le1+t,
+\]
+impossible since D_min>1 and t≥0. Thus every z_i>0.
+
+For any nonempty balanced integer multiset b supported on the chosen residues, write b=Aλ. By the exact lattice identity, λ∈Z^s+Zf, so the coordinate sum of λ is an integer because ∑f_i=d is integer. Then
+\[
+z\cdot b=z^T A\lambda=\mathbf1^T\lambda
+\]
+is a positive integer: positivity follows from b nonnegative, nonzero and z strictly positive. Hence z·b≥1. In particular z is feasible for the full primitive-atom configuration LP.
+
+Each column A_j is balanced, nonnegative and has price exactly one. It is primitive, since a decomposition into two or more nonempty balanced multisets would have price at least two. The vector f is nonnegative and x=Af, so it is a legitimate configuration LP solution over these primitive columns, of value ∑f_i=d. The matching dual cost is z·x=d. Consequently L(X)=d=s−2 exactly.
+
+Together with I(X)=1, the additive floor gap is s−3.
+
+## 5. Sharpness and support-five example
+
+The complementary fractional-pigeonhole theorem proves that on any target with s distinct nonzero support residues the floor gap is at most max(0,s−3). This uses a rational optimum with at most s positive columns; its fractional remainder and complement, together with a modular fractional-part counting argument, eliminate the formerly possible extremal gap s−2. The construction here attains s−3 for every s≥4. Hence the claimed minimum-support hierarchy follows.
+
+For s=5,d=3:
+\[
+A=\begin{pmatrix}
+5&1&0&0&0\\
+0&5&1&0&0\\
+0&0&5&1&0\\
+0&0&0&4&1\\
+1&0&0&0&4
+\end{pmatrix},\quad
+\det A=2001,\quad m=667.
+\]
+The signed residues (400,−80,16,−4,1) reduce to (400,587,16,663,1). The target counts are (4,4,4,3,2). Its exact rational cover has coefficients (2/3,2/3,2/3,2/3,1/3), total three. The theorem certifies integer optimum one, exact LP optimum three, and support size five. This settles the previously open sharpness question for gap two as part of the general hierarchy.
+
+## Supplementary independent replay
+
+The following standalone Python verifier uses only exact integers and fractions. It checks the explicit matrix, modulus, residue congruences, cover and positive dual for sizes s=4 through 12; for the three smallest sizes it independently enumerates every bounded integer submultiset of the target and verifies that only the empty and full multisets are balanced. The general proof above handles all sizes without enumeration.
+
+```python
+from math import prod
+from itertools import product
+from fractions import Fraction as F
+def solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(t)] for row,t in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j])
+        M[i],M[j]=M[j],M[i]
+        v=M[j][j];M[j]=[u/v for u in M[j]]
+        for i in range(n):
+            if i==j:continue
+            v=M[i][j];M[i]=[a-v*b for a,b in zip(M[i],M[j])]
+    return [row[-1] for row in M]
+for s in range(4,13):
+    d=s-2;D=[2*d-1]*(s-2)+[d+1,d+1]
+    A=[[D[i]*(i==j)+int(j==(i+1)%s) for j in range(s)] for i in range(s)]
+    det=prod(D)+(-1)**(s-1)
+    assert det%d==0
+    m=det//d
+    r=[0]*s;r[-1]=1
+    for j in range(s-2,-1,-1):r[j]=-D[j+1]*r[j+1]
+    r=[a%m for a in r]
+    assert len(set(r))==s and 0 not in r and r[-1]==1
+    assert all(sum(r[i]*A[i][j] for i in range(s))%m==0 for j in range(s))
+    f=[F(d-1,d)]*(s-1)+[F(1,d)]
+    x=[sum(a*b for a,b in zip(row,f)) for row in A]
+    assert all(a.denominator==1 for a in x)
+    x=tuple(map(int,x))
+    assert x==(2*d-2,)*d+(d,2)
+    assert sum(a*b for a,b in zip(r,x))%m==0
+    assert sum(f)==d
+    z=solve(list(zip(*A)),[1]*s)
+    assert min(z)>0
+    assert all(sum(z[i]*A[i][j] for i in range(s))==1 for j in range(s))
+    assert sum(a*b for a,b in zip(z,x))==d
+    if s<=6:
+        zero=[b for b in product(*(range(a+1) for a in x))
+              if sum(a*c for a,c in zip(r,b))%m==0]
+        assert set(zero)=={(0,)*s,x}
+    if s==5:
+        assert m==667 and r==[400,587,16,663,1] and x==(4,4,4,3,2)
+    print(s,m,sum(x),d,d-1)
+print("sharp support hierarchy witnesses verified")
 ```
 
