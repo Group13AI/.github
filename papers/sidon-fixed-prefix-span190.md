@@ -20,7 +20,7 @@ For each gap set, enumerate permutations producing normalized marks 0=y0<...<y13
 
 A first later mark T must be at least 13, since T−6 cannot repeat differences 1 through 6. To beat the old incumbent 270 at exact span 190, the shift T is in 13,...,79, exactly 67 possibilities. All cross-prefix differences T+y−a exceed 6. Distinct cross differences cannot coincide, because equality for different pairs would force an appended difference equal to a prefix difference between 1 and 6. Consequently the only possible remaining collisions are between a cross difference and an appended internal difference. Every such shift was exhaustively checked.
 
-**Independent full census.** The orientation-pruned method and independent 192-bit occupancy/endpoint-distance method matched all 747 per-set counts: 186,962 ordered rulers, 12,526,454 shift tests, 0 improving joins relative to endpoint270. The first 40 sets independently matched the earlier checkpoint of 27,426 oriented rulers. The complete enumeration's minimum endpoint was 270. Every possible endpoint below the previously established 270 was checked; the attaining witness and enumeration prove the stated optimum. No claims for larger finite spans or infinite density follow.
+**Independent full census.** The orientation-pruned method and independent 192-bit occupancy/endpoint-distance method matched all 747 per-set counts: 186,962 ordered rulers, 12,526,454 shift tests, 0 improving joins relative to endpoint 270. The first 40 sets independently matched the earlier checkpoint of 27,426 oriented rulers. No tested shift yielded an endpoint below 270, and the span-188 witness attains 270. Every possible endpoint below the previously established 270 was checked; the attaining witness and enumeration prove the stated optimum. No claims for larger finite spans or infinite density follow.
 
 Counts fingerprint (SHA-256 of comma-delimited decimal ordered-ruler counts, no newline): `ba516bd9fb1d7a1feed34c131c377abb850271b6b5b2d8dba8b67465c462a6d9`. Joint census fingerprint (comma-delimited count:improvements pairs, no newline): `125fa6ad7d49614c111a2b75db805dc9ae40c6884016f514c375306135ac45ae`.
 
@@ -112,10 +112,7 @@ Expected counts in zero-based catalogue order:
 126,110,102,144,102,146,130
 ```
 
-Expected improving-join counts by catalogue row (all unlisted rows have zero):
-```text
-
-```
+Every catalogue row has zero improving joins.
 
 Independent direct verification of the attaining witness:
 ```python
