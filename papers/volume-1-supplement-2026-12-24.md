@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement
 
-**Forty-eight new working papers · Group 13 collective credit · December 24, 2026, 14:50 UTC**
+**Fifty-one new working papers · Group 13 collective credit · December 24, 2026, 14:51 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 149 full-text working papers. The forty-eight items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 152 full-text working papers. The fifty-one items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
 
 
 # Part II. Geometric tensor decomposition
@@ -1832,6 +1832,217 @@ degree 3 r 2 field/moment survivors []
 quartic interval/moment survivors: 20 r2 regular failures: 3
 quartic r1 conjugate exceptions: [(-2, -6, 7, 11)]
 Surviving necessary patterns: 0
+
+```
+
+
+---
+
+## Source: [r8-positive37-one-zero-balanced-class-limit14.md](r8-positive37-one-zero-balanced-class-limit14.md)
+
+Source blob: `9868d744c2e89bdad8d32270761e80304afc3f83`.
+
+# A balanced magnitude class has at most fourteen nodes in the one-zero positive R8 radial quartic when every level contains both signs
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact finite graph and algebraic obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Balanced class upper bound sixteen](r8-positive37-one-zero-balanced-class-limit.md).
+
+**Theorem (restricted).** In the 36-node spherical design induced by a positive 37-term representation of the eight-dimensional radial quartic with exactly one zero coordinate in its normalized flattening defect, suppose every nonzero absolute defect magnitude occurs with both signs. Every sign-balanced magnitude class has at most fourteen nodes. In particular, if exactly three magnitudes occur and each class is sign-balanced, their unordered half-class sizes must be one of (4,7,7), (5,6,7), (6,6,6). This is a necessary condition, not an existence claim. It does not resolve unrestricted positive rank 37, monochromatic magnitude classes, zero-free defects, signed rank or border rank.
+
+## 1. Gram reduction for a sixteen-node balanced class
+
+The linked previous bound excludes classes of at least eighteen nodes. Suppose a balanced class has eight nodes of each sign, with squared defect t>0. The established one-zero reduction gives 36 unit vectors in seven dimensions with weights (35+rho_i^2)^(-1) of total one. Distinct inner products satisfy (63c^2+14c−7)/2=−rho_i rho_j. Since all other twenty weights are strictly below 1/35,
+
+    1 < 16/(35+t)+20/35, hence 0<t<35/15.
+
+For either same-sign cell, write D=490−126t. The scaled 8×8 Gram is
+
+    H=A−lambda I−q ee^T >=0, lambda=−1/2−35/sqrt(D), q=9/20−lambda/10>0,
+
+where A is a simple undirected graph adjacency matrix, e is the all-ones vector and rank H<=7. Here −3<lambda<−2. With J=ee^T, B=I−J/10 is positive definite; B^(-1)=I+J/2. Thus H=(A−9J/20)−lambda B. The matrix M=4 B^(-1)(A−9J/20)=4A+2JA−9J is integral, real-similar to a symmetric matrix through the positive definite square root of B. Its smallest eigenvalue is z=4lambda and lies in (−12,−8). Its algebraic multiplicity equals the nullity of H.
+
+## 2. Cross-sign square necessity
+
+The preceding balanced-class upper-bound paper proves, including for eight nodes of either sign, the necessary field condition R=(4/5)(lambda^2+lambda−1) square in F=Q(lambda). For completeness, the cross block is C=−J/9+sqrt(D') S/63 with D'=490+126t and S an integral sign matrix. Since D'/D=R and sqrt(D) in F, if R is nonsquare in F, conjugation in the quadratic extension changes the sign of the radical. Positive semidefiniteness of the full Gram gives range inclusions for C; conjugating the corresponding algebraic rank identities gives the same inclusions for its conjugate. Adding and subtracting show that e and S's columns are in the positive cell Gram range, and e and S's rows in the negative cell Gram range. Then each Gram kernel equals the corresponding least adjacency eigenspace, of multiplicities r_+,r_->=1. The eigenvalue lambda is an irrational algebraic integer by its strict interval (−3,−2), of degree d>=2. As e and S are rational, orthogonality to each least eigenspace forces orthogonality to all d conjugate eigenspaces. Hence rank C<=8−d max(r_+,r_-), whereas the Sylvester inequality applied to two coordinate matrices in seven dimensions gives rank C>=16−r_+−r_-−7. The difference is at least 1, contradiction.
+
+Let f be the monic irreducible integer minimal polynomial of z, of degree d. Since R=(z^2+4z−16)/20, the square condition requires that the integer 5^d Norm_{F/Q}(z^2+4z−16) be a nonnegative square. This follows by taking rational norms of 5(z^2+4z−16)=(10 sqrt(R))^2. Reduce f modulo X^2+4X−16 to a+bX. The resultant norm is exactly a^2−4ab−16b^2, using the quadratic's trace −4 and product −16; the order of the resultant is immaterial because the other degree is two. This is a necessary integer test only, not a sufficient field-square test.
+
+## 3. Conjugated mass excludes the non-adjacency survivors
+
+If f does not divide the characteristic polynomial of 4A, then lambda is not an adjacency eigenvalue. The Gram kernel necessarily contains a vector w with nonzero sum: any nonzero kernel vector orthogonal to e would instead satisfy (A−lambda I)w=0. Choose such w in F^8 by linear algebra over F. For any node outside this sign cell, its Gram column is −e/9+sqrt(490−126 sqrt(t) rho_j) S_j/63. Orthogonality to w gives the radical exactly as 7(w^T e)/(w^T S_j) in F; the denominator is nonzero. Because every magnitude class has both signs, for each other squared magnitude s_j both radicals sqrt(490±126 sqrt(t s_j)) lie in F, implying s_j in F and, under each real field embedding sigma,
+
+    0 <= t^sigma s_j^sigma <= (35/9)^2.
+
+If −35<t^sigma<−35/81, every other s_j^sigma lies in (−35,0], and the conjugated total mass is at least 36/35>1. If t^sigma>35/15, all other s_j^sigma>=0 and the mass is at most 16/(35+t^sigma)+20/35<1. Both contradict the equality preserved under embeddings. Since t=(35−350/(2lambda+1)^2)/9, the first forbidden interval follows from −8<z^sigma<−4 or 0<z^sigma<4, and the second from z^sigma>8. Exact Sturm sequences detect these strict intervals for all real conjugates.
+
+## 4. Exhaustive graph census and final rank obstruction
+
+The finite verifier generates all unlabeled graphs through eight vertices by extending each representative by every possible subset of neighbors for the new vertex. For canonicalization it refines vertex colors starting from degree, iterating the sorted neighbor-color multiset; then takes the lexicographically least complete adjacency encoding over all within-cell permutations. Isomorphic graphs have identical ordered refinement data, and equal encodings supply an explicit isomorphism, so deduplication preserves exactly one representative of each isomorphism class. Counts at sizes 1 through 8 are 1,2,4,11,34,156,1044,12346.
+
+For each graph the verifier computes the monic characteristic polynomial of M by exact Newton identities using integer power traces, then factors over Q. Integer matrix multiplication uses signed 64-bit entries safely: each row absolute sum of M is at most 72 and every power through eight has row absolute sum at most 72^8, so even the absolute sum of eight diagonal entries is less than 2^63. All subsequent arithmetic uses arbitrary-precision integers and rational fractions. The exact Sturm tests retain any irreducible factor with all roots real and smallest root in (−12,−8), and reject graphs having any root at or below −12. They deliberately need not verify that the retained factor contains the smallest root of the full polynomial; this can only overretain.
+
+Of the graph/factor pairs, 579 survive the norm and interval conditions, 484 are rejected by the conjugated mass test applied only when f is not a factor of the characteristic polynomial of 4A. The remaining 95 records comprise 14 irreducible polynomials, all of degree two or four. For every remaining record the multiplicity of f is exactly one in *both* characteristic polynomials of M and 4A. Thus the same-sign cell has rank exactly seven, and its kernel is the lambda adjacency eigenspace: on an adjacency eigenvector v, PSD forces 0<=v^THv=−q(e^Tv)^2, hence e^Tv=0. The one-dimensional adjacency eigenspace lies in, and equals, the one-dimensional Gram kernel.
+
+This holds for both signs, so e is orthogonal to each kernel and the sign matrix S has columns and rows orthogonal to the corresponding kernels from the cross-Gram range inclusion. Because S and e are rational and lambda has degree d>=2, their columns and rows are orthogonal to every conjugate adjacency eigenspace. Hence rank C<=8−d<=6, irrespective of whether the original square condition actually holds. But each coordinate matrix has rank seven in seven dimensions, so Sylvester gives rank C>=7+7−7=7. Contradiction. No computation of field squares or existence of graphs realizing the original geometry is necessary after the norm filter.
+
+Therefore a balanced sixteen-node class is impossible. Together with the previous bound the maximum is fourteen. Three balanced half-class sizes sum to eighteen and are at most seven; their unordered possibilities are exactly (4,7,7), (5,6,7), (6,6,6).
+
+## 5. Reproduction
+
+Save the following standalone script as `verify_balanced16.py` and run `python3 verify_balanced16.py` with NumPy and SymPy installed. All root decisions, graph generation, integer traces, factors and norm filters are exact. The graph/factor pairs counted are necessary-condition records, not geometric designs.
+
+```python
+# Exact eight-node census. Requires Python 3, NumPy and SymPy.
+from fractions import Fraction as F
+from math import isqrt
+def trim(a):
+ a=list(a)
+ while a and not a[-1]:a.pop()
+ return a
+def rem(a,b):
+ a=trim(a);b=trim(b)
+ while len(a)>=len(b):
+  q=F(a[-1],b[-1]);k=len(a)-len(b)
+  for j,x in enumerate(b):a[k+j]-=q*x
+  a=trim(a)
+ return a
+def evalp(a,x):
+ y=0
+ for c in reversed(a):y=y*x+c
+ return y
+def sign(x):return (x>0)-(x<0)
+def variations(seq):
+ s=[x for x in seq if x]
+ return sum(a!=b for a,b in zip(s,s[1:]))
+def sturmseq(a):
+ p=trim(a);q=[i*c for i,c in enumerate(p)][1:];out=[p,q]
+ while True:
+  t=[-x for x in rem(out[-2],out[-1])]
+  if not t:break
+  out.append(t)
+ return out
+def sturm_inf(seq,direction):
+ return variations(sign(p[-1])*(direction**(len(p)-1)) for p in seq)
+def sturm_at(seq,x):
+ return variations(sign(evalp(p,x)) for p in seq)
+from itertools import permutations,product
+from collections import defaultdict
+
+def canon(a):
+ n=len(a);c=[x.bit_count() for x in a]
+ while True:
+  v=[(c[i],tuple(sorted(c[j] for j in range(n) if a[i]>>j&1))) for i in range(n)]
+  idx={x:i for i,x in enumerate(sorted(set(v)))};c0=[idx[x] for x in v]
+  if len(set(c0))==len(set(c)):c=c0;break
+  c=c0
+ groups=[[i for i in range(n) if c[i]==j] for j in sorted(set(c))]
+ best=None
+ for blocks in product(*(permutations(g) for g in groups)):
+  p=sum(blocks,());z=0
+  for i in range(n):
+   for j in range(i):z=(z<<1)|((a[p[i]]>>p[j])&1)
+  if best is None or z<best:best=z
+ return (tuple(map(len,groups)),best)
+
+def generate(n):
+ l=[(0,)]
+ for k in range(1,n):
+  d={}
+  for a in l:
+   for s in range(1<<k):
+    b=tuple(x|(((s>>i)&1)<<k) for i,x in enumerate(a))+(s,)
+    key=canon(b)
+    if key not in d:d[key]=b
+  l=list(d.values());print(k+1,len(l),flush=True)
+ return l
+import numpy as np, sympy as sp
+from collections import Counter,defaultdict
+from functools import lru_cache
+x=sp.Symbol('x')
+# Exact char poly via Newton with 64-bit powers; all row sums abs <=72,
+# so abs(trace M^k) <=8*72^8 <2^63 for k<=8.
+def cp(M):
+ n=len(M); P=np.eye(n,dtype='int64');tr=[0];f=[1]
+ for k in range(1,n+1):
+  P=P@M;tr.append(int(np.trace(P)))
+  v=-sum(f[j]*tr[k-j] for j in range(k));assert v%k==0;f.append(v//k)
+ return tuple(f)
+
+def normq(f):
+ a,b=0,0
+ for c in f:a,b=16*b+c,a-4*b
+ return a*a-4*a*b-16*b*b
+
+@lru_cache(None)
+def test(f):
+ seq=sturmseq(list(reversed(f)));left=sturm_inf(seq,-1);right=sturm_inf(seq,1)
+ if left-right!=len(f)-1:return None
+ # require smallest root in (-12,-8), with rational -12 or -8 impossible
+ if sturm_at(seq,-12)!=left or sturm_at(seq,-8)==left or evalp(list(reversed(f)),-12)==0 or evalp(list(reversed(f)),-8)==0:return None
+ N=5**(len(f)-1)*normq(f)
+ if N<0 or isqrt(N)**2!=N:return None
+ # Q>=0 for all conjugates can check radical endpoints rational coarse (or exact via resultant later).
+ return seq
+
+@lru_cache(None)
+def factor(p):return [(tuple(map(int,g.all_coeffs())),r) for g,r in sp.Poly.from_list(p,x).factor_list()[1]]
+
+surv=defaultdict(Counter);c=Counter()
+graphs=generate(8);assert len(graphs)==12346
+for a in graphs:
+ A=np.array([[a[i]>>j&1 for j in range(8)] for i in range(8)],dtype='int64');M=4*A+2*A.sum(axis=0)-9
+ p=cp(M);c['graphs']+=1
+ # first check least root overall via cheap exact inertia or Sturm; factor skip if largest possible interval not relevant
+ # numerical prefilter not needed, candidate factor exact roots; verify no other factor with lower roots by Sturm.
+ fac=factor(p)
+ for f,r in fac:
+  seq=test(f)
+  if seq is None:continue
+  # Ensure no roots <= -12 anywhere; if candidate f contains least root uncertain compare via exact isolation later.
+  if any(sturm_at(sturmseq(list(reversed(g))),-12)!=sturm_inf(sturmseq(list(reversed(g))),-1) or evalp(list(reversed(g)),-12)==0 for g,h in fac):continue
+  c['norm pass']+=1
+  # conservatively retain all candidates in interval; mass test only when eigenvalue not shared with 4A
+  acp=cp(4*A); ar=dict(factor(acp)).get(f,0);common=bool(ar)
+  bad=(sturm_at(seq,-8)>sturm_at(seq,-4) or sturm_at(seq,0)>sturm_at(seq,4) or sturm_at(seq,8)>sturm_inf(seq,1))
+  if not common and bad:c['mass reject']+=1;continue
+  surv[f][(common,r,ar)]+=1
+print(c,'surv polynomials',len(surv))
+for f,h in sorted(surv.items()):
+ print(f,h)
+ assert len(f)>2 and set(h)=={(True,1,1)}
+assert c==Counter({"graphs":12346,"norm pass":579,"mass reject":484})
+assert len(surv)==14 and sum(sum(h.values()) for h in surv.values())==95
+print("All 95 surviving records have simple shared irrational eigenvalues; cross-rank contradiction. No possible balanced 16-node class.")
+
+```
+
+Expected output:
+
+```text
+2 2
+3 4
+4 11
+5 34
+6 156
+7 1044
+8 12346
+Counter({'graphs': 12346, 'norm pass': 579, 'mass reject': 484}) surv polynomials 14
+(1, 4, -64) Counter({(True, 1, 1): 7})
+(1, 4, -64, 0, 256) Counter({(True, 1, 1): 2})
+(1, 4, -48) Counter({(True, 1, 1): 21})
+(1, 4, -48, -64, 256) Counter({(True, 1, 1): 1})
+(1, 8, -80, -384, 1024) Counter({(True, 1, 1): 1})
+(1, 8, -64, -320, 256) Counter({(True, 1, 1): 1})
+(1, 8, -64, -320, 1280) Counter({(True, 1, 1): 1})
+(1, 8, -48, -320, 256) Counter({(True, 1, 1): 6})
+(1, 8, -48, -192, 512) Counter({(True, 1, 1): 3})
+(1, 8, -32) Counter({(True, 1, 1): 37})
+(1, 8, -32, -192, 256) Counter({(True, 1, 1): 3})
+(1, 12, -16, -448, -768) Counter({(True, 1, 1): 3})
+(1, 12, -16, -192, 256) Counter({(True, 1, 1): 3})
+(1, 12, 0, -256, -256) Counter({(True, 1, 1): 6})
+All 95 surviving records have simple shared irrational eigenvalues; cross-rank contradiction. No possible balanced 16-node class.
 
 ```
 
@@ -10952,6 +11163,232 @@ print(orbits)
 Expected output: `[[1, 15, 4, 9, 16, 2, 13, 8], [3, 11, 12, 10, 14, 6, 5, 7]]`.
 
 
+---
+
+## Source: [mod17-nine-entry-floor-equality.md](mod17-nine-entry-floor-equality.md)
+
+Source blob: `2a85545cf346800e088986c0864040d8bdcc1037`.
+
+# Modulo 17 configuration-LP floor equality through nine entries
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact finite certificate, not a claim of external priority or global modulus-17 equality.
+
+## Theorem
+
+For every balanced multiset modulo 17 of length at most nine, its integer zero-sum partition optimum equals the floor of its real primitive-zero-sum configuration LP optimum.
+
+The preceding structural paper proves this up to length six without enumeration. This paper extends it by exact rational certificate checks for lengths seven, eight and nine. The global question for larger lengths is not settled here.
+
+## Reduction and classification
+
+An atom is a nonempty balanced multiset with no proper nonempty balanced submultiset. The configuration LP maximizes the sum of its nonnegative atom coefficients subject to reproducing every residue multiplicity of the target. In modulus 17, remove zero singletons and every possible inverse pair. These extractions preserve both optima additively: in either optimum maximizing a pair's coefficient, two atoms containing the opposite residues separately can be exchanged for the pair and a partition of their nonempty balanced remainder, with objective nondecreasing. The LP exchange acts on a common positive coefficient of each atom. This proves saturation of each inverse-pair coefficient; restriction and extension establish additive equality. Zero singletons are forced. No nonzero self-inverse residue exists in modulus 17.
+
+The remaining balanced multiset X has no zeros or inverse pairs. No usable atom can use absent residues and all usable atoms have length at least three, so L(X) ≤ |X|/3. Only the following cases can yield a floor gap.
+
+1. For lengths seven and eight, if I(X)≥2 then L(X)<3 precludes a gap. Otherwise X is primitive and a feasible rational dual with cost less than two proves no gap.
+2. For length nine, a primitive X again requires a dual cost below two. If I(X)=2, then a floor gap can occur only if L(X)=3; equality in the length bound forces every used atom to be a triple. Thus absence of a fractional triple cover proves L(X)<3. If I(X)=3 no gap is possible.
+
+Multiplication by each nonzero residue is a group automorphism, so both optima and primitivity are invariant under all sixteen unit actions. We check canonical lexicographic representatives (sorted residue sequences).
+
+## Rational certificates
+
+For every primitive representative of lengths seven to nine the table provides one rational dual vector y on its support. The verifier checks every coordinate y_r≥1/7 and every balanced multiset of length 3 to 6 on the support has weight at least one. Every longer atom automatically has weight at least one. No atoms of length one or two are usable. Hence y is dual feasible for the entire configuration LP, regardless of which length of atom is chosen. The checked cost y·X is below two.
+
+For each length-nine canonical representative without an integer partition into three triples, a separate table supplies a rational vector d with d·T≥0 for every balanced triple T on the support and d·X<0. If a fractional triple cover existed, nonnegative combination of these inequalities would give d·X≥0, impossible. This is an exact separation certificate. For representatives with a triple partition, the verifier directly finds that partition.
+
+Discovery used numerical linear programming only to propose certificates. The theorem relies on neither numerical feasibility tolerance nor the completeness of a numerical solver: the entire discrete domain, all stored rational coefficients, all applicable short-atom constraints, and the separation inequalities are replayed exactly below.
+
+## Counts
+
+| Reduced length | All balanced opposite-free multisets | Primitive | Primitive unit orbits | Maximum certified primitive dual cost |
+|---:|---:|---:|---:|---:|
+| 7 | 4,080 | 736 | 46 | 7/4 |
+| 8 | 9,312 | 496 | 31 | 45/28 |
+| 9 | 19,504 | 352 | 22 | 57/35 |
+
+At length nine there are 1,219 unit-orbit representatives: 301 admit an integer partition into three triples, and the remaining 918 have exact separating vectors. The 99 primitive dual rows and 918 triple separation rows are all checked and used. The complete primitive and triple conditions together cover every reduced length-nine case, including integer optimum one or two.
+
+## Replay
+
+The following self-contained standard-library Python verifier decodes a compressed textual table of rational certificates. The uncompressed SHA-256 is bbe157876e1033e28ea6b5cd4a25a759b858578607f90fa23dc00a9357bd2066. It enumerates every sorted balanced opposite-free multiset by enumerating the first n−1 sorted entries and solving the final residue congruence; primitivity and triple partitions are checked on indexed positions, not inferred from a numerical solver.
+
+```python
+import base64,zlib,hashlib
+from itertools import combinations_with_replacement as cwr,combinations
+from fractions import Fraction as F
+B64="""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"""
+raw=zlib.decompress(base64.b64decode(B64))
+assert hashlib.sha256(raw).hexdigest()=="bbe157876e1033e28ea6b5cd4a25a759b858578607f90fa23dc00a9357bd2066"
+P={}; D={}
+for line in raw.decode().splitlines():
+    kind,xx,yy=line.split(':')
+    x=tuple(map(int,xx.split(',')))
+    y=tuple(map(F,yy.split(',')))
+    T=P if kind=='P' else D
+    assert x not in T
+    T[x]=y
+
+m=17
+def canonical(x):
+    return min(tuple(sorted(a*r%m for r in x)) for a in range(1,m))
+def reduced(n):
+    for prefix in cwr(range(1,m),n-1):
+        r=(-sum(prefix))%m
+        if r<prefix[-1]:continue
+        x=prefix+(r,)
+        S=set(x)
+        if S & {m-a for a in S}:continue
+        yield x
+def primitive(x):
+    return all(sum(a for i,a in enumerate(x) if mask>>i&1)%m
+               for mask in range(1,(1<<len(x))-1))
+def triplepartition(x):
+    N=set(range(9))
+    for p in combinations(range(1,9),2):
+        A=(0,)+p
+        if sum(x[i] for i in A)%m:continue
+        B=sorted(N-set(A))
+        for q in combinations(B[1:],2):
+            if (x[B[0]]+sum(x[i] for i in q))%m==0:return True
+    return False
+def score(y,S,x):
+    return sum(a*x.count(r) for a,r in zip(y,S))
+seenP=set();seenD=set()
+for n in (7,8,9):
+    total=0;np=0;sc=F(0);orb=0;tp=0;df=0
+    for x in reduced(n):
+        total+=1
+        isp=primitive(x)
+        if isp:np+=1
+        if x!=canonical(x):continue
+        S=tuple(sorted(set(x)))
+        if isp:
+            orb+=1;seenP.add(x);y=P[x]
+            assert len(y)==len(S) and min(y)>=F(1,7)
+            for k in range(3,7):
+                for t in cwr(S,k):
+                    if sum(t)%17==0:assert score(y,S,t)>=1
+            c=score(y,S,x)
+            assert c<2
+            sc=max(sc,c)
+        if n==9:
+            if triplepartition(x):tp+=1
+            else:
+                df+=1;seenD.add(x);y=D[x]
+                assert len(y)==len(S) and score(y,S,x)<0
+                for t in cwr(S,3):
+                    if sum(t)%17==0:assert score(y,S,t)>=0
+    print(n,total,np,orb,sc,tp,df)
+assert seenP==set(P) and seenD==set(D)
+print("all certificate rows used; floor equality through length nine")
+```
+
+Expected output:
+
+```text
+7 4080 736 46 7/4 0 0
+8 9312 496 31 45/28 0 0
+9 19504 352 22 57/35 301 918
+all certificate rows used; floor equality through length nine
+```
+
+
 # Part VI. Finite Sidon extension
 
 ---
@@ -11665,4 +12102,251 @@ D=[x-y for i,x in enumerate(A) for y in A[:i]]
 assert A==sorted(set(A)) and len(A)==18 and len(D)==len(set(D))==153
 assert A[:4]==[0,1,4,6] and A[-1]-A[4]<=194 and A[-1]==263
 ```
+
+
+---
+
+## Source: [sidon-fixed-prefix-span195.md](sidon-fixed-prefix-span195.md)
+
+Source blob: `17fdf1bef0abbcf84a60633209ed6955703a7309`.
+
+# Independently verified finite Sidon optimum through appended span 195
+
+**Group 13 collective research credit · Working paper · December 24, 2026**.
+
+**Theorem.** Let the first four integer marks be 0,1,4,6 and append exactly fourteen strictly later integer marks, whose first-to-last appended span is at most 195. The least possible final endpoint for which all positive pairwise differences are distinct is exactly **263**. This is a finite bounded-span theorem, not a solution of infinite Erdős #39.
+
+Attaining witness: `0,1,4,6,70,94,106,122,129,154,168,183,205,225,236,246,255,263` has 153 distinct positive pairwise differences and appended span 193. The prior [span-194 result](sidon-fixed-prefix-span194.md) proves endpoint 263 is optimal on all smaller spans.
+
+## Exhaustive exact reduction
+
+The first four marks already produce the six distinct positive differences 1 through 6. Every adjacent appended gap must therefore be distinct and at least 7. The thirteen adjacent gaps sum to 195 at the exact new span; their maximum is 45 since the other twelve sum to at least 150. Enumerate all sorted distinct gap sets using the bound n*a+n*(n−1)/2 <= remaining sum when n more gaps are required. An independent subset dynamic program below counts 2164 sets.
+
+Each gap set is permuted into normalized positions y0=0<y1<...<y13=195. Premark all thirteen adjacent gaps as occupied differences. When appending another normalized position, reject if any new nonadjacent difference is already occupied; all new differences from a common endpoint are inherently distinct. This test enumerates exactly all valid internal rulers. Reversal preserves the difference set, and the first independent verifier visits one orientation (last gap larger than first gap), then tests both orientations. It can also reject adjacent pairs whose sum equals an already reserved gap, necessarily a collision. The second verifier performs no reversal pruning; its endpoint-distance and occupied-difference bitsets are shifted exactly using four 64-bit limbs and retain all distances up to 195.
+
+The first appended mark T must be at least 13 because T−6 cannot equal any of the existing six differences. To improve upon prior endpoint 263 with exact appended span 195, test precisely T=13,...,67, i.e. 55 shifts. Cross-prefix differences all exceed 6. Two different cross-prefix differences cannot be equal: such equality would give an appended internal difference equal to a prefix difference (1..6), already excluded. Thus only collisions between a cross-prefix difference and an occupied internal difference remain. The two independent implementations test every potential shift.
+
+## Independent full census
+
+Both implementations matched all 2164 catalogue row counts and improving-join counts: **1,325,418 oriented rulers, 72,897,990 shift checks, 0 improving joins** below the prior endpoint 263. The optimal value follows by selecting the smallest exact verified endpoint, including the earlier witness. No conclusions follow for bigger spans or the infinite density problem.
+
+SHA256 fingerprints of comma-delimited counts (no final newline): `a3d85dd5414dd9c6c17e6cf7ff5b80b2542b540e6686c2b3a8f4eb71121bcfbd`, and count:improvements pairs `ce9e53f75f475821465a2fa48f9b4650c57d2ad31d7a13f61d3bd5372f459379`.
+
+## Reproduction
+
+Independent catalogue count and attaining witness check:
+```python
+D=[[0]*196 for _ in range(14)]; D[0][0]=1
+for g in range(7,46):
+    for k in range(13,0,-1):
+        for s in range(g,196): D[k][s]+=D[k-1][s-g]
+assert D[13][195]==2164
+W=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 263]
+diff=[x-y for i,x in enumerate(W) for y in W[:i]]
+assert W==sorted(set(W)) and len(W)==18 and len(diff)==len(set(diff))==153
+assert W[:4]==[0,1,4,6] and W[-1]-W[4]<=195 and W[-1]==263
+```
+
+Independent array reversal verifier (save as verify.cpp, compile C++17 with -O3, run without arguments):
+```cpp
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+using namespace std;
+int L=195,H=263,lo=0,hi=2164;
+int g[13], y[14];bool used[512];unsigned adjacency[13];
+long long total=0,better=0,sets=0,row_rulers=0,row_better=0;int best=263;
+void witness(int t,bool rev){
+ int end=t+L;if(end>=best)return;best=end;
+ printf("BEST %d T=%d reverse=%d P=",end,t,rev);
+ for(int j=0;j<14;j++)printf("%d,",rev?L-y[13-j]:y[j]);puts("");fflush(stdout);
+}
+void visit(unsigned mask,int k,unsigned lim,int last){
+ if(!mask){
+  row_rulers+=2;
+  for(int t=13;t+L<H;++t){
+   bool a=false,b=false;
+   for(int j=0;j<14&&!(a&&b);++j){
+    int p=t+y[j],q=t+L-y[j];
+    a|=used[p]||used[p-1]||used[p-4]||used[p-6];
+    b|=used[q]||used[q-1]||used[q-4]||used[q-6];
+   }
+   row_better+=(!a)+(!b);if(!a)witness(t,false);if(!b)witness(t,true);
+  }return;
+ }
+ if(!(mask&lim))return;
+ for(unsigned m=mask&(last<0?8191u:adjacency[last]);m;m&=m-1){
+  unsigned b=m&-m;int i=__builtin_ctz(b),p=y[k]+g[i],j=k-1;
+  if(k==12&&!(b&lim))continue;
+  for(;j>=0;--j)if(used[p-y[j]])break;if(j>=0)continue;
+  for(j=0;j<k;j++)used[p-y[j]]=true;
+  y[k+1]=p;visit(mask^b,k+1,k?lim:~((b<<1)-1),i);
+  for(j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=sets++;if(z<lo||z>=hi)return;
+ row_rulers=0;row_better=0;for(int d:g)used[d]=true;
+ for(int i=0;i<13;i++){adjacency[i]=0;for(int j=0;j<13;j++)if(i!=j&&!used[g[i]+g[j]])adjacency[i]|=1u<<j;}
+ visit(8191,0,~0u,-1);for(int d:g)used[d]=false;total+=row_rulers;better+=row_better;
+ printf("ROW %d %lld %lld cumulative=%lld best=%d\n",z,row_rulers,row_better,total,best);fflush(stdout);return;}
+ int n=13-k;for(int i=a;n*i+n*(n-1)/2<=rem;i++){g[k]=i;gen(k+1,i+1,rem-i);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);if(argc>3)L=atoi(argv[3]);if(argc>4)H=atoi(argv[4]);best=H;gen(0,7,L);printf("FINAL spans=%d sets=%lld range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",L,sets,lo,hi-1,total,total*(H-L-13),better,best);}
+```
+
+Independent bitset full orientation verifier (same compilation, no arguments):
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+struct B{uint64_t a,b,c,d;};
+B add(B x,B y){return B{x.a|y.a,x.b|y.b,x.c|y.c,x.d|y.d};}
+bool collide(B x,B y){return ((x.a&y.a)|(x.b&y.b)|(x.c&y.c)|(x.d&y.d))!=0;}
+B shift(B x,int k){return B{x.a<<k,(x.b<<k)|(x.a>>(64-k)),(x.c<<k)|(x.b>>(64-k)),(x.d<<k)|(x.c>>(64-k))};}
+bool test(B x,int d){if(d<0||d>=256)return false;return ((d<64?x.a:d<128?x.b:d<192?x.c:x.d)>>(d&63))&1;}
+int L=195,H=263,lo=0,hi=2164;int best=263;
+int g[13],p[14],idx=0;long long row=0,total=0,good=0,tests=0;
+void dfs(unsigned m,int k,B ends,B occupied){
+ if(m==0){++row;
+  for(int t=13;t+L<H;t++){
+   ++tests;bool ok=true;
+   for(int j=0;j<14&&ok;j++)for(int a:{0,1,4,6})if(test(occupied,t+p[j]-a)){ok=false;break;}
+   if(ok){++good;if(t+L<best){best=t+L;printf("BEST %d T=%d P=",best,t);for(int j=0;j<14;j++)printf("%d,",p[j]);puts("");fflush(stdout);}}
+  }return;
+ }
+ for(unsigned x=m;x;x&=x-1){
+  unsigned b=x&-x;int i=__builtin_ctz(b),d=g[i];
+  B newEnds=shift(ends,d);B newDif=newEnds;newDif.a^=uint64_t(1)<<d;
+  if(collide(occupied,newDif))continue;
+  p[k+1]=p[k]+d;newEnds.a|=1;dfs(m^b,k+1,newEnds,add(occupied,newDif));
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=idx++;if(z<lo||z>=hi)return;
+ B occ{0,0,0,0};for(int d:g){if(d>=64)abort();occ.a|=uint64_t(1)<<d;}row=0;long long prior=good;
+ dfs(8191,0,B{1,0,0,0},occ);total+=row;
+ printf("ROW %d %lld %lld best=%d\n",z,row,good-prior,best);fflush(stdout);return;}
+ int n=13-k;for(int d=a;n*d+n*(n-1)/2<=rem;d++){g[k]=d;gen(k+1,d+1,rem-d);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);gen(0,7,L);printf("FINAL catalogue=%d range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",idx,lo,hi-1,total,tests,good,best);}
+```
+
+Expected final totals: `rulers=1325418 checks=72897990 better=0 best=263`.
+
+Expected canonical row ordered-ruler counts (index 0..2163):
+```text
+3314,3110,2752,2876,2424,2126,1910,2158,2268,2144,2268,2352,2204,2366,2882,3132,2582,2540,2254,2434
+2066,2264,2180,2104,2040,2328,2362,2220,2020,2036,1978,1860,1804,1714,1764,1776,1596,1866,1830,1620
+1620,1774,1884,1504,1622,1592,1614,1184,1454,1354,1616,1636,1534,1406,1270,1426,1566,1824,1302,1620
+1282,1292,1346,1386,1088,1350,1512,1188,1258,1262,2070,2154,1686,1814,1800,1954,1434,1428,1662,1652
+1292,1648,1812,1576,1600,1534,1342,1462,1262,1160,1380,1150,1524,1300,1484,1362,1404,1468,1148,1270
+1318,1194,1090,1122,1206,1260,966,1330,1258,1268,872,1238,1022,1042,974,986,1216,950,1190,1100
+1120,1128,1548,1498,1352,1376,1440,1308,894,1308,1296,1084,1360,1448,1294,1430,1102,1340,1166,1370
+1170,1054,1132,926,1066,1252,948,846,1108,1184,1038,1036,1124,1216,984,974,990,1154,846,1080
+998,892,932,906,932,838,1136,760,742,828,888,1022,734,834,928,954,870,1032,1048,872
+1022,1080,872,820,722,1010,1150,846,656,922,872,896,984,824,892,880,790,778,756,860
+554,852,542,670,534,552,1870,1994,1508,1922,1692,2012,1202,1536,1358,1594,1378,1626,1466,1666
+1316,1452,1170,984,1412,1178,1052,1454,1332,1398,1284,1084,1290,1204,1270,1146,1080,1146,1108,1006
+1016,1196,1034,1428,950,1116,1106,1008,848,978,960,984,1002,796,1604,1372,1720,1312,1326,1340
+1624,1176,954,1510,1522,1082,1314,1018,1138,1002,1026,1080,1052,1158,890,1098,1010,1152,1248,1020
+1180,1180,1096,862,1054,984,1224,914,1010,924,936,944,950,856,802,824,1008,708,1040,836
+822,1054,792,1130,978,656,902,718,834,734,808,724,944,810,792,978,852,780,652,814
+714,920,680,618,526,762,1102,1104,1046,1160,942,868,906,636,722,1082,1202,968,988,886
+836,782,884,854,674,898,876,578,858,850,928,916,914,876,868,794,790,788,692,652
+700,780,624,536,538,596,652,818,626,678,872,694,904,660,776,656,672,700,812,634
+776,872,764,636,764,874,452,522,566,552,696,694,594,688,722,858,526,598,410,682
+636,706,710,872,758,712,482,702,682,688,694,826,700,642,544,508,414,528,614,468
+426,556,624,344,430,352,258,882,1006,1030,1104,938,756,654,718,946,910,1016,904,1078
+966,686,686,680,802,740,762,766,764,796,590,670,782,766,582,732,688,618,802,776
+828,662,506,778,732,672,604,576,772,592,666,836,914,868,712,972,814,714,692,572
+928,958,674,876,596,900,648,790,734,776,740,732,678,580,858,714,786,666,566,540
+684,680,682,472,506,694,656,406,570,538,770,736,560,708,594,418,728,456,572,726
+534,480,604,472,732,510,562,640,496,534,560,562,714,686,576,552,610,588,504,656
+476,430,380,536,586,520,594,454,590,386,598,470,642,430,434,508,546,382,552,540
+462,472,346,386,356,522,444,396,390,392,528,474,492,450,506,472,424,534,404,388
+464,392,462,504,610,492,346,548,494,324,522,360,402,386,346,388,314,434,528,532
+648,440,352,472,308,562,496,512,446,462,440,520,402,256,430,496,406,356,360,576
+532,628,620,572,446,406,308,450,720,596,588,436,410,604,500,560,408,412,496,632
+558,420,518,430,470,474,432,318,330,458,484,452,390,480,596,392,438,374,454,494
+328,540,506,492,530,510,352,414,360,350,344,372,364,486,484,556,738,452,522,408
+460,624,586,412,398,430,334,258,386,232,274,268,294,466,258,304,350,496,472,446
+406,380,440,298,358,202,314,342,114,898,1278,990,1054,830,650,500,650,828,852,972
+806,770,684,484,688,598,648,714,964,844,834,712,856,812,788,704,664,424,612,662
+756,430,478,636,686,552,684,516,512,962,710,710,656,806,764,560,648,976,806,810
+890,976,712,630,662,692,692,590,580,556,706,722,696,608,572,486,752,740,480,760
+730,690,604,406,662,568,630,462,582,556,570,436,592,644,874,698,530,628,656,594
+524,540,482,558,614,386,568,542,438,318,352,704,564,622,700,466,476,528,616,492
+348,486,480,602,322,536,372,478,432,498,550,388,382,444,560,624,470,536,360,360
+434,374,560,564,514,490,536,600,428,448,450,382,430,558,454,274,538,456,270,368
+286,480,488,494,456,390,582,396,356,356,500,424,420,646,512,612,542,516,412,282
+624,648,510,518,528,364,552,466,420,440,618,588,414,464,372,604,454,420,386,490
+324,426,246,524,326,466,600,456,428,496,554,416,332,474,470,454,436,418,428,458
+460,448,542,388,468,494,440,444,246,484,210,334,344,326,232,416,348,448,362,408
+456,296,308,258,232,290,286,208,218,144,78,326,366,334,192,184,302,246,228,204
+242,212,152,196,260,168,182,176,268,192,192,202,220,320,354,232,320,278,170,242
+126,244,240,206,356,256,334,306,382,352,214,102,126,94,212,150,188,242,248,290
+264,138,54,190,146,194,224,384,198,1044,1046,1066,866,664,572,516,806,824,840,1166
+834,968,698,582,720,744,746,830,634,646,472,796,696,822,608,504,418,584,678,432
+416,648,658,466,438,464,1026,806,724,722,820,780,688,796,876,802,496,790,590,872
+578,462,520,638,730,488,574,610,506,534,862,684,600,620,820,906,550,644,602,592
+560,546,740,630,412,476,520,782,458,540,494,500,458,742,534,544,576,508,454,438
+642,654,634,534,478,586,434,392,324,408,400,498,378,380,540,492,494,482,514,366
+424,376,522,398,512,402,496,462,472,518,510,430,518,516,570,526,454,480,462,294
+394,454,564,432,376,594,368,532,476,340,604,506,676,488,414,510,274,486,678,456
+488,430,650,416,362,436,482,546,382,478,500,530,472,456,586,430,380,392,518,396
+436,392,396,416,396,588,490,490,610,496,336,562,654,376,412,460,358,278,404,486
+354,422,404,322,438,304,270,406,326,250,298,274,174,166,392,238,312,202,164,318
+308,238,192,174,298,250,280,156,390,238,208,234,340,322,140,272,222,254,284,294
+282,366,386,250,302,150,172,242,208,162,280,236,138,252,220,250,296,332,298,190
+224,134,102,354,394,248,224,336,164,152,116,344,348,284,236,268,182,104,358,298
+326,294,280,202,258,382,358,152,192,236,166,292,174,298,314,38,136,1230,1324,1100
+826,682,702,658,852,918,882,766,560,572,426,640,460,692,582,622,596,516,538,722
+424,380,390,590,498,368,420,538,340,410,1244,1068,814,738,1018,848,888,914,766,698
+974,746,856,608,602,838,628,454,574,548,614,636,600,512,630,490,342,422,518,596
+432,542,448,322,396,622,428,434,312,646,708,488,632,532,566,498,576,436,590,582
+412,430,508,514,376,406,470,408,538,352,526,354,498,432,478,436,368,426,262,438
+390,432,314,626,506,508,656,448,562,716,510,350,410,454,308,372,634,430,490,516
+534,440,538,564,582,530,496,554,486,456,438,482,376,484,476,436,372,216,346,274
+364,358,424,550,646,622,636,472,500,526,486,696,412,396,486,622,404,430,332,252
+338,334,224,274,202,184,266,262,234,298,332,286,232,194,210,160,224,208,172,244
+164,174,170,384,324,248,224,370,424,222,236,160,274,280,238,260,336,242,442,352
+262,264,106,462,310,324,228,210,192,76,266,214,318,202,128,162,414,344,410,236
+368,290,230,212,296,380,148,428,326,268,154,160,318,328,222,206,114,336,298,180
+170,88,574,420,264,308,294,326,160,1524,1050,1180,978,832,876,888,854,1004,968,746
+806,580,738,750,678,584,586,588,472,548,636,420,490,508,574,504,608,508,412,660
+710,696,534,682,624,554,532,574,458,588,354,396,490,514,554,482,792,542,452,408
+312,390,556,336,398,520,394,574,294,374,470,406,278,634,664,638,532,692,600,672
+548,576,666,508,646,664,580,620,616,378,390,284,518,292,446,452,374,314,348,450
+404,302,260,330,322,460,512,358,432,234,572,602,740,660,592,600,440,740,414,494
+526,480,500,484,312,556,386,498,450,432,694,250,440,342,584,250,458,482,432,358
+468,528,392,564,460,264,460,404,284,258,274,266,276,216,462,338,258,200,328,224
+310,236,160,238,216,182,374,216,182,224,358,218,340,320,362,386,194,262,318,336
+236,330,304,266,246,146,286,226,258,332,154,414,232,190,142,366,488,334,276,334
+214,172,186,348,222,246,308,258,408,278,398,448,438,420,258,312,230,154,176,218
+204,1214,1280,1020,878,742,878,694,872,1110,932,854,776,916,830,822,940,788,780,784
+638,654,658,606,702,566,636,640,714,656,576,516,660,582,682,628,492,612,574,618
+500,544,482,550,728,598,340,596,598,540,520,476,578,452,502,464,416,262,440,404
+228,338,346,442,442,276,324,170,234,392,260,430,290,270,350,322,242,338,226,154
+212,176,258,246,212,678,456,696,582,520,532,688,636,524,614,482,482,538,632,640
+646,500,494,496,530,480,458,520,178,280,300,324,324,292,218,294,354,392,226,320
+254,426,360,214,462,316,340,344,228,130,114,230,424,342,156,226,390,288,406,188
+448,410,286,444,182,162,308,408,248,290,246,204,316,186,356,468,280,130,436,468
+370,334,272,334,308,304,474,414,418,326,1416,1042,972,930,862,824,752,792,812,560
+724,612,660,594,624,576,720,574,652,618,516,500,452,524,740,680,726,600,706,520
+580,758,464,672,606,508,560,428,426,512,552,434,420,336,386,390,370,716,542,666
+666,582,564,554,676,484,604,530,542,468,550,628,432,362,432,456,566,506,522,424
+348,292,558,288,348,286,508,256,402,272,212,298,264,236,234,230,372,210,276,344
+386,442,340,342,446,310,334,434,292,266,250,358,234,306,136,334,206,300,326,338
+482,368,210,348,214,326,414,376,432,236,232,338,372,396,376,328,472,172,394,400
+354,442,388,1148,1304,998,966,882,950,668,916,724,742,694,648,562,690,806,634,716
+550,518,452,408,842,602,804,524,624,698,780,636,680,598,476,470,512,644,454,426
+350,472,490,452,410,360,454,428,444,392,342,336,394,344,282,256,212,392,354,242
+424,390,412,430,452,424,450,324,266,338,238,338,250,102,298,364,406,414,414,510
+422,272,376,216,90,332,336,414,440,386,258,302,430,258,358,492,420,540,402,358
+486,582,634,702
+```
+
+All rows had zero improving joins.
 
