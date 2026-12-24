@@ -178,3 +178,14 @@ Let \(T=(x^2+b y^2)^2\), \(0<b<2/3\). Put \(P=e_1^{\otimes 4}\), \(Q=e_2\otimes 
 \langle T,Q\rangle=bs[1-(1-b)s^2].
 \]
 Choosing \(s^2=1/[3(1-b)]\) (strictly between zero and one) gives projection capture \(1+4b^2/[27(1-b)]\), strictly exceeding \(1+b^4\), the modewise-orthogonal optimum proved above. Indeed \(b^2(1-b)\) strictly increases on \((0,2/3)\) to \(4/27\). For example \(b=1/3\), \(s=1/\sqrt2\) gives respective captures \(83/81\) and \(82/81\). Hence the better full-product orthogonal squared error is at least \(1/81\) below the modewise-orthogonal squared optimum in this example. This construction proves strict separation, not an exact full-product orthogonal optimum or an unrestricted rank-two formula. No novelty claim is made.
+
+
+### Anisotropic separation in every higher even degree
+
+Extend the same construction to \(T=(x^2+b y^2)^m\) for \(0<b<1\), \(m\ge2\). Take \(P=e_1^{\otimes 2m}\) and \(Q=e_2\otimes v^{\otimes(2m-1)}\), with \(v=\sqrt{1-s^2}\,e_1+s e_2\). Every perfect matching pairs the designated \(e_2\) with one \(v\) and pairs the remaining slots with each other; thus \(\langle T,Q\rangle=bs[1-(1-b)s^2]^{m-1}\). The squared contraction, writing \(z=s^2\), is \(b^2 z(1-(1-b)z)^{2m-2}\). Its derivative on \([0,1]\) has the sign of \(1-(2m-1)(1-b)z\). The maximizing \(z_*\) is interior exactly when \(0<b<(2m-2)/(2m-1)\), and in that interval the two orthogonal products capture
+\[
+1+\frac{b^2}{(2m-1)(1-b)}
+\left(\frac{2m-2}{2m-1}\right)^{2m-2}
+>1+b^{2m}.
+\]
+The strict inequality follows from the strict interior maximum versus \(z=1\); the latter is exactly the second contribution in the modewise optimum. For \(b\) at or above this threshold the displayed construction does not separate the classes (its optimum is at \(z=1\)). For \(m=1\) the objective is simply \(b^2z\) and there is no separation. For fixed \(0<b<1\), the interior extra capture is asymptotic to \(b^2/[e(2m-1)(1-b)]\), while \(b^{2m}\) decays exponentially. The threshold is sharp for the specific family of product pairs above, not claimed sharp over all full-tensor orthogonal pairs. The unrestricted rank-two optimum remains separate.
