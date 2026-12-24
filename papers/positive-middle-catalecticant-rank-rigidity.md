@@ -308,3 +308,14 @@ For the PD family all \(a_0,a_1,b_0,b_1>0\). Consequently the four PSD condition
 C\ge \frac{z^2}{b_1}+\frac{(2E-z)^2}{a_1}.
 \]
 Indeed \(b_3\) can be any number between \(z^2/b_1\) and \(C-(2E-z)^2/a_1\), with \(a_3=C-b_3\). The minimum of the right-hand side is obtained by clamping \(z_* =2Eb_1/(a_1+b_1)\) to \([\ell,h]\), provided the interval is nonempty. Thus checking feasibility and this single explicit quadratic value is **necessary and sufficient for a finite positive power representation** of the PD parity-symmetric tensor. Pure-axis directions are included by the homogeneous moment formulation. This is stronger than the individual Motzkin and Robinson necessary tests. Failure implies exact real ordinary and symmetric rank and border rank eleven by the established signed upper bound; passing does not distinguish ten from eleven. In particular, the three negative-cone examples and the two positive rank-ten examples above have the expected respective outcomes under this criterion. No unrestricted rank classification or literature novelty is claimed.
+
+
+### Exact rank ten everywhere on the positive-cone boundary in the PD family
+
+Retain the scalar criterion above and let \(C_{\min}\) denote its minimum quadratic value. Assume positive definiteness and \(C=C_{\min}\). Strict Schur complement gives \(h-\ell=2(E-F^2/B-(D-F)^2/(A-B))>0\). If the unconstrained minimizer belongs to the closed interval, its quadratic value is \(2E^2/(D+F)\), contradicting the strict PD condition \(C(D+F)>2E^2\). Thus it lies strictly outside the interval, and the clamp selects exactly one endpoint.
+
+Both second Hankel determinant inequalities must be equalities, since their two lower bounds on \(a_3,b_3\) sum to C. For either branch \(m_1>0\), so \(\int Z(Z-rS)^2=0\) where \(r=m_2/m_1>0\). Every atom with Z positive consequently has the same finite ratio Z/S=r; a pure-Z atom is impossible. On the normalization S=1 that positive-ratio part has weight \(m_1/r=m_1^2/m_2\), and the remaining weight \(m_0-m_1^2/m_2\) lies at Z=0. At the selected interval endpoint exactly one branch has zero remaining weight, while the other has strictly positive remaining weight.
+
+The equal-xy branch's positive-ratio orbit has four projective sign powers, and the zero-xy branch's positive-ratio orbit has four reflected xz/yz powers. The branch with remaining weight at Z=0 gives two more powers (an xy reflected pair or the two x/y axes). Therefore there is a positive ten-term representation, and the PD catalecticant rank lower bound forces ordinary and symmetric real rank and both border ranks to equal ten.
+
+In summary, within the positive-definite family: outside the positive cone the rank is exactly eleven; on its boundary \(C=C_{\min}\) the rank is exactly ten. The positive-cone interior is not fully classified here. This result is a direct consequence of the endpoint moment structure and established rigidity theorem, not a literature novelty claim.
