@@ -464,3 +464,20 @@ The middle cut need not dominate. For radial quartics \(m=2\), the \(1\mid3\) cu
 L_{1\mid3}-L_{2\mid2}=\frac{n(n+4)-r(3n+2)}9.
 \]
 Thus the unbalanced lower bound is stronger exactly when \(r<n(n+4)/(3n+2)\); equality is at the threshold if integral. For \(r\ge n\) its tail is zero and the middle bound is nonnegative. For \(n=2,r=1\) the two squared tails are respectively \(4/3\) and \(8/9\). This establishes the strongest single-cut flattening bound for quartics, not its attainability by tensors. These are direct classical moment and matrix approximation consequences, not novelty claims.
+
+### Exact strongest single-cut profile for radial sextics
+
+For \(T=\|x\|^6\), write \(N_2=\binom{n+1}{2}\), \(N_3=\binom{n+2}{3}\). Direct substitution in the all-cut formula above gives these squared singular values:
+- \(1\mid5\): \((n+2)(n+4)/15\), multiplicity \(n\).
+- \(2\mid4\): \((n+2)(n+4)^2/75\), multiplicity one; \(8(n+4)/75\), multiplicity \(N_2-1\).
+- \(3\mid3\): \((n+4)^2/25\), multiplicity \(n\); \(4/25\), multiplicity \(N_3-n\).
+
+Their total sums are all \(n(n+2)(n+4)/15=\|T\|_F^2\). Let \(C_{ab}(r)\) denote the captured sum of the \(r\) largest squared singular values of cut \(a\mid b\) (zero-value padding after full rank). Its tail is \(\|T\|_F^2-C_{ab}(r)\). For \(1\le r\le n\), \(C_{15}(r)\ge C_{33}(r)\) because \((n+2)(n+4)/15\ge(n+4)^2/25\) for \(n\ge2\); for \(r\ge n\) the \(1\mid5\) tail vanishes. Comparing the remaining cuts gives
+\[
+75(C_{24}-C_{33})=
+\begin{cases}
+(n+4)[n(n+6)-(3n+4)r], &1\le r\le n,\\
+-2n(n+1)(n+6)+(8n+20)r,&n\le r\le N_2.
+\end{cases}
+\]
+For \(r>N_2\) the \(2\mid4\) tail is zero. Thus the strongest cut is the middle cut below \(r_-=n(n+6)/(3n+4)\), the \(2\mid4\) cut strictly between \(r_-\) and \(r_+=n(n+1)(n+6)/(4n+10)\), and the middle cut above \(r_+\); ties at integral thresholds, and both are zero for \(r\ge N_3\). Here \(1\le r_-<n<r_+<N_2\) for \(n\ge2\). Example \(n=2\): the difference \(C_{24}-C_{33}\) at \(r=1,2,3\) is \(36/75,-24/75,12/75\). These are exact matrix-tail bounds, not statements of tensor attainment or priority.
