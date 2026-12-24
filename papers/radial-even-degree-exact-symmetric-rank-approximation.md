@@ -204,3 +204,16 @@ For the binary quartic \(b=1/2\), choose orthogonal first factors \(u=(e_1+e_2)/
 =\frac{88209}{78608}>\frac{29}{27},
 \]
 where the right side is the exact fixed-eigenbasis optimum derived above. The inequality can be checked by integer cross multiplication. Thus allowing the first-factor basis to rotate can strictly improve the fixed-eigenbasis class. This explicit pair need not attain the rotated-class or unrestricted optimum; no such optimality is asserted.
+
+
+### Exact 45-degree fixed-basis quartic optimum
+
+For \(T=(x^2+b y^2)^2\), \(0<b\le1\), fix first factors \((e_1\pm e_2)/\sqrt2\). Slice symmetry (Banach's theorem as above) reduces each remaining ordinary norm to a repeated direction. Reflection exchanges the two slice problems, and replacing the coordinates of the direction by their absolute values maximizes the absolute contraction for the plus slice. With slope \(t\ge0\), the total optimal capture is the maximum of
+\[
+F_b(t)=\frac{(1+bt)^2(1+bt^2)^2}{(1+t^2)^3}.
+\]
+The vertical direction is its limit as \(t\to\infty\). The logarithmic derivative divided by 2 has the sign of
+\[
+p_b(t)=b+(2b-3)t+b(3b-2)t^2-bt^3,
+\]
+obtained by clearing the positive factors \(1+bt,1+bt^2,1+t^2\). For \(0<b\le2/3\), \(p_b'\) is strictly negative on \(t\ge0\) by its coefficients. For \(2/3<b\le1\), the quadratic derivative has maximum \(2b-3+b(3b-2)^2/3\le-2/3\). Also \(p_b(0)=b>0\) and \(p_b(1)=3b^2-3\le0\). Consequently there is a unique root \(t_*\in(0,1]\) and the exact capture in this fixed rotated basis is \(F_b(t_*)\), with \(t_*=1\) when \(b=1\). This includes the vertical endpoint because the objective decreases strictly after the root. It is an algebraic scalar optimization for a fixed first basis, not the optimum over all rotations or all mutually orthogonal product pairs.
