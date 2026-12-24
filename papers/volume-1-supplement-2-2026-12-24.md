@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Twenty-four additional working papers · Group 13 collective credit · December 24, 2026, 15:43 UTC**
+**Twenty-eight additional working papers · Group 13 collective credit · December 24, 2026, 15:52 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 176 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 180 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -5951,4 +5951,663 @@ Two-plus-three aggregate basis determinant: 2
 Two-plus-three aggregate relation: (4,1,1)
 Opposite-pair cleared determinant: k^2; symbolic solve passed.
 Five midpoint defects excluded.
+```
+
+# Part XX. Exact cycle rate, finite rounding and sparse-half refinements
+
+---
+
+## Source: [safe-cycle-perturbation-exact-gap.md](safe-cycle-perturbation-exact-gap.md)
+
+Source blob: `350180cd2b06334b23f753cfbb77186812a7029f`.
+
+# Exact cyclic LP gaps at the safe-insertion cubic rate
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact primitive constructions achieving a known LP optimum. No optimality or external priority claim.
+
+## Theorem
+
+Let λ≈2.7692923542 be the unique real root of z³−3z²+z−1=0. For every even n≥4 there is an explicit positive integer weighting of a cycle on n vertices with total weight U_n=Θ(nλ^n), such that for every cyclic modulus m≥6U_n+1 its graph-incidence multiset X has length 2n and
+\[
+I(X)=1,\qquad L(X)=n/2
+\]
+exactly. Here I is the integer zero-sum partition optimum and L is the real primitive-zero-sum configuration LP optimum.
+
+Consequently, at every sufficiently large modulus m there is a primitive target with exact additive floor gap at least
+\[
+\frac{\log m}{2\log\lambda}-O(\log\log m).
+\]
+This improves the earlier exact base-three cycle coefficient 1/(2 log 3) to 1/(2 log λ)≈0.4908737635. The polynomial n factor in the threshold costs only the indicated lower-order logarithm. These are growing-modulus statements; the fixed-modulus bound remains unchanged.
+
+## 1. Signed-primitive cycles by safe insertion
+
+For a positively weighted graph let each edge contribute the signed entry P_e=2w_e and each vertex the signed entry Q_v=−∑_{e∋v}w_e. With binary edge and vertex indicators y_e,x_v, an indexed subset has signed sum
+\[
+\sum_{e=uv}(2y_e-x_u-x_v)w_e.
+\]
+A signed-primitive graph weighting is one for which the sum can vanish only when all indicators are zero or all one.
+
+The four-cycle with consecutive weights (1,3,9,27) is signed-primitive: all digit coefficients lie between −2 and 2; the largest nonzero base-three digit dominates the lower digits, so every coefficient must vanish. Connectedness then forces all binary indicators equal.
+
+The safe insertion lemma applies to the shared vertex of two consecutive edges in a cycle just as on a path. To recall the complete argument, suppose old total weight is S, and the two consecutive edge weights are a,b. Split their common vertex into two vertices joined by a new edge of weight
+\[
+w=2S-\min(a,b)+1.
+\]
+For a candidate zero signed subset, write its sum as T+dw, where d=2y−x_L−x_R is the new edge digit and T the old-edge contribution. If d=0, the three binary indicators are equal, so merging the split vertices gives an old signed zero subset and primitivity forces all indicators equal. If d=1, one split vertex is omitted; the most negative old-edge contribution would be −2S, but the omitted incidence removes weight at least min(a,b) from that negative total. Hence T≥−2S+min(a,b)>−w, impossible. If d=2, then |T|≤2S<2w, impossible. The negative d cases are complements of the positive cases. Thus the new cycle is signed-primitive.
+
+Always insert between the largest and second-largest weights. They are adjacent initially and remain adjacent after insertion: the new weight is larger than both and is adjacent to the former largest. Write a_n for the largest weight in the n-edge cycle, S_n for its total, and a_3=9, a_4=27 for the initial two largest. Then
+\[
+a_{n+1}=2S_n-a_{n-1}+1.
+\]
+For n≥5 this gives a_{n+1}=3a_n−a_{n−1}+a_{n−2}, as follows by substituting S_n=S_{n−1}+a_n and the preceding insertion formula. Its characteristic polynomial is z³−3z²+z−1. By writing z=y+1 it becomes y³−2y−2, whose local maximum and minimum are both negative and which therefore has exactly one real root. The other two roots are conjugate and have magnitude λ^{−1/2}<1 since the product of all roots is one. The standard recurrence solution has a_n=Cλ^n+O(λ^{−n/2}), with C>0 since the increasing positive sequence cannot decay to zero or eventually become negative. Thus S_n=Θ(λ^n).
+
+These cycles are signed-primitive for all n but need not exclude balanced triples. The next step removes that obstacle.
+
+## 2. An alternating perturbation removes all short balanced atoms
+
+Take any even n≥4 and the signed-primitive cycle derived above, with old edge weights w_e and total S_n. In consecutive cycle order assign perturbations t_e=2,3,2,3,... (alternation is consistent because n is even), and set
+\[
+K=6n+1,\qquad W_e=Kw_e+t_e.
+\]
+The new total weight is
+\[
+U_n=KS_n+5n/2=\Theta(n\lambda^n).
+\]
+Use the graph-incidence entries from W, namely one positive weight 2W_e per edge and one negative weight −(W_e+W_{e'}) per vertex with its two incident edges.
+
+For a binary indexed subset, the signed sum decomposes as K times its old signed sum plus its perturbation sum ∑_e d_e t_e. Each d_e∈[−2,2], so the magnitude of the perturbation sum is at most 2∑t_e=5n<K. A zero signed sum therefore forces both the integer old signed sum and the perturbation sum to be zero. Old signed primitivity then forces the subset empty or full. So the perturbed weighting is still signed-primitive.
+
+Now consider any multiset of one, two or three signed entries from the perturbed support, allowing repetitions. The perturbation contributions of the positive edge entries are 4 or 6; those of every negative vertex entry are −5, since adjacent perturbations are 2 and 3. Each has magnitude at most six. Their total perturbation magnitude is at most 18<K. If the new signed sum is zero, the old signed sum and the perturbation sum must again vanish separately.
+
+But no nonempty selection of at most three elements from {4,6,−5}, allowing repetitions, has sum zero. With all signs the same the sum cannot vanish; with one positive and one negative they differ in magnitude; with two positives and one negative the sum is strictly positive; with two negatives and one positive it is strictly negative. Hence there is no balanced signed multiset of length at most three on the perturbed support.
+
+## 3. Reduction modulo m and exact configuration optimum
+
+Let m≥6U_n+1. The positive total and the absolute negative total of the entire indexed target are 2U_n<m. Every subset therefore has magnitude below m, so modular balance implies signed balance. From the preceding section the projected target is primitive, and I(X)=1. This uses indexed entries, so any residue coincidences would still be counted correctly.
+
+Every individual signed entry has absolute value at most 2U_n. Consequently a multiset of at most three entries has magnitude at most 6U_n<m. Modular balance again implies signed balance, which was just ruled out. All usable atoms therefore have length at least four and L(X)≤2n/4=n/2.
+
+For each vertex form the four-entry multiset containing its negative entry twice and its two incident positive edge entries once. It is balanced by construction. Because no nonempty supported multiset of length at most three balances modulo m, this four-entry multiset is itself primitive. Half of all n vertex atoms reproduces the target exactly: every edge is incident to two vertices and each vertex is counted twice in its own atom. Thus L(X)≥n/2, attaining the upper bound. This proves exact I=1 and L=n/2.
+
+## 4. Every sufficiently large modulus
+
+The sufficient modulus threshold M_n=6U_n+1 is Θ(nλ^n) for even n, and eventually increasing. For each sufficiently large m choose the largest even n with M_n≤m. Comparing with the next even n+2 gives
+\[
+\log m=n\log\lambda+O(\log n),
+\]
+hence n=log m/log λ−O(log log m), with this equality understood up to an additive bound of that order. The exact gap n/2−1 therefore gives the displayed asymptotic lower bound.
+
+This is an improvement in exact LP-gap constructions, not evidence that λ is the optimal growth factor. No claim is made about unrestricted minimization of the required modulus at a given gap.
+
+## Independent exact replay
+
+The following standalone standard-library verifier generates the cycles, tests the safe-insertion recurrence and signed primitive condition by exact subset-sum bitsets, applies the alternating perturbation, and checks all supported multisets of length at most three modulo the stated threshold. Each four-atom cover is verified in exact rational arithmetic.
+
+```python
+from itertools import combinations_with_replacement as cwr,combinations
+from fractions import Fraction as F
+from collections import Counter
+def magnitudes(w):
+    return [2*a for a in w],[w[i-1]+w[i] for i in range(len(w))]
+def bits(a):
+    z=1
+    for v in a:z|=z<<v
+    return z
+def primitive_signed(w):
+    P,Q=magnitudes(w)
+    assert sum(P)==sum(Q)
+    return bits(P)&bits(Q)==(1|(1<<sum(P)))
+def primitive_atom(a,m):
+    return sum(a)%m==0 and all(sum(t)%m for k in range(1,len(a)) for t in combinations(a,k))
+w=[1,3,9,27];a=[9,27]
+for n in range(4,13):
+    assert len(w)==n and primitive_signed(w)
+    if n%2==0:
+        K=6*n+1
+        W=[K*v+2+(i%2) for i,v in enumerate(w)]
+        assert primitive_signed(W)
+        P,Q=magnitudes(W);U=sum(W);m=6*U+1
+        X=tuple(v%m for v in P+[-v for v in Q])
+        S=sorted(set(X))
+        assert all(sum(t)%m for k in range(1,4) for t in cwr(S,k))
+        c=Counter()
+        for i,q in enumerate(Q):
+            A=tuple(v%m for v in (-q,-q,P[i-1],P[i]))
+            assert primitive_atom(A,m)
+            for v in A:c[v]+=F(1,2)
+        assert c==Counter(X) and len(X)==2*n
+        assert F(len(Q),2)==F(len(X),4)==F(n,2)
+        print(n,m,n//2)
+    J=sorted(range(n),key=lambda i:w[i],reverse=True)[:2]
+    assert abs(J[0]-J[1])==1
+    new=2*sum(w)-min(w[i] for i in J)+1
+    if n>=5:assert new==3*a[-1]-a[-2]+a[-3]
+    w.insert(max(J),new);a.append(new)
+print("safe cycles, perturbations, short-atom exclusions and exact covers passed")
+```
+
+---
+
+## Source: [paired-safe-cycle-insertion-exact-rate.md](paired-safe-cycle-insertion-exact-rate.md)
+
+Source blob: `a380bd9249624a883a6ef165a0f4c664effa5e66`.
+
+# Paired modular safe insertion attains exact cyclic floor gaps at the cubic rate
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact recursive cycle construction and asymptotic lower bound. No optimality or external priority claim.
+
+## Theorem
+
+Let λ≈2.7692923542 be the real root of z³−3z²+z−1=0. There exists an explicit sequence of weighted cycles of every even length n≥4, with total edge weight S_n=Θ(λ^n), such that for every cyclic modulus m≥6S_n+1 their graph-incidence target X has length 2n and
+\[
+I(X)=1,\qquad L(X)=n/2.
+\]
+Here I is the integer zero-sum partition optimum and L is the real primitive-zero-sum configuration LP optimum.
+
+In particular, for every sufficiently large m there is a primitive target with exact additive floor gap at least
+\[
+\frac{\log m}{2\log\lambda}-O(1).
+\]
+This removes the O(log log m) loss of the preceding globally perturbed-cycle construction. It matches the leading rate of the safe-insertion path lower bound with an exact LP optimum, not only a lower bound on L. No claim of optimal rate or fixed-modulus unbounded gap is made.
+
+## 1. Signed-primitive graph-incidence cycles
+
+For a positively weighted cycle, assign signed edge entry P_e=2w_e and signed vertex entry Q_v=−∑_{e∋v}w_e. An indexed subset with binary edge indicators y_e and vertex indicators x_v has signed sum
+\[
+\sum_{e=uv}(2y_e-x_u-x_v)w_e.
+\]
+Say a cycle is signed-primitive if only the empty and full indexed subsets have signed sum zero.
+
+The base-three four-cycle with ordered weights (1,3,9,27) is signed-primitive: all digit coefficients in the displayed sum belong to [−2,2], so a highest nonzero ternary digit dominates every lower digit. If all digits vanish, 2y_e=x_u+x_v forces each edge and both endpoint indicators equal, and connectedness forces all indicators equal.
+
+Start instead with the ordered four-cycle
+\[
+(27,78,227,678)=25(1,3,9,27)+(2,3,2,3).
+\]
+It remains signed-primitive: any zero signed subset has sum 25 times the original integer signed sum plus a perturbation of magnitude at most 2(2+3+2+3)=20<25. Thus the original signed sum is zero, forcing all indicators equal. The edge weights now alternate between residues 2 and 3 modulo 25. The two largest weights, 678 and 227, are adjacent.
+
+## 2. Safe insertion with a modular constraint
+
+The safe insertion rule applies at any shared vertex of two adjacent edges of weights a,b when the total old weight is S. Insert a new edge of weight
+\[
+w\ge 2S-\min(a,b)+1
+\]
+by splitting the common vertex into two and joining them by the new edge. Signed primitivity is preserved for every such w.
+
+Indeed, for a zero signed subset let d=2y−x_L−x_R be the new edge digit and T the old-edge contribution. If d=0 the three split/new-edge indicators agree; merge the split vertices and apply old signed primitivity. If d=1, exactly one split vertex is omitted. The old contribution is at least −2S+min(a,b), since that omitted incidence removes weight at least min(a,b) from the maximally negative old-edge contribution. Therefore T+w>0. If d=2, then |T|≤2S<2w. The negative digit cases are complements of positive cases. Thus only the empty and full subsets are balanced.
+
+Choose any desired residue class modulo 25 for the inserted weight. The least integer at or above the safe lower bound in that class exists and exceeds the lower bound by an integer ε∈[0,24]. This preserves primitivity.
+
+## 3. Paired insertions preserve global alternation
+
+Suppose an even cycle has alternating edge classes 2 and 3 modulo 25 and its two largest weights are adjacent. Denote the larger edge's class by A and the other by B. Their local order around the cycle is A,B or its reverse.
+
+First insert an edge between the largest and second-largest using the safe bound rounded to class A. It is larger than both old weights, since the bound is at least 2·largest+second-largest+1. Second, insert another safe edge between the new largest and the previous largest, this time rounded to class B. It is again larger than every current edge.
+
+The local order after both operations is
+\[
+A,\ B_{\rm new},\ A_{\rm new},\ B
+\]
+or its reverse. Therefore global alternation is restored, and the two new largest weights are adjacent. The process repeats indefinitely, giving an alternating signed-primitive cycle of every even length n≥4.
+
+## 4. Bounded rounding preserves the cubic growth factor
+
+Let a_n denote the largest weight after the cycle has n edges, including intermediate odd cycles, and S_n the total weight. Put a_3=227 and a_4=678 for the initial two largest weights. At each insertion,
+\[
+a_{n+1}=2S_n-a_{n-1}+1+\varepsilon_n,
+\qquad 0\le\varepsilon_n\le24.
+\]
+Since S_n=S_{n−1}+a_n, for n≥5 subtract the prior insertion identity to obtain
+\[
+a_{n+1}=3a_n-a_{n-1}+a_{n-2}+\varepsilon_n-\varepsilon_{n-1}.
+\]
+Adding this equation to its preceding-index version and rearranging yields, for n≥6,
+\[
+a_{n+1}=2a_n+2a_{n-1}+a_{n-3}+f_n,
+\qquad f_n=\varepsilon_n-\varepsilon_{n-2}\in[-24,24].
+\]
+
+Let b_n=a_n+6 and c_n=a_n−6. Then
+\[
+b_{n+1}\le2b_n+2b_{n-1}+b_{n-3},
+\qquad
+c_{n+1}\ge2c_n+2c_{n-1}+c_{n-3}.
+\]
+All initial c_j for j=3,...,6 are positive. The positive real λ≈2.7692923542 satisfies λ⁴=2λ³+2λ²+1 because (z+1)(z³−3z²+z−1)=z⁴−2z³−2z²−1. Thus λ^{n+1}=2λ^n+2λ^{n-1}+λ^{n-3}.
+
+Choose positive constants C_−, C_+ such that for j=3,...,6,
+\[
+c_j\ge C_-\lambda^j,\qquad b_j\le C_+\lambda^j.
+\]
+The inequalities and induction give c_n≥C_−λ^n and b_n≤C_+λ^n for all n≥3. Hence a_n=Θ(λ^n), and summing the increasing weights gives S_n=Θ(λ^n). This comparison proves the growth bound without treating the bounded rounding errors as an empirically fitted recurrence.
+
+## 5. Exact LP optimum via modular short-atom exclusion
+
+For an even cycle in this sequence, each signed edge entry 2w_e has residue 4 or 6 modulo 25. Every signed vertex entry −(w_e+w_{e'}) has residue −5 modulo 25 because adjacent weights have classes 2 and 3. No nonempty collection of one, two or three entries drawn from {4,6,−5}, with repetition, has integer sum zero: mixed-sign pairs differ in magnitude; two positives and one negative sum positively; two negatives and one positive sum negatively; and same-sign collections cannot vanish. Such sums have magnitude at most 18<25, so none is divisible by 25 either.
+
+Consequently no nonempty multiset of length at most three supported on the actual signed entries has signed sum zero. Now take m≥6S_n+1. The positive and absolute negative totals of the target are both 2S_n<m. Every indexed subset has signed magnitude below m, so the projected target is primitive and I=1. Also any multiset of at most three signed entries has magnitude at most 6S_n<m; modular balance would imply signed balance, which was ruled out modulo 25. Thus all usable atoms have length at least four, and L(X)≤2n/4=n/2.
+
+For each of the n vertices, take two copies of its signed negative entry and one copy of each of its two incident positive edge entries. This is a balanced four-entry multiset, primitive because no supported nonempty multiset of length at most three is balanced. Half of every such atom reproduces the target, yielding L(X)≥n/2. Therefore L=n/2 exactly. Indexed entries and projected multiplicities preserve this cover even if some residue values coincide.
+
+For any sufficiently large m choose the largest even n with 6S_n+1≤m. Since S_n=Θ(λ^n), comparison with n+2 implies n=log m/log λ+O(1), and the exact gap n/2−1 gives the stated lower bound.
+
+## Supplementary exact replay
+
+The following standard-library check implements the paired insertion process, verifies safe lower bounds and rounding classes, checks alternating congruences and signed primitivity by exact subset-sum bitsets, and verifies exact LP covers and no supported short balanced multiset in the small even cycles. The all-parameter proof above does not depend on these finite checks.
+
+```python
+from itertools import combinations_with_replacement as cwr,combinations
+from collections import Counter
+from fractions import Fraction as F
+def magnitudes(w):
+    return [2*a for a in w],[w[i-1]+w[i] for i in range(len(w))]
+def bits(a):
+    z=1
+    for v in a:z|=z<<v
+    return z
+def signed_primitive(w):
+    P,Q=magnitudes(w)
+    assert sum(P)==sum(Q)
+    return bits(P)&bits(Q)==(1|(1<<sum(P)))
+def insert(w,a,b,cls):
+    i,j=w.index(a),w.index(b);n=len(w)
+    assert (i-j)%n in (1,n-1)
+    bound=2*sum(w)-min(a,b)+1
+    new=bound+(cls-bound)%25
+    assert new%25==cls and 0<=new-bound<=24 and new>max(w)
+    if abs(i-j)==1:w.insert(max(i,j),new)
+    else:w.append(new)
+    return new,new-bound
+def check(w):
+    n=len(w)
+    assert n%2==0
+    assert all({w[i-1]%25,w[i]%25}=={2,3} for i in range(n))
+    assert signed_primitive(w)
+    P,Q=magnitudes(w);m=6*sum(w)+1
+    X=tuple(a%m for a in P+[-q for q in Q])
+    S=sorted(set(X))
+    assert all(sum(t)%m for k in range(1,4) for t in cwr(S,k))
+    c=Counter()
+    for i,q in enumerate(Q):
+        a=tuple(v%m for v in (-q,-q,P[i-1],P[i]))
+        assert sum(a)%m==0
+        assert all(sum(t)%m for k in range(1,4) for t in combinations(a,k))
+        for v in a:c[v]+=F(1,2)
+    assert c==Counter(X) and F(n,2)==F(len(X),4)
+    print(n,m,n//2)
+w=[27,78,227,678]
+a=[227,678];eps=[]
+for n in range(4,13,2):
+    assert len(w)==n
+    check(w)
+    A,B=sorted(w,reverse=True)[:2]
+    a1,e1=insert(w,A,B,A%25)
+    a2,e2=insert(w,A,a1,B%25)
+    for z,e in ((a1,e1),(a2,e2)):
+        if eps:assert z==3*a[-1]-a[-2]+a[-3]+e-eps[-1]
+        a.append(z);eps.append(e)
+print("paired alternating safe insertions and exact covers passed")
+```
+
+---
+
+## Source: [mod17-fourteen-entry-floor-equality.md](mod17-fourteen-entry-floor-equality.md)
+
+Source blob: `4d510eb3362a2c7dffa16d84bf2e8dfbb99b28e2`.
+
+# Modulo 17 configuration-LP floor equality through fourteen entries
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact bounded extension; no global or external priority claim.
+
+## Theorem
+
+Every balanced multiset modulo 17 of total length at most fourteen has integer zero-sum partition optimum I equal to floor(L), where L is the real primitive-zero-sum configuration LP optimum. Earlier papers prove lengths up to thirteen. This paper certifies length fourteen only; no assertion is made about length fifteen or greater.
+
+## Reduction and rational certificate
+
+An atom is a primitive nonempty balanced multiset. The configuration LP maximizes a sum of nonnegative atom coefficients subject to exact reproduction of each target residue count.
+
+Remove zero singletons and all possible distinct inverse pairs; both optima decrease by exactly the number removed. Zero singletons are forced. For a pair P={r,−r}, in an optimum maximizing its count or coefficient, failure to reach min(x_r,x_{−r}) leaves distinct other atoms containing the two opposite residues separately. Exchange them for the pair and an atom partition of their nonempty balanced remainder, preserving feasibility, not decreasing objective, and increasing pair count. In the real LP exchange a common sufficiently small positive coefficient of the two atoms. Restriction of a saturated optimum and extension by removed pairs give exact additivity. There is no nonzero self-inverse residue modulo 17.
+
+Only the remaining balanced opposite-free multiset of length fourteen is new. Every usable atom has length≥3, so L≤14/3<5. If I=4, floor equality is immediate. Otherwise a rational dual price vector of cost below I+1 suffices.
+
+The supplied catalog rows are nonnegative rational price vectors on supports. The verifier checks each coordinate price≥1/8 and every balanced multiset of lengths 3 through 7 on the support has price≥1. All longer atoms automatically have price≥1, so each row is feasible for the full configuration LP, not just a short restriction. No atom of length one or two can use the reduced support.
+
+Multiplication by a nonzero residue is a group automorphism and preserves both optima. We canonicalize target multisets under the sixteen unit actions and normalize dual supports separately.
+
+## Exact census
+
+There are 361,216 reduced balanced opposite-free multisets of length fourteen, in 22,576 unit orbits. The integer optimum counts are:
+
+| Integer optimum | Unit orbits |
+|---:|---:|
+| 1 | 3 |
+| 2 | 539 |
+| 3 | 7,515 |
+| 4 | 14,519 |
+
+The first three classes, totaling 8,057 canonical targets, require exact dual certificates. Candidate discovery generated one rational feasible dual per target; maximum costs within I=1,2,3 were respectively 59/32, 37/14, and 23/6, strictly below I+1. The final compact catalog retains 951 rational rows on 405 support orbits. All required targets have a covered price of cost below their threshold.
+
+Discovery used an independent direct support/orientation/count enumeration and numerical LP to propose the rational prices; neither numerical precision nor completeness is trusted in the proof. The replay below checks every catalog row exactly, enumerates the entire discrete target domain via a sorted-prefix inverse-excluding recursion, recomputes integer optima using indexed subset masks, and directly finds a covering rational price for every needed target. This independently verifies all cases and uses only the Python standard library.
+
+## Standalone exact replay
+
+The compressed certificate table's uncompressed SHA-256 is d427d10695e365459a7c0b9e2eac4ace2f42286c88b70067123114ad668a7dc2. All short-atom inequalities are checked using cleared-denominator integer comparisons.
+
+```python
+from itertools import combinations_with_replacement as cwr
+from functools import lru_cache
+from fractions import Fraction as F
+from math import lcm
+from pathlib import Path
+m=17
+def canonical(x):return min(tuple(sorted(a*r%m for r in x)) for a in range(1,m))
+def reduced(n):
+    # independently enumerate sorted residue prefixes, prohibiting inverse pairs as added.
+    def walk(p,total,used,last):
+        if len(p)==n-1:
+            r=(-total)%m
+            if r>=last and not (used>>(m-r)&1):
+                yield p+(r,)
+            return
+        for r in range(last,m):
+            if used>>(m-r)&1:continue
+            yield from walk(p+(r,),total+r,used|1<<r,r)
+    yield from walk((),0,0,1)
+def integer(x):
+    n=len(x);M=(1<<n)-1
+    sm=bytearray(M+1)
+    byfirst=[[] for _ in x]
+    for q in range(1,M+1):
+        b=q&-q;i=b.bit_length()-1
+        sm[q]=(sm[q-b]+x[i])%m
+        if sm[q]==0:byfirst[i].append(q)
+    for rows in byfirst:rows.sort(key=int.bit_count)
+    @lru_cache(None)
+    def f(q):
+        if not q:return 0
+        assert sm[q]==0
+        lim=q.bit_count()//3
+        if lim==1:return 1
+        b=q&-q;i=b.bit_length()-1
+        best=1
+        for t in byfirst[i]:
+            if t.bit_count()>q.bit_count()-3:break
+            if t&q==t:
+                best=max(best,1+f(q^t))
+                if best==lim:return best
+        return best
+    return f(M)
+@lru_cache(None)
+def columns(S):
+    return [tuple(a.count(r) for r in S) for k in range(3,8)
+            for a in cwr(S,k) if sum(a)%m==0]
+import base64,zlib,hashlib
+B64="""eNqNXVl27DgI/e+11DkVa7Dk7H9hbWviXkDO+0glKaMJMQkBPj7h9/jWz/3z3/EJnzj/+5Rv+ulffRJ9+Tmub12P
+Ptl5+InfAyA+5w7m/j8Q4Ke8gn5ipLGfBp+6mtxw5ZOej/x8nM9HeT7q/aFaXf8w0CccgIXWsL43u//XDT7Hz+sE
+n7ndMHqGf8zPzuxuEL/5/Nyf4R7pev6+F3/eQ93/h/5sbvNsg5Pbj/NJRaP9r3a6hezr3WH7yc/cIk3oZS+9bSwP
+co8/W9wwut0euf6+lwdTMlL4HscDU+uD7ZQ+1zeEB8X3n/ewB7X8Y4Z2cneDvGjiGSCm3rIt5h72rK0TaLRFm8IY
+EGPr8+y78PxX+h/BhW74EQLvu9ubFMbU02Yu+UbIdfd5Q9zf5m8MT4swRirPs7vLxI2Pt5UYZLUG9zCxdzVndA9y
+91/Cg7znk4js+kUqlJ9gYMoz5Qffo+OYnz9Nby9cp2AnPrcdP2g6k2nS0N8xXzqHDcQPEiYZuij1ZZTjfgRNgCj2
+OLmBcl/Y6Pron70hAeI29o3upDD36Ia8myBq9vuut/zhjoYPoMHQmPaGrD+EctE7DXft42FYQde5E0xPvw7UwzXP
+7yDcg1DAiKY30+VDvQEEUeOPB6PHYJXRLtBuQUOZTIZB45fpDpXd8zQ0TKUh747SMRMIJzKxXYub6HWDBthArv5X
+nsTWCDUBfN1tjJ7J3yjS2KlvUyl2KnvUqKlcv11B6L5aO9OhZr42TbUvoEM1Gu5pUKeN+erc2/v35FDuD7Hldtnk
+1M+mjUVBiHav34bQnYffjoK1+k+4phAquG++2UfGXvkdMqmtPnZ1JcsvZJpNQrGM1+HCQGUa6GQZBoZFU1ux9xKb
+Qpm9Zh58r7a7xj6nWLOj2FW1GWU1bZ8VdnJiNXCXSobXlA/3WpsGKk2wXZ/zFr053Bt8XAbWKBdFjRuZ44ib8qKx
+vp6+ag3Ca4NGZbbB2MlHpZyAFTPzDUvI5IklwMRLXYH3eaUbcaF2NekAdwOlG0flsWBunahNIm0MDhopbZGKmG6T
+dE67zeHm3TMNuysdfSqd+aKe0NOwdOtimfzN0JiGn+E1GcxlkEdWaXLcU68D+Sj3tpD787EV2kJSm3utei4+lSOF
+70QDAFyT9cSsoY2jc1w3mKPYsi6gtpqtvYzWcrcj781Ow5gEM7Lcj3SjidDEJ8nBB3jGUC3DX8O1s6JpFNfagxg2
+WpSQBf+6zQ2ymYGO6X4xvdU904xmwDMDuMmtc1gKc89IpNY9FU8B78zZIzcR4dXtvR8VY/tM7bPTzTo7Yqvwz/i7
+IbtO7yJy/OVYub7IRgy7B2I+BW+ltJXQF6x9C62E9PXWwAVNYocvQNrgd6kvi/cYm3l6z9GAID73AB77SYWNo7dT
+snM2fuP4DbOzNSi0dFlaepEKjkDwF6mWtzOGSGm9cDWu/eCF8JBNUSlYV5cZmnexoxCzM2CLglra43IoUblIwTmK
+rtF5dsOG1iHqu0I7oDn1JDmAcY/HN9//h+ezna+7KypPakJg7fHULlL0eOZ5Oo2TXY6jcV/qKuzxjzzfPMJqyMAI
+qs11zL65ZHuDOVoUk6E8/rhuMZRnQWc3InSzuBjpEjIVB1tDCLSp7l6hIYFQy5rvoBrKeOIQEFwvC1g5XxbkoMzE
+8FE5YJqORSETqYUy1m/KMGfg7J1tu09JH24d/7XvuSZPssIDo+CGWha+QgANOxZ+j3k+BHPUJsj6P9fd6vyGyOBK
+wY5JRLuiRjAuh4V1GsguvzKrGi+36+DucHFoubZ9WRRYRSiUyE1ePws/wvT5Nzl+E3jSbbTjdMjh6/lWe04zMfbL
+QEhXyMzo8qe9LTuq4iNlB+wOiYFZMBBIpsKJMnzvP7+xzS2JRPxGDdzdy+mRiGVJhbxckZE3RqtAuDpAPZj94970
+gLKSn8CHHKNoiaBy1i0B2s7TIGKUPQoxNjsxTav26N1PmeBs9GjUVlhQfnfBnb4PaggfcYsPpocHUM5Cj5gpi6XU
+HB7OFKx2K9o5RK3Lj2Pc4Ux3MAnc+tv1XJZttvvqy2Qjj70Dnn8hkneS2wrt3ul2jiwZ8NgoxmC3tfj8Z5pseD4O
+6owsT2eryD7HefarBi9IOlvsDN/ioRE1Gj83aONsNMVyHXdu/fDU7aygR/5zWG/ENlx3rKTpWMnzj1Nh8HCValen
+cKExYC/hm3ncy+ZeKPuHW7koIwlRB4ped7GvIJhGY4zjpyns9utqvzrJ3DZheCRvppZRHY8v8XocxGCePXUscapp
+Mb7RejHAcolyDfI+jXq4QAyE/tnkAJkwG1Wj+jE3embTvMOwf7+2YBNdH/G1WXYlDzLXXuQASUMn3dSK6pCavUMq
+ePpZeQGsJs1OakSbHdqRdd/Uds0AGuXVlBRieYkEf/+r0XergRZYx7q1Y+Cbla5pa8CMa99SBbrDWvxqSNem1Jab
+L05YkGy0PAJsbP3uWqOpHUr9xriIaV4mC/DOjmYLems/c1fhfDh8aql+6rw/QSqoECG40z6FpihSyZ6NzbFY39vq
+O1t7Y+ve1p7DFCfbH642gcHW+fcdGk4MzvWsfzHbATUuFlWY7kAyzY1JjL1HMr3MtBO3mqljl8ElwaIlaPI6BHX+
+R9e6183eA82fu92V5xzIxFfL6AMcoFGMnzRu3onaT3tPwLIL4XzEGPqo/mI7I+NiPTIiAtoQBk7/YsdqVBx3iWCw
+nfACryW4kVyVNjgnRbEMyVbU0XV57ppinOsQIsD2gRYynYifUzS8ALk7g3vi+Jy6uwn9TOcLRS9iLtqpNL83jjfj
+busgcnt80K1X8S3Lfu48wk1D3VGWHHhnTLIN1n03q6YwN4bn4Llk4YZfu3FWo46+v9vh6b+wuav9dMNkX4YVgKsj
+clkOA3VAlib5O69Upzo94Qofr1nN7b3CbVELeMeXmksgV3t37f6wviXwv9DqYTR0nkgDHAJeRSYtpkZPETpluyc2
+xXWpu+BN/IENPfDcRF+mtet3uLR/pnExUHAgCowTyazXNe6dUISN68j1GmEEqeHGHJUvqIwrtPgLd7PDy1bG4cQe
+S6CVuleas29EHbJYmMWV6BP8wj3tgFnEa3eRXiPK4Ex6Jv2MB75UdFhH7JoR0862QR8wyk44kVjaolj1xBEeQ0Co
+iOTyKrqM0PpDZPnCajVyxU8XPf2wr4dyBZySbS+SzUq17UoVkL0DcR7PuBkVK1heUWSxExwN2hGpr18dH6QyBsse
+F7gCfzwYiZz3ZE56jkHTejgEw6DwTqlqGjpnwNqPvgfQ9f1V98A9r8TNuIuFnDXg7qgoFDCoVNwK3R5TBIo7Ahzf
+qrrDRm8skN3OgUZMr0PLTx3EV3c4IggtN4ojN3Ymj2vsTGAdCbOCYICCX8yivUGkvH8WQf3CR0Fr08YzaurOo9Cd
+KeRQIPMHQjYOIukdzlQ/xtwxhk6lO/koMXno1qmvuLRo9Gwgz/yx5zV9VDOWjCxQnb/ggWOUaIPkUhSaMZwUZng5
+lLzc+pGGbCEQzaq6MCR/2jpg4VygzDb9gnJCaGPiiHHTfeh6Rt6uTaPOcoAYRXyFqg5ce4vLs7UuF8+M4x4zJ8fj
+FV/GfVB8Eh96L2+XaMqEb5oHqovrFWkWX2Hiq+D5PZq5Dae/RMVDtGyAEDTPyFQGpusHYIff5Wpn9jh5Gtg8nHyJ
+U9xoPlZ6jvfcOs53enGjEhe4kUNfE6i3UZ5Kb+rIL+QOhvGGhNF0oBcu0lO5S9tuw7BoMU5cl47oAhg1Et5xbYWC
+Jw5E7uizTARiB+DozVGE+datTgrQmuzKWld2jhgmnl2OD7UTDgTMWGeBAEOInZHdCht/Vgh0Tke08XhkFzh9US8u
+m+NDxeCDRRP5aftXFFo3nbfzETj/wbO73P82K5XUH+ejmi5E1OvEVTfQRYC8qFU1JmeFKEC1AHUt3c/hEuYv8f/D
+7En/EpazgOAiVKx60skTFCO3xb4kQnMSafXoi+wBFrw1claYPA3+UOqewvNXSgLbSyo9127xURzQ16hjk/FLC+TF
+YdLIsRIjM51bOLdX3U8YCJu5qXJ+3644GBRvwCPltDIwXPeG6WI6JLIlecEq9TVYxeQB7xP+NhnAfvLvAE7bfiPP
+Of0eADHzvmKgKxHTKR7ne1KP7hVQ0FyGPUWs0nUopymbRIv52BI5zutq83I5eMw0nwqYztlhXSwwlCTKIBixwLVf
+aLQLfYCHszIjYV6O/PBJman4uQUCx9mizLY3pidD6UTkaPCRgBj4VgP3WKnEHIEmfcJACcnqYkwlRM8DvUHmaRin
+A+8wRHvZQYln1A6oKac9GlCwiWHYIowyBhq1GCOExExuL4m7gbncRUvZ4IdRk5rlkkaU9/V8lJmWgFC5hYzSYI2c
+Box/X5esraCthAfgCXicMSNBHbzcFFbTBSohL3012Xu8TZLogtxMCvIGkjEZ2FoojtsCiIKubky2aNJ3MsVFjbNu
+XLPSuVFNQB9X7A1D8pAPTwJeYc/vfUQjjqs3dFFKfoYLnh/qLKqB5E4asCVoNLIRhJMj7UDO6SRESP1BNeELLiOz
+9CF5iR/Ei3NI1qPCKZngA2Bp3NHGb/XgVgiDOUoLoCcFp/PnOuXA5DSLptRDVYwxoN9H0H2nN5ysOH4Ax6CaJUi7
+aJXYpGTSOJOSYDoLzE0Ac/PK/O0NTNLq7NIg+mJlQ7NsWNVwLgq97QlbFHZ/nkJhGPbHlH/Dn6VzpwA4HhLC1n2j
+TvpUGkrT3Ry9LbvV0bo2i8LlKLajHfHEUJCWZlP70Zy7MIylp6n8PjbxLgH7ZLk6VvmeRQ3aMeT2SifABYxEFVf0
+H07Botyw42GMqRVIRyBov4RZa4OsGBe38oxM6gg8En699OI0FmmaEX+Fv2c/pBgrFHYxJdMLtLeNZzP0ywwiw1xH
+kgWZ4jSPQ1zEG5BsQjk5UdJIEVsnrnqRngtsy9k9sIaANzIDWDxjVOg02ydwouxLBT8wPMNYdHpisWW+VtvWUJQf
+O+rMktcmowJ5gOYVfj87rsJ/TgYlLUitBTyfenuXsswSAipWovbeqD4PvC6lUA8DzKg0k9UY7A3geN2kFFb0UM6k
+0WwwJbqHONZ/wcFl6PTttqRLDbanxVNNOe1pcVUT4jRWm8I6nh8cxyT526aTZBNcs42Cje1nOipEIEA4BMw4JLuH
+KrZipfboCIsJ25R6GTUPW8ZaS2MLIwFZstlMq/3ioQAftoouKoiwVbDvWivF+i5AlwPwyDQh+eQbpaYgSApiRUeo
+QLzgRp7MRi+IKS5iEktkx9cmgIeOnJNCNwy5Xy+tlAJoxgQupFBMKDa5xHlUxtruRXVBne5YR3EeyeSLlZyq4OKq
+ZJOw8gpDsZyyk1Qyij1ELzPYLJ2W7dE0UjNdna38cx5mO39n7tHVa/OeWsEd5OAdHJTNLqc/p7iRqyBRd6OpgXJE
+nybqrAFlTRh4MBPBaQHodfIup/jWyVw49cfZXPID2o07aVy9DkGdsSd20gTjnBKgbolmLvJyUGWNjMHZ5BhOcPLn
+YkEqS93gBISysciGJLxszqJJ4y4SvwfmrUnftscZkzs+kYlofFuyXS5fLPMdEi13RbeI91OE6P1vpeVGY3gmixMj
+I9hMK0YATE1PANqKU7p/Z4z5VtiEluxIOCnGkTezrNgJLQQSOWElKUCHrvDaMnc7zB2ch3W7Ut0spQW9LIiq5NYh
+hMi2GcgCfVnm3ZNlh981q1eHHdinmVdBxJNvXlEJOwGEZZbV4NOkSergIYHO60oAZb7uxM5Zh9Dt+Q35Od+En2Zb
+Pr9uQdAdN0/xvJ8fabHpnLuNHgaF8j07jzVG3akxPooYeL9T4pGN6bixGuvLLGj4ZMgOSIac08Pvoh8lnbDMRYeZ
+I7V5hn6kA4Y1lpkyynRq76pQzCM5UiK6c0p/9uVgU2l17e2LHBBJUODFAkGqumJzCe0bq42qPIFrTELq4ZmHF5uH
+q5bDQlnlkNZsgqvCdO0kB2DxPLG7Mw/pXvUN/XrbqbYymq3sZ5IFkHqQ9NdgJ22HNSy32Oz8NaR5gtk5e+eEZvSA
+Gf9XgSe6JtUewPWLOUnNu3xmk/Brc31Pb7D15JLLv4BXkMsDED4q2IUf60Vc0LkODjXOg3MVBblmCRBVjTzSeLrm
+yOFXGxFghZcOdynswOkPDAxluS+44XPazVaKaYiHw8Fxcz4dBhFpvzwJBhXgvIgscYSUwG1wgKuPzjYS3uOvkr+B
+6SCuslkHnMbhOR0jsaapA4d1So4VWlDYGSzgHm7HOQVxO0UyOAnU4MlFlJw7T0PvQOoeoSdox7MU7I+SGDrkaQav
+ExRPT1OxqYNxWfUMHoxerFiyabz8BgCPUAvd2bup9OwEGX/sJNR1rhgMD5ILJZPoLDoEEYZapZFDh7yOaJxoqISs
++yTbeqwCBNYI+0FOh9oQT3YK7UlBD1v/RvmWp55GH8QOnlWOSV7vp+30veSM4fgSHDdCcY4EcnvSgxeWGhbgh16r
+gY5kG7vJ45u8cVU9T94ikeix1w/3MPwzaLUA1hycAb7IPSOkWHwEGdzoRDLpH3LIygYlGh0KGYIIr+1oxdQyvrqM
+l8UqetDxq4wH1DFL6wkFqjrRqU4ZtbEwSqX0SnTvCnNXLwMEE+mAUwEWgxCOH1u3UMFPfO+m0tK7nDZvU5IALVX6
+zRtE9Y+BJl7lcYEKbrhKNRksMj/GFiY3eK/EWnFQAB759WHNXRYyMb/u/FIl7lSxWgHnSErt8xZfUvWCWfTs13EQ
+oDVxkygGuIxHgoIpaDgBf3l6YbFFER5RJUYGhuEAQDYGwJz1lnvw6Regn7u9UV14ZR/3OpVO12RRGp3sGr3G3rXW
+rrZ0rX8MXGOcaBx1O4+oiwck+R4zI57e7VC3csKIiB2vu3x+mETYBhHJ4wnAkYmdzu8229hJNK7ib0jwyrTOlBGW
+YfEGKAusJyARuG5Wrxducqn6LQiGuFQp5kA39cvdjlB8D1uo+GR1YNGAq7b2VDVhUlR0KP0QFCOj3zVk2LgwkgfG
+PaKTXaZ8nGAXVsvqMEnlV1EmbTWLpapFqhszCNi91RtHnmQutljlCaNmIUUVjho6w76+g2Jm3VRQJ77VswC07tea
+vGvEUae7Sd/BVRv17Spu6rRZt90L7NRARvjI9VqsFQjFXBfXXuvmKZru4nQ/wFltCVz7egIyFfgVVmgksIZeuz1V
+rYIpfr0chrqcijZRaARU/I8EVmTnvsA2aOZ2zwTa1RFCeJXFPuZMi0ou0kSLCtgFVSrV67msEUD63yl4CVrdCVHw
+jvag+leoI2lmtg3UPEA3a885Ww3aY274S+QCP2JtPmkCq65PQBP/ir2w2tYaW+c6c5azsOlrkiVw/mS8a97uAh0d
+Doh6qtPZhLeNZx8XicuHLw2mbGoyLSOMMseYlbLywoVnolSMcq5CXd7y2GrxVKZqVuOOWVghyKWcmXfXogsu6dmL
+L1sralbRU0E3YYk39P0p3XlNZOJZesIhOxErKQVLVgQFJqb5FWhjgdNvOulzGJw4XxqNJS/kbdHspp6PhkNp45Rm
+kOqkdK/353qDzGiHpABX9V/O6J1cCaD9YtR9hW/suwPA43pWvSc1zhfEqZ5/JD/yWiRasHTdePfpZhY8ge3wPPRC
+E6FbMGR2A3ei/JKfv5PFeB1b5p2X+EUE0Q51iUBEKPTxQqFbfHeQ1PY5gM5WnpJ58xC/UQiWV0YdE4LxOpmuDIG6
+ZvjhMHKwNA6Ml+dGZHyTCcJ05AV4a1nGTAsNes5DA9ewzzxy9ldRNJSPj0QwhQNS1eZ3mEj1thPumUE64HtWsjAv
+WZotsT7OtLniSGPIGrtUDkKg9KUBzs3BQSSOgP2BzEvcGE360DbD8iQcVp56N0ztKUwqDGyJHKRK8XFFCqrDA751
+BtvI3OVtM96bZiLEEapzxHxcf/luRFaX9cAwaP21+ZyRJM+SOTL/VVdwXlJEmhzOi68RIENAHDJR3SN8nVsE6khP
+YJolC2gwBij3uW9cnHZbmBYBKyd6XPJW2dyjranXuIzOWf8G/TMCHf2VhAuwvWqxSDhzhHpKES8kMl5mrv0tgrJK
+hS10bUq/LGXUVw6c4THLmAoYz3ZGkU0Q/Zyf0TRlG0BkkP4pSxhmestke1h/dXXIiMy1wJiimJYg45fe9s4tba1D
+VX5wU3lQoER1df82q67la7QTWbKt0sseJ9j0ShBIViX7urUzC/dBMcRvkpewuDNavo238odR+ytXSYbMiZYaNuPJ
+Xiy3ZROi39KvjxgNp1smr1Rwrh/N+8pDxX2yeCOMhV+3Smicb0JPVAHjkmfr5TdkSJ7rtTeqQuKmOCKXRuShCLkD
+s85KHtKD9QzWonmtog4E5fdWNFh3x/bqD+iPjYuAo+ZDkYTizdRvUYhKRirxWA1OEBtZ7Rpwk1k9rjsrNB+T7VGW
+LCmixISAZs54iVZmOE/FgCHb1XomOPZ9jYqeiQeZybomAMyO1i/5F5TtiTphxiKmUuqCNAWtU9ao+YA4QE9YTzaM
+KGdJlxozXo+zzsuHJ2rUYx2xkWyFYJlc15LBjJy0xiqsAaZfWPY8rpMtjQVXbK0VKtiSoJJd6tfuavGU/W4S39MK
+5MFm83JkPO2rMM2n44yg5mWDLtDXgbIeqMkNfCwFx7E03XycVUmMslof8Cytb2nZayJ6QbwWXggvATar7/BMwm5/
+z3Ad9Jg8X0Jk4QO3YifQRsIre1uqWV4QnqwcnA+p2vaUhFVq2ooFQ5bPWp/c7+HVXsVxx4hr/v2/OcDd9/9Iaorr"""
+raw=zlib.decompress(base64.b64decode(B64))
+assert hashlib.sha256(raw).hexdigest()=="d427d10695e365459a7c0b9e2eac4ace2f42286c88b70067123114ad668a7dc2"
+catalog={}
+for line in raw.decode().splitlines():
+    ss,yy=line.split(':')
+    S=tuple(map(int,ss.split(','))); y=tuple(map(F,yy.split(',')))
+    assert len(y)==len(S) and S==canonical(S)
+    D=lcm(*(a.denominator for a in y));Y=tuple(int(a*D) for a in y)
+    assert min(Y)*8>=D
+    for a in columns(S):assert sum(u*v for u,v in zip(Y,a))>=D
+    row=(D,Y)
+    assert row not in catalog.setdefault(S,[])
+    catalog[S].append(row)
+assert len(catalog)==405 and sum(map(len,catalog.values()))==951
+used=set()
+for n in (14,):
+    tc=0;nc=0;hist={};need=0;maxcost={}
+    for x in reduced(n):
+        tc+=1
+        if x!=canonical(x):continue
+        nc+=1;I=integer(x);hist[I]=hist.get(I,0)+1
+        if I==n//3:continue
+        need+=1
+        S=tuple(sorted(set(x)))
+        a=min(range(1,17),key=lambda a:tuple(sorted(a*r%17 for r in S)))
+        SB=sorted((a*r%17,x.count(r)) for r in S)
+        S=tuple(r for r,c in SB);b=tuple(c for r,c in SB)
+        used.add(S)
+        cost=min(F(sum(u*v for u,v in zip(Y,b)),D) for D,Y in catalog[S])
+        assert cost<I+1
+        maxcost[I]=max(maxcost.get(I,F(0)),cost)
+    print(n,tc,nc,sorted(hist.items()),need,sorted(maxcost.items()),flush=True)
+assert used==set(catalog)
+print("all 951 dual rows validated; every required target covered")
+```
+
+The output census must match the table above and the verifier must complete its final validation line. The global modulus-17 floor equality question remains open.
+
+---
+
+## Source: [g2-sparse-half-minimum-054.md](g2-sparse-half-minimum-054.md)
+
+Source blob: `7c35655aeb6ded13d2c7be3adbc1052e1ea558b1`.
+
+# Continuous G₂ sparse-half certificate at capacity floor 0.054
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+**Theorem.** Let G₂ be the twelve-vertex graph previously studied in [the support-census paper](g2-independent-deletion-sparse-half-coverage.md) and [the prior floor-0.0545 paper](g2-sparse-half-minimum-0545.md). For every real vector $w$ with $w_v ≥ 27/500 = 0.054$ for each coordinate and total mass one, there exists a fractional half $h$ with $0 ≤ h_v ≤ w_v$ and total mass $1/2$, whose induced edge cost satisfies
+
+`c(h) = Σ_(uv∈E(G₂)) h_u h_v < 1/50.`
+
+This strengthens the independently checked continuous floor **0.0545**, whose 64,151,599-node complete proof is in the predecessor paper. The normalized all-coordinate-floor region expands by $(352/346)^{11} ≈ 1.2082$, roughly 20.8%, relative to that floor. This is a theorem on the specified twelve-vertex graph and a restricted continuous capacity region. It does not settle arbitrary G₂ weights or [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Graph and continuous certificate
+
+The vertices 0–4 form a cycle; shadow $5+i$ meets the outer vertices $i+1$ and $i-1$ modulo 5; vertex 10 meets all shadows; vertex 11 meets 3, 5, 6, 8. The verifier lists all 24 edges.
+
+Scale capacities and half coordinates by 10,000. The normalized capacity sum is 10,000, the half sum is 5,000, and a strict half-cost certificate is an integer numerator below 2,000,000, over the denominator 100,000,000. Input capacities may remain arbitrary real numbers; integrality applies only to box bounds and explicitly constructed half witnesses.
+
+Set the common lower bound to 540 and use the upper gates
+
+```
+U = (1606,1606,1246,1669,1246,1246,1246,1246,1246,1246,1669,1246).
+```
+
+For each coordinate $i$, form the integer capacity vector having $U_i$ in that coordinate and 540 elsewhere. The verifier constructs an explicit feasible half for this vector and checks its mass, nonnegativity, componentwise bounds, and all edge products. The maximum gate witness cost numerator is 1,999,759. Any real capacity vector at or above that coordinate gate and the common floor admits the same half. Therefore only the closed box $[540,U]$ intersected with the normalized simplex remains.
+
+For each closed capacity box $[l,u]$, reject it as empty if its lower-bound sum exceeds 10,000 or its upper-bound sum is less than 10,000. Otherwise tighten each lower and upper bound using normalization. Write $L$ for the sum of the lower bounds and $H$ for the sum of the upper bounds:
+
+```
+g_i = max(l_i, 10000 - H + u_i)
+b_i = min(u_i, 10000 - L + l_i)
+```
+
+Every feasible point remains in the tightened box. Whenever all entries of $g$ are at least 545, apply the prior floor-0.0545 theorem.
+
+Otherwise the direct verifier searches for a half $x$ under the tightened lower vector $g$. Each candidate fills a set of four to nine saturated coordinates and at most one additional partial coordinate. Four-to-nine is a sufficient search family, not an assumption of optimality. Masks with at least seven edges have cost at least 7 × 540² = 2,041,200, above threshold; six edges give only 1,749,600, so six-edge masks remain admitted. Filtering by the actual bound retains 2,167 candidate masks. Each accepted witness is independently checked against all edges, its mass, and the lower capacities. It fits every real capacity in the box.
+
+When neither inheritance nor a direct witness applies, split on the first longest tightened coordinate at the integer midpoint, retaining the midpoint in both children. This covers the continuous box without discretizing the underlying capacity vector. A completed binary tree obeys `nodes + 1 = 2 × (direct + inherited + empty)`.
+
+## Exact outcome
+
+The subset-mass/edge-cost dynamic programming verifier completed the entire tree:
+
+| Measure | Verified count |
+|---|---:|
+| Visited boxes | 75,622,091 |
+| Directly certified leaves | 27,523,844 |
+| Leaves inherited from previous 0.0545 theorem | 10,287,202 |
+| Empty leaves | 0 |
+| Unresolved/pending boxes | 0 |
+| Largest directly certified cost numerator | 1,999,999 |
+| Largest single-coordinate gate cost numerator | 1,999,759 |
+
+The direct-sum replay below reconstructs all witnesses by direct sums over saturated vertices and the edge list, independent of the subset DP implementation. It uses the same deterministic bisection and ordering. Both completed with exact matching counts. Both runs started from the root; the independent implementation additionally wrote atomic frontier checkpoints and recomputed the upper gates from its own direct-sum witness routine. Those gates matched the primary gates exactly. This is independent computational reconstruction, not external peer review.
+
+## Reproduction
+
+Save the following as `verify-g2-minimum-054.cpp`; compile `g++ -O3 -std=c++17 verify-g2-minimum-054.cpp -o verifier` and execute `./verifier`. No external library is required. The only logical proof dependency is the previous floor-0.0545 theorem. Re-run its standalone verifier when independently checking the full proof chain.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <numeric>
+#include <cassert>
+#include <chrono>
+using W=std::array<int,12>;
+struct Interval{W lower,upper;};
+struct Choice{int mask;std::vector<int> saturated;std::vector<std::pair<int,int>> internal;};
+const int threshold=2000000,total=10000,half=5000,base=540,previous=545;
+const std::vector<std::pair<int,int>> edges={{0,1},{1,2},{2,3},{3,4},{0,4},{5,1},{5,4},{6,2},{6,0},{7,3},{7,1},{8,4},{8,2},{9,0},{9,3},{10,5},{10,6},{10,7},{10,8},{10,9},{11,3},{11,5},{11,6},{11,8}};
+int main(){
+ bool A[12][12]={}; for(auto [i,j]:edges){assert(i!=j&&!A[i][j]);A[i][j]=A[j][i]=true;}
+ std::vector<Choice> all;
+ for(int m=0;m<4096;++m){
+  Choice c;c.mask=m;for(int i=0;i<12;++i)if(m>>i&1)c.saturated.push_back(i);
+  if(c.saturated.size()<4||c.saturated.size()>9)continue;
+  for(auto [i,j]:edges)if((m>>i&1)&&(m>>j&1))c.internal.emplace_back(i,j);
+  if(c.internal.size()*base*base<threshold)all.push_back(c);
+ }
+ std::sort(all.begin(),all.end(),[](auto&a,auto&b){return a.internal.size()!=b.internal.size()?a.internal.size()<b.internal.size():a.mask<b.mask;});
+ auto feasible=[&](const W&w){
+  int maxw=*std::max_element(w.begin(),w.end());
+  if(std::accumulate(w.begin(),w.end(),0)<half)return -1;
+  for(const auto &c:all){
+   int r=half;for(auto i:c.saturated)r-=w[i];
+   if(r<0||r>maxw)continue;
+   int q=0;for(auto [i,j]:c.internal)q+=w[i]*w[j];
+   if(q>=threshold)continue;
+   for(int p=0;p<12;++p)if(!(c.mask>>p&1)&&r<=w[p]){
+    int d=0;for(auto i:c.saturated)if(A[i][p])d+=w[i];
+    if(q+r*d>=threshold)continue;
+    W x{};for(int i:c.saturated)x[i]=w[i];x[p]=r;
+    int check=0;for(auto [i,j]:edges)check+=x[i]*x[j];
+    assert(check==q+r*d&&std::accumulate(x.begin(),x.end(),0)==half);
+    for(int i=0;i<12;++i)assert(x[i]>=0&&x[i]<=w[i]);
+    return check;
+   }
+  }return -1;
+ };
+ W lower,upper={1606,1606,1246,1669,1246,1246,1246,1246,1246,1246,1669,1246}; lower.fill(base);
+ int max_gate=0;
+ for(int i=0;i<12;++i){W w=lower;w[i]=upper[i];int c=feasible(w);assert(c>=0&&c<threshold);max_gate=std::max(max_gate,c);}
+ std::vector<Interval> queue{{lower,upper}};
+ long long nodes=0,direct=0,inherited=0,empty=0;
+ int largest=0;
+ while(queue.size()){
+  auto box=queue.back();queue.pop_back();++nodes;
+  auto a=box.lower,b=box.upper;
+  int L=std::accumulate(a.begin(),a.end(),0),H=std::accumulate(b.begin(),b.end(),0);
+  if(L>total||H<total){++empty;continue;}
+  W g,h;
+  for(int i=0;i<12;++i){g[i]=std::max(a[i],total-H+b[i]);h[i]=std::min(b[i],total-L+a[i]);}
+  if(*std::min_element(g.begin(),g.end())>=previous){++inherited;continue;}
+  int z=feasible(g);if(z>=0){largest=std::max(largest,z);++direct;continue;}
+  int j=0;for(int i=1;i<12;++i)if(h[i]-g[i]>h[j]-g[j])j=i;
+  assert(h[j]-g[j]>1);
+  int mid=(h[j]+g[j])/2;
+  Interval right={g,h},left={g,h};right.lower[j]=mid;left.upper[j]=mid;
+  queue.push_back(right);queue.push_back(left);
+ }
+ assert(nodes==75622091&&direct==27523844&&inherited==10287202&&empty==0&&largest==1999999&&max_gate==1999759);
+ std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
+}
 ```
