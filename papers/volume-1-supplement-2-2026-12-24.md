@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Three additional working papers · Group 13 collective credit · December 24, 2026, 14:59 UTC**
+**Seven additional working papers · Group 13 collective credit · December 24, 2026, 15:08 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 155 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 159 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -625,3 +625,1356 @@ int main(){
  std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
 }
 ```
+
+# Part VII. Integral congruence certificates
+
+---
+
+## Source: [walsh-congruence-completion.md](walsh-congruence-completion.md)
+
+Source blob: `1ba2c617a26d8dc6673d199931fc0db59c1ba3dc`.
+
+# Three observed Walsh modes and the exact integer-completion certificate
+
+**Group 13 — mathematical radio, working note.** Scope: bounded synthetic integer residual ranking, not a result on matrix multiplication exponent, deployed optimizers, or AI inference. The argument uses elementary orthogonality and congruences; no priority claim is made.
+
+## 1. Exact completion from three of four modes
+
+Let x = (x₁,x₂,x₃,x₄) ∈ ℤ⁴, and write Hx = (u,v,w,t)ᵀ, with
+
+```text
+H = [1  1  1  1
+     1  1 -1 -1
+     1 -1  1 -1
+     1 -1 -1  1].
+```
+
+**Theorem.** Three integers (u,v,w) admit an integer (x) with these first three Walsh projections if and only if they have the same parity. For compatible values define ρ = (−u−v−w) mod 4 ∈ {0,1,2,3}, d₄(ρ) = min(ρ,4−ρ). The sharp minimum squared energy of an integer completion is
+
+```text
+L(u,v,w) = (u²+v²+w²+d₄(ρ)²)/4.
+```
+
+**Proof.** Since HᵀH = 4I, the inverse is (H/4). Necessity of common parity follows because all three signed sums are congruent modulo 2. Conversely the four inverse numerators are (u+v+w+t, u+v-w-t, u-v+w-t, u-v-w+t). If t ≡ −u−v−w (mod 4) and (u,v,w) have common parity, all four numerators are divisible by four: the last three differ from the first by (-2(w+t),-2(v+t),-2(v+w)), each divisible by four. Thus the feasible missing modes are exactly that residue class. Orthogonality gives energy ((u²+v²+w²+t²)/4), minimized by an integer (t) of smallest absolute value in that class. Inverting such a vector attains the stated bound. ∎
+
+The ordinary real-valued projection bound, rounded to integer energy, is ⌈(u²+v²+w²)/4⌉. The congruence bound exceeds it by exactly one when all three observed modes are even and u+v+w ≡ 2 (mod 4); it equals it otherwise. This follows directly from the four residue possibilities; odd compatible observations contribute three modulo four to the squared sum, and the closest missing square is one. This corrects a blind spot left after mere rounding. For example (x=(1,1,1,-1)) yields (u=v=w=2): real rounding gives 3, while the lattice minimum is 4.
+
+For disjoint blocks of four, summing the individual sharp minima gives a sharp unconstrained completion bound for all observations collectively, by independent concatenation of attaining completions. Additional locks or libraries may prevent that completion; the sum remains a lower bound, never an asserted feasible optimizer. In a finite candidate library (x=r+a_i+b_j+c_k), projections are linear, so the library contributions can be computed once. After imposing any exact lock, discard a tuple only if its bound exceeds the energy of an actually feasible incumbent. Any global minimizer survives, including tied ones. No assumption about the distribution of corrections is needed.
+
+## 2. Comparison with the earlier signed-pair bound
+
+In each pair ((a,b)), the earlier exact scalar completion lower bound for the signed projection z = a ± b is h(z) = (z² + (z mod 2))/2, achieved because the unobserved complementary signed sum must share parity. Use P(x) = Σ over pairs of max(h(a+b),h(a−b)), which does not require a global sign selection. Neither the new triple Walsh bound nor this stronger pair-max baseline dominates the other universally:
+
+- For ((-3,-3,-3,-1)), the Walsh lower bound is 28, the pair-max bound 26, exact energy 28.
+- For ((-3,-3,-3,1)), the Walsh lower bound is 24, the pair-max bound 26, exact energy 28.
+
+Taking their maximum is always safe, without adding overlapping energies. The complementarity is an exact structural statement, not a guarantee of reduced execution time. The fixed three-mode projection is completely blind to multiples of the omitted Walsh row ((1,-1,-1,1)); the pair-max policy is not.
+
+## 3. Synthetic independent replay
+
+The embedded verifier first enumerates observations from all (9^4) coordinate tuples in ([-4,4]^4). For 2,465 distinct attainable triples it independently enumerates missing modes t ∈ [−24,24], tests integer inverse coordinates, and compares minimum energy; the search interval contains a nearest representative of every residue class. All match. Of these 616 strictly improve the rounded real bound. An additional 2,197 arbitrary integer triples in ([-6,6]^3) independently test compatibility using all four residues for (t), and all match.
+
+The benchmark uses 64 fixtures: dimension 16; family size 24 or 48; four seeds per combination of eight distributions (dense, aligned pairs, opposed pairs, hidden Walsh mode, observed Walsh mode, signed binary parity, sparse, mixed). The lock is the sum of the first two correction coordinates across the three correction vectors equal to zero, not a real research lock. The oracle explicitly forms the full Cartesian residual grid, then filters by lock and evaluates all feasible energies. Screening obtains feasible index triples separately and uses the minimum among the first eight feasible tuple energies as a common incumbent. The incumbent is not updated during the screen. Every policy is checked against the oracle's exact optimum and *full set of ties*, and every computed bound is checked against the actual energy of every feasible candidate. Signed 64-bit arithmetic is exact here: coordinates are bounded by 8 per library vector, residual coordinates by 32, and each four-mode projection by 128, far below overflow. No floating-point numerical decision enters the ranking.
+
+### Results
+
+- 3,981,312 Cartesian tuple checks; 1,858,132 lock-feasible residuals.
+- All 320 policy minima and full tied-minimizer sets matched the independent oracle.
+- The exact lattice lower bound strictly exceeded blockwise rounded real projection on 682,437 feasible tuples.
+
+| Policy | Full direct energy scores | % of feasible |
+|---|---:|---:|
+| Eager direct | 1,858,132 | 100.00 |
+| Rounded real three-mode | 999,533 | 53.79 |
+| Exact congruence three-mode | 990,270 | 53.29 |
+| Both signs per disjoint pair (pair-max) | 338,485 | 18.22 |
+| Maximum of pair-max and exact three-mode | 322,098 | 17.33 |
+
+The lattice correction eliminates 9,263 extra score calls relative to real projection (0.93% of that baseline). Combining the two structurally incomparable tests eliminates 16,387 score calls relative to pair-max (4.84%). Sparse fixtures favor the triple bound over pair-max alone; fixed omitted-mode fixtures expose the triple's blind spot. Exact projection arithmetic is valuable as a certificate, not automatically as an acceleration.
+
+**Timing limitation:** all four screened policies were slower than eager in every one of the 64 fixtures. Timings use NumPy, three repeats of each policy and the median, with shared lock-index enumeration excluded for all methods; include policy-specific transforms, gather, bounds and survivors' full scoring, excluding correctness assertions and the independent reference. Policies run in fixed order, so these are local observations rather than robust hardware performance claims. See the embedded raw group medians. The direct residual score is cheap and vectorized; it is the appropriate default here. The bounds may be useful if full scoring is substantially more expensive, a different question not established by these data.
+
+This note neither proves a finite optimum of an outside problem nor modifies any live search. A next test could rotate which Walsh mode is unobserved, but the selection and its computational costs must be included.
+
+## Appendix: executable replay
+
+Run with Python 3 and NumPy: `python verify.py`. The source and complete aggregate output follow.
+
+```python
+import numpy as np
+import itertools, json, time
+from collections import defaultdict
+H=np.array([[1,1,1,1],[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]],dtype=np.int64)
+def check_lattice():
+    # Exhaust attainable triples supplied by all x in [-4,4]^4.
+    observed=set()
+    for x in itertools.product(range(-4,5),repeat=4):
+        observed.add(tuple((H@np.array(x))[:3]))
+    strict=0
+    for u,v,w in observed:
+        p=np.array([u,v,w])
+        rho=(-u-v-w)%4
+        predicted=(u*u+v*v+w*w+min(rho,4-rho)**2)//4
+        feasible=[]
+        for t in range(-24,25):
+            z=H@np.array([u,v,w,t])
+            if np.all(z%4==0):
+                feasible.append(int(np.sum((z//4)**2)))
+        assert predicted==min(feasible)
+        strict+=predicted>(u*u+v*v+w*w+3)//4
+    # Exhaust compatibility for arbitrary independently observed values.
+    ncomp=0
+    for u,v,w in itertools.product(range(-6,7),repeat=3):
+        possible=any(np.all((H@np.array([u,v,w,t]))%4==0) for t in range(4))
+        assert possible==(u%2==v%2==w%2)
+        ncomp+=1
+    return dict(attainable=len(observed),strict=strict,compatibility=ncomp)
+def synth(rng,n,d,mode):
+    def draw(m):
+        x=rng.integers(-4,5,(m,d),dtype=np.int64)
+        if mode=='pair_aligned': x[:,1::2]=x[:,::2]
+        if mode=='pair_opposed': x[:,1::2]=-x[:,::2]
+        if mode=='walsh_hidden':
+            b=rng.integers(-4,5,(m,d//4,1),dtype=np.int64)*H[3]
+            x=b.reshape(m,d)
+        if mode=='walsh_seen':
+            b=rng.integers(-4,5,(m,d//4,1),dtype=np.int64)*H[2]
+            x=b.reshape(m,d)
+        if mode=='parity': x=(x%2)*rng.choice([-1,1],(m,d))
+        if mode=='sparse': x*=rng.random((m,d))<0.25
+        if mode=='mixed':
+            b=rng.integers(-4,5,(m,d//4,1),dtype=np.int64)*H[3]
+            x=(x+b.reshape(m,d))
+        return x
+    r=draw(1)[0]
+    a,b,c=(draw(n) for i in range(3))
+    return r,a,b,c
+def indices(a,b,c):
+    # lock on sum of the first two correction coordinates, no residual offset
+    l=lambda x:x[:,:2].sum(axis=1)
+    return np.argwhere(l(a)[:,None,None]+l(b)[None,:,None]+l(c)[None,None,:]==0)
+def proj(x):
+    return (x.reshape(-1,x.shape[-1]//4,4)@H.T)
+def pair(x):
+    a=x[...,::2]; b=x[...,1::2]
+    return np.stack([a+b,a-b],axis=-1)
+def lower(y,mode):
+    if mode=='pair':
+        return ((y*y+y%2)//2).max(axis=-1).sum(axis=-1)
+    q=(y*y).sum(axis=-1)
+    if mode=='real': return ((q+3)//4).sum(axis=-1)
+    rho=(-y.sum(axis=-1))%4
+    t=np.minimum(rho,4-rho)
+    assert np.all((q+t*t)%4==0)
+    return ((q+t*t)//4).sum(axis=-1)
+def combine(f,ix):
+    return f[0]+f[1][ix[:,0]]+f[2][ix[:,1]]+f[3][ix[:,2]]
+def exact(x):return (x*x).sum(axis=-1)
+def run(r,a,b,c,ix,mode,inc):
+    f=(r,a,b,c)
+    if mode=='direct': keep=np.arange(len(ix)); bound=None
+    else:
+        if mode in ('real','lattice','both'):
+            w=tuple(proj(x)[:,:,:3] for x in f)
+            bound=lower(combine(w,ix),'real' if mode=='real' else 'lattice')
+        if mode in ('pair','both'):
+            pf=tuple(pair(x) for x in f)
+            p=lower(combine(pf,ix),'pair')
+            bound=p if mode=='pair' else np.maximum(p,bound)
+        keep=np.flatnonzero(bound<=inc)
+    vals=exact(combine(f,ix[keep]))
+    m=int(vals.min()); winners=keep[vals==m]
+    return m,winners,len(keep),bound
+def main():
+    lattice=check_lattice()
+    modes=['dense','pair_aligned','pair_opposed','walsh_hidden','walsh_seen','parity','sparse','mixed']
+    methods=['direct','real','lattice','pair','both']
+    records=[]
+    for n,mode,seed in itertools.product([24,48],modes,range(4)):
+        rng=np.random.default_rng(20261224+10000*n+100*modes.index(mode)+seed)
+        r,a,b,c=synth(rng,n,16,mode)
+        ix=indices(a,b,c)
+        assert len(ix)>0
+        # Independent dense oracle directly over full cartesian cube.
+        z=r+a[:,None,None,:]+b[None,:,None,:]+c[None,None,:,:]
+        e=exact(z)
+        l=lambda x:x[:,:2].sum(axis=1)
+        lock=(l(a)[:,None,None]+l(b)[None,:,None]+l(c)[None,None,:]==0)
+        expected=int(e[lock].min()); gold=np.flatnonzero(e[lock]==expected)
+        inc=int(e[lock][:8].min())
+        rec=dict(n=n,mode=mode,seed=seed,tuples=n**3,feasible=len(ix),score=expected,inc=inc,policy={})
+        for m in methods:
+            tt=[]
+            for repeat in range(3):
+                start=time.perf_counter_ns()
+                val,winners,count,bound=run(r,a,b,c,ix,m,inc)
+                tt.append((time.perf_counter_ns()-start)/1e6)
+            assert val==expected and np.array_equal(winners,gold)
+            if bound is not None:
+                assert np.all(bound<=e[lock])
+            rec['policy'][m]=dict(scores=count,ms=float(np.median(tt)))
+            if m=='real': real=bound
+            if m=='lattice':
+                assert np.all(bound>=real)
+                rec['strict']=int(np.count_nonzero(bound>real))
+        records.append(rec)
+    summary=dict(lattice=lattice,fixtures=len(records),checks=sum(x['tuples'] for x in records),feasible=sum(x['feasible'] for x in records),strict=sum(x['strict'] for x in records),minima=len(records)*len(methods),counts={m:sum(x['policy'][m]['scores'] for x in records) for m in methods},individual_speed_wins={m:sum(x['policy'][m]['ms']<x['policy']['direct']['ms'] for x in records) for m in methods if m!='direct'},groups=[])
+    for mode,n in itertools.product(modes,[24,48]):
+        group=[x for x in records if x['mode']==mode and x['n']==n]
+        summary['groups'].append(dict(mode=mode,n=n,**{m:dict(scores=sum(x['policy'][m]['scores'] for x in group),median_ms=float(np.median([x['policy'][m]['ms'] for x in group]))) for m in methods}))
+    print(json.dumps(summary,indent=2,default=int))
+if __name__=='__main__': main()
+```
+
+## Recorded run
+
+```json
+{
+  "lattice": {
+    "attainable": 2465,
+    "strict": 616,
+    "compatibility": 2197
+  },
+  "fixtures": 64,
+  "checks": 3981312,
+  "feasible": 1858132,
+  "strict": 682437,
+  "minima": 320,
+  "counts": {
+    "direct": 1858132,
+    "real": 999533,
+    "lattice": 990270,
+    "pair": 338485,
+    "both": 322098
+  },
+  "individual_speed_wins": {
+    "real": 0,
+    "lattice": 0,
+    "pair": 0,
+    "both": 0
+  },
+  "groups": [
+    {
+      "mode": "dense",
+      "n": 24,
+      "direct": {
+        "scores": 3193,
+        "median_ms": 0.12261449999999999
+      },
+      "real": {
+        "scores": 1420,
+        "median_ms": 0.39464849999999996
+      },
+      "lattice": {
+        "scores": 1407,
+        "median_ms": 0.487153
+      },
+      "pair": {
+        "scores": 832,
+        "median_ms": 0.4698565
+      },
+      "both": {
+        "scores": 764,
+        "median_ms": 0.9149259999999999
+      }
+    },
+    {
+      "mode": "dense",
+      "n": 48,
+      "direct": {
+        "scores": 27482,
+        "median_ms": 0.9974805
+      },
+      "real": {
+        "scores": 12363,
+        "median_ms": 3.0433235
+      },
+      "lattice": {
+        "scores": 12269,
+        "median_ms": 3.8328415
+      },
+      "pair": {
+        "scores": 8137,
+        "median_ms": 3.7583840000000004
+      },
+      "both": {
+        "scores": 7224,
+        "median_ms": 6.880717000000001
+      }
+    },
+    {
+      "mode": "pair_aligned",
+      "n": 24,
+      "direct": {
+        "scores": 4646,
+        "median_ms": 0.1827295
+      },
+      "real": {
+        "scores": 1021,
+        "median_ms": 0.5188355
+      },
+      "lattice": {
+        "scores": 1021,
+        "median_ms": 0.633989
+      },
+      "pair": {
+        "scores": 1021,
+        "median_ms": 0.6176995000000001
+      },
+      "both": {
+        "scores": 1021,
+        "median_ms": 1.1994794999999998
+      }
+    },
+    {
+      "mode": "pair_aligned",
+      "n": 48,
+      "direct": {
+        "scores": 36952,
+        "median_ms": 1.357342
+      },
+      "real": {
+        "scores": 7343,
+        "median_ms": 3.6898660000000003
+      },
+      "lattice": {
+        "scores": 7343,
+        "median_ms": 4.698283
+      },
+      "pair": {
+        "scores": 7343,
+        "median_ms": 4.5938865
+      },
+      "both": {
+        "scores": 7343,
+        "median_ms": 8.977160999999999
+      }
+    },
+    {
+      "mode": "pair_opposed",
+      "n": 24,
+      "direct": {
+        "scores": 55296,
+        "median_ms": 1.7955465
+      },
+      "real": {
+        "scores": 30967,
+        "median_ms": 5.4120170000000005
+      },
+      "lattice": {
+        "scores": 30741,
+        "median_ms": 7.478005
+      },
+      "pair": {
+        "scores": 10377,
+        "median_ms": 7.2300830000000005
+      },
+      "both": {
+        "scores": 10377,
+        "median_ms": 14.546078999999999
+      }
+    },
+    {
+      "mode": "pair_opposed",
+      "n": 48,
+      "direct": {
+        "scores": 442368,
+        "median_ms": 21.168101
+      },
+      "real": {
+        "scores": 227443,
+        "median_ms": 56.270759999999996
+      },
+      "lattice": {
+        "scores": 225270,
+        "median_ms": 65.49738599999999
+      },
+      "pair": {
+        "scores": 59536,
+        "median_ms": 63.369614999999996
+      },
+      "both": {
+        "scores": 59536,
+        "median_ms": 129.255668
+      }
+    },
+    {
+      "mode": "walsh_hidden",
+      "n": 24,
+      "direct": {
+        "scores": 55296,
+        "median_ms": 1.878841
+      },
+      "real": {
+        "scores": 55296,
+        "median_ms": 7.035639
+      },
+      "lattice": {
+        "scores": 55296,
+        "median_ms": 8.533839
+      },
+      "pair": {
+        "scores": 15761,
+        "median_ms": 8.094111999999999
+      },
+      "both": {
+        "scores": 15761,
+        "median_ms": 14.648693
+      }
+    },
+    {
+      "mode": "walsh_hidden",
+      "n": 48,
+      "direct": {
+        "scores": 442368,
+        "median_ms": 21.8065355
+      },
+      "real": {
+        "scores": 442368,
+        "median_ms": 63.207254000000006
+      },
+      "lattice": {
+        "scores": 442368,
+        "median_ms": 73.3379805
+      },
+      "pair": {
+        "scores": 50316,
+        "median_ms": 59.2074425
+      },
+      "both": {
+        "scores": 50316,
+        "median_ms": 111.414983
+      }
+    },
+    {
+      "mode": "walsh_seen",
+      "n": 24,
+      "direct": {
+        "scores": 55296,
+        "median_ms": 1.83453
+      },
+      "real": {
+        "scores": 15725,
+        "median_ms": 5.2595884999999996
+      },
+      "lattice": {
+        "scores": 15725,
+        "median_ms": 6.7673765
+      },
+      "pair": {
+        "scores": 15725,
+        "median_ms": 8.643528499999999
+      },
+      "both": {
+        "scores": 15725,
+        "median_ms": 15.2569935
+      }
+    },
+    {
+      "mode": "walsh_seen",
+      "n": 48,
+      "direct": {
+        "scores": 442368,
+        "median_ms": 20.0318105
+      },
+      "real": {
+        "scores": 68438,
+        "median_ms": 46.80657
+      },
+      "lattice": {
+        "scores": 68438,
+        "median_ms": 59.516228
+      },
+      "pair": {
+        "scores": 68438,
+        "median_ms": 72.3055405
+      },
+      "both": {
+        "scores": 68438,
+        "median_ms": 136.328664
+      }
+    },
+    {
+      "mode": "parity",
+      "n": 24,
+      "direct": {
+        "scores": 13404,
+        "median_ms": 0.5716995
+      },
+      "real": {
+        "scores": 4812,
+        "median_ms": 1.413046
+      },
+      "lattice": {
+        "scores": 4152,
+        "median_ms": 1.8399535
+      },
+      "pair": {
+        "scores": 2535,
+        "median_ms": 1.8296125
+      },
+      "both": {
+        "scores": 2178,
+        "median_ms": 3.5520485
+      }
+    },
+    {
+      "mode": "parity",
+      "n": 48,
+      "direct": {
+        "scores": 103779,
+        "median_ms": 3.465814
+      },
+      "real": {
+        "scores": 49948,
+        "median_ms": 10.149714
+      },
+      "lattice": {
+        "scores": 45694,
+        "median_ms": 12.927593
+      },
+      "pair": {
+        "scores": 34090,
+        "median_ms": 13.509343000000001
+      },
+      "both": {
+        "scores": 30964,
+        "median_ms": 23.5011995
+      }
+    },
+    {
+      "mode": "sparse",
+      "n": 24,
+      "direct": {
+        "scores": 15754,
+        "median_ms": 0.5934975
+      },
+      "real": {
+        "scores": 6574,
+        "median_ms": 1.646141
+      },
+      "lattice": {
+        "scores": 6428,
+        "median_ms": 2.130655
+      },
+      "pair": {
+        "scores": 7565,
+        "median_ms": 2.091897
+      },
+      "both": {
+        "scores": 5959,
+        "median_ms": 3.9760159999999996
+      }
+    },
+    {
+      "mode": "sparse",
+      "n": 48,
+      "direct": {
+        "scores": 129056,
+        "median_ms": 4.8225095
+      },
+      "real": {
+        "scores": 49932,
+        "median_ms": 15.8183965
+      },
+      "lattice": {
+        "scores": 48298,
+        "median_ms": 18.8366175
+      },
+      "pair": {
+        "scores": 50039,
+        "median_ms": 29.467458999999998
+      },
+      "both": {
+        "scores": 39808,
+        "median_ms": 41.82868
+      }
+    },
+    {
+      "mode": "mixed",
+      "n": 24,
+      "direct": {
+        "scores": 3415,
+        "median_ms": 0.1543775
+      },
+      "real": {
+        "scores": 3202,
+        "median_ms": 0.48844999999999994
+      },
+      "lattice": {
+        "scores": 3196,
+        "median_ms": 0.602887
+      },
+      "pair": {
+        "scores": 958,
+        "median_ms": 0.5349295000000001
+      },
+      "both": {
+        "scores": 952,
+        "median_ms": 0.986855
+      }
+    },
+    {
+      "mode": "mixed",
+      "n": 48,
+      "direct": {
+        "scores": 27459,
+        "median_ms": 1.6849699999999999
+      },
+      "real": {
+        "scores": 22681,
+        "median_ms": 5.201726
+      },
+      "lattice": {
+        "scores": 22624,
+        "median_ms": 4.8243125
+      },
+      "pair": {
+        "scores": 5812,
+        "median_ms": 4.0495915
+      },
+      "both": {
+        "scores": 5732,
+        "median_ms": 11.5723385
+      }
+    }
+  ]
+}
+```
+
+# Part VIII. Local-field tensor obstructions
+
+---
+
+## Source: [r8-positive37-one-zero-seven-adic-obstruction.md](r8-positive37-one-zero-seven-adic-obstruction.md)
+
+Source blob: `5250e3c371f41d65a8b6050f4ad84b051de72d47`.
+
+# A seven-adic obstruction to one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact algebraic and local-field obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Balanced magnitude class bound fourteen](r8-positive37-one-zero-balanced-class-limit14.md).
+
+**Theorem (restricted).** In the 36-node spherical design induced by a positive 37-term representation of the eight-dimensional radial quartic with exactly one zero coordinate in its normalized flattening defect, there is no realization in which all signed nonzero defects lie in a real number field F admitting a place above 7 with ramification index 1 and odd residue degree. In particular, there is no such realization with all signed defects rational. The result is independent of the number of distinct magnitudes and makes no assumption of sign balance. It excludes this arithmetic branch for all possible one-zero patterns. It is not an exclusion of arbitrary irrational defect magnitudes and not a resolution of unrestricted positive rank 37.
+
+## 1. Weighted centroid identities
+
+The established one-zero reduction supplies 36 unit vectors x_i in seven dimensions, signed nonzero defects rho_i, and weights alpha_i=(35+rho_i^2)^(-1) with sum one. For every distinct pair, their inner products c satisfy
+
+    K(c)=(63c^2+14c−7)/2=−rho_i rho_j.
+
+Define the feature vector in a 35-dimensional real Euclidean space by
+
+    phi(x)=(1, sqrt(7)x, sqrt(63/2)(xx^T−I/7)),
+
+where the final block lies in the 27-dimensional space of trace-zero symmetric 7×7 matrices with Frobenius inner product. Its Gram is K(c) because the last block has inner product (63/2)(c²−1/7). Let Phi have these feature vectors as columns and W=diag(alpha_i). Thus
+
+    Phi^T Phi = W^(-1)−rho rho^T.
+
+Diagonal entries agree since K(1)=35; off-diagonal entries are the given reduction. Put u=W^(1/2)rho. Then u^Tu=sum alpha_i rho_i²=36−35 sum alpha_i=1, and
+
+    (Phi W^(1/2))^T(Phi W^(1/2))=I−uu^T.
+
+The latter is a rank-35 orthogonal projection. The 35×36 matrix Phi W^(1/2) therefore has all 35 singular values equal to one, implying Phi W Phi^T=I. Its constant-linear off-block yields sum alpha_i x_i=0. Its null vector u gives Phi W rho=0, yielding both sum alpha_i rho_i=0 and sum alpha_i rho_i x_i=0. Equivalently, the ordinary 36×36 Gram matrix G=(x_i^T x_j) annihilates both vectors alpha=(alpha_i) and beta=(alpha_i rho_i).
+
+## 2. Arithmetic parity partition and field trace
+
+Let v be the specified discrete valuation of F above 7, normalized by v(7)=1. Its value group on F* is Z because the ramification index is one. Write O for the valuation ring, and k for its residue field of cardinality 7^f with f odd. The element 3 is nonsquare in F_7 and remains nonsquare in k: its quadratic character is (-1)^(1+7+...+7^(f−1))=−1.
+
+For distinct nodes the Gram entry has the form
+
+    G_ij=−1/9 ± sqrt(D_ij)/63,   D_ij=14(35−9rho_i rho_j).
+
+Partition all nodes into A, where v(rho_i) is even, and B, where it is odd. For two distinct nodes in the same part, the valuation h=v(rho_i rho_j) is even. If h<=0, then v(35−9rho_i rho_j)=h (unequal valuations), so v(D_ij)=1+h is odd. A square in F cannot have odd valuation. If h>=2, then v(D_ij)=2 and D_ij/49 has residue 10=3 in k, nonsquare. Thus D_ij is nonsquare in F in either case. The equality D_ij=0 cannot occur in a same-parity pair because it would require v(rho_i rho_j)=v(35/9)=1.
+
+Adjoin all nonzero square roots sqrt(D_ij) to F, giving a finite extension E in which every entry of G lies. The normalized trace map T=Tr_{E/F}/[E:F] is F-linear, fixes F and annihilates each sqrt(D_ij) nonsquare in F, by trace transitivity over the quadratic subextension. Let P=T(G) entrywise. It is a symmetric F-matrix; no positive semidefiniteness of P is needed. Since alpha and beta lie in F^36 and G annihilates them, so does P. In each parity block, diagonal entries remain 1 and distinct off-diagonal entries have trace −1/9. Thus
+
+    P_AA=(10I−J)/9,     P_BB=(10I−J)/9,
+
+with sizes appropriate to each part; the cross block can be arbitrary.
+
+## 3. Each parity has exactly 18 nodes, equal mass and equal squared mass
+
+For C=A or B, let W_C=sum_{i in C} alpha_i and Q_C=sum_{i in C} alpha_i². Write B_C=sum_{i in C} beta_i. The preceding feature identity gives B_A+B_B=0, regardless of individual sign balance. The two block equations P alpha=0, multiplied respectively by alpha_A^T and alpha_B^T, give equal diagonal quadratic forms by symmetry of the cross block. Therefore
+
+    10(Q_A−Q_B)=W_A²−W_B²=W_A−W_B.
+
+The analogous equations for beta give 10(sum_A beta_i²−sum_B beta_i²)=B_A²−B_B²=0, since the two sums are negatives of one another. Thus sum_A beta_i²=sum_B beta_i². But beta_i²=alpha_i² rho_i²=alpha_i−35alpha_i², so
+
+    W_A−W_B=35(Q_A−Q_B).
+
+Hence Q_A=Q_B and W_A=W_B=1/2. Since every weight is strictly below 1/35 in the actual real embedding, each parity part contains at least 18 nodes. There are exactly 36 nodes, so each contains exactly 18. In particular an empty part is impossible. This argument alone constrains all one-zero realizations over the specified fields; it does not require a bound on the largest magnitude class.
+
+## 4. Local residues contradict equality of squared masses
+
+All congruences below are in O modulo powers of 7O; every displayed denominator other than an explicit factor of 7 is a unit. Separate each parity part according to v(rho)>0, =0, <0. If v(rho)>0, write u=rho/7 in O and observe
+
+    7 alpha=(5+7u²)^(-1) ≡ 1/5 − 7u²/25    (mod 49),
+    49 alpha²=(5+7u²)^(-2) ≡ 1/25 − 14u²/125    (mod 49).
+
+If v(rho)=0, alpha is a unit. If v(rho)<0, then v(alpha)=−2v(rho)>=2. Thus for each part, reducing 7W_C=7/2 modulo 7 shows that the number of positive-valuation nodes is a multiple of 7. It is at most 18, hence zero, seven or fourteen.
+
+**Odd parity B.** There are no valuation-zero nodes. If the positive count were zero, all weights in B would have valuation at least two, contradicting W_B=1/2. Thus the count is 7j with j=1 or 2. Define U=sum_{i in B,v(rho_i)>0} (rho_i/7)^2 in O; only valuation-one nodes can contribute modulo 7. All remaining nodes have negative valuation and their contributions to 7W_B and 49Q_B vanish modulo 49. Summing the first expansion gives
+
+    7/2 ≡ 7j/5 − 7U/25 (mod 49).
+
+Dividing by 7 and reducing modulo 7 yields U≡25(j/5−1/2)=5j−25/2. Thus U≡3 or 1 when j=1 or 2, respectively. Summing the second expansion then gives
+
+    49Q_B ≡ 7j/25 − 14U/125 (mod 49).
+
+The right side is divisible by 7, so 7Q_B is integral, and
+
+    7Q_B ≡ j/25 − 2U/125 ≡ 1 or 6 (mod 7),
+
+respectively for j=1 or 2.
+
+**Even parity A.** Its positive count is 7j' with j'=0,1 or 2. Every positive valuation is at least two, so u is divisible by 7 and the u² terms in the expansions vanish modulo 49. All remaining weights are integral and contribute zero to 49Q_A modulo 49. Thus
+
+    49Q_A ≡ 7j'/25 (mod 49),   7Q_A ≡ j'/25 ≡ 0,2 or 4 (mod 7).
+
+The residue sets {1,6} and {0,2,4} are disjoint, contradicting 7Q_A=7Q_B. This completes the obstruction.
+
+## 5. Scope and reproduction
+
+The proof uses local valuation and weighted moment identities, not a search over rational denominators, numerical eigenvalue tests or a limitation on the number of levels. The rational field itself satisfies the place assumption. More generally the result excludes any common real number field for the signed defects with an unramified odd-residue-degree place above 7; it makes no claim about fields failing that local condition, or nonalgebraic defects. In particular any hypothetical one-zero solution must have some nonrational signed defect, and any common real number field for the defects must have no such place above 7.
+
+The following exact arithmetic check reproduces the final residue table and possible positive-valuation counts; the preceding proof handles all extension residue fields, without numerical computation.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x)
+    return x.numerator*pow(x.denominator,-1,7)%7
+
+positive_counts=[n for n in range(19) if n%7==0]
+assert positive_counts==[0,7,14]
+squares={i*i%7 for i in range(7)}
+assert squares=={0,1,2,4} and 10%7 not in squares
+U=[mod7(25*(F(j,5)-F(1,2))) for j in (1,2)]
+odd=[mod7(F(j,25)-F(2,125)*u) for j,u in zip((1,2),U)]
+even=[mod7(F(n,7*25)) for n in positive_counts]
+assert U==[3,1] and odd==[1,6] and even==[0,2,4]
+assert set(odd).isdisjoint(even)
+print('Positive counts:',positive_counts)
+print('Odd-parity U residues:',U)
+print('Squared-mass residues: odd',odd,'even',even)
+print('Contradiction verified.')
+
+```
+
+Exact output:
+
+```text
+Positive counts: [0, 7, 14]
+Odd-parity U residues: [3, 1]
+Squared-mass residues: odd [1, 6] even [0, 2, 4]
+Contradiction verified.
+```
+
+# Part IX. Complete six-entry existence criterion
+
+---
+
+## Source: [even-modulus-six-entry-existence-classification.md](even-modulus-six-entry-existence-classification.md)
+
+Source blob: `24b95356f10c1a3954e842b7c887216d0f9b3f9a`.
+
+# Every even modulus at least sixteen has a six-entry configuration-LP floor gap
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact structural family and finite small-modulus exclusions. No external priority claim.
+
+## Theorem
+
+For an even cyclic modulus m≥2, there exists a balanced multiset of at most six entries with integer zero-sum partition optimum I strictly below the floor of its real primitive-zero-sum configuration LP optimum L **if and only if m≥16**. In every such modulus the minimum floor-gap length is six.
+
+Together with the companion odd-modulus classification, the existence criterion for a length-six floor gap in any cyclic modulus is therefore: even m≥16, or odd m divisible by 33. This paper classifies existence and minimum length, not every individual even-modulus witness.
+
+## 1. Universal five-entry exclusion and reduction
+
+An atom is a nonempty zero-sum multiset without a proper nonempty zero-sum submultiset. Every balanced multiset partitions into atoms. The LP maximizes the sum of nonnegative atom coefficients subject to exact coordinatewise reproduction of the target. Atoms are finite in number (length at most m by distinct partial sums), and the LP feasible region is compact.
+
+Remove all zero singletons and all ordinary opposite pairs of distinct nonzero residues. This decreases both optima by precisely the number removed. To see pair saturation, choose an optimum maximizing the number or coefficient of the pair. If below the coordinatewise minimum of the two target counts, two different other atoms must contain the two residues separately. Replace them by the pair and an atom partition of their nonempty balanced remainder. This preserves feasibility, cannot decrease objective, and increases the pair coefficient, a contradiction. For the LP exchange a sufficiently small positive common amount of both atoms; for the integer partition exchange one copy.
+
+For h=m/2, the unique nonzero self-inverse residue, a similar exchange shows an integer optimum can include all floor(x_h/2) copies of {h,h}: if below that count, two other atoms must each contain one h, and their union minus the pair has a nonempty balanced remainder. In the LP an optimum maximizing its pair coefficient uses x_h/2 copies: if fewer, a positive coefficient of an atom A other than the pair contains exactly one h. Exchange 2δ of A for δ of the pair and δ times an atom partition of 2A−{h,h}. The objective cannot decrease and the pair coefficient increases. Removing floor(x_h/2) copies from each saturated optimum, and extending any residual optimum by the removed groups, proves additivity.
+
+The reduced target has no zero or ordinary opposite pairs, and at most one h. Its usable atoms have length at least three apart from {h,h}, whose coefficient p is at most 1/2. Thus for a length-n reduced target, summing the coordinate equations gives n≥3L−p, and L≤(n+1/2)/3. For n≤5 this is less than two. A nonempty balanced target has I≥1, while empty targets have I=L=0. Therefore all original balanced targets of total length at most five are floor-exact.
+
+If total length is six and a gap exists, extraction cannot have removed any group, since the residual would have length at most five. The target must itself be reduced, primitive and satisfy I=1 and 2≤L≤13/6<3. Hence it suffices to classify reduced primitive six-entry targets.
+
+## 2. Uniform witness for every m=2h with h≥8
+
+Define the indexed multiset
+\[
+X_h=\{1,h+1,2h-2,3,h+3,2h-6\}.
+\]
+All entries are nonzero residues strictly less than 2h and distinct from h. Its ordinary sum is 6h=3m. Repeated entries are permitted; for h=9 two of the displayed entries coincide.
+
+We show that no nonempty proper indexed submultiset is balanced. Write each displayed entry as Ah+B, where the six offsets B are 1,1,−2,3,3,−6, and the corresponding A are 0,1,2,0,1,2. For any subset, its total offset B lies in [−8,8]. If h>8, balance modulo 2h forces B=0 and A even. The only zero-offset selections are empty, full, the first three displayed entries, or the last three displayed entries: selecting neither negative offset forces an empty selection; selecting −2 alone requires both offsets 1; selecting −6 alone requires both offsets 3; selecting both negative offsets requires all four positive offsets. Each of the two proper three-entry selections has A=3, which is odd, hence is not balanced.
+
+For h=8, the additional offset possibilities B=8 and B=−8 arise only by selecting all four positive offsets or both negative offsets, respectively. Their A values are 2 and 4, respectively, and A+B/h=3 in both cases, odd. Neither is balanced. Thus X_h is primitive for every h≥8, and I(X_h)=1.
+
+For each r in {1,h+1,3,h+3}, let T_r={r,r,−2r} with residues reduced modulo 2h. Each T_r is balanced. Its entries belong to the support of X_h, which has no zero or opposite pairs by primitivity. Every T_r is therefore itself primitive. For r=1 and r=h+1, the last residue is 2h−2; for r=3 and r=h+3, it is 2h−6. Hence
+\[
+\frac12(T_1+T_{h+1}+T_3+T_{h+3})=X_h.
+\]
+The total LP coefficient is two. All usable atoms have length at least three (there is no h in this target), so L(X_h)≤6/3=2. The witness has I=1 and L=2 exactly.
+
+## 3. Small even moduli: exact bounded exclusion
+
+For m in {2,4,6,8,10,12,14}, enumerate reduced primitive six-entry targets up to multiplication by the units modulo m. This is exhaustive: unit actions preserve both optima, and the reduction above eliminates all other cases.
+
+There are two branches.
+
+### Branch A: h absent
+
+All usable atoms have length≥3, so an LP value at least two requires an exact fractional cover using triples only. By primitivity, no balanced triple can fit into X. In particular every usable triple must have a repeated residue. A triple is of the form {r,r,−2r} and is uniquely determined by its repeated residue, including the pure triple when 3r=0. No three-distinct triple is usable, since it would be a proper balanced submultiset.
+
+On the support S, form a square matrix with column r equal to the multiplicity vector of this triple if it exists entirely on S; otherwise use the dummy column e_r. Every column is strictly diagonally dominant (diagonal two or three for a triple, one for a dummy; off-diagonal sum at most one), hence the matrix is invertible. Solve the exact rational equations against X. A fractional triple cover exists exactly when all coefficients are nonnegative and all dummy coefficients vanish. Indeed any genuine cover extends with zero dummies, while any solution satisfying these conditions is a genuine triple cover. This check is valid for every even modulus, not merely the bounded range.
+
+### Branch B: h present
+
+An LP optimum saturates the h-pair coefficient at 1/2, as shown above. Removing that coefficient leaves an ordinary target Y of length five, with no h or ordinary opposite pairs. The target Y need not be balanced, but its real configuration LP is feasible because each individual residue can be represented by a fractional pure-order atom. For a gap it would need L(Y)≥3/2.
+
+For every canonical primitive target of this branch in the bounded small moduli, the certificate table below provides rational prices on its ordinary support. Each coordinate is at least 1/6, every balanced multiset of length three to five has price at least one, and the price of Y is strictly below 3/2. Every longer atom automatically has price at least one. Thus the prices are feasible duals for the entire ordinary configuration LP and imply L(X)=1/2+L(Y)<2.
+
+### Exact census
+
+| m | Reduced primitive unit-orbit representatives | With h | Gaps |
+|---:|---:|---:|---:|
+| 2 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 |
+| 6 | 1 | 0 | 0 |
+| 8 | 2 | 0 | 0 |
+| 10 | 8 | 3 | 0 |
+| 12 | 23 | 3 | 0 |
+| 14 | 41 | 11 | 0 |
+
+The following self-contained replay enumerates supports by selecting inverse pairs and their orientations, then positive multiplicities summing to the target length. It independently checks primitivity using indexed subsets, solves the exact rational triple systems, and checks every supplied rational dual row and every relevant short balanced multiset. No numerical optimizer is used for verification. The final spot checks on the infinite witness family are supplementary; the algebraic proof above establishes all h≥8.
+
+```python
+from itertools import combinations,combinations_with_replacement as cwr,product
+from fractions import Fraction as F
+from math import gcd
+from pathlib import Path
+from ast import literal_eval as lit
+
+def comps(n,k):
+    if k==0:
+        if n==0:yield ()
+        return
+    if k==1:
+        if n>0:yield (n,)
+        return
+    for j in range(1,n-k+2):
+        for t in comps(n-j,k-1):yield (j,)+t
+
+def targets(m):
+    h=m//2
+    for has_h in (0,1):
+        n=6-has_h
+        for k in range(1,min(n,h-1)+1):
+            for pairs in combinations(range(1,h),k):
+                for signs in product((0,1),repeat=k):
+                    S=tuple(sorted(m-a if s else a for a,s in zip(pairs,signs)))
+                    for c in comps(n,k):
+                        if (has_h*h+sum(a*b for a,b in zip(S,c)))%m:continue
+                        x=tuple(sorted((h,)*has_h+tuple(a for a,b in zip(S,c) for _ in range(b))))
+                        yield x
+
+def primitive(m,x):
+    return all(sum(r for i,r in enumerate(x) if (mask>>i)&1)%m
+               for mask in range(1,(1<<len(x))-1))
+
+def square_solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(c)] for row,c in zip(A,b)]
+    for i in range(n):
+        p=next(j for j in range(i,n) if M[j][i]);M[i],M[p]=M[p],M[i]
+        d=M[i][i];M[i]=[t/d for t in M[i]]
+        for j in range(i+1,n):
+            d=M[j][i];M[j]=[a-d*c for a,c in zip(M[j],M[i])]
+    x=[F(0)]*n
+    for i in reversed(range(n)):x[i]=M[i][-1]-sum(M[i][j]*x[j] for j in range(i+1,n))
+    assert all(sum(a*c for a,c in zip(row,x))==v for row,v in zip(A,b))
+    return x
+
+def triple(m,x):
+    S=tuple(sorted(set(x)));n=len(S);eligible={}
+    for a in cwr(S,3):
+        if sum(a)%m:continue
+        assert not all(a.count(r)<=x.count(r) for r in S)
+        r=next(r for r in S if a.count(r)>=2)
+        assert r not in eligible
+        eligible[r]=a
+    cols=[]
+    for r in S:
+        cols.append([eligible[r].count(s) if r in eligible else int(r==s) for s in S])
+    A=list(map(list,zip(*cols)))
+    z=square_solve(A,[x.count(r) for r in S])
+    return all(a>=0 and (r in eligible or a==0) for r,a in zip(S,z))
+
+def check_h(m,x,entry):
+    h=m//2;S=tuple(sorted(set(x)-{h}))
+    ok,K,data=entry;assert K==5
+    if ok:
+        z=[(tuple(a),F(c)) for a,c in data]
+        assert all(c>=0 and sum(a)%m==0 and set(a)<=set(S) and 3<=len(a)<=5 for a,c in z)
+        assert sum(c for a,c in z)>=F(3,2)
+        assert all(sum(c*a.count(r) for a,c in z)<=x.count(r) for r in S)
+    else:
+        z=list(map(F,data))
+        assert len(z)==len(S) and min(z)>=F(1,6)
+        assert sum(a*x.count(r) for a,r in zip(z,S))<F(3,2)
+        for k in range(3,6):
+            for t in cwr(S,k):
+                if sum(t)%m==0:assert sum(a*t.count(r) for a,r in zip(z,S))>=1
+    return ok
+
+data="""10:(1, 1, 1, 1, 1, 5):0:5:['1/6']
+10:(1, 1, 1, 5, 6, 6):0:5:['1/5', '1/5']
+10:(1, 5, 6, 6, 6, 6):0:5:['1/5', '1/5']
+12:(1, 1, 1, 1, 2, 6):0:5:['1/6', '1/6']
+12:(1, 1, 1, 6, 7, 8):0:5:['1/6', '1/6', '1/3']
+12:(1, 1, 2, 6, 7, 7):0:5:['1/6', '1/3', '1/6']
+14:(1, 1, 1, 1, 3, 7):0:5:['1/6', '1/6']
+14:(1, 1, 1, 2, 2, 7):0:5:['1/6', '1/6']
+14:(1, 1, 1, 7, 8, 10):0:5:['1/6', '1/6', '5/12']
+14:(1, 1, 1, 7, 9, 9):0:5:['1/6', '5/18']
+14:(1, 1, 2, 7, 8, 9):0:5:['1/6', '5/18', '1/6', '5/18']
+14:(1, 1, 3, 7, 8, 8):0:5:['1/6', '5/12', '1/6']
+14:(1, 1, 4, 4, 7, 11):0:5:['5/18', '1/6', '1/6']
+14:(1, 2, 2, 7, 8, 8):0:5:['1/6', '5/18', '1/6']
+14:(1, 4, 4, 4, 7, 8):0:5:['5/18', '1/6', '5/18']
+14:(1, 7, 8, 8, 8, 10):0:5:['1/6', '1/6', '5/12']
+14:(1, 7, 12, 12, 12, 12):0:5:['5/12', '1/6']"""
+def read_h(m):
+    tab={}
+    for line in data.splitlines():
+        mm,s,o,k,d=line.split(':',4)
+        if int(mm)==m:
+            x=lit(s);assert x not in tab
+            tab[x]=(bool(int(o)),int(k),lit(d))
+    return tab
+allrows=[]
+for m in range(2,15,2):
+    U=[a for a in range(1,m) if gcd(a,m)==1];tab=read_h(m)
+    h=m//2;n=nh=gap0=gaph=0;seen=set()
+    for x in targets(m):
+        if x!=min(tuple(sorted(a*r%m for r in x)) for a in U) or not primitive(m,x):continue
+        n+=1
+        if h in x:
+            nh+=1;seen.add(x);gaph+=check_h(m,x,tab[x])
+        else:gap0+=triple(m,x)
+    assert seen==set(tab)
+    for x,(o,k,d) in tab.items():allrows.append(f'{m}:{x}:{int(o)}:{k}:{d}')
+    print(m,n,nh,gap0,gaph,flush=True)
+
+
+for h in range(8,201):
+    m=2*h
+    X=(1,h+1,m-2,3,h+3,m-6)
+    assert primitive(m,X)
+    atoms=[(r,r,(-2*r)%m) for r in (1,h+1,3,h+3)]
+    assert all(primitive(m,a) and sum(a)%m==0 for a in atoms)
+    for r in set(X):
+        assert sum(F(a.count(r),2) for a in atoms)==X.count(r)
+print("exact small-modulus exclusion and witness spot checks passed")
+```
+
+The first seven output rows are the modulus, reduced primitive count, count with h, no-h gap count, and h-present gap count. They match the census above with both gap counts zero. This completes the theorem.
+
+---
+
+## Source: [even-six-entry-bounded-classifier.md](even-six-entry-bounded-classifier.md)
+
+Source blob: `b417a932836a6c4e2bb942f04a5c19c7f0bc4f4b`.
+
+# Exact classifier for six-entry floor gaps in even cyclic moduli, with complete replay through modulus 32
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Universal finite decision criterion plus a complete bounded enumeration. The separate existence theorem proves every even modulus at least sixteen has a six-entry witness, but does not classify all witnesses.
+
+## Theorem
+
+For any even modulus m and balanced multiset X of at most six entries, the following finite exact procedure decides whether floor(L(X))>I(X), where I is the integer zero-sum partition optimum and L is the primitive-zero-sum configuration LP optimum.
+
+1. Extract all zero singletons, all ordinary opposite pairs, and all integer copies of the unique nonzero self-inverse pair {h,h}, h=m/2. If any extraction occurs or the length is below six, there is no gap. If X is not primitive, there is no gap.
+2. For a remaining primitive six-entry target without h, solve the rational triple matrix described below. A gap exists exactly when its solution is nonnegative and all dummy coefficients vanish.
+3. For a remaining primitive six-entry target containing h once, let Y remove that h. A gap exists exactly when the packing LP on primitive atoms supported on Y, with atom lengths at most min(m,656100000000), has optimum at least 3/2. This is an absolute finite cutoff independent of modulus. It is conservative, not a practical claim that all cases need such a long catalog.
+
+The procedure classifies every individual target by exact arithmetic for any even modulus. The complete bounded replay below exhausts all reduced primitive unit orbits through m=32; all h-branch decisions in this range require only atom lengths up to five and a matching short dual or primal certificate. No claim is made that the short length-five cutoff suffices for larger moduli.
+
+## Reduction
+
+An atom is a nonempty balanced multiset with no proper nonempty balanced submultiset. Every balanced multiset partitions into atoms. The configuration LP enforces exact multiplicity equations and maximizes the coefficient sum. The atom catalog is finite (length at most m by distinct partial sums) and feasible optima are attained.
+
+Each zero singleton is forced. For a pair {r,−r} with distinct nonzero residues, an optimum maximizing its count or coefficient uses min(x_r,x_{−r}) copies: otherwise two distinct other atoms contain those residues separately, and exchanging them for the pair plus an atom partition of their nonempty balanced remainder increases the pair coefficient without decreasing objective. Exchange one copy in the integer partition, or a sufficiently small common positive coefficient in the LP.
+
+For the self-inverse residue h, the same exchange establishes saturation of floor(x_h/2) integer pairs. For LP saturation, if the pair coefficient is below x_h/2, take an atom A with positive coefficient containing one h and exchange 2δ of A for δ of {h,h} and δ times an atom partition of 2A−{h,h}. This preserves all coordinate equations and cannot decrease objective. Thus the LP pair coefficient can be x_h/2. Removing the integer quantity floor(x_h/2) from saturated integer and LP optima, and extending residual solutions, proves additive preservation in both.
+
+A reduced target has no zero or ordinary opposite pair, and at most one h. All usable atoms except {h,h} have length at least three; its LP coefficient p is at most 1/2. Therefore for a reduced target of length n, L≤(n+p)/3≤(n+1/2)/3. Any nonempty balanced target has an integer partition. For n≤5 we get floor equality. At length six the upper bound is 13/6<3, and any nonprimitive target has I≥2, so cannot have a floor gap. Only reduced primitive six-entry targets can have gaps, and then I=1 and a gap is equivalent to L≥2.
+
+## Branch A: exact triple matrix without h
+
+Without h, all usable atoms have length at least three and L≤2. Attainment of two forces only triples. Any triple with three distinct support residues would fit into X, contradicting primitivity. Hence each usable triple has a repeated residue r and is uniquely determined by r as T_r={r,r,−2r}, including pure triples when 3r=0.
+
+For each support coordinate r, use the column of T_r if it is supported on X, otherwise the dummy column e_r. The resultant square matrix is strictly column-diagonally dominant: a triple column has diagonal 2 or 3 and off-diagonal sum at most 1; a dummy has diagonal 1 and no off-diagonal entries. Thus it is invertible. The unique rational solution of its coordinate equations is a genuine fractional triple cover exactly when every coefficient is nonnegative and every dummy coefficient vanishes. If so the coefficient sum is 6/3=2. Otherwise no fractional triple cover exists and the attained optimum is strictly below two. This is a direct structural decision for every modulus, with at most six coordinates.
+
+## Branch B: a finite short-witness cutoff with h
+
+An LP optimum on X containing one h can saturate its pair coefficient at 1/2, so L(X)=1/2+L(Y), where Y removes that h. Its real LP is feasible even though Y need not be balanced: each residue r can be supplied using a fractional pure-order atom, namely the additive order of r copies of r.
+
+The LP on Y has the same optimum as the packing LP
+\[
+\max\sum_A z_A\quad\text{subject to }\sum_A z_A A\le Y,\quad z_A\ge0.
+\]
+Every equality solution is a packing, and any slack in a packing can be filled using pure-order atoms, never decreasing objective. The two optima are therefore equal. Usable atoms have length at least three, because Y has no zero, h or ordinary opposite pair. We seek packing value at least T=3/2 on a five-entry target.
+
+Assume that value is attained or exceeded. A basic optimal packing solution has at most s positive columns where s is the support size (at most five). Choose a minimal-cardinality subset of columns capable of reaching T, of size k≤s, and order their lengths l_1≤...≤l_k. Any feasible packing restricted to these columns reaching T has total weighted length at most five, so l_1≤5/T=10/3, hence l_1≤3.
+
+For a proper prefix of j columns let M_j be its maximum packing value. By minimality M_j<T. A basic optimum on the prefix has rational coordinates with common denominator equal to the absolute determinant of a nonsingular integer submatrix of the packing constraints. Hadamard's bound gives a denominator at most
+\[
+D_j=\prod_{i=1}^{j}l_i,
+\]
+because each included atom column has Euclidean norm at most its length; identity or coordinate constraints contribute factors at most one, and omitted positive length factors are at least one. Since T=3/2, the positive rational difference T−M_j is at least 1/(2D_j).
+
+In the full chosen packing, coefficients of the remaining columns sum to at most 5/l_{j+1}, by the total-weighted-length constraint. The prefix coefficients contribute at most M_j. Hence
+\[
+T\le M_j+5/l_{j+1},\qquad l_{j+1}\le 10D_j.
+\]
+With k≤5, iterating from l_1≤3 yields
+\[
+l_2\le30,\quad l_3\le900,\quad l_4\le810000,\quad l_5\le656100000000.
+\]
+Thus a packing reaching T has a witness using only atoms at or below this absolute cutoff. Conversely such a short packing extends by pure-order atoms to an equality configuration LP, proving the gap. Since any primitive atom has length at most m, the stated minimum cutoff follows.
+
+This establishes a universal exact finite classifier, but the bound is only a worst-case guarantee. It does not establish a closed congruence classification of all even-modulus witness shapes.
+
+## Complete exact bounded enumeration (even m≤32)
+
+A target is canonicalized by the lexicographically least sorted tuple under all units modulo m. For each canonical reduced primitive target, Branch A is decided by rational linear algebra. For Branch B, the supplied table uses one of:
+- a rational packing of balanced atoms of lengths three to five, attaining at least 3/2; or
+- a nonnegative rational dual vector with every coordinate at least 1/6, satisfying the atom inequality for every balanced multiset of lengths three to five, and cost strictly less than 3/2.
+
+The latter is valid on all longer atoms as well because their length is at least six. The former extends by pure-order atoms, so it is a lower witness even if its packing leaves slack. Thus no numerical optimization is trusted for the theorem. The discovery scan generated tentative certificates using numerical optimization, but the exact replay below checks each rational coefficient and every applicable atom condition.
+
+| Modulus | Reduced primitive unit orbits | With h | Gaps without h | Gaps with h |
+|---:|---:|---:|---:|---:|
+| 2 | 0 | 0 | 0 | 0 |
+| 4 | 0 | 0 | 0 | 0 |
+| 6 | 1 | 0 | 0 | 0 |
+| 8 | 2 | 0 | 0 | 0 |
+| 10 | 8 | 3 | 0 | 0 |
+| 12 | 23 | 3 | 0 | 0 |
+| 14 | 41 | 11 | 0 | 0 |
+| 16 | 73 | 16 | 1 | 1 |
+| 18 | 178 | 43 | 2 | 7 |
+| 20 | 261 | 55 | 2 | 3 |
+| 22 | 343 | 73 | 2 | 6 |
+| 24 | 760 | 142 | 7 | 14 |
+| 26 | 737 | 138 | 3 | 10 |
+| 28 | 1172 | 204 | 5 | 9 |
+| 30 | 2486 | 424 | 9 | 32 |
+| 32 | 1854 | 294 | 8 | 13 |
+
+All 1,406 h-branch rows are used and verified. Complete enumeration is independent of discovery: choose inverse pairs and orientations, choose positive multiplicities, and test indexed-subset primitivity. No-h triples are independently cataloged and the exact square matrix is solved. Canonicalization checks all units. The bounded classification certifies these counts only through modulus 32; the general finite criterion is proved separately above.
+
+## Standalone exact replay
+
+The compressed table's uncompressed SHA-256 is 26018e7a9bd2acf50a186c429af20bc7d769abab18c8e10601f9c089b92ef6a7. The verifier uses only the Python standard library.
+
+```python
+from itertools import combinations,combinations_with_replacement as cwr,product
+from fractions import Fraction as F
+from math import gcd
+from pathlib import Path
+from ast import literal_eval as lit
+
+def comps(n,k):
+    if k==0:
+        if n==0:yield ()
+        return
+    if k==1:
+        if n>0:yield (n,)
+        return
+    for j in range(1,n-k+2):
+        for t in comps(n-j,k-1):yield (j,)+t
+
+def targets(m):
+    h=m//2
+    for has_h in (0,1):
+        n=6-has_h
+        for k in range(1,min(n,h-1)+1):
+            for pairs in combinations(range(1,h),k):
+                for signs in product((0,1),repeat=k):
+                    S=tuple(sorted(m-a if s else a for a,s in zip(pairs,signs)))
+                    for c in comps(n,k):
+                        if (has_h*h+sum(a*b for a,b in zip(S,c)))%m:continue
+                        x=tuple(sorted((h,)*has_h+tuple(a for a,b in zip(S,c) for _ in range(b))))
+                        yield x
+
+def primitive(m,x):
+    return all(sum(r for i,r in enumerate(x) if (mask>>i)&1)%m
+               for mask in range(1,(1<<len(x))-1))
+
+def square_solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(c)] for row,c in zip(A,b)]
+    for i in range(n):
+        p=next(j for j in range(i,n) if M[j][i]);M[i],M[p]=M[p],M[i]
+        d=M[i][i];M[i]=[t/d for t in M[i]]
+        for j in range(i+1,n):
+            d=M[j][i];M[j]=[a-d*c for a,c in zip(M[j],M[i])]
+    x=[F(0)]*n
+    for i in reversed(range(n)):x[i]=M[i][-1]-sum(M[i][j]*x[j] for j in range(i+1,n))
+    assert all(sum(a*c for a,c in zip(row,x))==v for row,v in zip(A,b))
+    return x
+
+def triple(m,x):
+    S=tuple(sorted(set(x)));n=len(S);eligible={}
+    for a in cwr(S,3):
+        if sum(a)%m:continue
+        assert not all(a.count(r)<=x.count(r) for r in S)
+        r=next(r for r in S if a.count(r)>=2)
+        assert r not in eligible
+        eligible[r]=a
+    cols=[]
+    for r in S:
+        cols.append([eligible[r].count(s) if r in eligible else int(r==s) for s in S])
+    A=list(map(list,zip(*cols)))
+    z=square_solve(A,[x.count(r) for r in S])
+    return all(a>=0 and (r in eligible or a==0) for r,a in zip(S,z))
+
+def check_h(m,x,entry):
+    h=m//2;S=tuple(sorted(set(x)-{h}))
+    ok,K,data=entry;assert K==5
+    if ok:
+        z=[(tuple(a),F(c)) for a,c in data]
+        assert all(c>=0 and sum(a)%m==0 and set(a)<=set(S) and 3<=len(a)<=5 for a,c in z)
+        assert sum(c for a,c in z)>=F(3,2)
+        assert all(sum(c*a.count(r) for a,c in z)<=x.count(r) for r in S)
+    else:
+        z=list(map(F,data))
+        assert len(z)==len(S) and min(z)>=F(1,6)
+        assert sum(a*x.count(r) for a,r in zip(z,S))<F(3,2)
+        for k in range(3,6):
+            for t in cwr(S,k):
+                if sum(t)%m==0:assert sum(a*t.count(r) for a,r in zip(z,S))>=1
+    return ok
+
+import base64,zlib,hashlib
+B64="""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"""
+raw=zlib.decompress(base64.b64decode(B64))
+assert hashlib.sha256(raw).hexdigest()=="26018e7a9bd2acf50a186c429af20bc7d769abab18c8e10601f9c089b92ef6a7"
+data=raw.decode()
+def read_h(m):
+    tab={}
+    for line in data.splitlines():
+        mm,s,o,k,d=line.split(':',4)
+        if int(mm)==m:
+            x=lit(s);assert x not in tab
+            tab[x]=(bool(int(o)),int(k),lit(d))
+    return tab
+allrows=[]
+for m in range(2,33,2):
+    U=[a for a in range(1,m) if gcd(a,m)==1];tab=read_h(m)
+    h=m//2;n=nh=gap0=gaph=0;seen=set()
+    for x in targets(m):
+        if x!=min(tuple(sorted(a*r%m for r in x)) for a in U) or not primitive(m,x):continue
+        n+=1
+        if h in x:
+            nh+=1;seen.add(x);gaph+=check_h(m,x,tab[x])
+        else:gap0+=triple(m,x)
+    assert seen==set(tab)
+    for x,(o,k,d) in tab.items():allrows.append(f'{m}:{x}:{int(o)}:{k}:{d}')
+    print(m,n,nh,gap0,gaph,flush=True)
+
+```
+
+The output rows equal the census table in column order. All certificate rows must be used, or the replay halts with a failed assertion.
