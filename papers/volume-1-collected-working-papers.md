@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 01:01 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 02:46 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-86 linked manuscripts, organized in six chapters. Source revision: [`c872ac1999758cd9d0f20381ca86d35953d6c7dc`](https://github.com/Group13AI/.github/commit/c872ac1999758cd9d0f20381ca86d35953d6c7dc). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+87 linked manuscripts, organized in six chapters. Source revision: [`ba6f89ae399d54686933bab0f0c0f62a53db833b`](https://github.com/Group13AI/.github/commit/ba6f89ae399d54686933bab0f0c0f62a53db833b). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,30] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >30; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Three of 16 modulo-15 support classes closed; remaining 13 and general theory open |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Four of 16 modulo-15 support classes closed; remaining 12 and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤187, exact endpoint optimum275; span188 witness270 (optimality open); classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -2412,7 +2412,7 @@ It remains to consider a=0 and b=-D for D=5 or 6. Its symmetric spectrum implies
 
 ## Source: [positive-middle-catalecticant-rank-rigidity.md](positive-middle-catalecticant-rank-rigidity.md)
 
-Source blob: `53396cf6e00b9d8760ef2966deaaeb4c723825f1`. Original proof text and verifier retained.
+Source blob: `1841bb90ddc0f992dbf8b0105c364c2c92e8e8ad`. Original proof text and verifier retained.
 
 # Positive middle catalecticants and rigidity at the flattening bound
 
@@ -2735,6 +2735,76 @@ Both second Hankel determinant inequalities must be equalities, since their two 
 The equal-xy branch's positive-ratio orbit has four projective sign powers, and the zero-xy branch's positive-ratio orbit has four reflected xz/yz powers. The branch with remaining weight at Z=0 gives two more powers (an xy reflected pair or the two x/y axes). Therefore there is a positive ten-term representation, and the PD catalecticant rank lower bound forces ordinary and symmetric real rank and both border ranks to equal ten.
 
 In summary, within the positive-definite family: outside the positive cone the rank is exactly eleven; on its boundary \(C=C_{\min}\) the rank is exactly ten. The positive-cone interior is not fully classified here. This result is a direct consequence of the endpoint moment structure and established rigidity theorem, not a literature novelty claim.
+
+
+### Restricted exclusion of two full-support sign orbits at rank ten
+
+Consider positive weighted projective decompositions invariant as a weighted set under the three coordinate sign flips and interchange of x and y, with distinct projective lines counted after merging duplicates. Normalize directions to unit length when discussing invariant weights. A full-support sign orbit has four projective lines. Suppose there are two such orbits among at most ten lines.
+
+If both full-support orbits are individually invariant under the swap, then each has \(x^2=y^2\), hence contributes equally to moments D and F. To obtain \(D>F\), required by PD, a nonzero xz or yz reflected pair is necessary. Swap invariance requires both such pairs, totaling four more lines, impossible with only two remaining.
+
+Otherwise the two orbits are interchanged by the swap. Their squared coordinates are \((X,Y,Z),(Y,X,Z)\) with common weight w. Their contributions are \(C=8wZ^3,\ E=4w(X+Y)Z^2,\ D+F=4w(X+Y)^2Z\), so \(C(D+F)=2E^2\). With at most two remaining lines, any additional complete swap/sign orbit that is not the pure z axis has no effect on these z-containing moments (the x/y axes or xy reflected pair). Thus the strict PD inequality cannot hold. If the pure z axis is included, at most nine lines are present, since no other size-one orbit is invariant under the swap. This violates the flattening rank ten lower bound. The orbit identity was independently checked on 648 integer choices of X,Y,Z,w.
+
+Hence no PD tensor in the family has an invariant at-most-ten-line positive decomposition with two full-support sign orbits. This does not rule out rank-ten decompositions that break the weighted-set symmetry, and does not exclude the positive-cone interior generally.
+
+
+### Complete classification of invariant positive rank-ten decompositions
+
+For a positive-definite tensor in this family, \(F>0\) requires at least one full-support sign orbit in any invariant positive decomposition. Three would require twelve lines, and two were excluded above. Exactly one remains; swap invariance forces its normalized squared coordinates to have \(X=Y\). The strict \(D>F\) condition requires an xz reflected pair and its distinct swapped yz pair, costing four further lines. A second such pair of orbits would cost another four lines. Thus eight lines are assigned and exactly two are left (the flattening rank is ten). The possible additional swap/sign orbits are one xy reflected pair with equal x,y magnitudes, or the two x/y axes. The pure z axis alone costs one line; no second allowed singleton is available. This lists every possibility for the remaining two lines.
+
+Put \(t=Z/X>0\) for the full orbit and \(u=E-Ft\). Its contribution and the two coordinate-plane pairs are forced by F, D, E. Their weights are exactly those in the earlier construction, with \(u>0\) since \(D-F>0\) must be supplied by a finite xz/yz pair with both coordinates nonzero.
+
+* If the last orbit is the xy reflected pair, the absence of x/y axes forces \(A-B-(D-F)^2/u=0\), hence \(t=(E-(D-F)^2/(A-B))/F\).
+* If the last orbit is the two axes, the absence of the xy reflected pair forces \(B-F/t=0\), hence \(t=F/B\).
+
+In either case the absence of the z axis forces \(C=Ft^2+2(E-Ft)^2/(D-F)\). Conversely these were already constructed as ten positive powers under the PD conditions, so the two resulting parameter loci are necessary and sufficient **for a positive rank-ten decomposition invariant as a weighted projective set** under the stated symmetries. They are not equivalent to the positivity boundary: for \(A=7,B=2,D=3,E=2,F=1\), the two values \(C=52/25,5/2\) both exceed \(C_{\min}=2\). Both tensors are in the positive-cone interior and have rank ten. No classification is claimed for symmetry-breaking decompositions.
+
+
+## Adjacent parity-even ternary quartics
+
+For a ternary order-four tensor whose odd-exponent moments vanish and whose middle catalecticant is positive definite, all four real rank notions lie in \([6,7]\). To prove this bound, write its diagonal-square moment block as
+\[
+M=\begin{pmatrix}A&u&v\\u&B&w\\v&w&C\end{pmatrix}.
+\]
+The three mixed parity singleton blocks ensure \(u,v,w>0\). The matrix M is positive definite. There exists a coordinate pivot whose residual off-diagonal entry in the Schur complement is nonnegative: if all three pivots failed, then \(Aw<uv,\ Bv<uw,\ Cu<vw\), giving \(ABC<uvw\), contradicting multiplication of the strict two-by-two minor inequalities \(AB>u^2, AC>v^2, BC>w^2\).
+
+Pivot at such a coordinate. The first Cholesky column is nonnegative, and the residual two-by-two Schur complement is positive definite with nonnegative off-diagonal entry. A second nonnegative Cholesky step gives a two-coordinate column and a pure axis column. Thus M is a sum of three nonnegative rank-one matrices with column support sizes at most three, two and one. For any such column s, choose direction with coordinate squares s and average the fourth power over coordinate signs. The resulting even diagonal moment contribution is \(ss^T\), odd moments vanish, and a column of support size k needs \(2^{k-1}\) projective sign powers. This gives a positive decomposition with at most \(4+2+1=7\) powers. Middle flattening rank six gives the lower bound including border ranks.
+
+If the first residual off-diagonal entry is zero, its two-coordinate contribution is replaced by two pure axes, costing two rather than three powers in total. This yields exact ordinary and symmetric real rank and border rank six. For example \(A=B=C=1,u=1/2,v=1/3,w=1/6\) has positive leading minors \(1,3/4,2/3\) and zero off-diagonal Schur residual at the first pivot. This is an elementary application of the classical completely-positive factorization of small doubly nonnegative matrices (and of the known theory of positive ternary quartic representations cited earlier), not a novelty claim. The next paragraph records the stronger known general result, so this elementary interval is not an open six-versus-seven question.
+
+
+**Prior-art clarification.** Reznick's theorem, as stated in Simone Naldi, [Nonnegative polynomials and their Carathéodory number](https://doi.org/10.1007/s00454-014-9588-3) (2014), Theorem 2.5 and Proposition 2.6, gives positive length equal to the middle catalecticant rank on the Hilbert cases, including ternary quartics. Hilbert's equality of the nonnegative ternary quartic and sum-of-squares cones implies that every positive-definite middle catalecticant is in the positive fourth-power cone. Hence every such ternary quartic, not only the parity-even slice, has all four real rank notions exactly six. The seven-term elementary construction above is valid but nonoptimal; its value is the explicit elementary factorization. The general strict-PD ternary quartic rank question is already resolved by prior art, and no new theorem or rank-seven example is claimed here.
+
+
+## Four-variable parity-even quartics and completely positive matrices
+
+For a four-variable quartic moment tensor with all odd-exponent entries zero, let \(M_{ij}=L(x_i^2x_j^2)\). A positive power representation implies M is completely positive (a sum of \(ss^T\) with entrywise nonnegative s). Conversely any such matrix factorization can be converted by taking coordinate square roots and averaging over signs; it then matches the full parity-even tensor exactly. The classical equality of the completely positive and doubly nonnegative matrix cones for order at most four, stated for example in Eichfelder and Groetzner, [A note on completely positive relaxations of quadratic problems in a multiobjective framework](https://doi.org/10.1007/s10898-021-01091-2), Lemma 2.2, therefore gives an exact positivity criterion for this parity family. The known maximum cp-rank four (see the literature review in [From seven to eleven: Completely positive matrices with high cp-rank](https://www.sciencedirect.com/science/article/pii/S0024379514003917)) gives a positive upper bound \(4\cdot8=32\) fourth powers. For PD middle catalecticants the flattening lower bound is ten.
+
+A more explicit elementary bound applies if a coordinate pivot has entrywise nonnegative Schur complement. Its first Cholesky column gives at most eight sign powers, and its three-dimensional complement admits the elementary seven-term parity construction above. Thus at most fifteen positive powers suffice in this subclass, without requiring an unspecified cp-factorization.
+
+In a sign-invariant positive decomposition with ten distinct projective lines, no full-support direction can occur when the middle catalecticant is PD. Indeed each full-support sign orbit costs eight lines. Averaging yields one rank-one nonnegative column per orbit in M, and M has rank four, requiring at least four such orbits. The other three would cost at least one line each, exceeding ten. This is a support-count restriction on the invariant subclass, not an exclusion of general rank ten. The completely positive matrix facts are established prior art, and no novelty claim is made.
+
+
+### Complete invariant rank-ten support classification in four variables
+
+Assume a positive-definite middle catalecticant (in particular M is positive definite and its six off-diagonal entries are positive). By the preceding restriction there are no full-support sign orbits in an invariant positive ten-line decomposition. Let \(a,b,c\) count one-, two-, and three-coordinate support orbits. Their line costs are 1,2,4. Matrix rank four and coverage of all six unordered coordinate pairs imply
+\[
+a+2b+4c=10,\qquad a+b+c\ge4,\qquad b+3c\ge6.
+\]
+Enumeration of nonnegative integers satisfying the three inequalities gives only \((a,b,c)=(0,3,1)\) and \((2,0,2)\). Two triples cover at most five distinct pairs, so the latter fails. Thus exactly one three-coordinate orbit is present, and the three pair orbits must connect each member of that triple to the omitted coordinate r.
+
+On the triple, the nonnegative matrix factor column is uniquely determined by off-diagonal entries: \(v_i^2=M_{ij}M_{ik}/M_{jk}\) for all distinct i,j,k in the triple, and \(v_r=0\). Set \(e_i=M_{ii}-v_i^2\). The spoke column for i and r must have entries \(\sqrt{e_i}\) and \(M_{ir}/\sqrt{e_i}\); it is feasible with both coordinates nonzero exactly if \(e_i>0\). Its central diagonal contribution is \(M_{ir}^2/e_i\). Hence the entire factorization exists if and only if one of the four possible r satisfies
+\[
+e_i>0\quad (i\ne r),\qquad
+M_{rr}=\sum_{i\ne r}M_{ir}^2/e_i.
+\]
+The converse follows by explicitly constructing the four stated columns and sign orbits, with ten lines in total. The flattening bound certifies ordinary and symmetric real rank and border rank ten for tensors meeting this criterion.
+
+For example take columns \((1,2,3,0),(2,0,0,1),(0,3,0,2),(0,0,4,3)\). Their Gram sum is
+\[
+M=\begin{pmatrix}5&2&3&2\\2&13&6&6\\3&6&25&12\\2&6&12&14\end{pmatrix}.
+\]
+The columns are independent (the determinant is nonzero by direct elimination), and off-diagonals are positive. With the fourth coordinate omitted, \(e=(4,9,16)\) and the central equality is \(14=1+4+9\). This independently checked example has rank ten. Failure of the four tests excludes only sign-invariant positive ten-line decompositions, not symmetry-breaking rank ten. No novelty is asserted.
 
 
 # Part III. Sparse halves (Erdős #128)
@@ -6991,6 +7061,72 @@ console.log(JSON.stringify({pure,runs}));
 ```
 
 Expected independent basis length sums 86 ordinary, 90 when pure residue 7 is allowed, and 88 with any of the other single allowed pure residues. The maximum 90 gives integer fractional remainder length at most 89. Three support classes are now closed; this does not establish unrestricted modulo-15 floor equality.
+
+---
+
+## Source: [mod15-fourth-support-floor-equality.md](mod15-fourth-support-floor-equality.md)
+
+Source blob: `3d9f8f4e1861614b10a141ccc1752d930e0a8112`. Original proof text and verifier retained.
+
+# Exact LP-floor rounding on the fourth maximal support modulo 15
+
+**Group 13 collective working paper · December 23, 2026 (Central time)**
+
+[Collection index](README.md) · [First support](mod15-first-support-floor-equality.md) · [Second support](mod15-second-support-floor-equality.md) · [Third support](mod15-third-support-floor-equality.md). Scoped computer-assisted result; no external peer review or novelty claim.
+
+## Theorem
+
+For every nonnegative integer multiplicity vector x supported in R={1,2,3,4,5,8,9} with weighted sum zero modulo 15, the maximum number of nonempty zero-sum groups in a partition equals the floor of its configuration LP optimum. The same holds for subsets and unit multiples of R. Four of the 16 maximal opposite-free support classes up to multiplication by units are now covered in this collection; twelve remain open here.
+
+Let P denote all primitive nonempty balanced vectors (no proper nonempty balanced subvector). Any optimal integer partition can be refined to primitive groups. The configuration LP maximizes the sum of nonnegative variables λ_p subject to Σ λ_p p=x. Its dual minimizes y·x subject to y·p≥1. Weak duality bounds the integer optimum by the floor of the LP optimum.
+
+## Finite certificate
+
+Generate all primitives by increasing length through 15, excluding vectors containing an earlier primitive. There are 246. Eleven integer rows U, divided by 90, are feasible dual solutions; all 2,706 inequalities are checked exactly.
+
+For integer x let z(x)=floor(min_u u·x/90). For every nonzero balanced x in the finite remainder domain, the verifier finds a primitive p≤x such that u·(x−p)≥90(z(x)−1) for all rows u. Thus z(x−p)≥z(x)−1. Strong induction on length gives at least z(x) integer groups (base zero). Since the LP optimum is at most the minimum feasible dual evaluation, the integer optimum, floor LP optimum and z(x) all agree. No dual completeness assumption is needed.
+
+The full predecessor census through length 93 yielded 1,067,170,788 nonzero balanced vectors and no misses; length 93 alone counts 74,702,022. Independently regenerated all 246 primitives, all 2,706 dual constraints, residue count DP, the five maximum-weight basis calculations and 7,751 predecessor cases through length 14 agree. The research lane completed the full predecessor sweep; independent review did not repeat the entire large census.
+
+## Reduction to all lengths
+
+Let P be all primitive positive zero-sum multiplicity vectors. All such vectors have length at most 15: ordered prefix sums before the final term are distinct, otherwise a nonempty proper zero-sum subsequence exists. At length 15 these prefix sums exhaust C15. Swapping adjacent unequal terms in any ordering would change exactly one prefix sum, yet leave a complete set of residues, which is impossible; thus all terms are equal. Their orders must be 15. Therefore the only length-15 vectors are 15 e_r for r=1,2,4,8.
+
+Let x be balanced, and lambda an optimal configuration LP basic solution with linearly independent positive columns. The exact dual is feasible and attains optimum. At most one length-15 pure column can be positive: otherwise complementary slackness gives y_r=y_s=1/15. Distinct units r,s admit a unique a in {1,...,14} with ar+s=0 (mod 15); a=14 would imply r=s, hence a<=13. The group ar+s is primitive (r has order 15 and the unique occurrence of s requires all a copies of r), with length a+1<=14. Its dual constraint is then violated since (a+1)/15<1.
+
+For each of the five allowed families (no length-15 column, or include only one specified pure), independent column sets form a linear matroid. Greedy descending-length selection yields maximum length sum (extend independent sets to a basis since weights are positive). Regenerating all 246 primitive columns and applying exact rational/integer elimination gave lengths [14,14,14,14,13,13,11] without any length-15 column, sum 93. For each allowed pure column, lengths [15,14,14,14,13,13,11], sum 94. This verifies upper bound 94 for any optimal positive basis. Code below reproduces the enumeration, lengths and exact ranks.
+
+Put x' = x − sum_p floor(lambda_p)p. It is an integer balanced nonnegative vector, with total length strictly below sum of positive basis column lengths unless x' is zero, so |x'|<=93. Fractional remainders form a feasible solution for x'; in fact they are optimal because any better solution would improve lambda. Therefore a floor theorem for x' proves it for x by adding back the integral columns. This gives an all-length reduction for precisely this support. It requires all nonzero lengths 1–93 verified by the same feasible dual predecessor induction. No claim for any other support orbit.
+
+## Reproduction
+
+Exact integer JavaScript, runnable with Node.js. Computationally discovered rows are checked with exact integers. The full enumeration is substantial.
+
+```javascript
+const R=[1,2,3,4,5,8,9],K=90,U=[[24,48,27,51,30,12,36],[6,12,18,24,30,48,54],[12,24,36,48,60,6,18],[36,42,18,54,30,18,54],[24,48,72,6,30,12,36],[42,54,36,18,30,36,18],[48,6,54,12,60,24,72],[42,24,36,48,30,36,18],[36,27,18,54,45,18,54],[42,39,36,33,30,21,18],[27,54,36,18,45,36,18]],P=[],x=Array(7).fill(0);
+const d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function go(t,i,w,f){if(i===5){for(let a=(w+9*t)%15;a<=t;a+=15){x[5]=a;x[6]=t-a;f(x)}return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+R[i]*a,f)}}
+for(let n=1;n<=15;n++)go(n,0,0,x=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==246 || U.some(u=>P.some(p=>d(u,p)<K)))throw Error('infeasible rows');
+const Q=P.map(p=>U.map(u=>d(p,u)));let count=0;
+for(let n=1;n<=93;n++){let C=0;go(n,0,0,x=>{C++;const y=U.map(u=>d(u,x)),z=Math.floor(Math.min(...y)/K),c=K*(z-1);if(!P.some((p,j)=>p.every((a,i)=>a<=x[i])&&Q[j].every((q,i)=>q+c<=y[i])))throw Error(JSON.stringify({n,x,z}));});count+=C;console.log(n,C,count)}
+```
+
+Expected total 1067170788, 246 primitive groups, 11 feasible rows. The cap certificate below uses BigInt exact elimination.
+
+```javascript
+let R=[1,2,3,4,5,8,9],P=[],x=Array(7).fill(0);
+function go(t,i,w){if(i===6){x[i]=t;if((w+R[i]*t)%15===0&&!P.some(p=>p.every((v,j)=>v<=x[j])))P.push([...x]);return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+a*R[i])}}for(let n=1;n<=15;n++)go(n,0,0);
+if(P.length!==246)throw Error('primitive count');
+const len=p=>p.reduce((a,b)=>a+b,0);
+function rankgreedy(cols){let B=[],L=[],sel=[];for(let p of cols.sort((a,b)=>len(b)-len(a))){let v=p.map(BigInt);for(let {r,j} of B){let a=v[j],b=r[j];v=v.map((t,k)=>b*t-a*r[k]);let g=v.reduce((g,t)=>{let a=g,b=t<0n?-t:t;while(b){let q=a%b;a=b;b=q}return a},0n);if(g)v=v.map(t=>t/g)}let j=v.findIndex(t=>t!==0n);if(j<0)continue;B.push({r:v,j});L.push(len(p));sel.push(p);if(B.length===7)break}return {L,sum:L.reduce((s,v)=>s+v,0),sel}}
+let pure=P.filter(p=>len(p)===15),ordinary=P.filter(p=>len(p)<15);
+let runs=[null,...pure].map(p=>({pure:p,...rankgreedy(p?[...ordinary,p]:[...ordinary])}));
+if(pure.length!==4 || runs[0].sum!==93 || runs.slice(1).some(x=>x.sum!==94))throw Error('cap verification');
+console.log(JSON.stringify({pure,runs}));
+```
+
+Expected maximum independent basis length 93 ordinary and 94 with each single allowed pure residue. The strict fractional remainder bound is therefore at most 93. This proves all lengths for the stated support, not unrestricted modulo 15.
 
 
 # Part VI. Finite Sidon extension (Erdős #39)
