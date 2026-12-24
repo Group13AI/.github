@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement IV
 
-**Seventeen additional working papers · Group 13 collective credit · December 24, 2026, 17:51 UTC**
+**Twenty-five additional working papers · Group 13 collective credit · December 24, 2026, 18:03 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), [51-paper first supplement](volume-1-supplement-2026-12-24.md), [54-paper second supplement](volume-1-supplement-2-2026-12-24.md), [19-paper third supplement](volume-1-supplement-3-2026-12-24.md), and [living index](README.md). Together they contain 242 full-text working papers. Individual manuscripts and source blobs remain authoritative. These are scoped mathematical working papers, not external peer review, priority or prize claims.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), [51-paper first supplement](volume-1-supplement-2026-12-24.md), [54-paper second supplement](volume-1-supplement-2-2026-12-24.md), [19-paper third supplement](volume-1-supplement-3-2026-12-24.md), and [living index](README.md). Together they contain 250 full-text working papers. Individual manuscripts and source blobs remain authoritative. These are scoped mathematical working papers, not external peer review, priority or prize claims.
 
 ---
 
@@ -4218,4 +4218,2153 @@ Expected canonical row ordered-ruler counts (index 0..4690):
 ```
 
 All rows had zero improving joins.
+
+---
+
+## Source: [three-leaf-quadratic-parameter-obstruction.md](three-leaf-quadratic-parameter-obstruction.md)
+
+Source blob: `985cad33b3d896ae6bf5d31611ba6842e8230229`.
+
+# A quadratic-parameter obstruction for the dense three-leaf collapse pattern
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact obstruction for a restricted polynomial ansatz. No unrestricted finiteness or external priority claim.
+
+## Result
+In the dense star-core price-one construction, consider the six-candidate choice n=2d+1 with exactly three leaves. Suppose their remainders in the class quotient identity are (0,0,R), where 1≤R≤6 (the last core remainder is zero). This includes the verified d=1415 witness with R=5.
+
+There is no nonconstant rational-polynomial parameterization of this pattern in which d has degree at most two and all three leaf diagonals are rational polynomials in the same parameter, satisfying admissibility at infinitely many parameter values with d unbounded. This does **not** exclude polynomial degree three or higher, rational-function parameterizations, recurrence families, other remainder patterns, or infinite integer solutions without a polynomial description.
+
+## 1. Exact divisor equations
+Put t=d+1, M=t(2t−3)=dn−1, and let a,b be the two zero-remainder leaf diagonals. As each divides M and they are coprime, ab divides M. Both exceed d, so ab≥(d+1)^2>M/2, hence
+\[
+ab=M.
+\]
+Let e be the remaining leaf diagonal, with remainder R, and define K=(M+R)/e. The three quotient values are n−b, n−a, n−K. With final core quotient two, the price-one identity becomes
+\[
+a+b+K=4t,\qquad Ke=M+R.
+\tag{1}
+\]
+All a,b,e lie strictly between d and 2d. Thus all have the same degree as t under a polynomial parameterization with d unbounded, and so does K because Ke has degree 2deg t. These identities hold as polynomials if they hold at infinitely many distinct parameter values.
+
+R=1 is impossible for any admissible integer instance of this particular pattern, since e divides dn and gcd(e,d)=1 imply e divides n=2d+1. The integer n is odd and greater than 2d; every proper divisor is at most n/3<d for d≥2. No e strictly between d and 2d exists.
+
+For R≥2, the polynomial 2t²−3t+R is irreducible over the reals as a polynomial in t because its discriminant 9−8R is negative. We show that even quadratic composition cannot give this particular factor structure with rational coefficients.
+
+## 2. Linear and whole-factor cases
+If t is degree one, the degree-one a,b are proportional to the two factors t,2t−3 (in either order). Then K=4t−a−b is affine in t with nonzero linear coefficient and must divide 2t²−3t+R. This contradicts the preceding irreducibility.
+
+If t is quadratic and one of a,b is proportional to t or 2t−3, the same argument applies: K is affine in t, and substitution into the division algorithm shows that a nonzero constant remainder cannot be divisible by the nonconstant K. In particular, if either t or 2t−3 is irreducible over Q in the parameter, a,b must be in this whole-factor case, since each has degree two and ab equals their product.
+
+The only remaining possibility is that both quadratics split into rational linear factors and a,b cross these factors.
+
+## 3. Cross-factor quadratic case
+Translate the parameter by a rational constant to center t and write
+\[
+ t=\alpha(u^2-A^2),\qquad2t-3=2\alpha(u^2-B^2),
+ \qquad2\alpha(B^2-A^2)=3.
+\]
+Here α>0 because d is positive and unbounded, and A,B are rational (signed roots) with B²>A². Up to exchanging a,b, their cross-factor decomposition is
+\[
+a=r\alpha(u-A)(u-B),\qquad
+b=\frac2r\alpha(u+A)(u+B).
+\]
+Admissibility for arbitrarily large |u| implies 1≤r≤2. Put
+\[
+s=r+2/r,\quad z=r-2/r,\quad H=4-s>0.
+\]
+Using (1),
+\[
+K(u)/\alpha=H u^2+z(A+B)u-4A^2-sAB.
+\tag{2}
+\]
+Since r is rational, z≠0 (otherwise r²=2). Also A+B≠0 because B²>A². The linear coefficient in (2) is nonzero. The constant coefficient is nonzero because K divides the even polynomial M+R, whose value at u=0 is 2α²A²B²+R>0. Therefore K(u) and K(−u) are coprime: any common root must be zero by subtracting the polynomials, but zero is not a root. Since M+R is even of degree four and divisible by both degree-two polynomials, it is exactly
+\[
+M+R=\frac2{H^2}K(u)K(-u).
+\tag{3}
+\]
+If A=0, K has zero constant coefficient, already ruled out. Hence w=B/A is defined and w²>1.
+
+Divide (3) by 2α² and compare quadratic coefficients using (2). This yields
+\[
+-2(4+sw)H-z^2(1+w)^2+(1+w^2)H^2=0.
+\]
+Because z²=s²−8 and H=4−s, the left side factors as
+\[
+-8(w+1)((s-3)w+1).
+\]
+Since w≠−1, let τ=3−s; then w=1/τ. The leading-ratio interval 1≤r≤2 gives τ≥0, and the identity forces τ>0.
+
+Comparing constant coefficients in (3) and using 2α(B²−A²)=3 gives
+\[
+\frac{(4+sw)^2}{H^2}=w^2+\frac{2R}9(w^2-1)^2.
+\]
+With s=3−τ, H=1+τ and w=1/τ, the left side is 9w². Consequently the necessary equation is
+\[
+\boxed{R=\frac{36\tau^2}{(1-\tau^2)^2},\qquad
+\tau=3-r-2/r.}
+\tag{4}
+\]
+Since τ is rational, R is a rational square. Among integers 1,...,6 only 1 and 4 are squares. If R=1 or 4, (4) requires \(\sqrt R\,\tau^2+6\tau-\sqrt R=0\); its discriminant 36+4R is 40 or 52, neither a rational square. This is impossible.
+
+In fact for the admissible leading-ratio interval, s≥2√2, so 0<τ≤3−2√2<1/5. Then the right side of (4) is strictly below 25/16<2. Thus the R=5 witness, and indeed any R≥2, cannot satisfy this cross-factor coefficient identity even with a real leading ratio obeying the same nondegenerate factorization assumptions. The rational proof above handles all cases required for our polynomial ansatz.
+
+## 4. Exact identity replay
+The following short symbolic check verifies the factored coefficient identity, the constant-coefficient simplification, and the square obstruction. It does not substitute sampling for the algebraic proof.
+```python
+import sympy as S
+s,w,tau=S.symbols("s w tau")
+H=4-s
+P=-2*(4+s*w)*H-(s*s-8)*(1+w)**2+(1+w*w)*H*H
+assert S.expand(P+8*(w+1)*((s-3)*w+1))==0
+constant=S.factor((((4+s*w)/H)**2).subs({s:3-tau,w:1/tau}))
+assert S.simplify(constant-9/tau**2)==0
+for R in range(1,7):
+    if S.sqrt(R).is_Rational:
+        assert not S.sqrt(36+4*R).is_Rational
+# Exact finite witness remains valid; no contradiction to theorem.
+d=1415;n=2*d+1;a,b,e=1656,2419,2521;R=5
+t=d+1;M=t*(2*t-3);K=4*t-a-b
+assert a*b==M and K*e==M+R
+print("PASS coefficient identities, rational discriminants, finite witness")
+```
+
+## RIP-13 continuation
+The evidence gate for unbounded primitive gap with eventual collapse remains an explicit infinite admissible integer family, or an obstruction not limited to a low-degree polynomial description. The next executable action is to inspect the exact divisor system (1) for higher-degree polynomial factors or recurrence-preserving integer transformations, beginning with the known d=1415 witness.
+
+Can the integer equations ab=t(2t−3), (4t−a−b)e=t(2t−3)+5 admit an admissibility-preserving unbounded recurrence despite the quadratic-polynomial obstruction?
+
+---
+
+## Source: [three-leaf-divisor-separation-obstruction.md](three-leaf-divisor-separation-obstruction.md)
+
+Source blob: `12633b41beaea6e3c0e69ff193e525a69ed0cd2e`.
+
+# Quantized separation of the three-leaf collapse divisors
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact necessary separation laws for unbounded integer solutions, without assuming polynomial parameterizations.
+
+## Result
+In the three-leaf n=2d+1 price-one pattern with remainders (0,0,R;0), 1≤R≤6, write t=d+1, M=t(2t−3), a,b for the zero-remainder leaf diagonals and e for the third diagonal. The exact divisor equations are
+\[
+ ab=M,\qquad K=4t-a-b,\qquad Ke=M+R,
+\tag{1}
+\]
+and admissibility requires t−1<a,b,e<2t−2.
+
+For any sequence of admissible integer solutions with t→∞, the following necessary conditions hold:
+\[
+ \liminf\frac{(a-b)^2}{t}\ge 40\sqrt2-56>0,
+\qquad
+ \liminf\frac{e-a}{t^{1/3}}\ge1,
+\qquad
+ \liminf\frac{e-b}{t^{1/3}}\ge1.
+\tag{2}
+\]
+In fact every finite subsequential limit of the first ratio belongs to
+\[
+ \{24+H(4-2\sqrt2): H\in\mathbb Z,\ H\ge-20\},
+\]
+and every finite subsequential limit of either of the last two ratios belongs to \(\{m^{2/3}:m=1,2,\ldots\}\). These are restrictions on a potential infinite sequence, not an existence theorem or a finite upper bound. They are independent of the previous degree-two polynomial obstruction.
+
+## 1. Separation of the zero-remainder diagonals
+Put s=a+b and h=a−b. From (1),
+\[
+s^2=h^2+4M=8t^2-12t+h^2.
+\]
+The identity
+\[
+(4t-s)(t+s/4)=4t^2-s^2/4=2t^2+3t-h^2/4
+\]
+and Ke=M+R imply
+\[
+H:=4e-4t-s=\frac{-24t+4R+h^2}{4t-s}\in\mathbb Z.
+\tag{3}
+\]
+Consider any subsequence on which h²/t has a finite limit L≥0. Then s/t→2√2. Since R is bounded, (3) converges to
+\[
+H\longrightarrow\frac{L-24}{4-2\sqrt2}.
+\]
+A convergent integer sequence is eventually constant; thus some integer H satisfies L=24+H(4−2√2). Nonnegativity gives H≥ceil(−24/(4−2√2))=−20. The smallest possible finite L is therefore 24−20(4−2√2)=40√2−56>0.
+
+An infinite liminf trivially obeys the inequality; a finite liminf can be realized by a convergent subsequence. This proves the first separation law and its stronger quantization claim.
+
+## 2. Separation of the final diagonal from either zero-remainder diagonal
+By symmetry it suffices to compare e with a. Define
+\[
+ h=e-a,\quad j=b-K,\quad A=2t-a,\quad B=b-t.
+\]
+Admissibility gives A≥3, 0≤B<t. The equations (1) become
+\[
+ j=2B-A,\quad (j+3)t=AB,\quad hK-aj=R.
+\tag{4}
+\]
+In particular j≥−3, and
+\[
+A(A+j)=2(j+3)t.
+\tag{5}
+\]
+Since e≤2t−3, K=(M+R)/e>t. Then h=(R+aj)/K>−6 using j≥−3 and a<2t. Thus the ratio h/t^{1/3} cannot have a negative finite limit or tend to minus infinity.
+
+Consider a subsequence with finite limit L of h/t^{1/3}. Necessarily L≥0, and e/t−a/t→0. Along any convergent subsequence of the bounded ratios a/t,b/t, write their limits as α,β in [1,2]. Equations (1) and e/t→α give
+\[
+ \alpha\beta=2,\qquad \alpha(4-\alpha-\beta)=2.
+\]
+Hence (α−2)²=0, so α=2, β=1. This unique possible pair proves convergence a/t→2,b/t→1, and K/t→1 along the original subsequence.
+
+From (4) it follows that j/t^{1/3}→L/2. Equation (5), after division by t^{4/3}, gives A/t^{2/3}→√L. Indeed A is the positive root of the quadratic, and j/t^{2/3}→0. Now use the exact integer identity
+\[
+ h-2j=\frac{R-j(2A-j)}{K}\in\mathbb Z,
+\tag{6}
+\]
+which follows from hK−aj=R and 2K−a=3A−2B=2A−j. Its right side converges to −L^{3/2}. Accordingly L^{3/2} must be a nonnegative integer.
+
+It cannot be zero. If L=0, then (6) is eventually zero, giving R=j(2A−j). But (j+3)t=AB with B<t implies j+3<A (since A>0), so 2A−j>A+3>0. Therefore R>0 forces j≥1, and the bounded positive integer R forces A,j both bounded. Then B=(A+j)/2 is bounded, whereas (j+3)t=AB with j+3≥4 would force t bounded, contradiction.
+
+Thus every finite limit L equals m^{2/3} for a positive integer m, necessarily L≥1. An infinite positive liminf also obeys the bound. This proves the second inequality in (2), and exchanging a,b proves the third.
+
+In particular no unbounded family can keep |a−b| bounded, or have a−b=o(√t); nor can either e−a or e−b be bounded, or o(t^{1/3}). The final diagonal eventually exceeds both other diagonals on every unbounded admissible sequence.
+
+## 3. Algebraic identity verification
+The exact identities used above can be verified symbolically, independently of any limiting approximations. The known finite witness is also tested. This is a proof by deterministic algebra and integer-limit discreteness, not a fitted asymptotic simulation.
+
+```python
+import sympy as S
+t,s,h,R=S.symbols("t s h R")
+M=t*(2*t-3)
+assert S.expand((4*t-s)*(t+s/4)-(4*t*t-s*s/4))==0
+assert S.simplify(S.expand(4*(M+R-(4*t-s)*(t+s/4))).subs(s**2,h*h+4*M)
+                  -(-24*t+4*R+h*h))==0
+A,B,j=S.symbols("A B j")
+a=2*t-A;b=t+B;K=4*t-a-b
+assert S.expand((a*b-M)-((2*B-A+3)*t-A*B))==0
+assert S.expand(b-K-(2*B-A))==0
+assert S.expand((2*K-a)-(2*A-j)).subs(j,2*B-A)==0
+assert S.expand(A*(A+j)-2*A*B).subs(j,2*B-A).expand()==0
+assert S.ceiling(-24/(4-2*S.sqrt(2)))==-20
+assert S.simplify(40*S.sqrt(2)-56)>0
+# Known finite solution, with exact integer identities.
+t=1416;a,b,e=1656,2419,2521;R=5
+M=t*(2*t-3);K=4*t-a-b;h=e-a;j=b-K;A=2*t-a;B=b-t
+assert a*b==M and K*e==M+R
+assert (j+3)*t==A*B and A*(A+j)==2*(j+3)*t
+assert (h-2*j)*K==R-j*(2*A-j)
+assert (4*e-4*t-a-b)*K==-24*t+4*R+(a-b)**2
+print("PASS exact separation identities and finite witness")
+```
+
+## RIP-13 continuation
+Evidence gate: construct an unbounded admissible sequence satisfying the exact divisor identities and these quantized separation laws, or prove that the remaining allowed separation regimes cannot occur. Next executable action: eliminate h² between (3) and s²=h²+4M to obtain a Pell-type equation for fixed integer H; test whether its simultaneous square condition permits infinitely many admissible triples.
+
+Can the fixed-H Pell-type equation forced by the zero-remainder separation identity coexist with the second exact square condition for infinitely many admissible triples?
+
+---
+
+## Source: [three-leaf-genus-one-fixed-slices.md](three-leaf-genus-one-fixed-slices.md)
+
+Source blob: `6da6fa352ebb6d4aad3d6fc48e6c6c5c29245ff1`.
+
+# Genus-one fixed slices force supercritical divisor separation
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact application of classical Siegel finiteness to the three-leaf dense-collapse divisor system. No unrestricted finiteness or external priority claim.
+
+## Results
+In the three-leaf n=2d+1 price-one pattern with remainders (0,0,R;0) and integer 1≤R≤6, put t=d+1 and M=t(2t−3). Let a,b be the zero-remainder diagonals and e the third diagonal. The exact equations are
+\[
+ ab=M,\qquad K=4t-a-b,\qquad Ke=M+R,
+\tag{1}
+\]
+with t−1<a,b,e<2t−2. Define
+\[
+H=4e-4t-a-b,\qquad p_a=(e-a)-2(b-K),\qquad
+p_b=(e-b)-2(a-K).
+\]
+For each fixed integer H and each fixed R, only finitely many admissible integer solutions exist. Likewise each fixed integer p_a (or p_b) and fixed R gives only finitely many. This is a qualitative finiteness theorem, not an explicit bound on the finite slices.
+
+Consequently, along any unbounded sequence of admissible solutions in this remainder pattern,
+\[
+\frac{(a-b)^2}{t}\to+\infty,\qquad
+\frac{e-a}{t^{1/3}}\to+\infty,\qquad
+\frac{e-b}{t^{1/3}}\to+\infty.
+\tag{2}
+\]
+This strictly strengthens the earlier finite-cluster separation laws. The proof uses genus-one integral point finiteness, not simulations. It does not rule out sequences for which all the slice parameters grow; hence the unrestricted infinite-family question remains open.
+
+## 1. Fixed-H reduction to a squarefree quartic
+Let s=a+b and h=a−b. Then the previous exact identities yield
+\[
+s^2=8t^2-12t+h^2,\qquad H(4t-s)=-24t+4R+h^2.
+\tag{3}
+\]
+For H≠0, substitute Hs=(4H+24)t−h²−4R into the first equation. This gives a quadratic equation A t²+B t+C=0 with
+\[
+\begin{aligned}
+ A&=8(H^2+24H+72),\\
+ B&=-4(-3H^2+8HR+2Hh^2+48R+12h^2),\\
+ C&=(h^2+4R)^2-H^2h^2.
+\end{aligned}
+\]
+Its discriminant satisfies
+\[
+ B^2-4AC=16H^2 F_{H,R}(h),
+\]
+where
+\[
+F_{H,R}(h)=2h^4+(2H^2+36H+16R+72)h^2+
+9H^2-48HR+32R^2-288R.
+\tag{4}
+\]
+As t is integral, (2At+B)²=B²−4AC, so the rational number (2At+B)/(4H) has integral square F_{H,R}(h). A rational square root of an integer must be an integer; thus there is an integral point (h,Y) on Y²=F_{H,R}(h).
+
+When H=0, (3) instead directly gives t=(h²+4R)/24. Substitution shows F_{0,R}(h)=144s², yielding the same quartic with Y=12s integral.
+
+Its quartic discriminant is
+\[
+512(H^2+24H+72)^2(H^2+12H+16R+18)^2
+ (9H^2-48HR+32R^2-288R).
+\tag{5}
+\]
+All factors are nonzero for every integer H and R in 1,...,6. Indeed H²+24H+72=(H+12)²−72 has no integer root. The second factor is (H+6)²+16R−18, positive if R≥2 and never zero if R=1. Finally the discriminant in H of the last factor is 576·2R(R+9). The six values of 2R(R+9) are 20,44,72,104,140,180, none a square. Thus the quadratic has no rational root.
+
+A squarefree quartic in one variable defines a smooth absolutely irreducible affine curve Y²=F(h) whose smooth projective model has genus one: its degree-two map to the h-line branches at four simple roots, and is unramified at infinity. By the classical theorem of Siegel on integral points (reference below), there are finitely many integral (h,Y) for fixed H,R. For H≠0 each h gives at most two choices of t because A≠0; for H=0 t is uniquely determined. The identities then give only finitely many s,a,b,e,K. This proves the first fixed-slice finiteness theorem.
+
+## 2. Fixed-p reduction to another squarefree quartic
+It suffices by symmetry to use p=p_a. Put
+\[
+j=b-K,\quad A=2t-a,\quad B=b-t,\quad h=e-a.
+\]
+Here the letter A is a small deficit variable, unrelated to the earlier quadratic coefficient. The exact equations from (1) are
+\[
+ j=2B-A,\qquad A(A+j)=2(j+3)t,\qquad
+ pK=R-j(2A-j),\qquad p=h-2j.
+\tag{6}
+\]
+Admissibility implies A≥3, 0≤B<t, j≥−3 and 2A−j>A+3>0.
+
+If p=0, the third equation gives R=j(2A−j). Therefore j≥1 and A,j bounded in terms of R, so B=(A+j)/2 and t=AB/(j+3) are bounded. This slice is finite by elementary algebra.
+
+For p≠0 use K=t+(A−j)/2. Multiply the third equation in (6) by two, then by j+3, and substitute for 2(j+3)t from the second equation. This yields
+\[
+ p A^2+G_p(j)A-(j+3)(2R+pj+2j^2)=0,
+\quad G_p(j)=4j^2+(2p+12)j+3p.
+\]
+Consequently the integral quantity Y=2pA+G_p(j) satisfies
+\[
+Y^2=D_{p,R}(j):=G_p(j)^2+4p(j+3)(2R+pj+2j^2).
+\tag{7}
+\]
+The quartic has leading coefficient 16. Its discriminant is 4096 p³ times a degree-seven polynomial Q_R(p). The following table gives the coefficients of its primitive part in descending order, calculated symbolically and checked in the reference replay.
+
+| R | Primitive coefficient vector |
+|---|---|
+|1| 288, 912, −16667, 29664, 761760, 55296, −9400320, −15482880 |
+|2| 288, 528, −20651, −4464, 1167840, −107136, −26155008, −35278848 |
+|3| 32, 16, −2723, −4032, 179424, 62208, −5806080, −6635520 |
+|4| 288, −240, −28235, −65808, 2102688, 2263680, −89856000, −89137152 |
+|5| 288, −624, −31835, −93024, 2631456, 5211648, −141281280, −123863040 |
+|6| 32, −112, −3923, −13104, 355680, 1067904, −23224320, −18247680 |
+
+No polynomial in the table has an integer root. For completeness, the elementary integer root theorem restricts every possible root to a positive or negative divisor of the nonzero constant coefficient. Enumerating these divisors gives respectively 240,208,150,224,288,260 positive divisors, and the smallest absolute evaluations across both signs are 55495,4923936,578016,841739,19936331,5679539. These are exact finite integer checks, not numerical root approximations. Therefore for each nonzero integer p the quartic (7) is squarefree.
+
+As above it defines a genus-one curve, so Siegel yields finitely many integral (j,Y) for fixed p,R. Each j permits at most two choices of A from its quadratic. When j≠−3, t is determined by (6). If j=−3, then AB=(j+3)t=0, B=0 and A=3. The third equation of (6) becomes p(t+3)=R+27, determining t since p≠0. Thus there are finitely many admissible integer solutions for fixed p,R, including the exceptional recovery case.
+
+## 3. Supercritical separation follows
+Since K=(M+R)/e>t, equation (3) gives H>−24. Along an unbounded sequence of admissible solutions, H must tend to positive infinity, because any bounded interval of H contains finitely many integers and each of their slices is finite (R also takes only six values). Rearranging (3),
+\[
+ (a-b)^2/t=24+H K/t-4R/t\to+\infty.
+\]
+This proves the first limit of (2).
+
+To prove the second, recall h=e−a>−6 from hK=R+aj, j≥−3, a<2t and K>t. If h/t^{1/3} did not tend to +∞ along an unbounded sequence, it would have a subsequence converging to a finite L≥0. The exact separation argument can be recalled briefly: e/t−a/t→0, and (1) implies a/t→2, b/t→1, K/t→1. Equation (6) and hK-aj=R give j/t^{1/3}→L/2 and A/t^{2/3}→√L. Consequently
+\[
+ p=(R-j(2A-j))/K\to-L^{3/2}.
+\]
+An integral convergent sequence p must eventually be constant. That would produce infinitely many solutions in a fixed p,R slice (select a fixed R from the finite set), contradicting Section 2. Thus the second limit holds; interchange a,b to prove the third.
+
+These results force any surviving infinite family away from both previously quantized separation regimes. They may guide future integer searches; they do not supply a uniform bound across all H,p.
+
+## 4. Exact reference replay
+Requires SymPy only for polynomial algebra; the integer root check independently enumerates divisors and uses Horner evaluation. The finiteness implication itself uses the cited theorem.
+
+```python
+import sympy as S
+from math import isqrt
+H,R,h,t,p,j,A=S.symbols("H R h t p j A")
+P=S.expand(((4*H+24)*t-h*h-4*R)**2
+           -H*H*(8*t*t-12*t+h*h))
+a,b,c=[P.coeff(t,i) for i in (2,1,0)]
+F=2*h**4+(2*H**2+36*H+16*R+72)*h*h+9*H**2-48*H*R+32*R**2-288*R
+assert S.expand(b*b-4*a*c-16*H*H*F)==0
+assert S.expand(F.subs(H,0)-144*(8*((h*h+4*R)/24)**2
+                            -12*((h*h+4*R)/24)+h*h))==0
+disc=512*(H**2+24*H+72)**2*(H**2+12*H+16*R+18)**2*(9*H**2-48*H*R+32*R**2-288*R)
+assert S.expand(S.discriminant(F,h)-disc)==0
+assert all(isqrt(2*r*(r+9))**2!=2*r*(r+9) for r in range(1,7))
+G=4*j*j+(2*p+12)*j+3*p
+# Verify elimination before using the discriminant:
+eq1=2*(j+3)*t-A*(A+j)
+eq2=2*p*t+(p+4*j)*A-(2*R+p*j+2*j*j)
+assert S.expand((j+3)*eq2-p*eq1-
+    (p*A*A+G*A-(j+3)*(2*R+p*j+2*j*j)))==0
+D=S.expand(G*G+4*p*(j+3)*(2*R+p*j+2*j*j))
+Q=S.cancel(S.discriminant(D,j)/(4096*p**3))
+assert S.Poly(Q,p,R).total_degree()>=7
+expected=[(240,55495),(208,4923936),(150,578016),
+          (224,841739),(288,19936331),(260,5679539)]
+for r in range(1,7):
+    poly=S.Poly(Q.subs(R,r),p).primitive()[1]
+    coeff=list(map(int,poly.all_coeffs()))
+    N=abs(coeff[-1]);assert N>0 and poly.degree()==7
+    ds=set()
+    for v in range(1,isqrt(N)+1):
+        if N%v==0:ds.update([v,N//v])
+    def ev(x):
+        ans=0
+        for k in coeff:ans=ans*x+k
+        return ans
+    m=min(abs(ev(x)) for v in ds for x in (v,-v))
+    assert (len(ds),m)==expected[r-1] and m>0
+    print(r,coeff,len(ds),m)
+# Finite witnessed solution is compatible with both genus-one equations.
+T=1416;aa,bb,ee=1656,2419,2521;rr=5
+kk=4*T-aa-bb;hh=aa-bb;HH=4*ee-4*T-aa-bb
+jj=bb-kk;AA=2*T-aa;pp=ee-aa-2*jj
+assert aa*bb==T*(2*T-3) and kk*ee==T*(2*T-3)+rr
+ff=int(F.subs({H:HH,R:rr,h:hh}))
+dd=int(D.subs({p:pp,R:rr,j:jj}))
+assert ff>=0 and isqrt(ff)**2==ff
+assert dd==(2*pp*AA+int(G.subs({p:pp,j:jj})))**2
+print("PASS quartic eliminations, squarefreeness, all integer-root tests")
+```
+
+**Classical reference:** K. Mahler, “A remark on Siegel's theorem on algebraic curves,” *Mathematika* 2(2) (1955), 116–127, Theorem 1, [DOI 10.1112/S0025579300000759](https://doi.org/10.1112/S0025579300000759). We use only the standard qualitative consequence that a positive-genus affine curve over Q has finitely many integral points. The elimination, nonsingularity checks, exact root census and consequences above are the scoped contribution of this note.
+
+## RIP-13 continuation
+Evidence gate: derive an admissible unbounded solution family with growing slice parameters, or a uniform relation that forces at least one slice parameter to remain bounded or otherwise excludes the remaining regime. Next executable action: investigate coupling between H,p_a,p_b, using their linear definitions together with (1) to bound feasible growth and congruence patterns.
+
+Can the coupled exact relations among H, p_a and p_b force a uniform obstruction to their simultaneous divergence in an admissible three-leaf collapse family?
+
+---
+
+## Source: [r8-positive37-one-zero-twentyeight-midpoint-low8-anchored-residues.md](r8-positive37-one-zero-twentyeight-midpoint-low8-anchored-residues.md)
+
+Source blob: `7b028c0baa2fb9dce3d104c6447ddf9684d58ee5`.
+
+# The surviving twenty-eight-midpoint residue branch: singular anchoring, multiplicity constraints and a negative control
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact extension-field elimination, finite anchored compatibility census and a concrete residue-level witness; not externally peer reviewed.
+
+[Collection index](README.md) · [Twenty-seven-midpoint block census](r8-positive37-one-zero-twentyseven-midpoint-valuations.md) · [Twenty-eight-midpoint bound](r8-positive37-one-zero-twentyeight-midpoint-valuations.md) · [Mixed full-rank exclusions](r8-positive37-one-zero-twentyeight-midpoint-mixed-full-exclusions.md).
+
+**Theorem (restricted).** At a place above seven of a common real number field containing the defects in the one-zero positive R8 spherical reduction, suppose exactly twenty-eight nodes have midpoint valuation. After the earlier mixed and high-block exclusions, the only remaining size/rank case is eight low nodes of rank six, no high nodes and total residue Gram rank seven. In this case all twenty-eight midpoint weights must be singular. Their residue coordinate/defect types number at most two; if two, their defect residues are opposite. Each type's multiplicity is divisible by seven and its scalar pole aggregate has residue zero. The proof also gives an explicit rank-seven residue-level configuration with eight low nodes and twenty-eight copies of one singular midpoint type, satisfying the full scaled polynomial Gram residue and the leading scalar/low-row pole conditions tested here. Hence these local residue checks do not exclude the remaining case. The exhibited matrix is a **negative control for the sufficiency of these checks**, not a lift to a local field, a real spherical design, or a positive rank-37 representation. The global proved midpoint minimum remains twenty-eight.
+
+## 1. Remaining branch and normalized projection census
+
+We use the preceding local reduction and notation. Let t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1). Scale each low row/column of the ordinary Gram by delta_i=1/sqrt(t_i), leaving middle nodes unchanged, and reduce to R over residue field k of characteristic seven. Low pairings have square 6 and diagonal zero; a low-midpoint pairing has square 6u_i where u_i is the nonzero residue of t_i at that midpoint. Middle vectors have norm one and their distinct pairings satisfy P(c_ij)=−2u_i u_j, P(c)=2c²+2c−1. A midpoint is singular when u_i²=2.
+
+With eight low nodes of rank six, if the total residue rank were just six, the full-low arithmetic classification would apply and force every midpoint nonsingular. This is impossible: the full scaled feature Gram has nonzero diagonal on all 36 nodes (low diagonal one, midpoint diagonal 5+u_i²), whereas the features (quadratic tensor, scaled linear coordinate, defect coordinate) in a six-dimensional ambient space have dimension only 21+6+1=28. Thus total residue rank is seven. The low span L is nondegenerate six-dimensional, with orthogonal unit normal H in the residue extension.
+
+Choose a low basis as in the earlier exact census, of Gram theta A where theta²=6, A over F_7 symmetric diagonal zero and off-diagonal ±1, first row normalized positive by sign switching. The two remaining low nodes constitute a two-clique of the normalized sign-pairing extension graph. There are exactly 1080 switched low basis/extension records (all covered by the previous census and regenerated below). Each midpoint X decomposes as y+aH. Its normalized low projection V=y/sqrt(u_i) has basis coordinates over F_7, V=A^(-1)s, where s in {±1}^6 is normalized first sign +1. It must pair allowed signs to both remaining low nodes. Write r=s^T A^(-1)s. No such candidate can have r=0: it would be an extra isotropic low coordinate vector pairing allowed values to all eight low nodes, giving a rank-six low block of size nine, contrary to the exact maximum eight. The finite census finds exactly eight possible normalized projection patterns for every low configuration. Distinct normalized patterns have distinct projective directions: proportional normalized vectors with all basis pairings ±1 differ only by overall sign, fixed by first-pairing normalization. Any three distinct projective projections are independent if considered in a three-dimensional-or-smaller span as follows: if three projective points belonged to dimension two, choose two independent low pairing functionals restricted to that space (possible since the low span is nondegenerate and full six-dimensional). Their normalized pairings ±1 yield only four sign pairs, or two projective choices up to overall sign. This contradicts three distinct projective directions in dimension two.
+
+A midpoint is therefore of form
+
+    X=omega V+aH,   omega²=u!=0,
+    a²+theta*r*omega²=1.
+
+For the full set of eight projections, the homogeneous quadratic tensors of midpoint vectors lie in the span of eight V⊗V tensors, at most six symmetrized H⊗V tensors, and H⊗H, of dimension at most fifteen. The full scaled feature list (quadratic, linear, defect coordinate) thus spans dimension at most 15+7+1=23 on the midpoint nodes. Its Gram on these nodes has nonzero diagonal 5+u_i² for every nonsingular node and zero distinct pairings, as follows from the established scaled K-kernel identity. Therefore not all twenty-eight midpoint nodes can be nonsingular. At least one singular anchor is required.
+
+## 2. Exhaustive anchored type solution over finite extensions
+
+Choose a singular anchor X_0=omega_0 V_0+a_0 H with residue u_0²=2, so u_0=3 or 4 in F_7 and omega_0²=u_0 in F_49. Here a_0²=1−theta r_0 u_0 is nonzero, because theta is not in F_7 and r_0,u_0 are nonzero in F_7. We may choose one orientation root for omega_0 and one for a_0: reflecting the low components of **all** midpoint vectors or reflecting all their normal components preserves every midpoint-middle pairing, norm, signed-residue variable and low-middle squared pairing. These two independent operations can normalize the anchor orientations without losing any candidate configuration under the necessary residue constraints. All 8 anchor projection classes and both u_0 values are examined in each low block record (16 anchors per record).
+
+For another midpoint projection V, r=s^T A^(-1)s, and r_cross=s^T A^(-1)s_0, put
+
+    K=theta*r_cross*omega_0,   B=K²+a_0² theta*r.
+
+Writing its anchor pairing as c=K omega+a_0 a, its distinct-node kernel equation and norm imply
+
+    W(c)=omega²=−P(c)/(2u_0),
+    N(c)=c²+B W(c)−a_0²=2K c omega.
+
+If K!=0 and c!=0, solve omega=N(c)/(2Kc); the pairing must satisfy the quartic N(c)²−4K² c² W(c)=0. If K=0, solve N(c)=0 and then omega²=W(c). If c=0, solve N(0)=0 and omega²=W(0), because the division is not allowed. In all cases recover a=(c−K omega)/a_0, require omega!=0, and verify both original equations exactly. These cases explicitly cover the possible zero cross coefficient and zero pairing without division by them. The anchor itself, if repeated, is among the compatible types because singular u_0 makes P(1)=−2u_0².
+
+All quartic/quadratic coefficients lie in F_49. Across the exact low configurations there are 56 distinct parameter quadruples (r_0,r,r_cross,u_0), representing 138240 ordered projection-anchor records. The verifier factors the degree-at-most-four polynomials over F_49 by exhaustive linear roots and exhaustive irreducible quadratic trials; any remaining cubic has no linear root, hence is irreducible. It checks reconstruction from the factors. The K=0 quadratics factor into two linear factors or a degree-two factor. The K!=0 quartics factor only into 1+1+1+1, 1+1+2 or 1+3 degrees; no degree-four factor remains. All square roots required in the K=0/c=0 cases lie in F_(49²), verified by exhaustive square table. Thus every possible type belongs to the common compositum F_(49^6) of the degree-two and degree-three extensions of F_49. The solver uses F_49(theta), theta²=6, a fixed irreducible cubic over it (verified by absence of all 49 roots), and a quadratic root of a nonsquare which remains nonsquare in the odd-degree cubic extension. For cubic factors it finds a root exactly in the degree-three field, then obtains its two other roots by Frobenius and verifies them. Quadratic roots are enumerated in the quadratic field. No limiting or numeric algebraic-root approximation is used. Each final type is checked against the norm and pairing equations, so the finite list is exhaustive for all algebraic residue extensions.
+
+The verifier returns 180 distinct parameter-solution records; the 56 tuple types have 2,3,4 solutions respectively in 8,28,20 cases. Across actual low configurations the total anchored midpoint candidate count is 21 in 4320 anchors, 22 in 8640, and 32 in 4320. It then builds their compatibility graphs by exact midpoint-pairing equations. The anchor is in each graph; every other vertex pairs correctly with it by construction. The only maximal clique patterns containing the anchor, counted by distinct (singular,nonsingular) types, are
+
+    (1,1): 306720;   (1,2): 8640;   (2,0): 77760.
+
+Independent direct graph checks (instead of relying only on maximal clique traversal) establish no compatible edge between a non-anchor singular and a nonsingular vertex, no compatible pair of non-anchor singular vertices, and no nonsingular triangle. Every singular companion of the anchor has the opposite residue sign; among the anchored companion records, 51840 have different normalized projection and 25920 the same. These checks establish all properties used below. Each nonsingular type can occur at most once: repetition would require P(1)=−2u², i.e. u²=2. Thus any 28-midpoint configuration either has a single singular type and at most two nonsingular types, or consists entirely of at most two singular types of opposite residue signs.
+
+## 3. Exclusion of nonsingular companions
+
+Suppose a single singular type X_0 of residue u occupies n_s middle nodes. Write B for the residue of its integral scalar pole aggregate (integrality follows from the scalar mass/defect identities and the fact this is the only singular sign present). On low scaled rows the low-column contributions vanish by their positive coefficient valuations. For the singular class the exact low pole-correction identity from the prior papers gives mass coefficient (B+n_s)c and defect coefficient u(B+3n_s)c, where c is the ordinary scaled pairing residue with X_0 (c²=6u). Each nonsingular node has its regular b coefficient and defect-weighted b coefficient. Consequently if any nonsingular node has a different normalized low projection from the anchor, these vector equations force a contradiction: if one separate projection direction occurs only once, its nonzero scalar b coefficient cannot vanish under separation by the independent projective directions. Any three different normalized directions are independent as in Section 1. If both nonsingular companions share one distinct projection direction, the anchor class separately gives B+n_s=B+3n_s=0, so n_s is a multiple of seven; here n_s is 26, not. If one companion occurs alone on a distinct projection and the other at the anchor projection, the singleton contradiction applies. Thus all nonsingular companions must use the same normalized projection as the anchor.
+
+Let z be the low projection coefficient of a nonsingular node relative to the anchor's low projection, so its defect residue w=u z² by the normalization. Hence z!=0 and z^4!=1. Its regular b residue is b=1/[2(z^4−1)] because u²=2. The exact scalar equations and low-row equations, reduced using the singular correction, now imply
+
+    B+sum b=0,    B+n_s/4+sum z² b=0,
+    B+n_s+sum z b=0,    B+3n_s+sum z³ b=0.
+
+Eliminating B and simplifying nonzero denominators gives
+
+    sum 1/(z²+1) = sum z/(z²+1) = −4 n_s,
+    sum 1/[(z+1)(z²+1)] = −2 n_s.
+
+For one nonsingular companion, equality of the first two sums gives z=1, impossible. For two companions n_s=26, so the three sums are respectively 1,1,4 in k. Clear denominators and adjoin saturation variable T with T*z_1*(z_1^4−1)*z_2*(z_2^4−1)=1. The resulting ideal over F_7 has exact lexicographic Gröbner basis [1], as checked by the verifier below. This excludes the two-companion case in all extension fields. Thus all 28 midpoint nodes must be singular.
+
+By the anchored compatibility census, they consist of one or two types, the latter with opposite residue signs. If the two projective low directions are distinct, they are independent. The scalar aggregates of the two signs are integral by scalar mass/defect separation. On low rows the reduced equations independently force B_i+n_i=B_i+3n_i=0 for each type by low projective independence and the common residue pairing. Thus every multiplicity n_i is divisible by seven and B_i=0. For a single type the same two equations apply. If both types share a normalized low projection, their low vectors have ratio a with a²=−1. Their low equations are
+
+    B_++n_+ + a(B_-+n_-)=0,
+    B_++3n_+ − a(B_-+3n_-)=0,
+
+which yield B_++B_-=−2(n_++n_-)+a(n_-−n_+). The scalar mass equation gives B_++B_-=0 since low coefficients vanish in residue and there are no highs. Here n_++n_-=28 is zero in k, so a(n_-−n_+)=0; both counts are zero modulo seven, and solving the same two low equations gives B_+=B_-=0. This proves the stated multiplicity and aggregate constraints for the two possible types in every case.
+
+## 4. Explicit residue negative control
+
+The following explicit matrix passes the residue rank and scaled polynomial Gram tests, and the leading scalar/low-row pole equations used above. We include it to distinguish this remaining obstacle from the preceding impossibility results.
+
+Use the symmetric F_7 basis matrix
+
+    A=[[0,1,1,1,1,1], [1,0,1,1,1,1], [1,1,0,1,1,6],
+       [1,1,1,0,6,1], [1,1,1,6,0,6], [1,1,6,1,6,0]].
+
+Work over F_2401=F_49(zeta) with theta²=6 and zeta²=2+theta (2+theta is nonsquare in F_49). Use metric diag(theta A,1) in dimension seven. The eight low coordinates consist of six basis vectors and the following two low component columns, each with zero normal coordinate:
+
+    (4,6,4,6,6,0), (1,3,1,3,0,1).
+
+Take one singular midpoint residue u=3 with sqrt(u)=2theta, normalized low vector V=(5,5,3,3,2,2), and normal coordinate a=5zeta. Repeat the midpoint X=(2theta V,5zeta) twenty-eight times. The independent witness script verifies that the resulting 36-node residue Gram has rank seven, low norms zero, low pairing squares 6, middle norms one, low-middle pairing squares 6u, and P(c_ij)=−2u² for every distinct middle pair. It also checks the **complete scaled polynomial Gram residue**: with lambda_i=0 low, 1 middle and xi_i=1 low, u middle, the matrix
+
+    R∘R + diag(lambda) R diag(lambda) − (1/2)(lambda²)(lambda²)^T + xi xi^T
+
+is diagonal with low entries one and middle entries zero, exactly the required singular scaled kernel residue. Its rank is eight. The scalar/low leading pole conditions are consistent with a single group of multiplicity 28 and aggregate residue B=0, since 28 vanishes in k and the defect correction count is also zero.
+
+This is a genuine finite residue configuration passing the listed constraints. It is **not** an exhibited local lift: the individual pole coefficients are not constructed, and the higher-order Gram and mass equations are not asserted. Nor is it a real positive spherical design. It explains why the preceding first-order obstruction strategy alone does not give a midpoint bound of twenty-nine here.
+
+## 5. Scope and exact reproduction
+
+The standalone anchored solver below generates the low basis/extension records and parameter tuples, factors their quartics by exact polynomial division and checks factor reconstruction, embeds their quadratic/cubic roots in an explicitly verified finite field and checks roots and original equations, and performs both direct forbidden-subset tests and maximal-clique traversal. The final exact Gröbner consistency check handles the two nonsingular projection case with denominator saturation. An independent, much smaller witness script verifies the explicit residue matrix. This theorem gives necessary constraints and a negative control for these tests; it does not assert existence of a local solution or resolve the unrestricted rank-37 problem. The proven global midpoint lower bound remains twenty-eight.
+
+```python
+# Exact exploratory anchored midpoints in common residue field F49^6.
+from itertools import product,combinations
+from collections import Counter
+p=7;n=6
+ADD=[[(x%7+y%7)%7+7*((x//7+y//7)%7)for y in range(49)]for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7)for x in range(49)]
+MUL=[[((x%7)*(y%7)+6*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7)for y in range(49)]for x in range(49)]
+INV=[0]+[next(y for y in range(1,49)if MUL[x][y]==1)for x in range(1,49)]
+ROOT={u:next(a for a in range(1,49)if MUL[a][a]==u)for u in range(1,7)}
+pairs=[(i,j)for i in range(1,n)for j in range(i+1,n)]
+signs=[(1,)+s for s in product((1,6),repeat=n-1)]
+def dot(x,y):return sum(a*b for a,b in zip(x,y))%7
+def inverse(A):
+ M=[list(row)+[int(i==j)for j in range(n)]for i,row in enumerate(A)]
+ for j in range(n):
+  i=next((i for i in range(j,n)if M[i][j]),None)
+  if i is None:return None
+  M[j],M[i]=M[i],M[j];t=pow(M[j][j],-1,7);M[j]=[t*x%7 for x in M[j]]
+  for i in range(n):
+   if i!=j:
+    t=M[i][j];M[i]=[(a-t*b)%7 for a,b in zip(M[i],M[j])]
+ return [row[n:]for row in M]
+params=Counter()
+for bits in product((1,6),repeat=len(pairs)):
+ A=[[0]*n for _ in range(n)]
+ for j in range(1,n):A[0][j]=A[j][0]=1
+ for (i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+ B=inverse(A)
+ if B is None:continue
+ cand=[];coords=[];mid=[]
+ for s in signs:
+  x=tuple(dot(row,s)for row in B);r=dot(s,x)
+  if r==0:cand.append(s);coords.append(x)
+  else:mid.append((s,x,r))
+ for i,j in combinations(range(len(cand)),2):
+  if dot(cand[i],coords[j])not in(1,6):continue
+  M=[(s,x,r)for s,x,r in mid if dot(s,coords[i])in(1,6)and dot(s,coords[j])in(1,6)]
+  for s0,x0,r0 in M:
+   for s,x,r in M:
+    for u0 in(3,4):params[r0,r,dot(s,x0),u0]+=1
+
+def trim(a):
+ a=list(a)
+ while a and not a[-1]:a.pop()
+ return a
+def pa(a,b):
+ c=[0]*max(len(a),len(b))
+ for i,x in enumerate(a):c[i]=x
+ for i,x in enumerate(b):c[i]=ADD[c[i]][x]
+ return trim(c)
+def pm(a,b):
+ c=[0]*(len(a)+len(b)-1)
+ for i,x in enumerate(a):
+  for j,y in enumerate(b):c[i+j]=ADD[c[i+j]][MUL[x][y]]
+ return trim(c)
+def ps(a,s):return trim([MUL[x][s]for x in a])
+def pe(a,x):
+ y=0
+ for c in reversed(a):y=ADD[MUL[y][x]][c]
+ return y
+def div(a,b):
+ a=trim(a);q=[0]*max(0,len(a)-len(b)+1)
+ while len(a)>=len(b):
+  k=len(a)-len(b);t=MUL[a[-1]][INV[b[-1]]];q[k]=t
+  for j,x in enumerate(b):a[k+j]=ADD[a[k+j]][NEG[MUL[t][x]]]
+  a=trim(a)
+ return trim(q),a
+irreducible_quads=[(a,b,1)for a in range(1,49)for b in range(49)if not any(pe((a,b,1),x)==0 for x in range(49))]
+def factor(a):
+ a=ps(a,INV[a[-1]]);out=[]
+ for x in range(49):
+  f=(NEG[x],1)
+  while len(a)>1 and pe(a,x)==0:
+   q,r=div(a,f);assert not r;a=q;out.append(f)
+ if len(a)>4:
+  for f in irreducible_quads:
+   q,r=div(a,f)
+   if not r:out.append(f);a=q;break
+ if len(a)>1:out.append(tuple(a))
+ return out
+
+# F49^3 irreducible cubic f0 from parameter census.
+f0=(8,44,23,1)
+assert not any(pe(f0,x)==0 for x in range(49))
+Z=(0,0,0);O=(1,0,0)
+def kb(x):return(x,0,0)
+def ka(x,y):return tuple(ADD[a][b]for a,b in zip(x,y))
+def kn(x):return tuple(NEG[a]for a in x)
+def ks(x,a):return tuple(MUL[a][b]for b in x)
+def km(x,y):
+ c=[0]*5
+ for i,a in enumerate(x):
+  for j,b in enumerate(y):c[i+j]=ADD[c[i+j]][MUL[a][b]]
+ for d in range(4,2,-1):
+  for i,a in enumerate(f0[:3]):c[d-3+i]=ADD[c[d-3+i]][NEG[MUL[c[d]][a]]]
+ return tuple(c[:3])
+def kp(x,n):
+ y=O
+ while n:
+  if n&1:y=km(y,x)
+  x=km(x,x);n//=2
+ return y
+def ki(x):
+ assert x!=Z;return kp(x,49**3-2)
+def ke(f,x):
+ y=Z
+ for a in reversed(f):y=ka(km(y,x),kb(a))
+ return y
+# F49^6=K[zeta]/(zeta²-delta), delta nonsquare in F49 remains nonsquare in K.
+def pow49(x,n):
+ y=1
+ while n:
+  if n&1:y=MUL[y][x]
+  x=MUL[x][x];n//=2
+ return y
+delta=next(x for x in range(1,49)if pow49(x,24)==6)
+assert kp(kb(delta),(49**3-1)//2)==kb(6)
+LZ=(Z,Z);LO=(O,Z)
+def lb(x):return(kb(x),Z)
+def l2(x):return(kb(x[0]),kb(x[1]))
+def l3(x):return(x,Z)
+def la(x,y):return(ka(x[0],y[0]),ka(x[1],y[1]))
+def ln(x):return(kn(x[0]),kn(x[1]))
+def ls(x,a):return(ks(x[0],a),ks(x[1],a))
+def lm(x,y):
+ a,b=x;c,d=y
+ return(ka(km(a,c),ks(km(b,d),delta)),ka(km(a,d),km(b,c)))
+def li(x):
+ a,b=x;den=ki(ka(km(a,a),kn(ks(km(b,b),delta))))
+ return(km(a,den),kn(km(b,den)))
+def le(f,x):
+ y=LZ
+ for a in reversed(f):y=la(lm(y,x),lb(a))
+ return y
+# E=F49² roots and evaluation.
+def ea(x,y):return(ADD[x[0]][y[0]],ADD[x[1]][y[1]])
+def em(x,y):
+ a,b=x;c,d=y
+ return(ADD[MUL[a][c]][MUL[delta][MUL[b][d]]],ADD[MUL[a][d]][MUL[b][c]])
+def ev(f,x):
+ y=(0,0)
+ for a in reversed(f):y=ea(em(y,x),(a,0))
+ return y
+esq={}
+for a in range(49):
+ for b in range(49):esq[em((a,b),(a,b))]=(a,b)
+from functools import lru_cache
+@lru_cache(None)
+def roots(f):
+ d=len(f)-1
+ if d==1:return(lb(MUL[NEG[f[0]]][INV[f[1]]]),)
+ if d==2:
+  rr=tuple(l2((a,b))for a in range(49)for b in range(49) if ev(f,(a,b))==(0,0));assert len(rr)==2;return rr
+ assert d==3
+ for a in range(49):
+  for b in range(49):
+   for c in range(49):
+    x=(a,b,c)
+    if ke(f,x)==Z:
+     y=kp(x,49);z=kp(y,49);rr=tuple(l3(v)for v in(x,y,z));assert len(set(rr))==3 and all(le(f,v)==LZ for v in rr);return rr
+ raise AssertionError(f)
+@lru_cache(None)
+def types(r0,r,rc,u0):
+ om0=lb(ROOT[u0]);a0sq=ADD[1][NEG[MUL[MUL[7][r0]][u0]]];assert a0sq
+ a0=l2(esq[a0sq,0]);a0i=li(a0);K=MUL[MUL[7][rc]][ROOT[u0]];B=ADD[MUL[K][K]][MUL[a0sq][MUL[7][r]]]
+ W=ps([6,2,2],NEG[INV[MUL[2][u0]]]);N=pa([NEG[a0sq],0,1],ps(W,B))
+ F=pa(pm(N,N),ps([0,0]+W,NEG[MUL[4][MUL[K][K]]])) if K else N
+ fs=factor(F)
+ facprod=[1]
+ for f in fs:
+  facprod=pm(facprod,f)
+  assert len(f)<=4
+ assert facprod==ps(F,INV[F[-1]])
+ cs=set(c for f in fs for c in roots(tuple(f)));out=set()
+ for c in cs:
+  assert le(F,c)==LZ
+  ww=le(W,c)
+  if ww==LZ:continue
+  if K and c!=LZ:
+   om=lm(le(N,c),li(ls(c,MUL[2][K])));oms=[om]
+  else:
+   assert ww[0][1:]==(0,0)and ww[1][1:]==(0,0);x=l2(esq[(ww[0][0],ww[1][0])]);oms=[x,ln(x)]
+  for om in oms:
+   if lm(om,om)!=ww:continue
+   a=lm(la(c,ln(ls(om,K))),a0i)
+   if la(lm(a,a),ls(ww,MUL[7][r]))!=LO:continue
+   assert la(ls(lm(c,c),2),la(ls(c,2),lb(6)))==ls(ww,NEG[MUL[2][u0]])
+   out.add((om,a,ww))
+ return tuple(sorted(out))
+all_types={p:types(*p)for p in params}
+assert len(params)==56 and len(all_types)==56
+assert Counter(map(len,all_types.values()))=={2:8,3:28,4:20}
+print('roots factor cache',roots.cache_info(),'type count distribution',Counter(map(len,all_types.values())),flush=True)
+print('total distinct param solution records',sum(map(len,all_types.values())),flush=True)
+# all candidate types anchor-compatible by exact checks, now pair compatibility.
+@lru_cache(None)
+def compat(A,B,rc):
+ om,a,u=A;om1,a1,u1=B;c=la(ls(lm(om,om1),MUL[7][rc]),lm(a,a1))
+ return la(la(ls(lm(c,c),2),la(ls(c,2),lb(6))),ls(lm(u,u1),2))==LZ
+
+def maximal_cliques(adj):
+ out=[]
+ def rec(R,P,X):
+  if not P and not X:out.append(R);return
+  union=P|X;u=max((i for i in range(len(adj))if union>>i&1),key=lambda i:(P&adj[i]).bit_count()) if union else 0
+  mask=P&~adj[u]
+  while mask:
+   vi=mask&-mask;i=vi.bit_length()-1;mask^=vi
+   rec(R|vi,P&adj[i],X&adj[i]);P^=vi;X|=vi
+ rec(0,(1<<len(adj))-1,0);return out
+stats=Counter();clstats=Counter();structures=Counter();examples={}
+for bits in product((1,6),repeat=len(pairs)):
+ A=[[0]*n for _ in range(n)]
+ for j in range(1,n):A[0][j]=A[j][0]=1
+ for (i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+ B=inverse(A)
+ if B is None:continue
+ cand=[];coords=[];mid=[]
+ for s in signs:
+  x=tuple(dot(row,s)for row in B);r=dot(s,x)
+  if r==0:cand.append(s);coords.append(x)
+  else:mid.append((s,x,r))
+ for i,j in combinations(range(len(cand)),2):
+  if dot(cand[i],coords[j])not in(1,6):continue
+  M=[(s,x,r)for s,x,r in mid if dot(s,coords[i])in(1,6)and dot(s,coords[j])in(1,6)]
+  for s0,x0,r0 in M:
+   for u0 in(3,4):
+    # normalize anchor low and normal orientation by independent reflections of midpoint components.
+    a0=l2(esq[(ADD[1][NEG[MUL[MUL[7][r0]][u0]]],0)]);anchor=(lb(ROOT[u0]),a0,lb(u0))
+    tv=[(s0,x0,anchor)]
+    for s,x,r in M:
+     for ty in all_types[r0,r,dot(s,x0),u0]:
+      if (s,x,ty)==tv[0]:continue
+      tv.append((s,x,ty))
+    stats[len(tv)]+=1
+    adj=[0]*len(tv)
+    for a,b in combinations(range(len(tv)),2):
+     if compat(tv[a][2],tv[b][2],dot(tv[a][0],tv[b][1])):adj[a]|=1<<b;adj[b]|=1<<a
+    sg=[lm(ty[2],ty[2])==lb(2)for s,x,ty in tv]
+    assert sg[0]
+    # Every candidate other than the anchor is anchor-compatible by the
+    # exact solved pair equation; direct forbidden-subset checks independently
+    # certify the claimed maximal patterns.
+    assert adj[0]==((1<<len(tv))-2)
+    SS=[i for i in range(1,len(tv)) if sg[i]];NN=[i for i in range(1,len(tv)) if not sg[i]]
+    assert not any(adj[i]>>j&1 for i in SS for j in NN)
+    assert not any(adj[i]>>j&1 for i,j in combinations(SS,2))
+    assert not any(all(adj[i]>>j&1 for i,j in combinations(tr,2))for tr in combinations(NN,3))
+    for i in SS:
+     same=tv[i][0]==tv[0][0];opposite=tv[i][2][2]==ln(tv[0][2][2]);identical=tv[i][2][2]==tv[0][2][2]
+     assert opposite and not identical
+     structures[same,opposite,identical]+=1
+    for mask in maximal_cliques(adj):
+     if not mask&1:continue
+     ss=sum(1 for i in range(len(tv))if mask>>i&1 and sg[i]);nn=mask.bit_count()-ss
+     clstats[ss,nn]+=1
+     key=(ss,nn)
+     if key not in examples:examples[key]=(A,cand[i]if False else None, [tv[z]for z in range(len(tv))if mask>>z&1])
+assert stats=={21:4320,22:8640,32:4320}
+assert clstats=={(1,1):306720,(1,2):8640,(2,0):77760}
+print('candidate count distribution',sorted(stats.items()))
+print('anchored clique counts',sorted(clstats.items()))
+print('compat cache',compat.cache_info())
+assert structures=={(False,True,False):51840,(True,True,False):25920}
+print('singular companion structure',sorted(structures.items()))
+
+# Two nonsingular companions in the one-singular-type branch, same projection:
+# saturated scalar/low pole equations in F7, valid over all extensions.
+import sympy as S
+x,y,T=S.symbols('x y T');zs=[x,y];n=26
+f=[sum(1/(z*z+1)for z in zs)+4*n,sum(z/(z*z+1)for z in zs)+4*n,
+   sum(1/((z+1)*(z*z+1))for z in zs)+2*n,T*S.prod(z*(z**4-1)for z in zs)-1]
+G=S.groebner([S.fraction(S.cancel(x))[0]for x in f],T,x,y,modulus=7)
+assert list(G)==[1]
+print('Two nonsingular low projections: saturated Groebner basis [1].')
+
+```
+
+Exact anchored verification output:
+
+```text
+roots factor cache CacheInfo(hits=105, misses=27, maxsize=None, currsize=27) type count distribution Counter({3: 28, 4: 20, 2: 8})
+total distinct param solution records 180
+candidate count distribution [(21, 4320), (22, 8640), (32, 4320)]
+anchored clique counts [((1, 1), 306720), ((1, 2), 8640), ((2, 0), 77760)]
+compat cache CacheInfo(hits=5041924, misses=3836, maxsize=None, currsize=3836)
+singular companion structure [((False, True, False), 51840), ((True, True, False), 25920)]
+Two nonsingular low projections: saturated Groebner basis [1].
+```
+
+Independent residue witness:
+
+```python
+# Explicit *residue-level negative control*, not a lifted local solution.
+# F49 theta^2=6, F2401 zeta^2=(2+theta).
+ADD=[[(x%7+y%7)%7+7*((x//7+y//7)%7)for y in range(49)]for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7)for x in range(49)]
+MUL=[[((x%7)*(y%7)+6*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7)for y in range(49)]for x in range(49)]
+def pow49(x,n):
+ y=1
+ while n:
+  if n&1:y=MUL[y][x]
+  x=MUL[x][x];n//=2
+ return y
+assert pow49(9,24)==6
+D=9;Z=(0,0);O=(1,0)
+def e(x):return(x,0)
+def add(x,y):return(ADD[x[0]][y[0]],ADD[x[1]][y[1]])
+def neg(x):return(NEG[x[0]],NEG[x[1]])
+def mul(x,y):
+ a,b=x;c,d=y
+ return(ADD[MUL[a][c]][MUL[D][MUL[b][d]]],ADD[MUL[a][d]][MUL[b][c]])
+def inv(x):
+ a,b=x;t=ADD[MUL[a][a]][NEG[MUL[D][MUL[b][b]]]]
+ v=pow49(t,47);return(MUL[a][v],NEG[MUL[b][v]])
+def rank(A):
+ A=[row[:]for row in A];r=0
+ for j in range(len(A[0])):
+  i=next((i for i in range(r,len(A))if A[i][j]!=Z),None)
+  if i is None:continue
+  A[r],A[i]=A[i],A[r];v=inv(A[r][j]);A[r]=[mul(v,x)for x in A[r]]
+  for i in range(r+1,len(A)):
+   v=A[i][j];A[i]=[add(x,neg(mul(v,y)))for x,y in zip(A[i],A[r])]
+  r+=1
+ return r
+A=[[0,1,1,1,1,1],[1,0,1,1,1,1],[1,1,0,1,1,6],[1,1,1,0,6,1],[1,1,1,6,0,6],[1,1,6,1,6,0]]
+B=[[e(7*A[i][j])for j in range(6)]+[Z]for i in range(6)]+[[Z]*6+[O]]
+low=[[e(int(i==j))for j in range(6)]+[Z]for i in range(6)]
+low += [[e(x)for x in v]+[Z]for v in [(4,6,4,6,6,0),(1,3,1,3,0,1)]]
+u=3;V=(5,5,3,3,2,2);omega=e(14);a=(0,5)
+X=[mul(omega,e(x))for x in V]+[a]
+assert mul(omega,omega)==e(u)
+P=low+[X]*28
+
+def inner(x,y):
+ z=Z
+ for i in range(7):
+  for j in range(7):z=add(z,mul(mul(x[i],B[i][j]),y[j]))
+ return z
+G=[[inner(x,y)for y in P]for x in P]
+assert rank(G)==7
+for i in range(36):
+ assert G[i][i]==(Z if i<8 else O)
+ for j in range(i):
+  if i<8:assert mul(G[i][j],G[i][j])==e(6)
+  elif j<8:assert mul(G[i][j],G[i][j])==e(6*u%7)
+  else:assert G[i][j]==O and (-2*u*u)%7==3
+# Complete scaled polynomial Gram residue; low diagonal one, all middle zero.
+for i in range(36):
+ for j in range(36):
+  lam_i=int(i>=8);lam_j=int(j>=8);xi_i=1 if i<8 else u;xi_j=1 if j<8 else u
+  z=add(mul(G[i][j],G[i][j]),mul(e(lam_i*lam_j),G[i][j]))
+  z=add(z,e((-4*lam_i*lam_j+xi_i*xi_j)%7))
+  assert z==(O if i==j and i<8 else Z)
+# Tested leading scalar/low pole sums for one repeated singular type.
+n=28;B0=0
+assert (B0+n)%7==0 and (B0+3*n)%7==0 and (B0+pow(4,-1,7)*n)%7==0
+print('Explicit residue negative control: low8, repeated singular midpoint28, rank7.')
+print('All low/middle squares and complete scaled polynomial Gram residue passed.')
+print('Scalar/low leading pole equations allow aggregate residue zero.')
+print('This is not a lift or a full positive rank representation.')
+
+```
+
+Exact witness output:
+
+```text
+Explicit residue negative control: low8, repeated singular midpoint28, rank7.
+All low/middle squares and complete scaled polynomial Gram residue passed.
+Scalar/low leading pole equations allow aggregate residue zero.
+This is not a lift or a full positive rank representation.
+```
+
+---
+
+## Source: [g2-expanded-low-boundary-criterion.md](g2-expanded-low-boundary-criterion.md)
+
+Source blob: `26f9c6d4206e4fabbbb807c0d81ca22af654cdde`.
+
+# Expanded analytic low-boundary criterion in the seven-dimensional G₂ family
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+## Statement
+
+Use the graph and seven-dimensional capacity family of [the uniform weighted-cycle classification](g2-seven-dimensional-twin-classification-neighborhood.md):
+
+$$w=(a,u,a,v,a,p,x,b,y,q,c,d),\qquad b=(p+q)/2,$$
+
+with all variables nonnegative, $u+v+x+y=2(a+b)$, and $5a+5b+c+d=1$. If
+
+$$0<a\le1/400,\quad 0\le u\le1/20,\quad b\ge11/100,\quad q\ge1/20,$$
+
+there is a fractional half of edge cost strictly less than $1/50$. This provides an additional, substantially wider local criterion transverse to the new low equality segment. It is not a complete proof for the seven-dimensional family; the separate continuous certification tree uses the earlier neighborhood criterion, not this new one.
+
+## Proof
+
+Partition the vertices into five groups in cycle order
+
+$$V=\{3\},\ B=\{7,9\},\ C=\{0,1,10\},\ A=\{5,6,8\},\ D=\{2,4,11\}.$$
+
+Write each group name also for its summed capacity. The actual graph is a subgraph of the complete cycle blow-up $V-B-C-A-D-V$ plus the three extra edges 01,12,04. For any half these additional products are bounded by
+
+$$J=a^2+2au=a(a+2u)\le41/160000.$$
+
+Let the largest independent pair in the weighted cycle have mass $t=2/5+M$. The weighted C5 witness bound proved in the predecessor paper is zero if $t\ge1/2$, and otherwise at most
+
+$$1/50-3M/20-M^2/2.$$
+
+If $t\ge1/2$, lifting its zero-cost quotient witness costs at most $J<1/50$. If $t<1/2$ and $M\ge20J/3$, the quotient margin exceeds $J$ (since $J>0$ and hence $M>0$), so lifting again gives strict cost.
+
+For the remaining case $M<20J/3$, every independent pair mass lies between $2/5-4M$ and $2/5+M$, and every group mass lies between $1/5-2M$ and $1/5+3M$, as established in the predecessor proof. Saturate the independent groups C,D. The residual $r=1/2-C-D$ lies in $[1/10-M,1/10+4M]$. Since $M<20J/3\le41/24000$, take precisely $1/20$ of the residual at vertex 9, and put $r-1/20$ at vertex 7. This is feasible: $q\ge1/20$ and $0\le r-1/20\le1/20+4M<11/100\le b$.
+
+The complete blow-up cost is $Cr$. In the actual graph, vertex 1 does not see 9, and 0 does not see 7. Since C is saturated, these two absent edges save $u/20+a(r-1/20)$ compared with that cost. After the extra-edge bound,
+
+$$\begin{aligned}
+C(h)&\le(1/5+3M)(1/10+4M)+J-u/20-a(1/20-M)\\
+&=1/50+11M/10+12M^2+J+aM-(a+u)/20\\
+&<1/50+\left(25/3+(1600/3)J+(20/3)a\right)J-(a+u)/20\\
+&<1/50+(17/2)J-(a+u)/20\\
+&\le1/50+17a/800+17u/400-(a+u)/20<1/50.
+\end{aligned}$$
+
+The second strict inequality uses $J\le41/160000$ and $a\le1/400$; their substitution makes the parenthesized coefficient at most $1273/150<17/2$. The next line uses $J\le(a+2u)/400$. Finally both coefficients after subtracting $(a+u)/20$ are negative, and $a>0$.
+
+This proves the criterion, including arbitrary admissible allocations of the other variables in the specified region. Together with the previous exact theorem on $a=0$, it certifies a larger relative neighborhood of the low equality segment without any finite-grid assumption or introduced numerical threshold.
+
+## Next falsifiable question
+
+Can a finite collection of quotient-group assignments and explicit missing-edge compensations cover every seven-dimensional capacity outside the two uniform weighted-C5 strata, so that the continuous tree can be replaced by a direct analytic proof? The next evidence should be exact inequalities or rational polyhedral regions covering a specified portion, with any uncovered point retained as a gap. Do not infer a global analytic proof from local criteria or from the computational tree.
+
+---
+
+## Source: [next-denominator-sparse-feasibility.md](next-denominator-sparse-feasibility.md)
+
+Source blob: `4b1db209941053bd1bbe5f48f7968c9e37c789c9`.
+
+# Next-denominator sharp profiles: an exact LOW obstruction and bounded HIGH sparse feasibility search
+
+**Group 13 mathematical research grid — scoped result.** Let d=s−2 correspond to the primitive sharp gap d−1. The previous theorem classified the next least denominator D=d+1 into LOW/HIGH deficit profiles. Here we test whether moving to that denominator can beat the exact two-path modulus achieved at denominator d. No global modulus optimum, no archived target data, no live optimizer. The dense star-core construction with columns on more than two rows is outside scope.
+
+## 1. The two profiles and comparison reference
+
+Set s=D+1=d+2. For a unit a modulo D the forced deficit profiles h, with f=1−h/D, are
+~~~text
+LOW:  (a, D−a, D−1 ordinary ones),    sum f = d + 1/D.
+HIGH: (2, a, D−a, D−2 ordinary ones), sum f = d.
+~~~
+These are the necessary carry profiles proved in the preceding one-slack note. They are not themselves certificates of a primitive LP residual. We compare against the constructive denominator-d modulus
+~~~text
+M_d^ref = min_{a unit mod d}
+  d(d+a)(d+1)(d+u)(2d−1)^(d−3),   u=−a^(-1) mod d,
+~~~
+for d≥3, and M_2^ref=18. This is the restricted two-path exact-quotient optimum already proved at denominator d, not a global modulus optimum.
+
+The relation model is a nonnegative full-rank square A of s columns, positive integral x=A f with exact cyclic relation lattice Λ=A Z^s+Zx and distinct nonzero support labels. Primitivity of x means only 0 and x are balanced integer vectors in [0,x]. The rational cover must use primitive atoms, and the configuration-LP dual must lower-bound the price of every nonempty primitive supported balanced multiset. These requirements cannot be inferred merely from a smaller index or positive A^(-T)1.
+
+## 2. LOW: exact determinant obstruction for all two-sparse topologies
+
+**Theorem 1.** In the LOW profile, no full-rank nonnegative relation matrix with at most two nonzeros per column, a primitive residual, and an exact cyclic augmented quotient can beat M_d^ref. This is independent of whether the nonintegral dual price is actually feasible. In fact
+~~~text
+m ≥ D · min_{a unit mod D}[(D+a)(D+1)(D+u)] · (2D−1)^(D−4),
+u=−a^(-1) mod D,
+~~~
+and this bound is strictly greater than M_d^ref for every d≥2.
+
+**Proof.** The LOW profile is complementary, now at denominator D with D−1 ordinary ones rather than D. Any two f coordinates sum to at least one. The witness argument from the preceding complete functional-topology theorem identifies a diagonal entry D_i>x_i in each distinct row, with at most one weighted off-diagonal column entry W_j into a parent row. Strict row inequalities, integrality, and the explicit inverse-class negative witness prove the same necessary row lower bounds
+~~~text
+D_i ≥ D + Σ_(j child of i) W_j α_ij,
+α_ij=(−h_j h_i^(-1)) mod D ∈{1,…,D−1}.
+~~~
+That proof used complementarity, least denominator, and primitivity, not integrality of the total cover price. Its weighted-parent nonnegativity check uses the strict witness row inequality, so works without a dual hypothesis. For every prime p|D, each component has nonzero h kernel modulo p and every leaf row is zero; exact cyclic quotient after adjoining x forces the sum of max(1, leaf count) over components to be at most two. Weighted determinant monotonicity and cutting each cycle at an attachment (or any row of a pure cycle) reduce to a weakly smaller unit forest product with at most two leaves. A branching row can be cut further without increasing this product. Thus the same arithmetic lower bound from reconnecting one/two optimal unit paths into a cyclic arrangement applies with parameter D. The optimal complementary cyclic product now has D−1 ordinary numerators, so its adjacent-pair expression has exponent D−2 rather than D−1:
+~~~text
+P_c,min = min_a (D+a)(D+u)(D+1)(2D−1)^(D−2).
+~~~
+This follows by the same comparison of separated vs adjacent products; all factors differ only by the number of ordinary-to-ordinary transitions. Cutting two terminal positions costs at most two factors 2D−1 and inserts two D factors, then dividing determinant by D gives the stated lower. For a single path the bound is larger by factor (2D−1)/D.
+
+For d=2 the displayed lower is at least 3·4³/5>18. For d≥3, since a,u≥1, the LOW lower is at least
+~~~text
+(d+1)(d+2)^3 (2d+1)^(d−3).
+~~~
+The prior reference is at most its a=1 construction
+~~~text
+d(d+1)^2 (2d−1)^(d−2).
+~~~
+Their ratio is greater than one if
+~~~text
+(d+2)^3 (1+2/(2d−1))^(d−3) > d(d+1)(2d−1).
+~~~
+Use the first three nonnegative binomial terms (the last zero if d<5) and multiply by (2d−1)^2. The resulting difference is
+~~~text
+2d^5 + 32d^4 − 35d^3 − 123d^2 + 117d + 248
+ = 2t^5 + 62t^4 + 529t^3 + 1830t² + 2700t + 1625,
+ t=d−3≥0,
+~~~
+strictly positive. This proves the claimed strict lower comparison. ∎
+
+Thus LOW cannot improve in the entire two-sparse model. The nonintegral dual value is real and would need separate LP verification for a construction, but it cannot rescue a modulus beaten by this necessary inequality.
+
+## 3. HIGH: exact unit-path/cycle finite model and primitive row obstruction
+
+The HIGH profile has an extra h=2, possibly nonunit when D is even or repeated when a or D−a is 2. The preceding complementary topology theorem does not directly apply: the inverse-class witness can be blocked at the extra 2, and in some profiles distinct witness rows are not forced.
+
+We therefore explicitly restrict the finite search to diagonal-witness nonnegative matrices arranged in disjoint **unit directed path or cycle blocks**, with positive integer diagonal entries v_i. Each row has its diagonal and, if not terminal, a single unit entry in the next column (cyclic closure in cycle blocks). All rows are constrained to give 0<x_i<v_i, not assumed automatically for arbitrary HIGH matrices.
+
+### Why at most two blocks?
+
+Every unit path or cycle block has a cyclic raw quotient of determinant order N_k. For every odd prime p|D, all h coordinates are units modulo p (the possible extra 2 is also a unit), so each block raw quotient has mod-p defect at least one via A h=0 mod p. If D has no odd prime, D=2^j≥4; take p=2. Each block containing a unit numerator has the same defect argument. A block containing only the nonunit extra h=2 would be a singleton with diagonal divisible by D/2, hence also has defect at least one. Thus there is always a prime divisor of D with total defect at least the number of blocks. Adjoining x can reduce it by at most one; exact cyclic quotient requires at most two blocks. This also covers odd D directly, including D=3.
+
+### Necessary row bounds under primitive HIGH residual
+
+At a nonterminal row i let the successor's deficit be h_next. Strict row witness imposes
+~~~text
+v_i h_i+h_next ≥ 2D,   divisible by D.
+~~~
+At a terminal replace h_next by zero and the required lower sum by D. For an ordinary row h_i=1 the nonterminal lower diagonal is v_i≥2D−h_next.
+
+For a nonterminal special row with h_i=H≠1,2 (a unit), define j=H^(-1) mod D and α=(−j h_next mod D), in {1,…,D−1}; the successor h=2 cannot give zero because j is a unit and D≥3. Then **primitivity additionally requires v_i≥D+α.**
+
+Indeed choose fractional-class numerators g_k=(−j h_k mod D) except at i replace g_i=D−1 by −1. Ordinary coordinates are at most their f numerators; the complementary special has g=1, at most its f numerator. The extra h=2 coordinate also satisfies g≤D−2: exceeding it would give −2j≡−1 mod D, so 2j≡1 and because j=H^(-1), would force H=2, excluded. Thus the constructed λ=g/D≤f coordinatewise. Every coordinate other than i is positive (even the extra 2 since j unit and D≥3). If v_i≤α the row y_i=(α−v_i)/D is nonnegative, while its predecessor row, if present, contributes a positive diagonal term at least 2/D to offset the one negative unit term −1/D. This works for both path and cycle closure. Other rows are positive. The vector y=Aλ is integral, balanced, nonempty proper, contradiction. Since v_i≡α mod D, strict v_i>α forces v_i≥D+α. ∎
+
+This necessary bound is useful but does not yet resolve h=2 rows in general. In even D, a nonterminal h=2 row is impossible in the unit model unless its successor has even numerator (all other numerators are odd by coprimality), so the solitary extra 2 must be terminal. In odd D there may be one or two h=2 rows; a separate weighted-parent/branch argument would be needed to generalize this witness beyond unit paths/cycles.
+
+## 4. Exact bounded search below the prior modulus
+
+For HIGH D=3,…,10, enumerate every unit path/cycle block template under the stated diagonal-witness and at-most-two-block model:
+- every coprime complementary pair (unordered a,D−a), all placements of these two numerators and the extra 2 among ordinary ones;
+- one path, one cycle, or each split into two nonempty blocks with path or (length at least two) cycle independently;
+- quotient by permutation of entire blocks and cyclic rotations within cycle blocks (path order remains oriented). These are canonical templates, not labeled candidate multiplicities.
+
+For each row solve the strict witness integrality congruence for the smallest allowed integer diagonal ≥2. If no solution exists, discard the template. For terminal, require the least positive integral target at x_i<D_i. Each row's subsequent diagonals form an arithmetic progression of step D/gcd(D,h_i). Since every diagonal is at least two, block determinants (product of diagonals for paths, product plus the signed cycle permutation for cycles) are strictly increasing in each diagonal. Thus a recursive coordinate enumeration with the remaining diagonals at their minima is an exact pruning rule: stop increasing a diagonal as soon as even that minimum-completion index reaches the reference. This exhausts every allowed positive diagonal vector with index strictly below M_d^ref, not just its minimal diagonal vector.
+
+The index is N/D (N the product of block determinants), because x=A f has exact order D modulo Aℤˢ. Each unit path/cycle block's raw quotient is cyclic of its determinant order N_k; signed recurrence labels with terminal label one witness this by the index. Let q_k be the residue of the x part of that block in Z/N_k. With two blocks the augmented quotient is cyclic iff gcd(gcd(N_1,N_2),q_1,q_2)=1: the mod-p defect before adjoining is two exactly at common prime divisors, and it falls to one iff at least one q_k is nonzero at p. This checks exact cyclicity, not just existence of a congruence containing the chosen columns.
+
+For cyclic cases, check primitive residual directly by fractional classes in the exact augmented lattice. If y=Aλ lies in [0,x], choose t=−min λ for a negative minimum; a nonnegative interior row forces max λ≥v_min t (a terminal cannot be negative). At a maximizing row, including possible terminal, max λ≤F(1+1/v_min)+t/v_min for F=max f<1. Hence t≤F/(v_min−1)<1, using v_min≥2. The maximum is less than two; the all-nonnegative case is even simpler. Thus every λ coordinate lies in (−1,2). In each of D fractional classes, enumerate exactly the integer parts −1,0,1 satisfying this interval, and enforce 0≤Aλ≤x along each path or cycle, including its terminal/closing row. The components are independent conditional on the common fractional class. Class zero must admit only zero, class one only f, and every other class must have at least one component infeasible; otherwise a proper balanced subvector exists. This is complete within the model.
+
+If any candidate passed primitivity, the validator would independently check label distinctness/nonzero via exact lattice membership of e_i and e_i−e_j, and solve the rational dual Aᵀz=1. For HIGH, sum f=d is integer, so a strictly positive such dual on a genuine exact distinct-label lattice certifies price≥1 for all nonzero balanced nonnegative vectors. It then gives full LP value d with the stated cover. No candidate reaches this final gate in the bounded undershoot search. For six small cyclic negative cases we still independently reconstruct residue labels, enumerate the entire residue box and verify positive rational covector and price d, including the explicit distinct-label failure example below. This avoids mistaking the positive covector alone for a valid dual when labels collide.
+
+### Results
+
+| D | Canonical templates | Integral strict-row templates | Smaller-min templates | All diagonal candidates smaller than reference | Noncyclic | Cyclic but nonprimitive | Valid primitive sharp |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 26 | 26 | 1 | 1 | 0 | 1 | 0 |
+| 4 | 95 | 26 | 3 | 5 | 0 | 5 | 0 |
+| 5 | 491 | 491 | 33 | 38 | 17 | 21 | 0 |
+| 6 | 273 | 57 | 9 | 45 | 16 | 29 | 0 |
+| 7 | 3865 | 3865 | 457 | 1124 | 542 | 582 | 0 |
+| 8 | 4420 | 744 | 559 | 29715 | 16587 | 13128 | 0 |
+| 9 | 9851 | 9851 | 1285 | 4622 | 3030 | 1592 | 0 |
+| 10 | 10110 | 1430 | 628 | 4647 | 3086 | 1561 | 0 |
+| **Total** | **29131** | **16490** | **2975** | **40197** | **23278** | **16919** | **0** |
+
+Every one of the 16,919 cyclic failures comes with an exact proper nonempty balanced witness from the bounded class enumeration, directly checked in the original integer box. There are 44 independent augmented-minor cyclicity checks and six direct small residue-box/positive-covector checks. These are finite synthetic counts, not a proof for all denominators or weighted/branching graphs.
+
+Explicit distinct-label negative example at D=4 (d=3):
+~~~text
+h=(1,1,1,3,2), diagonals=(4,7,5,2,2),
+blocks: singleton followed by a four-row unit path,
+m=140 < M_3^ref=240,
+x=(3,6,4,1,1),    r=(35,120,4,138,1),
+proper balanced y=(2,4,3,1,0),
+z=(1/4,1/7,6/35,29/70,41/140).
+~~~
+All labels distinct; cyclic lattice exact by the unit block quotient and augmentation test; z is strictly positive and Aᵀz=1, z·x=3. Since HIGH has sum f=3 integral, every balanced supported nonnegative vector has positive integral price, so this is a valid full dual and L=3. But y is proper balanced, hence I≥2 and it does not attain sharp gap two. The smaller index and positive exact LP dual alone are insufficient.
+
+### Stronger necessary-diagonal control
+
+A separate scan imposes the proved primitive row bound v_i≥D+α on every nonterminal h_i not 1 or 2. Scan all canonical templates through D=12 using the minimum diagonals under this stronger requirement, without needing any cyclic or primitivity filter. All additional diagonal increases increase the index. In D=4,…,12 there is not **even a raw determinant** below the reference; D=3 has the already rejected m15 template. Across these ten denominators there are 96,188 canonical templates and 65,957 integral ones passing local congruences. The minima with the stronger row condition are listed in the supplemental output. This local bound explains much of the earlier negative search. It is not yet an all-parameter inequality for HIGH.
+
+## Next falsifiable question
+
+Can the HIGH profile's exceptional h=2 row permit an undershooting **weighted or branching** sparse relation topology, or can its finite row bound be strengthened enough to prove a denominator-uniform obstruction? The necessary special-row witness above handles every other nonordinary coordinate; h=2 is exceptional because the inverse-class negative witness can push another fractional coordinate above its target, especially if two 2 numerators are present or D is even. Moreover when a=1 one cannot automatically match witnesses bijectively because the extra 2 and numerator D−1 have pair sum exceeding D.
+
+Evidence required: derive an exact all-parameter primitivity obstruction for h=2 or the unmatched-witness alternative, or exhibit a weighted/branched sparse matrix with exact cyclic index below reference, distinct labels, primitive residual and positive full configuration dual. Next executable action: test small weighted rooted/unicyclic HIGH templates filtered by the non-2 inverse-class bounds, then derive a symbolic determinant lower bound including the exceptional row or identify an explicit valid counterexample. This remains open; no global HIGH or next-denominator modulus optimum is claimed.
+
+## Appendix: standalone bounded replay
+
+The first executable script includes the LOW inequality arithmetic control for d=2,…,100, direct HIGH bounded validation and independent small cyclic/box controls. It uses standard Python 3 only. Its output is JSON lines. The second script is the stronger necessary-diagonal finite scan. Their recorded results follow.
+
+~~~python
+import itertools,math,json
+from collections import Counter
+from fractions import Fraction
+# import scan functions without its top-level loop
+import itertools,math
+from collections import Counter
+def bound(d):
+    if d==2:return 18
+    return min(d*(d+a)*(d+1)*(d+(-pow(a,-1,d))%d)*(2*d-1)**(d-3) for a in range(1,d) if math.gcd(a,d)==1)
+def min_diag(D,h,nxt):
+    g=math.gcd(D,h)
+    if nxt%g:return None
+    step=D//g
+    lo=max(2,((D if nxt==0 else 2*D-nxt)+h-1)//h) # terminal must give x<h? terminal D*h>=D
+    rr=(-nxt//g*pow(h//g,-1,step))%step if step>1 else 0
+    return lo+(rr-lo)%step
+def build(D,h,blocks):
+    di=[];N=[]
+    for i,j,cyclic in blocks:
+        vals=[]
+        for k in range(i,j):
+            nxt=h[k+1] if k+1<j else (h[i] if cyclic else 0)
+            t=min_diag(D,h[k],nxt)
+            if t is None:return None
+            vals.append(t)
+        det=math.prod(vals)+((-1)**(j-i-1) if cyclic else 0)
+        if det==0:return None
+        di.extend(vals);N.append(abs(det))
+    return di,N
+
+
+def matrix(D,blocks):
+    n=len(D);A=[[0]*n for _ in range(n)]
+    for i,j,c in blocks:
+        for k in range(i,j):
+            A[k][k]=D[k]
+            if k+1<j:A[k][k+1]=1
+            elif c:A[k][i]=1
+    return A
+
+def block_data(D,h,di,blocks):
+    A=matrix(di,blocks);s=len(h);f=[Fraction(D-v,D) for v in h]
+    x=[sum(a*b for a,b in zip(row,f)) for row in A];assert all(v.denominator==1 and 0<v<di[i] for i,v in enumerate(x));x=list(map(int,x))
+    N=[];q=[]
+    for i,j,c in blocks:
+        det=math.prod(di[i:j])+((-1)**(j-i-1) if c else 0)
+        r=[0]*(j-i);r[-1]=1
+        for k in range(j-i-2,-1,-1):r[k]=-di[i+k+1]*r[k+1]
+        N.append(abs(det));q.append(sum(a*b for a,b in zip(r,x[i:j]))%abs(det))
+    assert math.prod(N)%D==0
+    cy=len(N)==1 or math.gcd(math.gcd(*N),*q)==1
+    return A,f,x,N,cy
+
+def options_exists(D,di,x,h,block,t,exclude=None):
+    i,j,c=block;g=[(-t*h[k])%D for k in range(i,j)]
+    opts=[[v+D*z for z in (-1,0,1) if -D<v+D*z<2*D] for v in g]
+    for first in opts[0]:
+        def walk(k,z):
+            if k==j:
+                last=di[j-1]*z[-1]+(first if c else 0)
+                if not 0<=last<=D*x[j-1]:return None
+                if exclude is not None and z==exclude:return None
+                return z
+            for v in opts[k-i]:
+                if 0<=di[k-1]*z[-1]+v<=D*x[k-1]:
+                    ans=walk(k+1,z+[v])
+                    if ans is not None:return ans
+            return None
+        ans=walk(i+1,[first])
+        if ans is not None:return ans
+    return None
+
+def primitive(D,di,x,h,blocks):
+    for block in blocks:
+        i,j,c=block
+        for t,ex in [(0,[0]*(j-i)),(1,[D-v for v in h[i:j]])]:
+            alt=options_exists(D,di,x,h,block,t,ex)
+            if alt is not None:
+                z=[0]*len(h) if t==0 else [D-v for v in h];z[i:j]=alt;return z
+    for t in range(2,D):
+        z=[]
+        for block in blocks:
+            ans=options_exists(D,di,x,h,block,t)
+            if ans is None:break
+            z+=ans
+        else:return z
+    return None
+
+def solve(A,b):
+    n=len(A);M=[list(map(Fraction,row))+[Fraction(t)] for row,t in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j]);M[i],M[j]=M[j],M[i];v=M[j][j];M[j]=[u/v for u in M[j]]
+        for i in range(n):
+            if i!=j:
+                v=M[i][j];M[i]=[a-v*b for a,b in zip(M[i],M[j])]
+    return [row[-1] for row in M]
+
+def in_lattice(D,h,lam):
+    return any(all((v+Fraction(t*a,D)).denominator==1 for v,a in zip(lam,h)) for t in range(D))
+
+def det(A):
+    a=[list(row) for row in A];n=len(a)
+    if not n:return 1
+    sign=1;prev=1
+    for k in range(n-1):
+        j=next((j for j in range(k,n) if a[j][k]),None)
+        if j is None:return 0
+        if j!=k:a[j],a[k]=a[k],a[j];sign=-sign
+        p=a[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                z=a[i][j]*p-a[i][k]*a[k][j];assert z%prev==0;a[i][j]=z//prev
+            a[i][k]=0
+        prev=p
+    return sign*a[-1][-1]
+
+def minor_gcd(A,k):
+    g=0
+    for I in itertools.combinations(range(len(A)),k):
+        for J in itertools.combinations(range(len(A[0])),k):
+            g=math.gcd(g,det([[A[i][j] for j in J] for i in I]))
+            if g==1:return 1
+    return g
+
+def labels_small(D,di,blocks,x,N):
+    m=math.prod(N)//D;local=[];q=[]
+    for i,j,c in blocks:
+        r=[0]*(j-i);r[-1]=1
+        for k in range(j-i-2,-1,-1):r[k]=-di[i+k+1]*r[k+1]
+        local.append(r);q.append(sum(a*b for a,b in zip(r,x[i:j])))
+    if len(N)==1:coeff=[1]
+    else:
+        coeff=next((list(v) for v in itertools.product(*[range(0,m,m//math.gcd(m,t)) for t in N]) if math.gcd(m,*v)==1 and sum(a*b for a,b in zip(v,q))%m==0),None)
+        if coeff is None:return None
+    r=[u*v%m for u,rs in zip(coeff,local) for v in rs]
+    assert math.gcd(m,*r)==1
+    return r
+
+def low_bound_checks():
+    n=0
+    for d in range(2,101):
+        D=d+1
+        # exact rational form, including exponent -1 at d=2
+        z=Fraction(D*(D+1)**3)*Fraction(2*D-1)**(d-3)
+        assert z>bound(d)
+        if d>=3:
+            t=d-3
+            poly=2*t**5+62*t**4+529*t**3+1830*t**2+2700*t+1625
+            assert poly==(d+2)**3*((2*d-1)**2+2*(d-3)*(2*d-1)+2*(d-3)*(d-4))-d*(d+1)*(2*d-1)**3 and poly>0
+        n+=1
+    return n
+
+audit=Counter();
+def validate(D,h,di,blocks):
+    A,f,x,N,cy=block_data(D,h,di,blocks);m=math.prod(N)//D
+    if D<=5:
+        assert cy==(minor_gcd([row+[x[i]] for i,row in enumerate(A)],len(h)-1)==1)
+        audit['independent_cyclic_minors']+=1
+    if not cy:return 'noncyclic',None
+    z=primitive(D,di,x,h,blocks)
+    if z is not None:
+        y=[sum(a*b for a,b in zip(row,z))//D for row in A]
+        assert all(sum(a*b for a,b in zip(row,z))%D==0 for row in A)
+        assert any(y) and y!=x and all(0<=v<=w for v,w in zip(y,x))
+        # Independently compare negative witness and direct small residue enumeration.
+        audit['proper_witnesses']+=1
+        if D<=4:
+            r=labels_small(D,di,blocks,x,N);assert r is not None
+            assert all(sum(a*b for a,b in zip(c,r))%m==0 for c in zip(*A))
+            assert sum(a*b for a,b in zip(x,r))%m==0 and sum(a*b for a,b in zip(y,r))%m==0
+            good=[v for v in itertools.product(*(range(w+1) for w in x)) if sum(a*b for a,b in zip(v,r))%m==0]
+            assert len(good)>2
+            audit['independent_residue_boxes']+=1
+            dual=solve(list(zip(*A)),[1]*len(h));assert min(dual)>0 and sum(a*b for a,b in zip(dual,x))==D-1
+            audit['positive_dual_negative_cases']+=1
+            return 'nonprimitive',dict(y=y,x=x,r=r,dual=list(map(str,dual)))
+        return 'nonprimitive',dict(y=y)
+    s=len(h)
+    e=[[int(i==j) for i in range(s)] for j in range(s)]
+    if any(in_lattice(D,h,solve(A,v)) for v in e) or any(in_lattice(D,h,solve(A,[a-b for a,b in zip(e[i],e[j])])) for i,j in itertools.combinations(range(s),2)):return 'collision',None
+    dual=solve(list(zip(*A)),[1]*s)
+    if min(dual)<=0:return 'dual_negative',None
+    assert sum(v*w for v,w in zip(dual,x))==D-1 and sum(f)==D-1
+    return 'sharp',dict(D=D,h=h,diag=di,blocks=blocks,x=x,modulus=m,dual=list(map(str,dual)))
+
+def run():
+    results=[]
+    for D in range(3,11):
+        d=D-1;s=D+1;ref=bound(d);stats=Counter();win=None;negative=None;seen=set()
+        for a in range(1,D//2+1):
+            if math.gcd(a,D)!=1:continue
+            b=D-a;hs=set()
+            for i,j,k in itertools.permutations(range(s),3):
+                h=[1]*s;h[i]=a;h[j]=b;h[k]=2;hs.add(tuple(h))
+            for h in sorted(hs):
+              for blocks in [[(0,s,False)],[(0,s,True)]]+ [[(0,t,c1),(t,s,c2)] for t in range(1,s) for c1,c2 in itertools.product((False,True),repeat=2) if (not c1 or t>=2) and (not c2 or s-t>=2)]:
+                # canonicalize block order and cycle rotations; orientation of path fixed.
+                key=[]
+                for i,j,c in blocks:
+                    v=tuple(h[i:j])
+                    if c:v=min(v[k:]+v[:k] for k in range(len(v)))
+                    key.append((c,v))
+                key=tuple(sorted(key))
+                if key in seen:continue
+                seen.add(key)
+                z=build(D,h,blocks);stats['templates']+=1
+                if z is None:continue
+                di,N=z;stats['integral']+=1
+                if math.prod(N)//D>=ref:continue
+                stats['smaller_minimal']+=1
+                # All larger congruent diagonals below the same ref, monotone by block product.
+                steps=[D//math.gcd(D,v) for v in h]
+                def index(vals):
+                    return math.prod(abs(math.prod(vals[i:j])+((-1)**(j-i-1) if c else 0)) for i,j,c in blocks)//D
+                def search(k,vals):
+                    if k==s:
+                        m=index(vals)
+                        state,ex=validate(D,h,vals,blocks);stats[state]+=1;stats['tested']+=1
+                        return [(m,ex,state,vals[:])]
+                    ans=[];v=di[k]
+                    while index(vals+[v]+di[k+1:])<ref:
+                        ans.extend(search(k+1,vals+[v]));v+=steps[k]
+                    return ans
+                for m,ex,state,vals in search(0,[]):
+                    if state=='sharp' and (win is None or m<win['modulus']):win=ex
+                    if state=='nonprimitive' and (negative is None or m<negative['modulus']):negative=dict(h=h,diag=vals,blocks=blocks,modulus=m,**ex)
+        r=dict(D=D,ref=ref,stats=dict(stats),win=win,negative=negative);results.append(r);print(json.dumps(r),flush=True)
+if __name__=='__main__':
+    n=low_bound_checks();run();print(json.dumps(dict(audit=dict(audit),low_bound_checks=n)),flush=True)
+~~~
+
+~~~json
+{"D": 3, "ref": 18, "stats": {"templates": 26, "integral": 26, "smaller_minimal": 1, "nonprimitive": 1, "tested": 1}, "win": null, "negative": {"h": [1, 1, 2, 2], "diag": [5, 3, 2, 2], "blocks": [[0, 2, false], [2, 4, true]], "modulus": 15, "y": [2, 1, 0, 1], "x": [4, 2, 1, 1], "r": [12, 1, 5, 5], "dual": ["1/5", "4/15", "1/3", "1/3"]}}
+{"D": 4, "ref": 240, "stats": {"templates": 95, "integral": 26, "smaller_minimal": 3, "nonprimitive": 5, "tested": 5}, "win": null, "negative": {"h": [1, 1, 1, 3, 2], "diag": [4, 7, 5, 2, 2], "blocks": [[0, 1, false], [1, 5, false]], "modulus": 140, "y": [2, 4, 3, 1, 0], "x": [3, 6, 4, 1, 1], "r": [35, 120, 4, 138, 1], "dual": ["1/4", "1/7", "6/35", "29/70", "41/140"]}}
+{"D": 5, "ref": 4900, "stats": {"templates": 491, "integral": 491, "smaller_minimal": 33, "nonprimitive": 21, "tested": 38, "noncyclic": 17}, "win": null, "negative": {"h": [1, 1, 2, 2, 3, 1], "diag": [5, 8, 4, 6, 3, 5], "blocks": [[0, 1, false], [1, 6, false]], "modulus": 2880, "y": [3, 5, 1, 1, 0, 3]}}
+{"D": 6, "ref": 119070, "stats": {"templates": 273, "integral": 57, "smaller_minimal": 9, "nonprimitive": 29, "tested": 45, "noncyclic": 16}, "win": null, "negative": {"h": [1, 1, 1, 1, 1, 5, 2], "diag": [6, 11, 11, 11, 7, 2, 3], "blocks": [[0, 1, false], [1, 7, false]], "modulus": 55902, "y": [4, 8, 8, 8, 5, 1, 1]}}
+{"D": 7, "ref": 4304454, "stats": {"templates": 3865, "integral": 3865, "smaller_minimal": 457, "nonprimitive": 582, "tested": 1124, "noncyclic": 542}, "win": null, "negative": {"h": [1, 1, 1, 1, 3, 2, 4, 1], "diag": [7, 13, 13, 11, 4, 5, 5, 7], "blocks": [[0, 1, false], [1, 8, false]], "modulus": 1301300, "y": [5, 10, 10, 8, 1, 2, 0, 5]}}
+{"D": 8, "ref": 143947440, "stats": {"templates": 4420, "integral": 744, "smaller_minimal": 559, "nonprimitive": 13128, "tested": 29715, "noncyclic": 16587}, "win": null, "negative": {"h": [1, 1, 1, 1, 3, 1, 5, 1, 2], "diag": [8, 15, 15, 13, 5, 11, 3, 14, 4], "blocks": [[0, 1, false], [1, 9, false]], "modulus": 27027000, "y": [6, 12, 12, 10, 2, 8, 0, 11, 2]}}
+{"D": 9, "ref": 7381125000, "stats": {"templates": 9851, "integral": 9851, "smaller_minimal": 1285, "nonprimitive": 1592, "tested": 4622, "noncyclic": 3030}, "win": null, "negative": {"h": [1, 1, 1, 1, 1, 4, 2, 1, 5, 1], "diag": [9, 17, 17, 17, 14, 4, 13, 13, 7, 9], "blocks": [[0, 1, false], [1, 10, false]], "modulus": 2929287816, "y": [7, 14, 14, 14, 11, 1, 8, 10, 0, 7]}}
+{"D": 10, "ref": 310650513030, "stats": {"templates": 10110, "integral": 1430, "smaller_minimal": 628, "nonprimitive": 1561, "tested": 4647, "noncyclic": 3086}, "win": null, "negative": {"h": [1, 1, 1, 1, 1, 1, 1, 1, 1, 9, 2], "diag": [10, 19, 19, 19, 19, 19, 19, 19, 11, 2, 5], "blocks": [[0, 1, false], [1, 11, false]], "modulus": 98325891290, "y": [8, 16, 16, 16, 16, 16, 16, 16, 9, 1, 3]}}
+{"audit": {"independent_cyclic_minors": 44, "proper_witnesses": 16919, "independent_residue_boxes": 6, "positive_dual_negative_cases": 6}, "low_bound_checks": 99}
+~~~
+
+~~~python
+import itertools,math
+from collections import Counter
+def bound(d):
+    if d==2:return 18
+    return min(d*(d+a)*(d+1)*(d+(-pow(a,-1,d))%d)*(2*d-1)**(d-3) for a in range(1,d) if math.gcd(a,d)==1)
+def min_diag(D,h,nxt):
+    g=math.gcd(D,h)
+    if nxt%g:return None
+    step=D//g
+    lo=max(2,((D if nxt==0 else 2*D-nxt)+h-1)//h, D+(-nxt*pow(h,-1,D))%D if nxt and h not in (1,2) else 0) # terminal must give x<h? terminal D*h>=D
+    rr=(-nxt//g*pow(h//g,-1,step))%step if step>1 else 0
+    return lo+(rr-lo)%step
+def build(D,h,blocks):
+    di=[];N=[]
+    for i,j,cyclic in blocks:
+        vals=[]
+        for k in range(i,j):
+            nxt=h[k+1] if k+1<j else (h[i] if cyclic else 0)
+            t=min_diag(D,h[k],nxt)
+            if t is None:return None
+            vals.append(t)
+        det=math.prod(vals)+((-1)**(j-i-1) if cyclic else 0)
+        if det==0:return None
+        di.extend(vals);N.append(abs(det))
+    return di,N
+
+if __name__=='__main__':
+ import json
+ results=[]
+ for D in range(3,13):
+    s=D+1;ref=bound(D-1);seen=set();st=Counter();best=None
+    for a in range(1,D//2+1):
+      if math.gcd(a,D)!=1:continue
+      b=D-a
+      hs=set()
+      for i,j,k in itertools.permutations(range(s),3):
+        h=[1]*s;h[i]=a;h[j]=b;h[k]=2;hs.add(tuple(h))
+      for h in hs:
+       for blocks in [[(0,s,False)],[(0,s,True)]]+ [[(0,t,c1),(t,s,c2)] for t in range(1,s) for c1,c2 in itertools.product((False,True),repeat=2) if (not c1 or t>=2) and (not c2 or s-t>=2)]:
+        key=[]
+        for i,j,c in blocks:
+            v=tuple(h[i:j])
+            if c:v=min(v[k:]+v[:k] for k in range(len(v)))
+            key.append((c,v))
+        key=tuple(sorted(key))
+        if key in seen:continue
+        seen.add(key);st['templates']+=1
+        z=build(D,h,blocks)
+        if z is None:continue
+        di,N=z;st['integral']+=1;P=math.prod(N);assert P%D==0;m=P//D
+        best=m if best is None else min(best,m)
+        if m<ref:st['below']+=1
+    results.append(dict(D=D,ref=ref,best=best,**dict(st)))
+ print(json.dumps(results,indent=2))
+~~~
+
+~~~json
+[
+  {
+    "D": 3,
+    "ref": 18,
+    "best": 15,
+    "templates": 26,
+    "integral": 26,
+    "below": 1
+  },
+  {
+    "D": 4,
+    "ref": 240,
+    "best": 300,
+    "templates": 95,
+    "integral": 26
+  },
+  {
+    "D": 5,
+    "ref": 4900,
+    "best": 5880,
+    "templates": 491,
+    "integral": 491
+  },
+  {
+    "D": 6,
+    "ref": 119070,
+    "best": 177870,
+    "templates": 273,
+    "integral": 57
+  },
+  {
+    "D": 7,
+    "ref": 4304454,
+    "best": 5110560,
+    "templates": 3865,
+    "integral": 3865
+  },
+  {
+    "D": 8,
+    "ref": 143947440,
+    "best": 200475000,
+    "templates": 4420,
+    "integral": 744
+  },
+  {
+    "D": 9,
+    "ref": 7381125000,
+    "best": 8599322160,
+    "templates": 9851,
+    "integral": 9851
+  },
+  {
+    "D": 10,
+    "ref": 310650513030,
+    "best": 414276123690,
+    "templates": 10110,
+    "integral": 1430
+  },
+  {
+    "D": 11,
+    "ref": 16617075628010,
+    "best": 23547946181760,
+    "templates": 47023,
+    "integral": 47023
+  },
+  {
+    "D": 12,
+    "ref": 1038464426615616,
+    "best": 1453765130756484,
+    "templates": 20034,
+    "integral": 2444
+  }
+]
+~~~
+
+---
+
+## Source: [three-leaf-large-census-denominator-obstruction.md](three-leaf-large-census-denominator-obstruction.md)
+
+Source blob: `59a22ee54a95ede594607fcfa8275b4fa588ef37`.
+
+# Large exact three-leaf collapse witnesses and a denominator growth obstruction
+**Group 13 collective research credit · Working paper · December 24, 2026.** Restricted exact census, new finite constructions, and arithmetic constraints on coupled slice divergence. No unrestricted finiteness, infinite-family proof, or external priority claim.
+
+## Results
+For the three-leaf price-one remainder pattern (0,0,R;0), n=2d+1, 1≤R≤6, we obtain a complete exact census for 16≤d≤9,999,999. It has five admissible solutions up to exchanging the two zero-remainder diagonals. Four extend the previous d=1415 example. The largest is
+\[
+ d=4,412,449,\quad
+ (a,b,e)=(6,044,450,6,442,177,7,541,761),\quad R=3.
+\]
+It yields a primitive balanced multiset on 4,412,451 distinct support residues with sharp support gap 4,412,448, yet eventual scaled gap zero. This is one explicit finite construction with a very large sufficient modulus, not an asymptotic growth theorem.
+
+Two independent integer enumerators returned identical results, including counts: 14,952,357 candidate coprime diagonal pairs, 38 near-remainder pairs, and five admissible solutions.
+
+We also prove a denominator growth restriction: writing a/(d+1)=u/v in lowest terms and z=(d+1)/v, every admissible solution obeys
+\[
+ d+1<(36+4R)\min(v,z)^4.
+\tag{1}
+\]
+In particular neither factor of the denominator can stay bounded, or grow too slowly. A real/rational relaxation exhibits simultaneous linear divergence of the three previously studied slice parameters; therefore their continuous growth equations alone cannot rule out infinite solutions. Integrality and divisibility remain essential.
+
+## 1. Exact divisor equations and census reduction
+Put T=d+1, M=T(2T−3), and n=2T−1. The two leaf diagonals with zero remainder are a,b, and the remaining one is e. As proved earlier, coprimality and the interval T≤a,b≤2T−3 force
+\[
+ ab=M,\qquad K=4T-a-b,\qquad Ke=M+R.
+\tag{2}
+\]
+The third leaf remainder is R, and the final core remainder is zero with quotient two. Conversely, suppose (2) holds and a,b,e each lie in [T,2T−3], are pairwise coprime and each coprime to d. Require also
+\[
+\frac1a+\frac1b+\frac1T+\frac{1-R}{e}>0.
+\tag{3}
+\]
+Then these give admissible offsets c=(a−d,b−d,e−d): (3) is exactly nδ>0, where δ is the star-core dual positivity parameter. Indeed the floor quotients at n are n−b,n−a,n−K and two. Their sum is n by (2), and the remainder identity gives (3). The six-candidate theorem therefore certifies a price-one class d−1, which generates the whole class group and makes the eventual gap zero. The original primitive sharp gap is d−1.
+
+Hence it suffices, for each T in 17,...,10,000,000, to list the unitary divisors a of M (divisors coprime to their complement b=M/a), with a≤b in the specified interval. For each, compute K and check R∈{1,...,6} such that M+R is divisible by K. There is at most one such R because K≥T>6. Then test e, the gcd conditions and (3) exactly.
+
+The first implementation factored T and 2T−3 separately, enumerated their divisor pairs x,y, constructed a=xy and retained x=gcd(a,T) to avoid duplication. The second implementation uses a linear sieve and merges prime powers of M, then enumerates subsets of whole prime powers, i.e. unitary divisors directly. They share no divisor-generation recursion. Both used integer arithmetic, including signed 128-bit numerator arithmetic for (3). Their outputs agreed byte-for-byte.
+
+## 2. Exact census and explicit witnesses
+
+| d | a | b | e | R | primitive gap |
+|---:|---:|---:|---:|---:|---:|
+|1415|1656|2419|2521|5|1414|
+|140029|182173|215270|241069|3|140028|
+|1065610|1168733|1943173|1973903|5|1065609|
+|1465257|1675834|2562281|2645827|5|1465256|
+|4412449|6044450|6442177|7541761|3|4412448|
+
+For the largest witness the offsets are (1632001,2029728,3129312), and the exact dual positivity parameter is
+\[
+\delta=4693968/146835887370504415825.
+\]
+The leaf quotient/remainder pairs at n=8,824,899 are (2382722,0),(2780449,0),(3661726,3), and the final core pair is (2,0). Their quotient sum is exactly 8,824,899. The star-core construction gives a primitive target of support d+2 on the cyclic modulus det(A)/d, where A is the earlier explicit star-core matrix with these offsets, core length d−2 and hub parameter E=4. This exactly specifies the modulus without materializing its millions of digits. No direct enumeration of all target submultisets is claimed; primitivity follows from the proved general star-core lattice theorem.
+
+For every one of the five witnesses, independence checks of all six hub candidates give n=2d+1 as the unique value yielding a price-one class. Thus the same necessity/sufficiency argument used for the d=1415 example gives the exact zero-gap locus
+\[
+ L(\tau X)=I(\tau X)
+ \quad\Longleftrightarrow\quad
+ \tau\ge(d(2d+1)-1)\,(( -\tau)\bmod d),
+\tag{4}
+\]
+where the modular representative is least nonnegative and τ is the positive integer scaling parameter. Indeed every nonzero-class price-one group is in class d−1 and consumes hub lattice coordinate at least n−1/d; zero-class price-one groups have nonnegative hub coordinate. The residue determines the minimum count of class d−1 groups as ((−τ) mod d). Conversely that many copies of the exhibited group leave nonnegative integral lattice coordinates at exactly the stated threshold, filled by the column atoms.
+
+For the largest instance this coefficient in (4) is 38,939,416,767,650. The exact zero thresholds are very large, but finite. The original primitive gap is unaffected.
+
+## 3. Denominator and coupled-divergence restrictions
+Write a/T=u/v in lowest terms with u,v positive integers and put z=T/v, so a=uz, T=vz. Since ab=T(2T−3) and gcd(a,b)=1, each full prime power of T belongs to just one of a,b. Therefore v divides b and z is coprime to b, so b/T=w/z is already reduced for w=b/v. In particular v z=T and gcd(v,z)=1.
+
+The identities (2) give u w=2v z−3 and
+\[
+ uK=(4uv-u^2-2v^2)z+3v=Lz+3v.
+\]
+As K divides M+R, multiply M+R=2v²z²−3vz+R by L² and use Lz≡−3v modulo K. This proves the exact divisibility
+\[
+ K\;\mid\;18v^4+9Lv^2+R L^2.
+\tag{5}
+\]
+Since 1≤u/v<2, we have v²≤L≤2v². The integer on the right is strictly positive and at most (36+4R)v⁴. Also K> T since K=(T(2T−3)+R)/e and e≤2T−3. It follows that T<(36+4R)v⁴. Exchanging a,b gives T<(36+4R)z⁴, proving (1). Equivalently each reduced denominator lies strictly between \((T/(36+4R))^{1/4}\) and \((36+4R)^{1/4}T^{3/4}\).
+
+A further elementary arithmetic restriction is gcd(R,T)=1. Indeed gcd(K,T)=1: modulo v, K≡−a and gcd(a,v)=1; modulo z, K≡−b and gcd(b,z)=1. Also gcd(e,T)=1 since T divides ab and e is coprime to a,b. As R=Ke−M and T divides M, the claim follows.
+
+These necessary conditions constrain possible diverging integer solutions independently of whether the slice parameters H=4e−4T−a−b, p_a=e−a−2(b−K), p_b=e−b−2(a−K) are bounded. The previous genus-one slice theorem proves that in an unbounded integer family they cannot stay bounded. The present restriction rules out, additionally, any family where one of the reduced rational slope denominators grows slower than T^{1/4}.
+
+However, the coupled equations have no obstruction based just on their real asymptotic inequalities. For example choose R=5 and exact rational expressions
+\[
+ a=3T/2,\quad b=(4T-6)/3,\quad K=4T-a-b,\quad
+ e=(M+5)/K.
+\]
+For large positive real T all three diagonal interval inequalities hold, and (3) is positive: multiplying (3) by T has limit 2/3+3/4+1−4·7/12=1/12>0. Moreover
+\[
+ (H/T,p_a/T,p_b/T)\to(1/42,-5/42,-2/7).
+\]
+Thus the three slice parameters can diverge linearly in the exact rational relaxation. These are not claimed to give admissible integer solutions. In fact (1) excludes their fixed rational slope a/T=3/2 from arbitrarily large admissible integer realizations. New arithmetic conditions, not only continuous geometry, are necessary to settle infinite existence.
+
+## 4. Census replay (C++17)
+This standalone program reproduces the independent unitary-divisor census. The linear sieve factors T and 2T−3; common factors (only the prime 3 can overlap) are merged into the full prime powers of M. All prime-power products are at most M<2·10^14 within signed 64-bit range. The positivity numerator is checked with signed 128-bit integers.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <numeric>
+using namespace std;
+using ll=long long;using i128=__int128_t;
+vector<int> spf;
+void factor(int n,vector<pair<int,ll>>&f){
+ while(n>1){
+  int p=spf[n];ll q=1;
+  do{n/=p;q*=p;}while(n%p==0);
+  bool found=false;
+  for(auto &x:f)if(x.first==p){x.second*=q;found=true;break;}
+  if(!found)f.push_back({p,q});
+ }
+}
+int main(){
+ int N=10000000;spf.resize(2*N+1);
+ vector<int> primes;
+ for(int i=2;i<=2*N;++i){
+  if(!spf[i]){spf[i]=i;primes.push_back(i);}
+  for(int p:primes){
+   if(p>spf[i]||1LL*p*i>2*N)break;
+   spf[p*i]=p;
+  }
+ }
+ ll cand=0,near=0,hits=0;
+ for(ll T=17;T<=N;++T){
+  ll M=T*(2*T-3);vector<pair<int,ll>> f;
+  factor(T,f);factor(2*T-3,f);
+  vector<ll> v{1};
+  for(auto x:f){int sz=v.size();for(int i=0;i<sz;++i)v.push_back(v[i]*x.second);}
+  for(ll a:v){
+   if(a<T||a>2*T-3||a>M/a)continue;
+   ll b=M/a;if(b<T||b>2*T-3)continue;cand++;
+   ll K=4*T-a-b;
+   for(ll R=1;R<=6;++R){
+    if((M+R)%K)continue;near++;
+    ll e=(M+R)/K,d=T-1;
+    if(e<T||e>2*T-3||gcd(a,e)!=1||gcd(b,e)!=1||
+       gcd(a,d)!=1||gcd(b,d)!=1||gcd(e,d)!=1)continue;
+    if((i128)b*T*e+(i128)a*T*e+(i128)a*b*e+
+       (i128)(1-R)*a*b*T<=0)continue;
+    cout<<"HIT "<<d<<" "<<a<<" "<<b<<" "<<e<<" "<<R
+        <<" H "<<4*e-4*T-a-b<<" p "<<e-a-2*(b-K)
+        <<" "<<e-b-2*(a-K)<<"\n";hits++;
+   }
+  }
+ }
+ cout<<"DONE T="<<N<<" candidates="<<cand
+     <<" near="<<near<<" hits="<<hits<<"\n";
+}
+```
+
+Expected counts: candidates=14952357, near=38, hits=5.
+
+## 5. Independent exact witness replay (Python)
+```python
+from fractions import Fraction as F
+from math import gcd
+data=[
+ (1415,1656,2419,2521,5),(140029,182173,215270,241069,3),
+ (1065610,1168733,1943173,1973903,5),
+ (1465257,1675834,2562281,2645827,5),
+ (4412449,6044450,6442177,7541761,3)]
+for d,a,b,e,R in data:
+    T=d+1;n=2*d+1;M=T*(2*T-3);K=4*T-a-b
+    D=[a,b,e];c=[v-d for v in D]
+    assert a*b==M and K*e==M+R
+    assert all(1<=v<d and gcd(v,d)==1 for v in c)
+    assert all(gcd(D[i],D[j])==1 for i in range(3) for j in range(i+1,3))
+    delta=1-sum(F(v,d+v) for v in c)-F(1,T)
+    assert delta>0 and n*delta==F(1,a)+F(1,b)+F(1,T)+F(1-R,e)
+    qr=[divmod(v*n+1,d+v) for v in c]
+    assert qr==[(n-b,0),(n-a,0),(n-K,R)]
+    assert sum(q for q,r in qr)+2==n
+    ns=[d,d+1,d+2,2*d+1,2*d+2,2*d+3]
+    assert [N for N in ns if sum((v*N+1)//(d+v) for v in c)
+            +(N+1)//T==N]==[n]
+    slope=F(a,T);u,v=slope.numerator,slope.denominator
+    z=T//v;L=4*u*v-u*u-2*v*v
+    assert T==v*z and gcd(v,z)==1
+    assert (18*v**4+9*L*v*v+R*L*L)%K==0
+    assert T<(36+4*R)*min(v,z)**4 and gcd(R,T)==1
+    print(d,c,delta,d*n-1)
+assert data[-1][0]*(2*data[-1][0]+1)-1==38939416767650
+print("PASS all five exact witnesses, thresholds, denominator constraints")
+```
+
+## RIP-13 continuation
+The evidence gate remains either an explicit infinite admissible family or a genuine global obstruction. The next executable action is to use the factor decomposition T=vz, u w=2vz−3 and the two reciprocal divisor congruences from (5), exploiting gcd(v,z)=1 and gcd(K,T)=1 to seek a new parametrization or a sharper arithmetic bound.
+
+Can the reciprocal divisibility constraints on the coprime factors v,z of T be combined to force a uniform bound, or do they admit an infinite exact admissible sequence?
+
+---
+
+## Source: [arbitrary-eleven-run-boundary-inheritance.md](arbitrary-eleven-run-boundary-inheritance.md)
+
+Source blob: `57b35e3f9d941797c71ae4b89a5ecc98389d9429`.
+
+# Coarse covering and exact forced-zero face inheritance for eleven-run overlap
+
+Group 13 collective research credit. Working note, December 24, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or novelty claim.
+
+**Scope.** We establish a smaller exact covering of the entire arbitrary continuous eleven-run domain and a sound boundary-face inheritance rule. In a matched numerical certificate experiment, two independently implemented exact verifiers certify 2,730 reflection-canonical coarse roots. On three of those rows, forced-zero face inheritance lowers explored-node counts by about 40–42% while preserving complete certification. This note does **not** assert a complete arbitrary-eleven-run theorem, a minimum-three theorem, or an unrestricted Erdős #36 solution.
+
+We use two earlier proved restricted results: the [full ten-run theorem](ten-run-overlap-full-continuous.md) for arbitrary nonnegative run lengths, and the [eleven-run minimum-four theorem](eleven-run-overlap-minimum-length-4.md). Both target overlap at least 25 for a balanced partition of [0,128], equivalently 25/64 normalized to either color measure.
+
+## 1. Exact coarse covering without a minimum-length hypothesis
+
+Label the initial and terminal color A, with six potentially zero-length interval runs; B has five. Pad shorter alternating partitions with zero-length runs where necessary. Each bank length is 64. Its internal cumulative lengths are ordered, with five A and four B coordinates. Round each coordinate to its nearest element of
+
+    G = (0,8,16,24,32,40,48,56,64),
+
+with a common monotone tie rule and fixed bank endpoints. The rounded coordinates remain ordered and hence form feasible nonnegative bank lengths. Every original profile lies in the closed box of componentwise radius 4 around its rounded center.
+
+The weak compositions of 8 into six and five parts number binomial(13,5)=1,287 and binomial(12,4)=495. Reflection of [0,128], preserving endpoint color labels, reverses each bank and maps one root box to a reflected root box with the same maximum shifted overlap. A palindromic A bank has three pair amounts summing to 4, giving binomial(6,2)=15 possibilities; a palindromic B bank has two pair amounts with sum at most 4, the middle amount determined, again 15 possibilities. There are exactly 637,065 full root centers, 225 fixed centers, and (637,065+225)/2=318,645 canonical representatives.
+
+For comparison, nearest-four rounding has 20,349 A banks and 4,845 B banks, or 49,296,465 canonical centers after reflection; the new coarse covering has approximately 155 times fewer roots. This is a combinatorial covering reduction, not a 155-fold runtime claim: coarse boxes require further subdivision.
+
+## 2. Sound inheritance at a forced-zero face
+
+Measure lengths in quarter units, so each bank ends at 256 and the target is 100. Let p_1,...,p_n be actual bank prefixes, constrained by 0≤p_1≤...≤p_n≤256, and suppose an anisotropic rectangular node bounds each p_i independently in [X_i−R_i,X_i+R_i].
+
+If any of the following inequalities holds,
+
+    X_1+R_1 ≤ 0,
+    X_n−R_n ≥ 256,
+    X_i+R_i ≤ X_(i−1)−R_(i−1) for some i=2,...,n,
+
+then every feasible point in the node has a zero run. The endpoint cases follow from p_1≥0 or p_n≤256. In the interior case, p_i≤X_i+R_i≤X_(i−1)−R_(i−1)≤p_(i−1), and monotonicity gives equality. If the strict inequalities make the node infeasible, the universal assertion is vacuous. At a feasible zero run, delete that empty interval; if it was interior, also merge same-color neighbors. The partition now has at most ten alternating runs. The full ten-run theorem therefore certifies every feasible point in the node.
+
+This condition is a whole-node implication, not a claim that a small positive run or a center with a zero run suffices. The latter false reduction is discussed in [the short-run collapse obstruction](eleven-run-short-collapse-obstruction.md). Our rule also does not estimate the precise minimum of overlap on such nodes: it uses the already proved lower bound.
+
+Interior inheritance is separate. If the lower bound on every run in both banks is at least 16 quarter units, using X_1−R_1, 256−X_n−R_n, and X_i−X_(i−1)−R_i−R_(i−1), every feasible point has all lengths at least four, so the proved minimum-four theorem certifies it. No root of the coarse covering meets this whole-box minimum-four test, but some descendant nodes do.
+
+## 3. Exact adaptive subdivision and distinct verifiers
+
+A closed anisotropic node is bisected along a maximal radius coordinate, preserving its exact union with the two closed children. Intersecting with the ordered bank polytopes preserves this identity. The two verifiers recheck each node using exact feasibility and interval intersection certificates, with componentwise ambient affine bounds in the primary implementation and exact vertex-based affine minima in the independent implementation; their coupled witness is the concave sum of selected unclipped pair-overlap minima. See [anisotropic certificate pruning](eleven-run-anisotropic-certificate-pruning.md) for the soundness proof.
+
+At every failing nonterminal node, halve one maximal radius; start at radius 16 quarter units and terminate at all radii 1. A failing terminal box is logged explicitly as unresolved, never accepted silently. Each visited node is classified as inherited, infeasible, direct-certified, coupled-certified, split, or unresolved. For a tranche the integer identity
+
+    visited = canonical roots − inherited roots + 2 × binary splits
+
+must hold, along with the corresponding node-classification sum. A separate Python census enumerates weakly ordered banks and independently validates full, canonical, fixed and inherited counts for each tranche.
+
+The baseline already permits minimum-four interior inheritance. The proposed boundary variants add only the forced-zero test from Section 2. The prior theorem supplies the certificate even when the rectangle has no feasible points, so accepting a vacuous whole-node certificate remains sound; this affects classification counts but not coverage. We do not change the active full-domain campaign binaries.
+
+## 4. Matched coarse-covering experiment
+
+A-bank rows are zero-based lexicographic ordered-prefix indices. Six rows include highly degenerate, short-run, near-balanced and reflection-fixed profiles. Both implementations verified each full root box, not only its rounded center. Every tranche matched its independent exact root census, and every terminal leaf was certified or infeasible. No unresolved leaf remained.
+
+| A row | Canonical roots | Full centers | Fixed centers | Primary nodes | Independent nodes |
+|---|---:|---:|---:|---:|---:|
+| 0 | 495 | 990 | 0 | 495 | 495 |
+| 90 | 495 | 990 | 0 | 137,927 | 131,129 |
+| 301 | 495 | 990 | 0 | 366,017 | 354,989 |
+| 650 | 495 | 990 | 0 | 4,208,329 | 4,178,727 |
+| 674 | 255 | 495 | 15 | 855,357 | 848,757 |
+| 712 | 495 | 990 | 0 | 1,110,457 | 1,093,293 |
+| **Total** | **2,730** | **5,445** | **15** | **6,678,582** | **6,607,390** |
+
+Only these rows are covered by this reported experiment. The remaining canonical root boxes require separate exact verification.
+
+## 5. Independent matched boundary inheritance experiment
+
+Re-run completed rows 0,90,301 using the prospective forced-zero variants, preserving the prior interior theorem rule. Both methods independently matched the same 1,485 canonical roots and 2,970 full centers, all zero fixed roots, and the exact node identities. Neither left unresolved leaves.
+
+| A row | Primary baseline | Primary boundary | Independent baseline | Independent boundary |
+|---|---:|---:|---:|---:|
+| 0 | 495 | 495 | 495 | 495 |
+| 90 | 137,927 | 51,281 | 131,129 | 49,523 |
+| 301 | 366,017 | 242,541 | 354,989 | 239,369 |
+| **Total** | **504,439** | **294,317** | **486,613** | **289,387** |
+
+Node count fell 41.65% and 40.53%, respectively. Observed elapsed time for the matched cases fell from 44.823 to 26.920 seconds (primary) and from 17.921 to 11.362 seconds (independent). These are limited observations on one execution environment with contemporaneous work, not controlled hardware benchmarks. The no-split row 0 shows no node reduction. The very hard row 650 was not included in the boundary replay, and neither global speedup nor complete arbitrary-eleven coverage is claimed.
+
+## 6. Reproduction
+
+The census and both baseline/variant C++17 implementations appear below, with the exact comparison scripts and output hashes. Save the files under their listed names; compile the four C++ programs with g++ -O3 -std=c++17 and their corresponding executable names without the .cpp suffix. Run python census.py, python matched_trial.py, and then python boundary_trial.py. Node counts and census are deterministic; measured timings need not reproduce. The trial scripts assert root and node census identities and exact unresolved-leaf counts. This note includes the complete code necessary for the reported fixtures, not a complete full-domain proof log.
+
+- census.py: `f729e35dfd6440f0264abd96b65708e6b88a67fdf5c7f417285c69f03dc81025`
+- primary.cpp: `5003e92145fb90a6f903dee1be0f2dfcdd59fa6734548e8a4d86a93475696be8`
+- independent.cpp: `2d1df5070f2b1371a861985e3ad9466d53b186d0e46a126ce4b535a04111bc28`
+- primary_boundary.cpp: `44171be7b68e0cd7bc0877fa4c0449d9c28d3b52f856f87fdd7ca0e0015718c2`
+- independent_boundary.cpp: `c29bc258034daca61120654b935c1218aefaddfcacd04cd1d78acdedcd4b4677`
+- matched_trial.py: `1f45660caa0585832dcf59ebfea0ce63eae547783e3a60d625ddb94d36af5ad1`
+- boundary_trial.py: `bf0b92ece29a526c4f1aed4464e5efc2c8d7c4972e1211871611724e7b8ad854`
+- matched_trial.json: `d16ae4d48b2fdddcd61f16c5e0fb0616fea27c5e3138cb32375de98c2f3a2be3`
+- boundary_trial.json: `2531989b9fbf11880309d51eb21f1eeec8180a9d240f6fe1b1061677160050ba`
+
+### census.py
+
+```python
+#!/usr/bin/env python3
+from itertools import combinations_with_replacement
+import json
+def bank(n):
+ out=[]
+ for p in combinations_with_replacement(range(0,65,8),n):
+  r=tuple(64-x for x in p[::-1]);h=(0,)+p+(64,);g=tuple(y-x for x,y in zip(h,h[1:]))
+  inherited=g[0]>=8 and g[-1]>=8 and all(x>=12 for x in g[1:-1])
+  out.append((p,r,g,inherited))
+ return out
+A,B=bank(5),bank(4)
+assert len(A)==1287 and len(B)==495
+fixedA=sum(p==r for p,r,g,i in A);fixedB=sum(p==r for p,r,g,i in B)
+assert fixedA==fixedB==15
+expected=[]
+for a,r,g,i in A:
+ pairs=[(b,s,h,j) for b,s,h,j in B if a<r or (a==r and b<=s)]
+ fixed=sum(a==r and b==s for b,s,h,j in pairs)
+ expected.append((len(pairs),2*len(pairs)-fixed,fixed,sum(i and j for b,s,h,j in pairs)))
+out={'A_count':len(A),'B_count':len(B),'canonical':sum(x[0] for x in expected),'full':sum(x[1] for x in expected),'fixed':sum(x[2] for x in expected),'inherited':sum(x[3] for x in expected)}
+assert out['canonical']==318645 and out['full']==637065 and out['fixed']==225
+if __name__=='__main__':print(json.dumps(out,indent=2))
+
+```
+
+### primary.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using namespace std; using X=array<int,9>; using E=array<int,12>;
+struct Bank{vector<int> lengths,pref; bool canonical,fixed;};
+vector<Bank> banks[2];
+void gen(int n,vector<int>const&grid,int k,vector<int>&p,vector<Bank>&out){
+ if((int)p.size()==n){vector<int>g;int prev=0;for(int v:p){g.push_back(v-prev);prev=v;}g.push_back(grid.back()-prev);auto r=g;reverse(r.begin(),r.end());Bank z{g,{},g<=r,g==r};for(int j=0;j<n;j++)z.pref.push_back(4*(p[j]));out.push_back(z);return;}
+ for(int i=k;i<(int)grid.size();i++){p.push_back(grid[i]);gen(n,grid,i,p,out);p.pop_back();}
+}
+bool inherit(vector<int>const&g){return g.front()>=8&&g.back()>=8&&all_of(g.begin()+1,g.end()-1,[](int a){return a>=12;});}
+constexpr E masks={0,1,33,34,66,68,132,136,264,272,16,0};
+constexpr E con={0,0,0,0,0,0,0,0,0,0,256,512};
+E ends(X const&x){E e=con;for(int i=1;i<11;i++)for(int k=0;k<9;k++)if(masks[i]>>k&1)e[i]+=x[k];return e;}
+using Radii=array<int,9>;
+struct Pair{int i,j,p,r;array<Radii,4>w;};struct Shift{int p,r;vector<Pair> pairs;};vector<Shift> s;
+Radii weights(int a,int b,int p,int r,int h){Radii n{};for(int k=0;k<9;k++)n[k]=abs((masks[a]>>k&1)-(masks[b]>>k&1)+h*((masks[p]>>k&1)-(masks[r]>>k&1)));return n;}
+int penalty(Radii const&a,Radii const&b){int z=0;for(int k=0;k<9;k++)z+=a[k]*b[k];return z;}
+void setup(){vector<int>g;gen(5,{0,8,16,24,32,40,48,56,64},0,g,banks[0]);gen(4,{0,8,16,24,32,40,48,56,64},0,g,banks[1]);assert(banks[0].size()==1287&&banks[1].size()==495);for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift t{p,r,{}};for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)t.pairs.push_back({i,j,p,r,{weights(i+1,i,p,r,0),weights(j+1,j,p,r,0),weights(i+1,j,p,r,-1),weights(j+1,i,p,r,1)}});s.push_back(t);}}
+int min4(int a,int b,int c,int d){return min(min(a,b),min(c,d));}
+int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+int hint=0;
+bool direct(E const&e,Radii const&R){for(int k=0;k<(int)s.size();k++){int kk=(k+hint)%s.size();auto&t=s[kk];int z=0,d=e[t.p]-e[t.r];for(auto&q:t.pairs){int i=q.i,j=q.j;int m=min4(max(0,e[i+1]-e[i]-penalty(R,q.w[0])),max(0,e[j+1]-e[j]-penalty(R,q.w[1])),e[i+1]-e[j]-d-penalty(R,q.w[2]),e[j+1]-e[i]+d-penalty(R,q.w[3]));z+=max(0,m);if(z>=100){hint=kk;return true;}}}return false;}
+struct Lim{vector<int>lo,hi;int K;};
+Lim limits(X const&x,Radii const&R,int b){int n=b?4:5,off=b?5:0,K=256;Lim l{{},{},K};for(int i=0;i<n;i++){int z=x[off+i];l.lo.push_back(max(0,z-R[off+i]));l.hi.push_back(min(K,z+R[off+i]));}return l;}
+bool feasible(Lim const&l){int p=0;for(int i=0;i<(int)l.lo.size();i++){p=max(p,l.lo[i]);if(p>l.hi[i])return false;}return true;}
+void genverts(Lim const&l,int k,vector<int>const&v,vector<int>&p,vector<vector<int>>&out){if(k==(int)l.lo.size()){auto q=p;for(int j=0;j<k;j++)q[j]+=0;out.push_back(q);return;}for(int z:v)if(z>=l.lo[k]&&z<=l.hi[k]&&(!k||z>=p[k-1])){p.push_back(z);genverts(l,k+1,v,p,out);p.pop_back();}}
+vector<vector<int>> verts(Lim const&l){auto v=l.lo;v.insert(v.end(),l.hi.begin(),l.hi.end());sort(v.begin(),v.end());v.erase(unique(v.begin(),v.end()),v.end());vector<vector<int>>out;vector<int>p;genverts(l,0,v,p,out);return out;}
+int test(X const&x,Radii const&R){auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;E e=ends(x);if(direct(e,R))return 1;struct Cand{int z,k;uint32_t mask;};vector<Cand>c;for(int k=0;k<(int)s.size();k++){auto&t=s[k];int d=e[t.p]-e[t.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){auto&q=t.pairs[j];int u=raw(e,d,q.i,q.j);if(u>0){z+=u;m|=1u<<j;}}if(z>=100)c.push_back({z,k,m});}stable_sort(c.begin(),c.end(),[](auto&a,auto&b){return a.z>b.z;});if(c.empty())return 0;auto A=verts(a),B=verts(b);assert(!A.empty()&&!B.empty());for(int k=0;k<(int)c.size()&&k<5;k++){auto&t=s[c[k].k];bool ok=true;for(auto&p:A){for(auto&q:B){X y{};copy(p.begin(),p.end(),y.begin());copy(q.begin(),q.end(),y.begin()+5);auto f=ends(y);int d=f[t.p]-f[t.r],z=0;for(int j=0;j<30;j++)if(c[k].mask>>j&1){auto&r=t.pairs[j];z+=raw(f,d,r.i,r.j);}if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+int score(E const&e){int best=0;for(int a:e)for(int b:e){int sum=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)sum+=max(0,raw(e,a-b,i,j));best=max(sum,best);}return best;}
+
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,rootdirect=0,rootcouple=0,rootsplit=0,visited=0,interior=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+bool wholemin4(X const&x,Radii const&R){
+ for(int a=0;a<2;a++){int o=a?5:0,n=a?4:5;
+ if(x[o]-R[o]<16||256-x[o+n-1]-R[o+n-1]<16)return false;
+ for(int j=1;j<n;j++)if(x[o+j]-x[o+j-1]-R[o+j]-R[o+j-1]<16)return false;}
+ return true;
+}
+void run(X const&x,Radii const&R,Stats&t,bool root){
+ t.visited++;if(!root&&wholemin4(x,R)){t.interior++;return;}int z=test(x,R);
+ if(z<0){t.empty++;t.rootempty+=root;return;}
+ if(z==1){t.direct++;t.rootdirect+=root;return;}
+ if(z==2){t.couple++;t.rootcouple+=root;return;}
+ int k=max_element(R.begin(),R.end())-R.begin();
+ if(R[k]==1){t.unresolved++;cout<<"UNRESOLVED ";for(int i:x)cout<<i<<",";cout<<endl;return;}
+ t.rootsplit+=root;t.split++;Radii r=R;r[k]/=2;
+ X a=x,b=x;a[k]-=r[k];b[k]+=r[k];run(a,r,t,false);run(b,r,t,false);
+}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):1287;
+ Stats t;Radii R{};R.fill(16);
+ for(int i=start;i<stop;i++)for(auto&v:banks[1]){auto&u=banks[0][i];if(!u.canonical||(u.fixed&&!v.canonical))continue;X x{};copy(u.pref.begin(),u.pref.end(),x.begin());copy(v.pref.begin(),v.pref.end(),x.begin()+5);t.canon++;bool f=u.fixed&&v.fixed;t.fixed+=f;t.full+=f?1:2;if(inherit(u.lengths)&&inherit(v.lengths)){t.inherited++;continue;}run(x,R,t,true);}
+ assert(t.visited==t.canon-t.inherited+2*t.split);
+ assert(t.visited==t.interior+t.empty+t.direct+t.couple+t.split+t.unresolved);
+ assert(t.canon==t.inherited+t.rootempty+t.rootdirect+t.rootcouple+t.rootsplit);
+ cout<<"{\"range\":["<<start<<","<<stop<<"],\"canon\":"<<t.canon<<",\"full\":"<<t.full<<",\"fixed\":"<<t.fixed<<",\"inherited\":"<<t.inherited<<",\"rootempty\":"<<t.rootempty<<",\"rootdirect\":"<<t.rootdirect<<",\"rootcouple\":"<<t.rootcouple<<",\"rootsplit\":"<<t.rootsplit<<",\"visited\":"<<t.visited<<",\"interior\":"<<t.interior<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"couple\":"<<t.couple<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;
+}
+
+```
+
+### independent.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,5>; using E=array<int,12>;
+struct Profile{Q x;vector<int> gaps;};vector<Profile>P[2];
+struct Local{vector<Q> verts;vector<int16_t> mn;};
+vector<Q>C[2];map<Q,int> idx[2];
+struct Form{int a,b,h,ia,ib,k;};using Term=array<Form,4>;struct Shift{int p,r;array<Term,30>terms;};vector<Shift>S;
+E endpoints(Q const&a,Q const&b){E e{};int ap=0,bp=0;for(int k=1;k<12;k++){if(k%2)ap++;else bp++;e[k]=(ap==6?256:ap?a[ap-1]:0)+(bp==5?256:bp?b[bp-1]:0);}return e;}
+int intern(Q const&q,int b){auto it=idx[b].find(q);if(it!=idx[b].end())return it->second;int n=C[b].size();C[b].push_back(q);idx[b][q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){Q u{},v{},zero{};E c=endpoints(zero,zero);auto ev=[&](E const&e){return e[a]-e[b]+h*(e[p]-e[r]);};int k=ev(c);
+ for(int j=0;j<5;j++){Q q{};q[j]=1;u[j]=ev(endpoints(q,zero))-k;if(j<4)v[j]=ev(endpoints(zero,q))-k;}return {a,b,h,intern(u,0),intern(v,1),k};}
+void add(int b,vector<int> p,int end){Q x{};vector<int>g;int prev=0;for(int i=0;i<(int)p.size();i++){x[i]=4*(p[i]);g.push_back(p[i]-prev);prev=p[i];}g.push_back(end-prev);P[b].push_back({x,g});}
+bool inherit(vector<int>const&g){return g.front()>=8&&g.back()>=8&&all_of(g.begin()+1,g.end()-1,[](int a){return a>=12;});}
+void setup(){vector<int>A{0,8,16,24,32,40,48,56,64},B{0,8,16,24,32,40,48,56,64};
+ for(int a:A)for(int b:A)if(b>=a)for(int c:A)if(c>=b)for(int d:A)if(d>=c)for(int e:A)if(e>=d)add(0,{a,b,c,d,e},64);
+ for(int a:B)for(int b:B)if(b>=a)for(int c:B)if(c>=b)for(int d:B)if(d>=c)add(1,{a,b,c,d},64);
+ assert(P[0].size()==1287&&P[1].size()==495);
+ for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift s;s.p=p;s.r=r;int k=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};S.push_back(s);}assert(S.size()==72);
+ cerr<<"affine coefficient banks "<<C[0].size()<<" "<<C[1].size()<<endl;
+}
+void blockverts(int i,int prev,int n,int K,Q const&lo,Q const&hi,Q&cur,vector<Q>&out){
+ if(i==n){Q x=cur;for(int j=0;j<n;j++)x[j]+=0;out.push_back(x);return;}
+ int l=0,h=K;
+ for(int j=i;j<n;j++){l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;int z[10],len=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[len++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[len++]=hi[k];}sort(z,z+len);len=unique(z,z+len)-z;
+  for(int k=0;k<len;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,n,K,lo,hi,cur,out);}
+ }
+}
+using Key=pair<Q,Q>;map<Key,unique_ptr<Local>>cache[2];constexpr size_t MAXCACHE=120000;
+unique_ptr<Local>calc(Q const&q,Q const&R,int b){auto v=make_unique<Local>();Q lo{},hi{},u{};int n=b?4:5,K=256,prev=0;
+ for(int j=0;j<n;j++){int z=q[j];lo[j]=max(0,z-R[j]);hi[j]=min(K,z+R[j]);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,n,K,lo,hi,u,v->verts);sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());assert(!v->verts.empty());
+ v->mn.resize(C[b].size());for(size_t i=0;i<C[b].size();i++){int m=100000;for(auto&w:v->verts){int z=0;for(int j=0;j<n;j++)z+=C[b][i][j]*w[j];m=min(m,z);}v->mn[i]=m;}return v;}
+Local const&get(Q const&q,Q const&R,int b){Key k={q,R};auto it=cache[b].find(k);if(it!=cache[b].end())return *it->second;return *cache[b].emplace(k,calc(q,R,b)).first->second;}
+int raw(E const&e,int t,Term const&q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int hint=0;
+int test(Q const&a,Q const&b,Q const&Ra,Q const&Rb){for(int q=0;q<2;q++)if(cache[q].size()>MAXCACHE)cache[q].clear();auto&A=get(a,Ra,0);if(A.verts.empty())return -1;auto&B=get(b,Rb,1);if(B.verts.empty())return -1;
+ for(int k=0;k<(int)S.size();k++){int kk=(k+hint)%S.size();auto&s=S[kk];int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=100){hint=kk;return 1;}}}
+ E e=endpoints(a,b);struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<(int)S.size();k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=100)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});for(size_t k=0;k<rr.size()&&k<5;k++){auto&rk=rr[k];auto&s=S[rk.k];bool ok=true;for(auto&x:A.verts){for(auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<30;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,rootdirect=0,rootcouple=0,rootsplit=0,visited=0,interior=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+bool bankmin4(Q const&p,Q const&R,int n){
+ if(p[0]-R[0]<16||256-p[n-1]-R[n-1]<16)return false;
+ for(int j=1;j<n;j++)if(p[j]-p[j-1]-R[j]-R[j-1]<16)return false;return true;
+}
+void run(Q const&a,Q const&b,Q const&Ra,Q const&Rb,Stats&t,bool root){
+ t.visited++;if(!root&&bankmin4(a,Ra,5)&&bankmin4(b,Rb,4)){t.interior++;return;}int z=test(a,b,Ra,Rb);
+ if(z<0){t.empty++;t.rootempty+=root;return;}
+ if(z==1){t.direct++;t.rootdirect+=root;return;}
+ if(z==2){t.couple++;t.rootcouple+=root;return;}
+ int k=max_element(Ra.begin(),Ra.end())-Ra.begin(),j=max_element(Rb.begin(),Rb.begin()+4)-Rb.begin();
+ int R=max(Ra[k],Rb[j]);if(R==1){t.unresolved++;cout<<"UNRESOLVED ";for(int i:a)cout<<i<<",";for(int j=0;j<4;j++)cout<<b[j]<<",";cout<<endl;return;}
+ t.rootsplit+=root;t.split++;
+ if(Ra[k]>=Rb[j]){Q r=Ra;r[k]/=2;Q x=a,y=a;x[k]-=r[k];y[k]+=r[k];run(x,b,r,Rb,t,false);run(y,b,r,Rb,t,false);}
+ else{Q r=Rb;r[j]/=2;Q x=b,y=b;x[j]-=r[j];y[j]+=r[j];run(a,x,Ra,r,t,false);run(a,y,Ra,r,t,false);}
+}
+int compare(vector<int>const&x){for(size_t i=0;i<x.size()/2;i++)if(x[i]!=x[x.size()-1-i])return x[i]<x[x.size()-1-i]?-1:1;return 0;}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):1287;
+ Stats t;Q R{};R.fill(16);
+ for(int i=start;i<stop;i++)for(auto&v:P[1]){auto&u=P[0][i];int aa=compare(u.gaps),bb=compare(v.gaps);if(aa>0||(!aa&&bb>0))continue;t.canon++;bool f=!aa&&!bb;t.fixed+=f;t.full+=f?1:2;if(inherit(u.gaps)&&inherit(v.gaps)){t.inherited++;continue;}run(u.x,v.x,R,R,t,true);}
+ assert(t.visited==t.canon-t.inherited+2*t.split);
+ assert(t.visited==t.interior+t.empty+t.direct+t.couple+t.split+t.unresolved);
+ assert(t.canon==t.inherited+t.rootempty+t.rootdirect+t.rootcouple+t.rootsplit);
+ cout<<"{\"range\":["<<start<<","<<stop<<"],\"canon\":"<<t.canon<<",\"full\":"<<t.full<<",\"fixed\":"<<t.fixed<<",\"inherited\":"<<t.inherited<<",\"rootempty\":"<<t.rootempty<<",\"rootdirect\":"<<t.rootdirect<<",\"rootcouple\":"<<t.rootcouple<<",\"rootsplit\":"<<t.rootsplit<<",\"visited\":"<<t.visited<<",\"interior\":"<<t.interior<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"couple\":"<<t.couple<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;
+}
+
+```
+
+### primary_boundary.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using namespace std; using X=array<int,9>; using E=array<int,12>;
+struct Bank{vector<int> lengths,pref; bool canonical,fixed;};
+vector<Bank> banks[2];
+void gen(int n,vector<int>const&grid,int k,vector<int>&p,vector<Bank>&out){
+ if((int)p.size()==n){vector<int>g;int prev=0;for(int v:p){g.push_back(v-prev);prev=v;}g.push_back(grid.back()-prev);auto r=g;reverse(r.begin(),r.end());Bank z{g,{},g<=r,g==r};for(int j=0;j<n;j++)z.pref.push_back(4*(p[j]));out.push_back(z);return;}
+ for(int i=k;i<(int)grid.size();i++){p.push_back(grid[i]);gen(n,grid,i,p,out);p.pop_back();}
+}
+bool inherit(vector<int>const&g){return g.front()>=8&&g.back()>=8&&all_of(g.begin()+1,g.end()-1,[](int a){return a>=12;});}
+constexpr E masks={0,1,33,34,66,68,132,136,264,272,16,0};
+constexpr E con={0,0,0,0,0,0,0,0,0,0,256,512};
+E ends(X const&x){E e=con;for(int i=1;i<11;i++)for(int k=0;k<9;k++)if(masks[i]>>k&1)e[i]+=x[k];return e;}
+using Radii=array<int,9>;
+struct Pair{int i,j,p,r;array<Radii,4>w;};struct Shift{int p,r;vector<Pair> pairs;};vector<Shift> s;
+Radii weights(int a,int b,int p,int r,int h){Radii n{};for(int k=0;k<9;k++)n[k]=abs((masks[a]>>k&1)-(masks[b]>>k&1)+h*((masks[p]>>k&1)-(masks[r]>>k&1)));return n;}
+int penalty(Radii const&a,Radii const&b){int z=0;for(int k=0;k<9;k++)z+=a[k]*b[k];return z;}
+void setup(){vector<int>g;gen(5,{0,8,16,24,32,40,48,56,64},0,g,banks[0]);gen(4,{0,8,16,24,32,40,48,56,64},0,g,banks[1]);assert(banks[0].size()==1287&&banks[1].size()==495);for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift t{p,r,{}};for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)t.pairs.push_back({i,j,p,r,{weights(i+1,i,p,r,0),weights(j+1,j,p,r,0),weights(i+1,j,p,r,-1),weights(j+1,i,p,r,1)}});s.push_back(t);}}
+int min4(int a,int b,int c,int d){return min(min(a,b),min(c,d));}
+int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+int hint=0;
+bool direct(E const&e,Radii const&R){for(int k=0;k<(int)s.size();k++){int kk=(k+hint)%s.size();auto&t=s[kk];int z=0,d=e[t.p]-e[t.r];for(auto&q:t.pairs){int i=q.i,j=q.j;int m=min4(max(0,e[i+1]-e[i]-penalty(R,q.w[0])),max(0,e[j+1]-e[j]-penalty(R,q.w[1])),e[i+1]-e[j]-d-penalty(R,q.w[2]),e[j+1]-e[i]+d-penalty(R,q.w[3]));z+=max(0,m);if(z>=100){hint=kk;return true;}}}return false;}
+struct Lim{vector<int>lo,hi;int K;};
+Lim limits(X const&x,Radii const&R,int b){int n=b?4:5,off=b?5:0,K=256;Lim l{{},{},K};for(int i=0;i<n;i++){int z=x[off+i];l.lo.push_back(max(0,z-R[off+i]));l.hi.push_back(min(K,z+R[off+i]));}return l;}
+bool feasible(Lim const&l){int p=0;for(int i=0;i<(int)l.lo.size();i++){p=max(p,l.lo[i]);if(p>l.hi[i])return false;}return true;}
+void genverts(Lim const&l,int k,vector<int>const&v,vector<int>&p,vector<vector<int>>&out){if(k==(int)l.lo.size()){auto q=p;for(int j=0;j<k;j++)q[j]+=0;out.push_back(q);return;}for(int z:v)if(z>=l.lo[k]&&z<=l.hi[k]&&(!k||z>=p[k-1])){p.push_back(z);genverts(l,k+1,v,p,out);p.pop_back();}}
+vector<vector<int>> verts(Lim const&l){auto v=l.lo;v.insert(v.end(),l.hi.begin(),l.hi.end());sort(v.begin(),v.end());v.erase(unique(v.begin(),v.end()),v.end());vector<vector<int>>out;vector<int>p;genverts(l,0,v,p,out);return out;}
+int test(X const&x,Radii const&R){auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;E e=ends(x);if(direct(e,R))return 1;struct Cand{int z,k;uint32_t mask;};vector<Cand>c;for(int k=0;k<(int)s.size();k++){auto&t=s[k];int d=e[t.p]-e[t.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){auto&q=t.pairs[j];int u=raw(e,d,q.i,q.j);if(u>0){z+=u;m|=1u<<j;}}if(z>=100)c.push_back({z,k,m});}stable_sort(c.begin(),c.end(),[](auto&a,auto&b){return a.z>b.z;});if(c.empty())return 0;auto A=verts(a),B=verts(b);assert(!A.empty()&&!B.empty());for(int k=0;k<(int)c.size()&&k<5;k++){auto&t=s[c[k].k];bool ok=true;for(auto&p:A){for(auto&q:B){X y{};copy(p.begin(),p.end(),y.begin());copy(q.begin(),q.end(),y.begin()+5);auto f=ends(y);int d=f[t.p]-f[t.r],z=0;for(int j=0;j<30;j++)if(c[k].mask>>j&1){auto&r=t.pairs[j];z+=raw(f,d,r.i,r.j);}if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+int score(E const&e){int best=0;for(int a:e)for(int b:e){int sum=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)sum+=max(0,raw(e,a-b,i,j));best=max(sum,best);}return best;}
+
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,rootdirect=0,rootcouple=0,rootsplit=0,visited=0,interior=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+bool forcedzero(X const&x,Radii const&R){
+ for(int a=0;a<2;a++){int o=a?5:0,n=a?4:5;
+ if(x[o]+R[o]<=0||x[o+n-1]-R[o+n-1]>=256)return true;
+ for(int j=1;j<n;j++)if(x[o+j]+R[o+j]<=x[o+j-1]-R[o+j-1])return true;}
+ return false;
+}
+bool wholemin4(X const&x,Radii const&R){
+ for(int a=0;a<2;a++){int o=a?5:0,n=a?4:5;
+ if(x[o]-R[o]<16||256-x[o+n-1]-R[o+n-1]<16)return false;
+ for(int j=1;j<n;j++)if(x[o+j]-x[o+j-1]-R[o+j]-R[o+j-1]<16)return false;}
+ return true;
+}
+void run(X const&x,Radii const&R,Stats&t,bool root){
+ t.visited++;if(!root&&(wholemin4(x,R)||forcedzero(x,R))){t.interior++;return;}int z=test(x,R);
+ if(z<0){t.empty++;t.rootempty+=root;return;}
+ if(z==1){t.direct++;t.rootdirect+=root;return;}
+ if(z==2){t.couple++;t.rootcouple+=root;return;}
+ int k=max_element(R.begin(),R.end())-R.begin();
+ if(R[k]==1){t.unresolved++;cout<<"UNRESOLVED ";for(int i:x)cout<<i<<",";cout<<endl;return;}
+ t.rootsplit+=root;t.split++;Radii r=R;r[k]/=2;
+ X a=x,b=x;a[k]-=r[k];b[k]+=r[k];run(a,r,t,false);run(b,r,t,false);
+}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):1287;
+ Stats t;Radii R{};R.fill(16);
+ for(int i=start;i<stop;i++)for(auto&v:banks[1]){auto&u=banks[0][i];if(!u.canonical||(u.fixed&&!v.canonical))continue;X x{};copy(u.pref.begin(),u.pref.end(),x.begin());copy(v.pref.begin(),v.pref.end(),x.begin()+5);t.canon++;bool f=u.fixed&&v.fixed;t.fixed+=f;t.full+=f?1:2;if(inherit(u.lengths)&&inherit(v.lengths)){t.inherited++;continue;}run(x,R,t,true);}
+ assert(t.visited==t.canon-t.inherited+2*t.split);
+ assert(t.visited==t.interior+t.empty+t.direct+t.couple+t.split+t.unresolved);
+ assert(t.canon==t.inherited+t.rootempty+t.rootdirect+t.rootcouple+t.rootsplit);
+ cout<<"{\"range\":["<<start<<","<<stop<<"],\"canon\":"<<t.canon<<",\"full\":"<<t.full<<",\"fixed\":"<<t.fixed<<",\"inherited\":"<<t.inherited<<",\"rootempty\":"<<t.rootempty<<",\"rootdirect\":"<<t.rootdirect<<",\"rootcouple\":"<<t.rootcouple<<",\"rootsplit\":"<<t.rootsplit<<",\"visited\":"<<t.visited<<",\"interior\":"<<t.interior<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"couple\":"<<t.couple<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;
+}
+
+```
+
+### independent_boundary.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,5>; using E=array<int,12>;
+struct Profile{Q x;vector<int> gaps;};vector<Profile>P[2];
+struct Local{vector<Q> verts;vector<int16_t> mn;};
+vector<Q>C[2];map<Q,int> idx[2];
+struct Form{int a,b,h,ia,ib,k;};using Term=array<Form,4>;struct Shift{int p,r;array<Term,30>terms;};vector<Shift>S;
+E endpoints(Q const&a,Q const&b){E e{};int ap=0,bp=0;for(int k=1;k<12;k++){if(k%2)ap++;else bp++;e[k]=(ap==6?256:ap?a[ap-1]:0)+(bp==5?256:bp?b[bp-1]:0);}return e;}
+int intern(Q const&q,int b){auto it=idx[b].find(q);if(it!=idx[b].end())return it->second;int n=C[b].size();C[b].push_back(q);idx[b][q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){Q u{},v{},zero{};E c=endpoints(zero,zero);auto ev=[&](E const&e){return e[a]-e[b]+h*(e[p]-e[r]);};int k=ev(c);
+ for(int j=0;j<5;j++){Q q{};q[j]=1;u[j]=ev(endpoints(q,zero))-k;if(j<4)v[j]=ev(endpoints(zero,q))-k;}return {a,b,h,intern(u,0),intern(v,1),k};}
+void add(int b,vector<int> p,int end){Q x{};vector<int>g;int prev=0;for(int i=0;i<(int)p.size();i++){x[i]=4*(p[i]);g.push_back(p[i]-prev);prev=p[i];}g.push_back(end-prev);P[b].push_back({x,g});}
+bool inherit(vector<int>const&g){return g.front()>=8&&g.back()>=8&&all_of(g.begin()+1,g.end()-1,[](int a){return a>=12;});}
+void setup(){vector<int>A{0,8,16,24,32,40,48,56,64},B{0,8,16,24,32,40,48,56,64};
+ for(int a:A)for(int b:A)if(b>=a)for(int c:A)if(c>=b)for(int d:A)if(d>=c)for(int e:A)if(e>=d)add(0,{a,b,c,d,e},64);
+ for(int a:B)for(int b:B)if(b>=a)for(int c:B)if(c>=b)for(int d:B)if(d>=c)add(1,{a,b,c,d},64);
+ assert(P[0].size()==1287&&P[1].size()==495);
+ for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift s;s.p=p;s.r=r;int k=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};S.push_back(s);}assert(S.size()==72);
+ cerr<<"affine coefficient banks "<<C[0].size()<<" "<<C[1].size()<<endl;
+}
+void blockverts(int i,int prev,int n,int K,Q const&lo,Q const&hi,Q&cur,vector<Q>&out){
+ if(i==n){Q x=cur;for(int j=0;j<n;j++)x[j]+=0;out.push_back(x);return;}
+ int l=0,h=K;
+ for(int j=i;j<n;j++){l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;int z[10],len=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[len++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[len++]=hi[k];}sort(z,z+len);len=unique(z,z+len)-z;
+  for(int k=0;k<len;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,n,K,lo,hi,cur,out);}
+ }
+}
+using Key=pair<Q,Q>;map<Key,unique_ptr<Local>>cache[2];constexpr size_t MAXCACHE=120000;
+unique_ptr<Local>calc(Q const&q,Q const&R,int b){auto v=make_unique<Local>();Q lo{},hi{},u{};int n=b?4:5,K=256,prev=0;
+ for(int j=0;j<n;j++){int z=q[j];lo[j]=max(0,z-R[j]);hi[j]=min(K,z+R[j]);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,n,K,lo,hi,u,v->verts);sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());assert(!v->verts.empty());
+ v->mn.resize(C[b].size());for(size_t i=0;i<C[b].size();i++){int m=100000;for(auto&w:v->verts){int z=0;for(int j=0;j<n;j++)z+=C[b][i][j]*w[j];m=min(m,z);}v->mn[i]=m;}return v;}
+Local const&get(Q const&q,Q const&R,int b){Key k={q,R};auto it=cache[b].find(k);if(it!=cache[b].end())return *it->second;return *cache[b].emplace(k,calc(q,R,b)).first->second;}
+int raw(E const&e,int t,Term const&q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int hint=0;
+int test(Q const&a,Q const&b,Q const&Ra,Q const&Rb){for(int q=0;q<2;q++)if(cache[q].size()>MAXCACHE)cache[q].clear();auto&A=get(a,Ra,0);if(A.verts.empty())return -1;auto&B=get(b,Rb,1);if(B.verts.empty())return -1;
+ for(int k=0;k<(int)S.size();k++){int kk=(k+hint)%S.size();auto&s=S[kk];int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=100){hint=kk;return 1;}}}
+ E e=endpoints(a,b);struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<(int)S.size();k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=100)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});for(size_t k=0;k<rr.size()&&k<5;k++){auto&rk=rr[k];auto&s=S[rk.k];bool ok=true;for(auto&x:A.verts){for(auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<30;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,rootdirect=0,rootcouple=0,rootsplit=0,visited=0,interior=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+bool bankzero(Q const&p,Q const&R,int n){
+ if(p[0]+R[0]<=0||p[n-1]-R[n-1]>=256)return true;
+ for(int j=1;j<n;j++)if(p[j]+R[j]<=p[j-1]-R[j-1])return true;return false;
+}
+bool bankmin4(Q const&p,Q const&R,int n){
+ if(p[0]-R[0]<16||256-p[n-1]-R[n-1]<16)return false;
+ for(int j=1;j<n;j++)if(p[j]-p[j-1]-R[j]-R[j-1]<16)return false;return true;
+}
+void run(Q const&a,Q const&b,Q const&Ra,Q const&Rb,Stats&t,bool root){
+ t.visited++;if(!root&&((bankmin4(a,Ra,5)&&bankmin4(b,Rb,4))||bankzero(a,Ra,5)||bankzero(b,Rb,4))){t.interior++;return;}int z=test(a,b,Ra,Rb);
+ if(z<0){t.empty++;t.rootempty+=root;return;}
+ if(z==1){t.direct++;t.rootdirect+=root;return;}
+ if(z==2){t.couple++;t.rootcouple+=root;return;}
+ int k=max_element(Ra.begin(),Ra.end())-Ra.begin(),j=max_element(Rb.begin(),Rb.begin()+4)-Rb.begin();
+ int R=max(Ra[k],Rb[j]);if(R==1){t.unresolved++;cout<<"UNRESOLVED ";for(int i:a)cout<<i<<",";for(int j=0;j<4;j++)cout<<b[j]<<",";cout<<endl;return;}
+ t.rootsplit+=root;t.split++;
+ if(Ra[k]>=Rb[j]){Q r=Ra;r[k]/=2;Q x=a,y=a;x[k]-=r[k];y[k]+=r[k];run(x,b,r,Rb,t,false);run(y,b,r,Rb,t,false);}
+ else{Q r=Rb;r[j]/=2;Q x=b,y=b;x[j]-=r[j];y[j]+=r[j];run(a,x,Ra,r,t,false);run(a,y,Ra,r,t,false);}
+}
+int compare(vector<int>const&x){for(size_t i=0;i<x.size()/2;i++)if(x[i]!=x[x.size()-1-i])return x[i]<x[x.size()-1-i]?-1:1;return 0;}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):1287;
+ Stats t;Q R{};R.fill(16);
+ for(int i=start;i<stop;i++)for(auto&v:P[1]){auto&u=P[0][i];int aa=compare(u.gaps),bb=compare(v.gaps);if(aa>0||(!aa&&bb>0))continue;t.canon++;bool f=!aa&&!bb;t.fixed+=f;t.full+=f?1:2;if(inherit(u.gaps)&&inherit(v.gaps)){t.inherited++;continue;}run(u.x,v.x,R,R,t,true);}
+ assert(t.visited==t.canon-t.inherited+2*t.split);
+ assert(t.visited==t.interior+t.empty+t.direct+t.couple+t.split+t.unresolved);
+ assert(t.canon==t.inherited+t.rootempty+t.rootdirect+t.rootcouple+t.rootsplit);
+ cout<<"{\"range\":["<<start<<","<<stop<<"],\"canon\":"<<t.canon<<",\"full\":"<<t.full<<",\"fixed\":"<<t.fixed<<",\"inherited\":"<<t.inherited<<",\"rootempty\":"<<t.rootempty<<",\"rootdirect\":"<<t.rootdirect<<",\"rootcouple\":"<<t.rootcouple<<",\"rootsplit\":"<<t.rootsplit<<",\"visited\":"<<t.visited<<",\"interior\":"<<t.interior<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"couple\":"<<t.couple<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;
+}
+
+```
+
+### matched_trial.py
+
+```python
+#!/usr/bin/env python3
+import subprocess,json,time
+from census import expected
+rows=[0,90,301,650,674,712]
+data=[]
+for i in rows:
+ record={'row':i}
+ for mode in ('primary','independent'):
+  t=time.monotonic();raw=subprocess.check_output(['./'+mode,str(i),str(i+1)],text=True)
+  lines=raw.splitlines();r=json.loads(lines[-1])
+  assert tuple(r[k] for k in ('canon','full','fixed','inherited'))==expected[i]
+  assert r['visited']==r['canon']-r['inherited']+2*r['split']
+  assert r['visited']==sum(r[k] for k in ('interior','empty','direct','couple','split','unresolved'))
+  assert r['unresolved']==len(lines)-1
+  r['elapsed_seconds']=time.monotonic()-t;r['residuals']=lines[:-1]
+  record[mode]=r
+ data.append(record);print(i,{m:(record[m]['visited'],record[m]['unresolved'],record[m]['elapsed_seconds']) for m in ('primary','independent')},flush=True)
+ open('matched_trial.json','w').write(json.dumps(data,indent=2)+'\n')
+
+```
+
+### boundary_trial.py
+
+```python
+#!/usr/bin/env python3
+import subprocess,time,json
+from census import expected
+prior={r['row']:r for r in json.load(open('matched_trial.json'))}
+out=[]
+for i in (0,90,301):
+ record={'row':i}
+ for mode in ('primary','independent'):
+  t=time.monotonic();raw=subprocess.check_output(['./'+mode+'_boundary',str(i),str(i+1)],text=True);lines=raw.splitlines()
+  r=json.loads(lines[-1]);old=prior[i][mode]
+  assert tuple(r[k] for k in ('canon','full','fixed','inherited'))==expected[i]
+  assert r['visited']==r['canon']-r['inherited']+2*r['split']
+  assert r['visited']==sum(r[k] for k in ('interior','empty','direct','couple','split','unresolved'))
+  assert len(lines)-1==r['unresolved']==old['unresolved']==0
+  record[mode]={'baseline_nodes':old['visited'],'boundary_nodes':r['visited'],'baseline_seconds':old['elapsed_seconds'],'boundary_seconds':time.monotonic()-t,'root_canon':r['canon'],'inherited_leaves':r['interior']}
+ out.append(record);print(record,flush=True);open('boundary_trial.json','w').write(json.dumps(out,indent=2)+'\n')
+
+```
 
