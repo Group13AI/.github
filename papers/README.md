@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (42 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/9f6115287d4618253a23b869fe01f7d59e1d953c/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/9f6115287d4618253a23b869fe01f7d59e1d953c/papers/volume-1-supplement-2026-12-24.md). Together: **143 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (43 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/662b8d12d4c07e6a99454e283d61cd234d7663cb/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/662b8d12d4c07e6a99454e283d61cd234d7663cb/papers/volume-1-supplement-2026-12-24.md). Together: **144 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤16 under both-sign assumption | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0565; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14,15; mod16 2 of 22 support classes closed | Remaining 20 mod16 support classes and general theory open |
+| Zero-sum LP rounding | Full moduli 10,12,13,14,15; mod16 unrestricted floor equality false by exact counterexample; first two supports certified | Classification of valid mod16 support classes and higher moduli |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤194, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -202,6 +202,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Full modulo-15 theorem: all balanced multisets, arbitrary lengths and support](mod15-all-residue-types-floor-equality.md)
 - [Modulo-16 first maximal support: all-length floor equality including residue 8](mod16-first-support-floor-equality.md)
 - [Modulo-16 second maximal support: all-length floor equality](mod16-second-support-floor-equality.md)
+- [Modulo-16 global floor equality fails: exact six-entry counterexample](mod16-floor-equality-counterexample.md)
 
 ### Related exact candidate-ranking certificates
 
