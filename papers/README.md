@@ -6,17 +6,17 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (3 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/41b25b93fd618d030db814d60b5d84f259bb2523/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/41b25b93fd618d030db814d60b5d84f259bb2523/papers/volume-1-supplement-2-2026-12-24.md). Together: **155 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (7 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/32a518d44352cbef11b56c0f9a7a4a8f3133f7a6/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/32a518d44352cbef11b56c0f9a7a4a8f3133f7a6/papers/volume-1-supplement-2-2026-12-24.md). Together: **159 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤14 under both-sign assumption | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤14 under both-sign assumption; one-zero rational defect branch excluded | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0555; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14,15; mod16 unrestricted floor equality false by exact counterexample; first two supports certified | Classification of valid mod16 support classes and higher moduli |
+| Zero-sum LP rounding | Full moduli 10,12,13,14,15; six-entry floor gap iff even modulus ≥16 or odd multiple of 33; mod17 equality through 11 entries | Classification of valid mod16 support classes and higher moduli |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤195, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -74,6 +74,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero balanced 18+18 excluded; at least three distinct nonzero defect magnitudes necessary](r8-positive37-one-zero-two-magnitude-18-18-exclusion.md)
 - [One-zero R8 balanced magnitude class size at most 16 when every level has both signs](r8-positive37-one-zero-balanced-class-limit.md)
 - [One-zero R8 balanced magnitude class size at most 14 when every level has both signs](r8-positive37-one-zero-balanced-class-limit14.md)
+- [Seven-adic obstruction to one-zero R8 formulas with rational defects](r8-positive37-one-zero-seven-adic-obstruction.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -212,6 +213,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo17 exact floor equality through nine entries](mod17-nine-entry-floor-equality.md)
 - [Modulo17 exact floor equality through eleven entries](mod17-eleven-entry-floor-equality.md)
 - [Complete classification of six-entry floor gaps in odd cyclic moduli](odd-modulus-six-entry-classification.md)
+- [Every even modulus at least 16 has a six-entry floor gap](even-modulus-six-entry-existence-classification.md)
+- [Exact even-modulus six-entry classifier; all even moduli through 32](even-six-entry-bounded-classifier.md)
 
 ### Related exact candidate-ranking certificates
 
@@ -223,6 +226,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Exact block-sum lattice bounds for finite locked correction ranking](integer-block-projection.md)
 - [Exact signed-pair lattice projections for locked correction ranking](signed-pair-lattice-projection.md)
 - [Exact lock-conditioned parity-moment matching for signed integer ranking](lock-conditioned-parity-matching.md)
+- [Exact integer completion of three Walsh projections](walsh-congruence-completion.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
