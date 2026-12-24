@@ -1,0 +1,223 @@
+# Star-core relation topology compresses sharp-support cyclic gap moduli
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact alternative sparse relation construction. No smallest-modulus, optimal topology, or external priority claim.
+
+## Main theorem
+
+Let d≥4, s=d+2, and let k≥1 with k+1<d. Choose positive integers c_1,...,c_k<d such that:
+- the leaf diagonal values D_i=d+c_i are pairwise coprime;
+- gcd(c_i,d)=1 for every i;
+- \(\sum_{i=1}^{k}c_i/(d+c_i)+1/(d+1)<1\).
+
+Then there is an explicit cyclic modulus m and primitive balanced multiset X on exactly s distinct nonzero support residues, with
+\[
+I(X)=1,\qquad L(X)=d=s-2.
+\]
+Thus the additive floor gap is d−1=s−3, attaining the sharp support bound.
+
+The relation matrix uses k leaves attached to a hub, together with one directed core path returning through the hub. Relative to the previous purely cyclic bidiagonal sharp-support construction, suitable leaves substantially reduce the determinant and hence the sufficient cyclic modulus. There are explicit infinite families with modulus ratio tending to zero, and along infinitely many support sizes a subexponential improvement factor exp(−Ω(√d/log d)). This does not establish polynomial or exponential sufficient modulus growth, nor an asymptotic optimum. Scaled periodic gap formulas for this new topology are not asserted.
+
+## 1. Star-core matrix and target
+
+There are d+1 ordinary coordinates and one hub h. Let ℓ=d+1−k≥3 of the ordinary coordinates form a core path v_1,...,v_ℓ, and the remaining k ordinary coordinates be leaves u_1,...,u_k. Put E=k+1<d.
+
+Construct the square nonnegative integer matrix A by specifying each row as follows:
+- each core row v_j for j<ℓ has diagonal 2d−1 and a 1 in column v_{j+1};
+- the last core row v_ℓ has diagonal d+1 and a 1 in column h;
+- leaf row u_i has diagonal d+c_i and entry c_i in column h;
+- hub row h has diagonal d+E and entries 1 in column v_1 and in each leaf column.
+
+All other entries are zero. The matrix is strictly row-diagonally dominant. Write D_i for a row's diagonal and C_i for its total off-diagonal mass. Its row gap D_i−C_i is 2d−2 on internal core rows, and d on all other rows. Our constraints give
+\[
+D_i<2(D_i-C_i)\quad\text{in every row}.
+\]
+Indeed this is clear for ordinary core and last core rows; for leaves it follows from c_i<d and for the hub from E<d.
+
+Let f have value (d−1)/d on every ordinary coordinate and 1/d on the hub. Its minimal denominator is d and its sum is d. The target x=Af has positive integer counts:
+- 2d−2 on internal core rows;
+- d on the last core row;
+- d+c_i−1 on leaf u_i;
+- E+1 on the hub.
+Every count is strictly smaller than its row diagonal.
+
+## 2. Determinant and exact cyclic quotient
+
+Put
+\[
+P_c=(2d-1)^{\ell-1}(d+1),\qquad P_l=\prod_{i=1}^k(d+c_i).
+\]
+The ordinary-coordinate block consists of independent leaf diagonals and the upper bidiagonal core. Eliminating that block, its core inverse entry from first to last is (−1)^{ℓ−1}/P_c. The hub Schur complement therefore gives
+\[
+\det A=P_lP_c\left(d+E-\sum_{i=1}^k\frac{c_i}{d+c_i}\right)+(-1)^\ell P_l.
+\]
+This is positive (also implied by the positive row gaps and the displayed Schur expression). Set m=det(A)/d, which is an integer because Af=x is integral and f has minimal denominator d.
+
+We prove that Z^s/AZ^s is cyclic. For any prime p, solve Aλ=0 over the field with p elements. The core row equations recursively determine all core coordinates and λ_h from λ_{v_1}. Specifically λ_h=(−1)^\ell P_c λ_{v_1} in that field. Each leaf equation is
+\[
+(d+c_i)\lambda_{u_i}+c_i\lambda_h=0.
+\]
+Since the leaf diagonals are pairwise coprime, at most one is zero modulo p. If none is zero, every leaf is determined by λ_h, leaving at most one free parameter before the hub row. If one exceptional leaf is zero, its c_i is nonzero modulo p because gcd(c_i,d+c_i)=1. Thus λ_h=0, all other leaves vanish, and the hub equation λ_{v_1}+λ_{u_i}=0 determines the exceptional leaf from the first core coordinate. Again the nullity is at most one.
+
+Hence the matrix has rank at least s−1 modulo every prime. By Smith normal form, this implies at most one nontrivial invariant factor: otherwise a prime dividing the penultimate invariant factor would divide both it and the final invariant factor and give nullity at least two. Thus the quotient Z^s/AZ^s is cyclic of order det A.
+
+The element x=Af has order exactly d in that quotient, since A is nonsingular and t f is integral precisely when d divides t. Therefore the further quotient by x is cyclic of order m. Let r:Z^s→Z/mZ be a surjective homomorphism with kernel
+\[
+\Lambda=AZ^s+\mathbb Zx.
+\]
+This is the desired congruence lattice. It is explicit in an algorithmic sense: one may compute Smith normal form of A, use the last transformed row to identify the cyclic quotient of order det A, and reduce its values modulo m. This kills the unique subgroup of order d generated by x.
+
+The target counts x define a balanced multiset on the residues r(e_i), where e_i are the coordinate basis vectors. We initially regard these as indexed coordinates. Distinctness of the support after projection will be proved below.
+
+## 3. Exact primitive residual
+
+Suppose y is an integer vector satisfying 0≤y≤x and y∈Λ. Write λ=A^{-1}y. The lattice identity gives λ∈Z^s+Zf. Its fractional class is j∈{0,...,d−1}; denote the fractional vector by g_j, with g_0=0 and, for 1≤j<d, ordinary coordinates 1−j/d and hub coordinate j/d. Write λ=g_j+z with integral z. Let b=Ag_j, so y=b+Az.
+
+For class zero, b=0. For other classes the b-counts are:
+- internal core: 2d−2j;
+- last core: d+1−j;
+- leaf u_i: d+c_i−j;
+- hub: E+j.
+All are positive integers strictly below the row diagonal. Moreover x_i−b_i is strictly below D_i−C_i in every row: it is 2(j−1) on internal core, j−1 on last core and leaves, and 1−j on the hub.
+
+First show that every coordinate of z lies in {−1,0,1}. If M=max_i|z_i|≥2, choose a maximizing index. If its z_i is positive, (Az)_i≥(D_i−C_i)M>D_i, exceeding x_i−b_i. If negative, (Az)_i≤−(D_i−C_i)M<−D_i, violating y_i≥0 because b_i<D_i. This excludes M≥2.
+
+For class zero, any negative coordinate z_i=−1 then gives y_i=(Az)_i≤−D_i+C_i<0. Thus z is nonnegative; any positive coordinate gives y_i≥D_i>x_i. Therefore z=0, y=0.
+
+For j≥1, any positive coordinate z_i=1 gives (Az)_i≥D_i−C_i>x_i−b_i, impossible. Thus z is nonpositive. Any negative coordinate now gives y_i≤b_i−D_i<0, also impossible. Hence z=0 and y=b. When j=1 this is x. When j≥2 its hub count E+j exceeds x_h=E+1, contradiction.
+
+It follows that the only integer congruence vectors in the coordinate box [0,x] are 0 and x. Consequently the projected multiset X is primitive: every projected submultiset can be realized by selecting counts within the indexed coordinates, and modular balance is exactly membership in Λ. Hence I(X)=1.
+
+## 4. Positive dual, exact LP and distinct support
+
+Solve A^T y=1 via the scalar hub variable t=y_h. The leaf equations give
+\[
+y_{u_i}=(1-t)/(d+c_i).
+\]
+The first core coordinate is y_{v_1}=(1-t)/(2d−1); successive core prices satisfy y_{v_j}=(1−y_{v_{j-1}})/D_{v_j}. For t∈[0,1], ordinary prices are nonnegative and less than one; the last core price is positive and at most 1/(d+1).
+
+The hub equation is the continuous affine equation
+\[
+(d+E)t+\sum_i c_i y_{u_i}+y_{v_\ell}=1.
+\]
+At t=0 the left side is strictly less than one by the assumed leaf-sum bound. At t=1 it exceeds one because d+E>1 and all other terms are nonnegative. Thus a solution has 0<t<1. Every ordinary coordinate is then strictly positive by its recurrence. This gives a positive rational price vector y.
+
+The columns of A are balanced nonempty indexed multisets, and f gives a fractional cover of x with objective d. If needed, splitting a column into primitive balanced groups can only increase this feasible lower value after projection. We therefore have L(X)≥d. Since I(X)=1, the projected support gap is at least d−1=s−3. The previously proved universal support bound is max(0,s'−3) for s' distinct nonzero residues. It follows that the projected support must have s'≥s. There are only s indexed coordinates, so all their projected residues are nonzero and distinct. This justifies using coordinate prices as actual residue prices, without presupposing injectivity.
+
+For every nonempty balanced supported multiset b=Aλ, membership in Λ implies λ∈Z^s+Zf, and hence ∑λ_i is an integer because ∑f_i=d. Its price is y·b=1^Tλ, a strictly positive integer by nonnegativity of b and positivity of y. Thus every atom costs at least one, and y is a feasible full configuration-LP dual. The columns A_i each cost one and so are themselves primitive (a nontrivial balanced partition would have cost at least two). The cover f has value d and the dual cost of x=Af is d. Hence L(X)=d exactly and the sharp gap is d−1.
+
+This argument uses the established universal support bound only for distinctness after projection. It does not use a conjectural characterization of all cyclic gaps.
+
+## 5. Explicit modulus savings
+
+The earlier purely cyclic bidiagonal sharp-support family has modulus
+\[
+m_{old}=\frac{(2d-1)^d(d+1)^2+(-1)^{d+1}}d.
+\]
+The new sufficient modulus is det A/d. Its leading product ratio to the old determinant is bounded by
+\[
+\frac{d+E}{d+1}\prod_{i=1}^k\frac{d+c_i}{2d-1},
+\]
+up to the determinant's displayed correction of magnitude P_l and the old determinant's unit correction. This follows directly from P_c=(2d−1)^{d−k}(d+1).
+
+### Elementary explicit sequence
+
+For any k≥3 let L=k!, d=L³, and c_i=1+iL for i=1,...,k. The offsets satisfy c_i<d and E=k+1<d. They are coprime to d because each is 1 modulo L. Differences of distinct leaf diagonals are (i−j)L, all of whose prime factors divide L; the leaf diagonals themselves are 1 modulo L. Hence the leaf diagonals are pairwise coprime.
+
+Also
+\[
+\sum_i\frac{c_i}{d+c_i}<\frac{\sum_i c_i}d
+=\frac{k}{L^3}+\frac{k(k+1)}{2L^2}=o(1).
+\]
+For k≥3 the expression is already less than 1/2, so the required dual positivity condition holds. For example at k=3 it is 3/216+12/72<1/2; both terms decrease thereafter since L grows factorially.
+
+As k→∞, we have E/d→0, ∑c_i/d→0, and k/d→0. Therefore the product ratio satisfies
+\[
+\frac{d+E}{d+1}\prod_i\frac{d+c_i}{2d-1}
+=(1+o(1))2^{-k}.
+\]
+The determinant corrections are negligible relative to this ratio because the core product P_c grows without bound (and the old product is huge). Indeed the exact ratio equals the displayed leading ratio times a factor tending to one, since the Schur correction Σc_i/(d+c_i)=o(1) against d+E and the extra determinant correction is at most 1/P_c in relative Schur units. Hence
+\[
+m_{new}/m_{old}=(1+o(1))2^{-k}\longrightarrow0.
+\]
+This is an explicit unbounded improvement factor for sharp support gaps without any prime-distribution assumption.
+
+### Optional denser leaf choice via the prime number theorem
+
+The classical prime number theorem implies that the interval [N,2N] contains Ω(N/log N) primes. Partition this interval into O(√N) consecutive disjoint windows of length at most ⌈√N⌉. For arbitrarily large N (indeed all sufficiently large N), some window with initial integer d has Ω(√N/log N) primes greater than d within its length. Discarding a boundary prime if necessary does not alter the asymptotic count.
+
+Take k=Θ(√N/log N) such primes as the leaf diagonals d+c_i, with 1≤c_i≤⌈√N⌉. They are pairwise coprime, and gcd(c_i,d)=gcd(d+c_i,d)=1 because the prime d+c_i>d. Also E<d, c_i<d and Σc_i/d=O(1/log N). Thus the same determinant comparison yields
+\[
+m_{new}/m_{old}\le\exp(-\Omega(\sqrt d/\log d))
+\]
+along infinitely many d. This is a subexponential saving factor compared with the original superexponential sufficient modulus; it does not change its leading d log d scale or match the polynomial necessary bound.
+
+## 6. Exact small example and independent replay
+
+For d=4,k=1,c_1=1, the core has length four, and the resulting modulus is 12435 rather than the earlier 15006. One explicit congruence row modulo 12435 is
+\[
+(7105,11420,145,12406,12434,5)
+\]
+in coordinate order (core, leaf, hub); the target counts are (6,6,6,4,4,3). The following standard-library verifier reconstructs the matrix, independently finds a surjective congruence row from an adjugate row, checks exact dual and cover, exhaustively checks every target submultiset for this small example, and verifies the second explicit example d=8,k=2,c=(3,5). It also checks the scalar arithmetic conditions and determinant-ratio inequality for several elementary factorial choices without constructing enormous matrices.
+
+```python
+from fractions import Fraction as F
+from math import prod,gcd,factorial
+from functools import reduce
+from itertools import product
+def solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(t)] for row,t in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j])
+        M[i],M[j]=M[j],M[i];v=M[j][j]
+        M[j]=[a/v for a in M[j]]
+        for i in range(n):
+            if i!=j:
+                v=M[i][j];M[i]=[a-v*b for a,b in zip(M[i],M[j])]
+    return [row[-1] for row in M]
+def mat(d,c):
+    k=len(c);s=d+2;l=d+1-k;E=k+1
+    A=[[0]*s for _ in range(s)]
+    for j in range(l-1):A[j][j]=2*d-1;A[j][j+1]=1
+    A[l-1][l-1]=d+1;A[l-1][-1]=1
+    for i,v in enumerate(c):A[l+i][l+i]=d+v;A[l+i][-1]=v
+    A[-1][-1]=d+E;A[-1][0]=1
+    for i in range(k):A[-1][l+i]=1
+    Pc=(2*d-1)**(l-1)*(d+1);Pl=prod(d+v for v in c)
+    det=F(Pl*Pc)*(d+E-sum(F(v,d+v) for v in c))+(-1)**l*Pl
+    assert det.denominator==1 and int(det)%d==0
+    return A,int(det),l
+for d,c in ((4,[1]),(8,[3,5])):
+    A,N,l=mat(d,c);s=d+2;m=N//d
+    f=[F(d-1,d)]*(s-1)+[F(1,d)]
+    x=[sum(a*b for a,b in zip(row,f)) for row in A]
+    assert all(a.denominator==1 for a in x)
+    x=tuple(map(int,x))
+    T=list(zip(*A));price=solve(T,[1]*s)
+    assert min(price)>0 and sum(a*b for a,b in zip(price,x))==d
+    for j in range(s):
+        z=solve(T,[int(i==j) for i in range(s)])
+        assert all((v*N).denominator==1 for v in z)
+        r=[int(v*N)%m for v in z]
+        if reduce(gcd,[m]+r)==1:break
+    else:raise AssertionError("need a primitive adjugate combination")
+    assert len(set(r))==s and 0 not in r
+    assert all(sum(r[i]*A[i][j] for i in range(s))%m==0 for j in range(s))
+    assert sum(a*b for a,b in zip(r,x))%m==0
+    old=((2*d-1)**d*(d+1)**2+(-1)**(d+1))//d
+    assert m<old
+    if d==4:
+        z=[b for b in product(*(range(a+1) for a in x))
+           if sum(a*v for a,v in zip(r,b))%m==0]
+        assert set(z)=={(0,)*s,x}
+        assert m==12435 and x==(6,6,6,4,4,3)
+    print(d,m,old,r)
+for k in range(3,9):
+    L=factorial(k);d=L**3;c=[1+i*L for i in range(1,k+1)]
+    assert k+1<d and max(c)<d
+    assert all(gcd(v,d)==1 for v in c)
+    assert all(gcd(d+a,d+b)==1 for i,a in enumerate(c) for b in c[:i])
+    assert sum(F(v,d+v) for v in c)+F(1,d+1)<1
+    ratio=F(d+k+1,d+1)*prod(F(d+v,2*d-1) for v in c)
+    assert ratio<1
+print("exact small witnesses and factorial leaf conditions passed")
+```
