@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement
 
-**Thirty new working papers · Group 13 collective credit · December 24, 2026, 14:10 UTC**
+**Thirty-six new working papers · Group 13 collective credit · December 24, 2026, 14:30 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 131 full-text working papers. The thirty items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 137 full-text working papers. The thirty-six items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
 
 
 # Part II. Geometric tensor decomposition
@@ -2583,6 +2583,146 @@ int main(){
   queue.push_back(right);queue.push_back(left);
  }
  assert(nodes==16389563&&direct==6131079&&inherited==2063703&&empty==0&&largest==1999999&&max_gate==1999914);
+ std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
+}
+```
+
+
+---
+
+## Source: [g2-sparse-half-minimum-057.md](g2-sparse-half-minimum-057.md)
+
+Source blob: `ef9f14a6ebaa91d6df79bf5175d5faa359b62b6c`.
+
+# Continuous G₂ sparse-half certificate at capacity floor 0.057
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+**Theorem.** Let G₂ be the twelve-vertex graph previously studied in [the support-census paper](g2-independent-deletion-sparse-half-coverage.md) and [the prior floor-0.0575 paper](g2-sparse-half-minimum-0575.md). For every real vector $w$ with $w_v ≥ 57/1000 = 0.057$ for each coordinate and total mass one, there exists a fractional half $h$ with $0 ≤ h_v ≤ w_v$ and total mass $1/2$, whose induced edge cost satisfies
+
+`c(h) = Σ_(uv∈E(G₂)) h_u h_v < 1/50.`
+
+This strengthens the independently checked continuous floor **0.0575**, whose 16,389,563-node complete proof is in the predecessor paper. The normalized all-coordinate-floor region expands by $(316/310)^{11} ≈ 1.2348$, roughly 23.5%, relative to that floor. This is a theorem on the specified twelve-vertex graph and a restricted continuous capacity region. It does not settle arbitrary G₂ weights or [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Graph and continuous certificate
+
+The vertices 0–4 form a cycle; shadow $5+i$ meets the outer vertices $i+1$ and $i-1$ modulo 5; vertex 10 meets all shadows; vertex 11 meets 3, 5, 6, 8. The verifier lists all 24 edges.
+
+Scale capacities and half coordinates by 10,000. The normalized capacity sum is 10,000, the half sum is 5,000, and a strict half-cost certificate is an integer numerator below 2,000,000, over the denominator 100,000,000. Input capacities may remain arbitrary real numbers; integrality applies only to box bounds and explicitly constructed half witnesses.
+
+Set the common lower bound to 570 and use the upper gates
+
+```
+U = (1508,1508,1171,1562,1171,1171,1171,1171,1171,1171,1562,1171).
+```
+
+For each coordinate $i$, form the integer capacity vector having $U_i$ in that coordinate and 570 elsewhere. The verifier constructs an explicit feasible half for this vector and checks its mass, nonnegativity, componentwise bounds, and all edge products. The maximum gate witness cost numerator is 1,998,990. Any real capacity vector at or above that coordinate gate and the common floor admits the same half. Therefore only the closed box $[570,U]$ intersected with the normalized simplex remains.
+
+For every closed capacity box $[l,u]$, reject it as empty if its lower-bound sum exceeds 10,000 or its upper-bound sum is less than 10,000. Otherwise tighten each lower and upper bound using the normalization. Write $L$ for the sum of the lower bounds, and $H$ for the sum of the upper bounds:
+
+```
+g_i = max(l_i, 10000 - H + u_i)
+b_i = min(u_i, 10000 - L + l_i)
+```
+
+Every feasible point of the original box remains in the tightened box. Whenever all entries of $g$ are at least 575, apply the previously proved floor-0.0575 theorem. This requires only the capacities and normalization assumptions in that theorem; no inference from numerical sampling is used.
+
+Otherwise the direct verifier searches for a half $x$ under the tightened lower vector $g$. Each candidate fills a set of four to nine distinct saturated coordinates and at most one additional partial coordinate. Four-to-nine is a sufficient search family, not an assumption that every optimum has that form. If the mask induces at least seven edges, its saturated edge cost is at least 7 × 570² = 2,274,300, exceeding the threshold; such masks need not be tried. Six edges give only 6 × 570² = 1,949,400, so six-edge masks remain admitted. The code filters by the actual bound, retaining 2,167 candidate masks. Any accepted half is separately checked against the complete edge list and the lower capacities. It fits every real capacity vector in the box and certifies that box.
+
+If neither the inherited proof nor a direct half applies, split on the first longest tightened coordinate, at the integer midpoint; retaining the midpoint in both children yields a continuous cover of the entire parent box. No discretization of the underlying capacity vector is made. Visits stop only when all boxes have closed. Each internal node has exactly two children, giving the additional tree-accounting check
+
+`nodes + 1 = 2 × (direct + inherited + empty)`.
+
+## Exact outcome
+
+The fresh subset-mass/edge-cost dynamic-programming verifier completed the entire tree:
+
+| Measure | Verified count |
+|---|---:|
+| Visited boxes | 21,903,579 |
+| Directly certified leaves | 8,489,174 |
+| Leaves inherited from previous 0.0575 theorem | 2,462,616 |
+| Empty leaves | 0 |
+| Unresolved/pending boxes | 0 |
+| Largest directly certified cost numerator | 1,999,999 |
+| Largest single-coordinate gate cost numerator | 1,998,990 |
+
+The second implementation below reconstructs every witness by direct sums over saturated vertices and the edge list, rather than subset mass and edge-cost dynamic programming. It also uses a hard-coded graph edge list rather than the construction loop. Every witness is checked independently. Both implementations use the same deterministic bisection and mask ordering, and therefore the same exact census. Both completed with exactly matching counts. This is independent computational reconstruction, not external peer review.
+
+## Reproduction
+
+Save the following as `verify-g2-minimum-057.cpp` and run:
+```sh
+g++ -O3 -std=c++17 verify-g2-minimum-057.cpp -o verify-g2-minimum-057
+./verify-g2-minimum-057
+```
+
+The only logical proof dependency is the prior published floor-0.0575 theorem linked above (whose exact standalone verifier remains in the earlier paper). Run that predecessor as well when independently verifying the proof chain. The present script checks the new gates and all new boxes, and its final assertion checks the exact census.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <numeric>
+#include <cassert>
+#include <chrono>
+using W=std::array<int,12>;
+struct Interval{W lower,upper;};
+struct Choice{int mask;std::vector<int> saturated;std::vector<std::pair<int,int>> internal;};
+const int threshold=2000000,total=10000,half=5000,base=570,previous=575;
+const std::vector<std::pair<int,int>> edges={{0,1},{1,2},{2,3},{3,4},{0,4},{5,1},{5,4},{6,2},{6,0},{7,3},{7,1},{8,4},{8,2},{9,0},{9,3},{10,5},{10,6},{10,7},{10,8},{10,9},{11,3},{11,5},{11,6},{11,8}};
+int main(){
+ bool A[12][12]={}; for(auto [i,j]:edges){assert(i!=j&&!A[i][j]);A[i][j]=A[j][i]=true;}
+ std::vector<Choice> all;
+ for(int m=0;m<4096;++m){
+  Choice c;c.mask=m;for(int i=0;i<12;++i)if(m>>i&1)c.saturated.push_back(i);
+  if(c.saturated.size()<4||c.saturated.size()>9)continue;
+  for(auto [i,j]:edges)if((m>>i&1)&&(m>>j&1))c.internal.emplace_back(i,j);
+  if(c.internal.size()*base*base<threshold)all.push_back(c);
+ }
+ std::sort(all.begin(),all.end(),[](auto&a,auto&b){return a.internal.size()!=b.internal.size()?a.internal.size()<b.internal.size():a.mask<b.mask;});
+ auto feasible=[&](const W&w){
+  int maxw=*std::max_element(w.begin(),w.end());
+  if(std::accumulate(w.begin(),w.end(),0)<half)return -1;
+  for(const auto &c:all){
+   int r=half;for(auto i:c.saturated)r-=w[i];
+   if(r<0||r>maxw)continue;
+   int q=0;for(auto [i,j]:c.internal)q+=w[i]*w[j];
+   if(q>=threshold)continue;
+   for(int p=0;p<12;++p)if(!(c.mask>>p&1)&&r<=w[p]){
+    int d=0;for(auto i:c.saturated)if(A[i][p])d+=w[i];
+    if(q+r*d>=threshold)continue;
+    W x{};for(int i:c.saturated)x[i]=w[i];x[p]=r;
+    int check=0;for(auto [i,j]:edges)check+=x[i]*x[j];
+    assert(check==q+r*d&&std::accumulate(x.begin(),x.end(),0)==half);
+    for(int i=0;i<12;++i)assert(x[i]>=0&&x[i]<=w[i]);
+    return check;
+   }
+  }return -1;
+ };
+ W lower,upper={1508,1508,1171,1562,1171,1171,1171,1171,1171,1171,1562,1171}; lower.fill(base);
+ int max_gate=0;
+ for(int i=0;i<12;++i){W w=lower;w[i]=upper[i];int c=feasible(w);assert(c>=0&&c<threshold);max_gate=std::max(max_gate,c);}
+ std::vector<Interval> queue{{lower,upper}};
+ long long nodes=0,direct=0,inherited=0,empty=0;
+ int largest=0;
+ while(queue.size()){
+  auto box=queue.back();queue.pop_back();++nodes;
+  auto a=box.lower,b=box.upper;
+  int L=std::accumulate(a.begin(),a.end(),0),H=std::accumulate(b.begin(),b.end(),0);
+  if(L>total||H<total){++empty;continue;}
+  W g,h;
+  for(int i=0;i<12;++i){g[i]=std::max(a[i],total-H+b[i]);h[i]=std::min(b[i],total-L+a[i]);}
+  if(*std::min_element(g.begin(),g.end())>=previous){++inherited;continue;}
+  int z=feasible(g);if(z>=0){largest=std::max(largest,z);++direct;continue;}
+  int j=0;for(int i=1;i<12;++i)if(h[i]-g[i]>h[j]-g[j])j=i;
+  assert(h[j]-g[j]>1);
+  int mid=(h[j]+g[j])/2;
+  Interval right={g,h},left={g,h};right.lower[j]=mid;left.upper[j]=mid;
+  queue.push_back(right);queue.push_back(left);
+ }
+ assert(nodes==21903579&&direct==8489174&&inherited==2462616&&empty==0&&largest==1999999&&max_gate==1998990);
  std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
 }
 ```
@@ -6390,6 +6530,850 @@ if __name__=="__main__":main()
 ```
 
 
+---
+
+## Source: [mod15-fifteenth-support-floor-equality.md](mod15-fifteenth-support-floor-equality.md)
+
+Source blob: `81010544f054826c359a36abb88271c2a5cc3b96`.
+
+# Modulo-15 fifteenth maximal support: exact all-length floor equality
+
+Group 13 · December 24, 2026 · Working paper, exact finite certificate and remainder reduction
+
+## Statement and scope
+
+Let R={1,3,4,5,6,7,13}. For each nonnegative integer multiplicity vector x on R with weighted residue sum zero modulo 15, write I(x) for the maximum number of nonempty zero-sum groups in a partition of x, and L(x) for the configuration LP optimum maximizing Σ_p λ_p subject to Σ_p λ_p p=x and λ_p≥0, with p ranging over primitive nonempty balanced vectors. Then I(x)=floor(L(x)). Consequently this holds on this support's subsets and unit multiples only. It is the fifteenth of sixteen maximal opposite-free support orbits, complementing the [fourteenth support paper](mod15-fourteenth-support-floor-equality.md). The remaining one maximal support orbit is not settled by this result. The enumeration of canonical maximal supports follows by selecting one residue from each pair {i,15−i}, i=1,…,7, then identifying unit multiples; the lexicographically least representative in each orbit and sorting the representatives gives the numbering used here. This is a computational working-paper theorem, not a priority or peer-review claim.
+
+## Finite proof
+
+Each nonempty balanced vector admits a primitive partition by repeated extraction of an inclusion-minimal nonempty balanced subvector. Enumerate primitive vectors P in increasing length, testing balance and rejecting any candidate containing a previously enumerated primitive. Every primitive has length at most 15: the prefix sums of any ordering, before the final term, are distinct in C15, otherwise an intervening nonempty proper subsequence sums to zero.
+
+For the nineteen integer dual numerator rows U given in the verifier, with K=900, each u·p≥K for all 144 primitives p. Thus U(x)=min_u(u·x/K) is an upper bound for L(x). For every nonzero balanced x of length ≤87, the exact verifier proves existence of a primitive p≤x with u·(x−p)≥K(floor(U(x))−1) for every row u. Equivalently floor(U(x−p))≥floor(U(x))−1. Induction on length, starting at the empty vector of value zero, gives I(x)≥floor(U(x)): use the verified predecessor and add one primitive. Since every integer partition is LP-feasible and weak duality gives I(x)≤floor(L(x))≤floor(U(x)), equality follows throughout the finite region. The dual rows were proposed by numerical LP, but all subsequent constraints, comparisons and existence checks are integers; no assertion that the rows exhaust the feasible dual vertices is needed.
+
+## All-length reduction
+
+At length 15 a primitive's 15 prefix sums before the final term exhaust C15. If adjacent terms of any chosen ordering are unequal, interchanging them changes exactly one of these prefix sums while leaving all others fixed, contradicting exhaustiveness. Hence every length-15 primitive is pure, with its residue of order 15. On R the pure columns are 15e_r for r=1,4,7,13.
+
+Choose an optimal basic LP solution λ with linearly independent positive primitive columns, and an attaining dual y (the primal is feasible and bounded). Complementary slackness gives y_r=1/15 if 15e_r is a positive column. If two distinct pure columns, for units r,s, were positive, choose the unique integer a∈{1,…,14} with ar+s≡0 mod 15. The equality a=14 would imply r=s, so a≤13. The vector a e_r+e_s is primitive because r has order 15 and balance with the single s requires all a copies of r. Its dual cost would be (a+1)/15<1, contradiction. At most one pure column can occur in the optimal positive basis.
+
+For the family omitting all length-15 columns and each of the four families admitting exactly one specified pure column, the independent-column sets form a linear matroid. Descending-length greedy is maximum-weight independent selection; since lengths are positive, any independent set can extend to a basis of that family. The exact primitive enumeration and integer elimination in the independent replay give:
+- no pure allowed: selected lengths [13,13,12,12,12,12,11], sum 85;
+- each of the four allowed-pure families (13,7,4,1): [15,13,13,12,12,12,11], sum 88.
+
+Thus the sum of the lengths of all positive columns in an optimal basic solution is at most 88. Define the fractional remainder x'=x−Σ_p floor(λ_p)p. It is balanced, integer and nonnegative. If nonempty, its length is strictly less than the sum of positive basis lengths, and therefore ≤87. The fractional remainders are optimal for L(x'): replacing them with a better feasible solution would improve the original optimum after adding the integer parts. Since finite equality is verified for x', adding the integer parts gives I(x)≥floor(L(x)). The reverse inequality follows from LP relaxation. This proves the asserted all-length result.
+
+## Verification counts
+
+The complete primary sweep of lengths 1–87 contains **682,392,154** nonzero balanced vectors, with no missing predecessor. The first seven length counts are [0,0,8,14,28,65,114].
+
+| Length | Balanced vectors | Cumulative |
+| ---: | ---: | ---: |
+| 84 | 41,510,136 | 539,600,215 |
+| 85 | 44,437,569 | 584,037,784 |
+| 86 | 47,535,249 | 631,573,033 |
+| 87 | 50,819,121 | 682,392,154 |
+
+The primary uses tail congruence derived from 7a+13(t−a)+w = −6a+13t+w. If w+13t is not divisible by 3 no tail exists; otherwise 2a≡(w+13t)/3 mod 5 gives a≡3((w+13t)/3) mod 5 with 0≤a≤t. Each recursive prefix fixes the first five counts; the final two sum to t. Candidate primitive indices are encoded as bit masks. The bit-mask intersection exactly represents p≤x and all nineteen predecessor inequalities, with no numerical approximation. Only constraints whose cutoff is smaller than the maximum row cost need explicit intersection. A nonempty intersection certifies existence.
+
+An independent pure-Python composition enumerator confirms all primitives and every dual constraint; exact integer rank elimination verifies all five length bounds, and direct predecessor enumeration through length 14 verifies 7,737 vectors. Separate generating-function dynamic programming computes all 87 exact length counts and matches the primary sweep individually. This census verifies enumeration counts, not the full predecessor property; that property is established by the primary verifier. A complete second execution of the self-contained C++17 verifier extracted from this manuscript and compiled afresh with the generic flags above regenerated its primitive catalog and matched every primary output line byte-for-byte; both logs have SHA-256 0c5a6c5e50d6676b15d8b8ad9949e724f80fe87bcaad7e901dbc635c75cab33b. This is a replay of the same predecessor algorithm, not a distinct proof. All scripts are included below.
+
+## Self-contained primary verifier (C++17)
+
+Save as verify.cpp. Compile with g++ -O3 -std=c++17 verify.cpp -o verify, then run ./verify 1 87 > sweep.log. No third-party library or model is needed. Output fields are length, balance count, count of vectors having a zero coordinate, cumulative count. Any failing predecessor aborts the run.
+
+```cpp
+#include <array>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <cstdlib>
+constexpr int K=900,M=19,N=144,W=(N+63)/64,CAP=87;
+constexpr int R[7]={1,3,4,5,6,7,13};
+constexpr int U[M][7]={{60,180,240,300,360,420,780},{180,540,270,450,180,360,540},{180,540,420,300,180,360,540},{240,720,60,300,540,780,420},{270,360,180,450,270,540,360},{280,540,220,500,180,460,340},{285,180,240,300,360,420,330},{300,180,300,420,360,300,300},{300,300,300,300,300,300,300},{300,540,300,420,180,300,300},{330,540,420,300,180,285,240},{348,324,492,300,288,276,204},{360,180,540,300,360,420,180},{360,180,540,450,360,270,180},{420,360,780,300,720,240,60},{460,180,340,500,360,220,280},{480,540,120,600,180,660,390},{660,180,390,600,360,120,480},{780,540,420,300,180,60,240}};
+using V=std::array<int,7>;
+std::vector<V> P;
+void primitive(int n,int i,int r,V &x){
+ if(i==6){
+  x[i]=n;if((r+n*R[i])%15)return;
+  for(const auto &p:P){bool fits=true;for(int j=0;j<7;j++)fits&=p[j]<=x[j];if(fits)return;}
+  P.push_back(x);return;
+ }
+ for(int a=0;a<=n;a++){x[i]=a;primitive(n-a,i+1,r+a*R[i],x);}
+}
+struct Bits{std::array<uint64_t,W> a; bool empty()const{uint64_t v=0;for(auto x:a)v|=x;return v==0;} void intersect(const Bits &b){for(int k=0;k<W;k++)a[k]&=b.a[k];} void add(int i){a[i>>6]|=1ull<<(i&63);}};
+Bits coord[7][16],full;
+std::vector<Bits> dual[M];
+int maxQ[M];
+int x[7];
+uint64_t count=0, sparse=0;
+void setup(){
+ V p{}; for(int n=1;n<=15;n++)primitive(n,0,0,p); if(P.size()!=N)std::abort();
+ for(int p=0;p<N;p++){
+  int len=0,w=0;
+  for(int i=0;i<7;i++){len+=P[p][i];w+=P[p][i]*R[i];}
+  if(len<1||len>15||w%15)std::abort();
+  for(int i=0;i<N;i++)if(i!=p){bool less=true;for(int j=0;j<7;j++)less&=P[i][j]<=P[p][j];if(less)std::abort();}
+  full.add(p);
+  for(int i=0;i<7;i++)for(int j=P[p][i];j<=15;j++)coord[i][j].add(p);
+ }
+ for(int j=0;j<M;j++){
+  std::array<int,N> q;int mx=0;
+  for(int p=0;p<N;p++){int s=0;for(int i=0;i<7;i++)s+=U[j][i]*P[p][i];if(s<K)std::abort();q[p]=s;mx=std::max(mx,s);}
+  maxQ[j]=mx;
+  dual[j].resize(mx+1);
+  for(int p=0;p<N;p++)for(int i=q[p];i<=mx;i++)dual[j][i].add(p);
+ }
+}
+inline bool check(const int y[M], const Bits &fit, int a, int b){
+ int min=*std::min_element(y,y+M);
+ int c=K*(min/K-1);
+ Bits bm=fit;
+ if(a<15)bm.intersect(coord[5][a]);
+ if(b<15)bm.intersect(coord[6][b]);
+ for(int j=0;j<M;j++)if(y[j]-c<maxQ[j]){if(y[j]-c<0)return false;bm.intersect(dual[j][y[j]-c]);}
+ return !bm.empty();
+}
+void go(int t,int i,int w,const int z[M], const Bits& fit,bool sp){
+ if(i==5){
+  // 7a+13(t-a)+w=-6a+13t+w. Require divisibility by 3, then invert 2 mod 5.
+  if((w+13*t)%3)return;
+  int a=(3*((w+13*t)/3))%5;
+  if(a>t)return;
+  int y[M], dy[M];
+  for(int j=0;j<M;j++){y[j]=z[j]+U[j][5]*a+U[j][6]*(t-a);dy[j]=5*(U[j][5]-U[j][6]);}
+  for(;a<=t;a+=5){x[5]=a;x[6]=t-a;count++;sparse+=sp||a==0||a==t;
+   if(!check(y,fit,a,t-a)){
+    fprintf(stderr,"MISS x=[");for(int k=0;k<7;k++)fprintf(stderr,"%d,",x[k]);fprintf(stderr,"]\n");std::exit(2);
+   }
+   for(int j=0;j<M;j++)y[j]+=dy[j];
+  }
+  return;
+ }
+ int y[M];std::copy(z,z+M,y);
+ for(int a=0;a<=t;a++){
+  x[i]=a;Bits f=fit;if(a<15)f.intersect(coord[i][a]);
+  go(t-a,i+1,(w+R[i]*a)%15,y,f,sp||a==0);
+  for(int j=0;j<M;j++)y[j]+=U[j][i];
+ }
+}
+int main(int argc,char**argv){
+ setup();int lo=argc>1?atoi(argv[1]):1,hi=argc>2?atoi(argv[2]):CAP;
+ uint64_t total=0;
+ for(int n=lo;n<=hi;n++){count=sparse=0;int z[M]={};go(n,0,0,z,full,false);total+=count;printf("%d %llu %llu %llu\n",n,(unsigned long long)count,(unsigned long long)sparse,(unsigned long long)total);fflush(stdout);}
+}
+```
+
+## Independent primitive, rank, census and short predecessor verifier
+
+Save as independent.py; run python3 independent.py sweep.log to independently check all recorded census counts, rank bounds and the short predecessor replay.
+
+```python
+from math import gcd
+R=(1, 3, 4, 5, 6, 7, 13); K=900; N=87
+U=((60, 180, 240, 300, 360, 420, 780), (180, 540, 270, 450, 180, 360, 540), (180, 540, 420, 300, 180, 360, 540), (240, 720, 60, 300, 540, 780, 420), (270, 360, 180, 450, 270, 540, 360), (280, 540, 220, 500, 180, 460, 340), (285, 180, 240, 300, 360, 420, 330), (300, 180, 300, 420, 360, 300, 300), (300, 300, 300, 300, 300, 300, 300), (300, 540, 300, 420, 180, 300, 300), (330, 540, 420, 300, 180, 285, 240), (348, 324, 492, 300, 288, 276, 204), (360, 180, 540, 300, 360, 420, 180), (360, 180, 540, 450, 360, 270, 180), (420, 360, 780, 300, 720, 240, 60), (460, 180, 340, 500, 360, 220, 280), (480, 540, 120, 600, 180, 660, 390), (660, 180, 390, 600, 360, 120, 480), (780, 540, 420, 300, 180, 60, 240))
+# Verify canonical support numbering under unit multiplication modulo 15.
+from itertools import product
+units=(1,2,4,7,8,11,13,14)
+def canonical(r):
+ return min(tuple(sorted(a*x%15 for x in r)) for a in units)
+orbits=sorted({canonical(r) for r in product(*[(i,15-i) for i in range(1,8)])})
+assert len(orbits)==16 and orbits[14]==R
+
+def vectors(n,i=0,p=()):
+ if i==6:
+  yield p+(n,)
+ else:
+  for k in range(n+1):yield from vectors(n-k,i+1,p+(k,))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fits(p,x):return all(a<=b for a,b in zip(p,x))
+P=[]
+for n in range(1,16):
+ for x in vectors(n):
+  if dot(x,R)%15==0 and not any(fits(p,x) for p in P):P.append(x)
+assert len(P)==144
+assert all(dot(u,p)>=K for p in P for u in U)
+def independent(xs,p):
+ B=[]
+ for v in [*xs,p]:
+  for row,j in B:
+   a=v[j];b=row[j];v=tuple(b*x-a*y for x,y in zip(v,row))
+   d=gcd(*v)
+   if d:v=tuple(z//d for z in v)
+  j=next((i for i,x in enumerate(v) if x),None)
+  if j is None:return False
+  B.append((v,j))
+ return True
+def greedy(cols):
+ selected=[]
+ for p in sorted(cols,key=sum,reverse=True):
+  if independent(selected,p):selected.append(p)
+  if len(selected)==7:break
+ return tuple(map(sum,selected))
+pure=[p for p in P if sum(p)==15];ordinary=[p for p in P if sum(p)<15]
+assert len(pure)==4
+runs=[greedy(ordinary+([p] if p else [])) for p in [None,*pure]]
+assert runs==[(13, 13, 12, 12, 12, 12, 11), (15, 13, 13, 12, 12, 12, 11), (15, 13, 13, 12, 12, 12, 11), (15, 13, 13, 12, 12, 12, 11), (15, 13, 13, 12, 12, 12, 11)]
+assert max(map(sum,runs))==N+1
+print('Exact ranks and caps:',runs)
+# Independent direct small predecessor replay, no bit masks and no tail congruence.
+c=0
+for n in range(1,15):
+ for x in vectors(n):
+  if dot(x,R)%15:continue
+  y=[dot(u,x) for u in U]; z=min(y)//K
+  assert any(fits(p,x) and all(dot(u,p)<=a-K*(z-1) for u,a in zip(U,y)) for p in P),x
+  c+=1
+print('Direct replay through 14:',c)
+# Count all balanced vectors independently of the sweep.
+a=[[0]*15 for _ in range(N+1)];a[0][0]=1
+for r in R:
+ b=[v[:] for v in a]
+ for n in range(1,N+1):
+  for s in range(15):b[n][s]+=b[n-1][(s-r)%15]
+ a=b
+v=[row[0] for row in a]
+print('Census',sum(v[1:]),'fingerprint',v[1:8],'last four',v[-4:])
+import sys
+if len(sys.argv)>1:
+ counts=[tuple(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]
+ assert [x[0] for x in counts]==list(range(1,N+1))
+ assert all(x[1]==v[x[0]] for x in counts)
+ assert counts[-1][3]==sum(v[1:])
+ print('All primary sweep counts matched independently.')
+```
+
+See [Group 13 Volume I collection index](README.md) and [the fourteenth support](mod15-fourteenth-support-floor-equality.md).
+
+
+---
+
+## Source: [integer-block-projection.md](integer-block-projection.md)
+
+Source blob: `d32c86129b5dbb5e97bb0e40b1fb2efc11257ef1`.
+
+# Exact block-sum lattice bounds for finite locked correction ranking
+
+**Group 13 — working paper, 24 December 2026.** Elementary integer balancing certificate and synthetic verification. No novelty or peer-review claim.
+
+## Abstract
+
+For an integer vector, a block sum determines an attainable sharp lower bound on block squared norm that can exceed rounded real Cauchy–Schwarz. Disjoint block sums therefore yield a hierarchy of exact lower bounds on additive correction energy. We verify the blockwise minima independently, check every lower bound on more than three million feasible synthetic locked tuples, and compare exact candidate scoring against exhaustive controls. The sharper integer certificate reduces intermediate projection work but does not change final 2-coordinate-block survivors under a fixed incumbent. In a pair-opposed fixture bank the chosen projections are entirely blind to the residual. Both screened implementations were slower than direct eager Gram ranking on every matched fixture in our experiment.
+
+## 1. Exact integer block minimum
+
+Let x₁,…,x_b∈ℤ have prescribed sum S∈ℤ, with positive block length b. Write the unique Euclidean division S=bq+m, q∈ℤ, 0≤m<b.
+
+**Proposition 1.** The exact minimum of Σxᵢ² over all such integer vectors is
+
+```text
+F_b(S) = bq² + (2q+1)m.
+```
+
+It is attained by b−m coordinates equal to q and m coordinates equal to q+1.
+
+**Proof.** Whenever two coordinates differ by at least two, say x≥y+2, replace them by x−1 and y+1. This preserves the sum and changes the squared-norm contribution by (x−1)²+(y+1)²−x²−y²=−2(x−y−1)<0. Since the energy is a nonnegative integer, repeated exchanges terminate at a vector whose coordinates differ by at most one. The prescribed sum then forces exactly the balanced multiset described above. Its squared norm is (b−m)q²+m(q+1)²=bq²+(2q+1)m. Hence this is the global minimum and an explicit integer vector attains it. □
+
+Cauchy–Schwarz over the reals gives Σxᵢ²≥S²/b, and for integer squared norm this yields ceil(S²/b). The difference between the sharp integer bound and this rounded bound is exactly
+
+```text
+F_b(S) − ceil(S²/b) = m − ceil(m²/b)
+                  = floor(m(b−m)/b) ≥ 0.
+```
+
+In particular for b=2 the difference is always zero. This identity is valid for negative S as well, using Euclidean quotient and nonnegative remainder.
+
+## 2. Projection hierarchy and strict pruning
+
+For disjoint blocks H partitioning the coordinate index set, let S_H(z)=Σ_{i∈H}zᵢ. For integer residual z,
+
+```text
+||z||² ≥ Σ_H F_|H|(S_H(z)).
+```
+
+The sum of block minima is the best possible bound given only these block sums: each independent block can attain its balanced integer minimum. Additional constraints may rule out that residual but cannot invalidate the bound. Refining a partition by splitting blocks weakly increases the bound, since the finer sums constrain a subset of the coarser block-sum fiber. At singleton blocks the bound is exactly the squared norm.
+
+Consider finite additive correction candidates z=r+a+b+c with fixed r, and optionally an additive lock such as a specified sum of the correction coordinates. Block sums of z can be computed from projected candidate vectors before fully scoring the residual. Precompute a fixed exact incumbent energy E, and screen only lock-feasible candidates whose projection lower bound is strictly greater than E. Equality is retained for lexicographic tie handling. Then score all survivors exactly and compare with the exact incumbent. Every screened tuple is strictly worse than a feasible incumbent, so exhaustive optimal energy and the least-index minimizing tuple are preserved.
+
+This certificate does not substitute projection for exact finalist evaluation. It also does not certify feasibility directly beyond the separate lock check.
+
+## 3. Controls and synthetic verification
+
+The test uses three ordered families of integer vectors of dimension 32, 24 or 64 candidates per family, and the additive lock Σ_{i=1}^8(a_i+b_i+c_i)=0. A join on the integer lock signature enumerates feasible triples. The two screens begin with the same exact seed: among feasible tuples choose minimum sum of independent single-correction changes, lexicographically earliest at ties. The fixed incumbent is that seed's exact squared energy. Exclude it from screening so it is not counted twice. Use block sizes 8, then 4, then 2; score all final survivors exactly. The eager control uses the same full Gram candidate identities without projection. Candidate and residual input absolute magnitudes are bounded by five; all intermediate values on dimension 32 fit signed 64-bit integers.
+
+The five constructed regimes are dense, block-aligned (constant vectors within each length-8 block), pair-opposed (adjacent pairs x,−x), sparse unit, and mixed block-plus-pair components. There are eight fixed seeds per size/regime: 80 fixtures.
+
+An independent reference computes full correction and residual vectors directly, checks the lock for **11,038,720** tuples and evaluates **3,077,817** feasible squared residuals. It verifies rounded Cauchy ≤ balanced bound ≤ true energy on every feasible residual at every level, tests monotonicity of balanced refinements and exactness at singleton blocks, and checks all **240** policy-instance minimizing score/index outputs. A separate finite dynamic program enumerates bounded entries −8,…,8 for b=1,2,4,8. All 244 attainable block-size/sum minima equal the formula; the range is sufficient for the balanced minimizers under these bounded entries. The mathematical proof covers unbounded integer vectors.
+
+| Size / regime | Eager exact scores | Rounded Cauchy screen | Integer balanced screen |
+|---|---:|---:|---:|
+| 24 dense | 2,709 | 2,411 | 2,411 |
+| 24 block-aligned | 7,676 | 2,291 | 2,291 |
+| 24 pair-opposed | 110,592 | 110,592 | 110,592 |
+| 24 sparse unit | 21,296 | 7,193 | 7,193 |
+| 24 mixed | 12,247 | 7,855 | 7,855 |
+| 64 dense | 53,416 | 41,440 | 41,440 |
+| 64 block-aligned | 145,024 | 39,854 | 39,854 |
+| 64 pair-opposed | 2,097,152 | 2,097,152 | 2,097,152 |
+| 64 sparse unit | 403,576 | 124,575 | 124,575 |
+| 64 mixed | 224,129 | 136,613 | 136,613 |
+| **Total** | **3,077,817** | **2,569,976** | **2,569,976** |
+
+Both screens save 507,841 final exact scores (16.50% of feasible tuples), counting the common seed in each fixture. Equality at final block size 2 explains their identical final survivor counts: with a fixed incumbent, monotonic finer integer bounds imply no candidate discarded earlier can evade that final integer bound, which equals rounded Cauchy there. The sharper bounds act earlier. Excluding seeds, aggregate survivors after the three levels are:
+
+| Metric | Rounded Cauchy | Integer balanced |
+|---|---:|---:|
+| After size-8 blocks | 2,886,100 | 2,876,159 |
+| After size-4 blocks | 2,808,078 | 2,773,734 |
+| After size-2 blocks | 2,569,896 | 2,569,896 |
+| Total evaluated block-sum bound entries | 80,328,996 | 79,699,964 |
+
+The integer screen reduces intermediate block evaluations by 629,032 (0.78%) but not exact scores at the final level. Pair-opposed vectors are an explicit adversarial regime for the chosen fixed blocks: all even-aligned block sums are zero, the lock is automatically satisfied and no tuple is pruned. Block-aligned residuals, conversely, are fully visible at the coarse blocks. This is a bounded structural explanation of projection suitability, not a universal rule about other bases.
+
+## 4. Measured runtime and negative result
+
+A single x86-64 development-host run uses NumPy 2.3.5 with OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1. Each policy is timed three times per same frozen fixture, rotating execution order by seed and repeat. Timed operations include signature join, single and Gram scores, projected summaries, all pruning and exact finalist ranking; independent direct reference is excluded. Values are medians of fixture-level timing medians in microseconds.
+
+| Size / regime | Eager | Rounded Cauchy | Integer balanced |
+|---|---:|---:|---:|
+| 24 dense | 439.58 | 786.39 | 879.52 |
+| 24 block-aligned | 757.79 | 1,132.42 | 1,206.05 |
+| 24 pair-opposed | 7,775.25 | 16,401.58 | 20,027.29 |
+| 24 sparse unit | 1,546.69 | 2,718.72 | 3,070.18 |
+| 24 mixed | 980.00 | 1,649.36 | 1,830.74 |
+| 64 dense | 5,082.00 | 9,021.95 | 11,783.08 |
+| 64 block-aligned | 11,494.58 | 15,236.42 | 17,185.17 |
+| 64 pair-opposed | 146,540.44 | 302,490.24 | 364,074.30 |
+| 64 sparse unit | 29,524.91 | 50,412.98 | 58,664.06 |
+| 64 mixed | 17,151.71 | 26,396.46 | 30,045.32 |
+
+Both projection implementations lose to eager on every matched fixture median. Exact-score count savings do not offset projection and filtering overhead for this cheap objective and representation. Direct Gram ranking is the supported default for this fixture bank. Selective projection under expensive downstream scoring, appropriately chosen structure, or a different implementation remains a hypothesis. The results do not support a generalized runtime improvement, model-training gain, or optimizer change.
+
+## 5. Scope and reproduction
+
+The exact lattice minimum is an elementary exchange argument. It applies to integer additive residuals, with any additional feasibility constraints handled separately. It neither certifies tensor factor realizability nor modifies a live optimizer. See earlier [lock-conditioned dominance](lock-conditioned-dominance.md) for a different additive-lock certificate. This study instead screens feasible combinations by block sums, without deleting individual candidate vectors.
+
+Companion `verify.py` SHA-256 `d2049b09172e47da205949de230b509e8bd14aec1bdacb034dd33bb0a625a808`. Recorded output `results.json` SHA-256 `690810362eab8dcbd0453dab80bba973ef28574542c646ff8ab316cb8813f744`; timing can vary. Reproduce using Python 3 and NumPy with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verify.py`.
+
+## Appendix: complete verifier
+
+```python
+#!/usr/bin/env python3
+"""Exact integer block-sum projection hierarchy for finite locked ranking."""
+import os,time,json,statistics,itertools
+os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
+os.environ.setdefault("OMP_NUM_THREADS","1")
+import numpy as np
+D=32; LEVELS=(8,4,2)
+MODES=("dense","block_aligned","pair_opposed","sparse_unit","mixed")
+def generate(mode,n,seed):
+    rng=np.random.default_rng(seed)
+    r=rng.integers(-3,4,size=D,dtype=np.int64)
+    if mode=="dense":
+        vs=[rng.integers(-5,6,size=(n,D),dtype=np.int64) for _ in range(3)]
+    elif mode=="block_aligned":
+        r=np.repeat(rng.integers(-3,4,size=D//8,dtype=np.int64),8)
+        vs=[np.repeat(rng.integers(-5,6,size=(n,D//8),dtype=np.int64),8,axis=1) for _ in range(3)]
+    elif mode=="pair_opposed":
+        q=rng.integers(-3,4,size=D//2,dtype=np.int64);r=np.stack((q,-q),axis=1).ravel()
+        vs=[]
+        for _ in range(3):
+            q=rng.integers(-5,6,size=(n,D//2),dtype=np.int64)
+            vs.append(np.stack((q,-q),axis=2).reshape(n,D))
+    elif mode=="sparse_unit":
+        r=rng.integers(-1,2,size=D,dtype=np.int64)
+        vs=[rng.integers(-1,2,size=(n,D),dtype=np.int64)*(rng.random((n,D))<.3) for _ in range(3)]
+    elif mode=="mixed":
+        vs=[]
+        for _ in range(3):
+            q=np.repeat(rng.integers(-3,4,size=(n,D//8),dtype=np.int64),8,axis=1)
+            z=rng.integers(-2,3,size=(n,D//2),dtype=np.int64)
+            vs.append(q+np.stack((z,-z),axis=2).reshape(n,D))
+    else:raise ValueError(mode)
+    assert max(np.max(np.abs(v)) for v in [r,*vs])<=5
+    return r,vs
+def lock_groups(a):
+    out={}
+    for i,x in enumerate(a[:,:8].sum(axis=1)):out.setdefault(int(x),[]).append(i)
+    return out
+def feasible(vs):
+    a,b,c=map(lock_groups,vs)
+    out=[(i,j,k) for sa,A in a.items() for sb,B in b.items() for i in A for j in B for k in c.get(-sa-sb,[])]
+    if not out:return np.empty((0,3),dtype=np.int64)
+    # lex order retained across filtering, irrespective of dictionary order.
+    x=np.array(out,dtype=np.int64);return x[np.lexsort((x[:,2],x[:,1],x[:,0]))]
+def blocksum(x,b):return x.reshape(*x.shape[:-1],D//b,b).sum(axis=-1)
+def summaries(r,vs,ids,b):
+    R=blocksum(r,b);Q=[blocksum(v,b) for v in vs]
+    return R+sum(Q[i][ids[:,i]] for i in range(3))
+def lower(S,b,integer):
+    if integer:
+        q,m=np.divmod(S,b)
+        return np.sum(b*q*q+(2*q+1)*m,axis=-1)
+    return np.sum((S*S+b-1)//b,axis=-1)
+def lex_best(vals,ids):
+    pos=int(np.argmin(vals));return int(vals[pos]),tuple(int(x) for x in ids[pos])
+def solve(r,vs,policy):
+    ids=feasible(vs);n=len(ids)
+    if not n:return None,0,[],0
+    s=[2*(v@r)+np.sum(v*v,axis=1) for v in vs];E=int(r@r)
+    G={(i,j):vs[i]@vs[j].T for i,j in itertools.combinations(range(3),2)}
+    def score(js):
+        return E+sum(s[i][js[:,i]] for i in range(3))+2*sum(G[i,j][js[:,i],js[:,j]] for i,j in G)
+    if policy=="eager":return lex_best(score(ids),ids),n,[],0
+    # Same exact seed for both projection screens: least independent sum, lex tie.
+    seedpos=int(np.argmin(sum(s[i][ids[:,i]] for i in range(3))))
+    seed=ids[seedpos:seedpos+1]
+    incumbent=int(score(seed)[0])
+    # Do not count seed twice in final objective scoring.
+    ids=np.delete(ids,seedpos,axis=0);counts=[];projwork=0
+    for b in LEVELS:
+        S=summaries(r,vs,ids,b);lb=lower(S,b,policy=="balanced")
+        projwork+=int(S.size);ids=ids[lb<=incumbent];counts.append(len(ids))
+    if len(ids):best=min((incumbent,tuple(map(int,seed[0]))),lex_best(score(ids),ids))
+    else:best=(incumbent,tuple(map(int,seed[0])))
+    return best,len(ids)+1,counts,projwork
+
+def direct(r,vs):
+    # Check *all* tuple locks independently via direct residual vectors.
+    best=None;count=0;prev=None
+    W=vs[1][:,None,:]+vs[2][None,:,:]
+    for i,a in enumerate(vs[0]):
+        corr=a[None,None,:]+W;mask=corr[:,:,:8].sum(axis=2)==0
+        if not mask.any():continue
+        residual=(r[None,None,:]+corr)[mask]
+        val=np.sum(residual*residual,axis=1);choices=np.argwhere(mask)
+        j,k=choices[int(np.argmin(val))];rec=(int(val.min()),(i,int(j),int(k)))
+        best=rec if best is None else min(best,rec);count+=len(val)
+        p=None
+        for b in LEVELS:
+            S=blocksum(residual,b);cr=lower(S,b,False);bal=lower(S,b,True)
+            assert np.all(cr<=bal) and np.all(bal<=val)
+            if p is not None:assert np.all(p<=bal)
+            p=bal
+        assert np.array_equal(lower(blocksum(residual,1),1,True),val)
+    return best,count
+def theorem_check():
+    # Independent finite dynamic program over bounded integer vectors, no formula.
+    count=0
+    for b in (1,2,4,8):
+        dp={0:0}
+        for _ in range(b):
+            nxt={}
+            for s,e in dp.items():
+                for x in range(-8,9):
+                    q=s+x;v=e+x*x
+                    if q not in nxt or v<nxt[q]:nxt[q]=v
+            dp=nxt
+        for S,v in dp.items():
+            q,m=divmod(S,b);assert v==b*q*q+(2*q+1)*m;count+=1
+    return count
+def main():
+    pol=("eager","cauchy","balanced");out={}
+    for n in (24,64):
+        for mode in MODES:
+            obs=[];timing=[];none=0
+            for seed in range(8):
+                args=generate(mode,n,31600+seed)
+                best,count=direct(*args);none+=best is None
+                x=[solve(*args,p) for p in pol]
+                assert all(y[0]==best for y in x) and x[0][1]==count
+                assert x[0][1]>=x[1][1]>=x[2][1]
+                if count:assert all(a>=b for a,b in zip(x[1][2],x[2][2]))
+                times={p:[] for p in pol}
+                for rep in range(3):
+                    rot=(seed+rep)%3
+                    for p in pol[rot:]+pol[:rot]:
+                        t=time.perf_counter_ns();o=solve(*args,p);dt=time.perf_counter_ns()-t
+                        assert o==x[pol.index(p)];times[p].append(dt)
+                obs.append(x);timing.append([statistics.median(times[p])/1000 for p in pol])
+            out[f"{n}_{mode}"]={"fixtures":len(obs),"infeasible":none,"exact_scores":[sum(x[i][1] for x in obs) for i in range(3)],"level_survivors":[[sum(x[i][2][k] for x in obs if x[i][2]) for k in range(3)]for i in (1,2)],"projection_block_evaluations":[sum(x[i][3] for x in obs) for i in range(3)],"median_fixture_wall_us":[round(statistics.median(x[i] for x in timing),2) for i in range(3)],"matched_fixture_win_count_vs_eager":[sum(x[i]<x[0] for x in timing) for i in range(3)]}
+    print(json.dumps({"numpy":np.__version__,"dimension":D,"sizes":[24,64],"fixtures":80,"policies":pol,"levels":LEVELS,"finite_dp_checks":theorem_check(),"groups":out},indent=2))
+if __name__=="__main__":main()
+
+```
+
+
+---
+
+## Source: [mod15-sixteenth-support-floor-equality.md](mod15-sixteenth-support-floor-equality.md)
+
+Source blob: `030a12dd8eac92d8a6cc1e9bb8d745b274cc3099`.
+
+# Modulo-15 sixteenth maximal support: exact all-length floor equality
+
+Group 13 · December 24, 2026 · Working paper, exact finite certificate and remainder reduction
+
+## Statement and scope
+
+Let R={1,3,4,6,7,10,13}. For each nonnegative integer multiplicity vector x on R with weighted residue sum zero modulo 15, write I(x) for the maximum number of nonempty zero-sum groups in a partition of x, and L(x) for the configuration LP optimum maximizing Σ_p λ_p subject to Σ_p λ_p p=x and λ_p≥0, with p ranging over primitive nonempty balanced vectors. Then I(x)=floor(L(x)). Consequently this holds on this support's subsets and unit multiples only. It is the sixteenth of sixteen maximal opposite-free support orbits, complementing the [fifteenth support paper](mod15-fifteenth-support-floor-equality.md). This completes the last maximal support orbit; a separate synthesis proves and checks the reduction to arbitrary supports. The enumeration of canonical maximal supports follows by selecting one residue from each pair {i,15−i}, i=1,…,7, then identifying unit multiples; the lexicographically least representative in each orbit and sorting the representatives gives the numbering used here. This is a computational working-paper theorem, not a priority or peer-review claim.
+
+## Finite proof
+
+Each nonempty balanced vector admits a primitive partition by repeated extraction of an inclusion-minimal nonempty balanced subvector. Enumerate primitive vectors P in increasing length, testing balance and rejecting any candidate containing a previously enumerated primitive. Every primitive has length at most 15: the prefix sums of any ordering, before the final term, are distinct in C15, otherwise an intervening nonempty proper subsequence sums to zero.
+
+For the twenty-three integer dual numerator rows U given in the verifier, with K=180, each u·p≥K for all 138 primitives p. Thus U(x)=min_u(u·x/K) is an upper bound for L(x). For every nonzero balanced x of length ≤83, the exact verifier proves existence of a primitive p≤x with u·(x−p)≥K(floor(U(x))−1) for every row u. Equivalently floor(U(x−p))≥floor(U(x))−1. Induction on length, starting at the empty vector of value zero, gives I(x)≥floor(U(x)): use the verified predecessor and add one primitive. Since every integer partition is LP-feasible and weak duality gives I(x)≤floor(L(x))≤floor(U(x)), equality follows throughout the finite region. The dual rows were proposed by numerical LP, but all subsequent constraints, comparisons and existence checks are integers; no assertion that the rows exhaust the feasible dual vertices is needed.
+
+## All-length reduction
+
+At length 15 a primitive's 15 prefix sums before the final term exhaust C15. If adjacent terms of any chosen ordering are unequal, interchanging them changes exactly one of these prefix sums while leaving all others fixed, contradicting exhaustiveness. Hence every length-15 primitive is pure, with its residue of order 15. On R the pure columns are 15e_r for r=1,4,7,13.
+
+Choose an optimal basic LP solution λ with linearly independent positive primitive columns, and an attaining dual y (the primal is feasible and bounded). Complementary slackness gives y_r=1/15 if 15e_r is a positive column. If two distinct pure columns, for units r,s, were positive, choose the unique integer a∈{1,…,14} with ar+s≡0 mod 15. The equality a=14 would imply r=s, so a≤13. The vector a e_r+e_s is primitive because r has order 15 and balance with the single s requires all a copies of r. Its dual cost would be (a+1)/15<1, contradiction. At most one pure column can occur in the optimal positive basis.
+
+For the family omitting all length-15 columns and each of the four families admitting exactly one specified pure column, the independent-column sets form a linear matroid. Descending-length greedy is maximum-weight independent selection; since lengths are positive, any independent set can extend to a basis of that family. The exact primitive enumeration and integer elimination in the independent replay give:
+- no pure allowed: selected lengths [13,13,12,12,12,12,7], sum 81;
+- each of the four allowed-pure families (13,7,4,1): [15,13,13,12,12,12,7], sum 84.
+
+Thus the sum of the lengths of all positive columns in an optimal basic solution is at most 84. Define the fractional remainder x'=x−Σ_p floor(λ_p)p. It is balanced, integer and nonnegative. If nonempty, its length is strictly less than the sum of positive basis lengths, and therefore ≤83. The fractional remainders are optimal for L(x'): replacing them with a better feasible solution would improve the original optimum after adding the integer parts. Since finite equality is verified for x', adding the integer parts gives I(x)≥floor(L(x)). The reverse inequality follows from LP relaxation. This proves the asserted all-length result.
+
+## Verification counts
+
+The complete primary sweep of lengths 1–83 contains **498,037,502** nonzero balanced vectors, with no missing predecessor. The first seven length counts are [0,0,8,15,23,71,120].
+
+| Length | Balanced vectors | Cumulative |
+| ---: | ---: | ---: |
+| 80 | 31,253,763 | 389,509,931 |
+| 81 | 33,714,806 | 423,224,737 |
+| 82 | 36,175,855 | 459,400,592 |
+| 83 | 38,636,910 | 498,037,502 |
+
+The primary uses tail congruence derived from 10a+13(t−a)+w = −3a+13t+w. If w+13t is not divisible by 3 no tail exists; otherwise a≡(w+13t)/3 mod 5 with 0≤a≤t. Each recursive prefix fixes the first five counts; the final two sum to t. Candidate primitive indices are encoded as bit masks. The bit-mask intersection exactly represents p≤x and all twenty-three predecessor inequalities, with no numerical approximation. Only constraints whose cutoff is smaller than the maximum row cost need explicit intersection. A nonempty intersection certifies existence.
+
+An independent pure-Python composition enumerator confirms all primitives and every dual constraint; exact integer rank elimination verifies all five length bounds, and direct predecessor enumeration through length 14 verifies 7,646 vectors. Separate generating-function dynamic programming computes all 83 exact length counts and matches the primary sweep individually. This census verifies enumeration counts, not the full predecessor property; that property is established by the primary verifier. A fresh replay compiled from the embedded exact verifier matched the primary per-length predecessor counts and zero-coordinate census for all 83 lengths (1–75 before a runtime restart, 76–83 independently resumed). The total 498,037,502 was independently reconciled; the resumed cumulative counter was normalized by the earlier prefix count. All scripts are included below.
+
+## Self-contained primary verifier (C++17)
+
+Save as verify.cpp. Compile with g++ -O3 -std=c++17 verify.cpp -o verify, then run ./verify 1 83 > sweep.log. No third-party library or model is needed. Output fields are length, balance count, count of vectors having a zero coordinate, cumulative count. Any failing predecessor aborts the run.
+
+```cpp
+#include <array>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <cstdlib>
+constexpr int K=180,M=23,N=138,W=(N+63)/64,CAP=83;
+constexpr int R[7]={1,3,4,6,7,10,13};
+constexpr int U[M][7]={{12,36,48,72,84,120,156},{24,72,96,54,78,60,132},{36,108,54,36,72,90,108},{36,108,84,36,72,60,108},{42,36,78,72,69,60,96},{48,144,12,108,156,120,84},{54,72,36,54,108,90,72},{56,108,44,36,92,80,68},{57,36,48,72,84,75,66},{60,36,60,72,60,60,60},{60,108,60,36,60,60,60},{66,108,84,36,57,75,48},{66,108,84,36,72,60,48},{72,36,48,72,84,60,66},{72,36,108,72,54,90,36},{72,36,108,72,84,60,36},{78,54,132,108,96,60,24},{84,72,156,144,48,120,12},{92,36,68,72,44,80,56},{96,108,24,36,132,60,78},{96,108,69,36,42,60,78},{132,36,78,72,24,60,96},{156,108,84,36,12,120,48}};
+using V=std::array<int,7>;
+std::vector<V> P;
+void primitive(int n,int i,int r,V &x){
+ if(i==6){
+  x[i]=n;if((r+n*R[i])%15)return;
+  for(const auto &p:P){bool fits=true;for(int j=0;j<7;j++)fits&=p[j]<=x[j];if(fits)return;}
+  P.push_back(x);return;
+ }
+ for(int a=0;a<=n;a++){x[i]=a;primitive(n-a,i+1,r+a*R[i],x);}
+}
+struct Bits{std::array<uint64_t,W> a; bool empty()const{uint64_t v=0;for(auto x:a)v|=x;return v==0;} void intersect(const Bits &b){for(int k=0;k<W;k++)a[k]&=b.a[k];} void add(int i){a[i>>6]|=1ull<<(i&63);}};
+Bits coord[7][16],full;
+std::vector<Bits> dual[M];
+int maxQ[M];
+int x[7];
+uint64_t count=0, sparse=0;
+void setup(){
+ V p{}; for(int n=1;n<=15;n++)primitive(n,0,0,p); if(P.size()!=N)std::abort();
+ for(int p=0;p<N;p++){
+  int len=0,w=0;
+  for(int i=0;i<7;i++){len+=P[p][i];w+=P[p][i]*R[i];}
+  if(len<1||len>15||w%15)std::abort();
+  for(int i=0;i<N;i++)if(i!=p){bool less=true;for(int j=0;j<7;j++)less&=P[i][j]<=P[p][j];if(less)std::abort();}
+  full.add(p);
+  for(int i=0;i<7;i++)for(int j=P[p][i];j<=15;j++)coord[i][j].add(p);
+ }
+ for(int j=0;j<M;j++){
+  std::array<int,N> q;int mx=0;
+  for(int p=0;p<N;p++){int s=0;for(int i=0;i<7;i++)s+=U[j][i]*P[p][i];if(s<K)std::abort();q[p]=s;mx=std::max(mx,s);}
+  maxQ[j]=mx;
+  dual[j].resize(mx+1);
+  for(int p=0;p<N;p++)for(int i=q[p];i<=mx;i++)dual[j][i].add(p);
+ }
+}
+inline bool check(const int y[M], const Bits &fit, int a, int b){
+ int min=*std::min_element(y,y+M);
+ int c=K*(min/K-1);
+ Bits bm=fit;
+ if(a<15)bm.intersect(coord[5][a]);
+ if(b<15)bm.intersect(coord[6][b]);
+ for(int j=0;j<M;j++)if(y[j]-c<maxQ[j]){if(y[j]-c<0)return false;bm.intersect(dual[j][y[j]-c]);}
+ return !bm.empty();
+}
+void go(int t,int i,int w,const int z[M], const Bits& fit,bool sp){
+ if(i==5){
+  // 10a+13(t-a)+w=-3a+13t+w. Require divisibility by 3.
+  if((w+13*t)%3)return;
+  int a=((w+13*t)/3)%5;
+  if(a>t)return;
+  int y[M], dy[M];
+  for(int j=0;j<M;j++){y[j]=z[j]+U[j][5]*a+U[j][6]*(t-a);dy[j]=5*(U[j][5]-U[j][6]);}
+  for(;a<=t;a+=5){x[5]=a;x[6]=t-a;count++;sparse+=sp||a==0||a==t;
+   if(!check(y,fit,a,t-a)){
+    fprintf(stderr,"MISS x=[");for(int k=0;k<7;k++)fprintf(stderr,"%d,",x[k]);fprintf(stderr,"]\n");std::exit(2);
+   }
+   for(int j=0;j<M;j++)y[j]+=dy[j];
+  }
+  return;
+ }
+ int y[M];std::copy(z,z+M,y);
+ for(int a=0;a<=t;a++){
+  x[i]=a;Bits f=fit;if(a<15)f.intersect(coord[i][a]);
+  go(t-a,i+1,(w+R[i]*a)%15,y,f,sp||a==0);
+  for(int j=0;j<M;j++)y[j]+=U[j][i];
+ }
+}
+int main(int argc,char**argv){
+ setup();int lo=argc>1?atoi(argv[1]):1,hi=argc>2?atoi(argv[2]):CAP;
+ uint64_t total=0;
+ for(int n=lo;n<=hi;n++){count=sparse=0;int z[M]={};go(n,0,0,z,full,false);total+=count;printf("%d %llu %llu %llu\n",n,(unsigned long long)count,(unsigned long long)sparse,(unsigned long long)total);fflush(stdout);}
+}
+```
+
+## Independent primitive, rank, census and short predecessor verifier
+
+Save as independent.py; run python3 independent.py sweep.log to independently check all recorded census counts, rank bounds and the short predecessor replay.
+
+```python
+from math import gcd
+R=(1, 3, 4, 6, 7, 10, 13); K=180; N=83
+U=((12, 36, 48, 72, 84, 120, 156), (24, 72, 96, 54, 78, 60, 132), (36, 108, 54, 36, 72, 90, 108), (36, 108, 84, 36, 72, 60, 108), (42, 36, 78, 72, 69, 60, 96), (48, 144, 12, 108, 156, 120, 84), (54, 72, 36, 54, 108, 90, 72), (56, 108, 44, 36, 92, 80, 68), (57, 36, 48, 72, 84, 75, 66), (60, 36, 60, 72, 60, 60, 60), (60, 108, 60, 36, 60, 60, 60), (66, 108, 84, 36, 57, 75, 48), (66, 108, 84, 36, 72, 60, 48), (72, 36, 48, 72, 84, 60, 66), (72, 36, 108, 72, 54, 90, 36), (72, 36, 108, 72, 84, 60, 36), (78, 54, 132, 108, 96, 60, 24), (84, 72, 156, 144, 48, 120, 12), (92, 36, 68, 72, 44, 80, 56), (96, 108, 24, 36, 132, 60, 78), (96, 108, 69, 36, 42, 60, 78), (132, 36, 78, 72, 24, 60, 96), (156, 108, 84, 36, 12, 120, 48))
+# Verify canonical support numbering under unit multiplication modulo 15.
+from itertools import product
+units=(1,2,4,7,8,11,13,14)
+def canonical(r):
+ return min(tuple(sorted(a*x%15 for x in r)) for a in units)
+orbits=sorted({canonical(r) for r in product(*[(i,15-i) for i in range(1,8)])})
+assert len(orbits)==16 and orbits[15]==R
+
+def vectors(n,i=0,p=()):
+ if i==6:
+  yield p+(n,)
+ else:
+  for k in range(n+1):yield from vectors(n-k,i+1,p+(k,))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fits(p,x):return all(a<=b for a,b in zip(p,x))
+P=[]
+for n in range(1,16):
+ for x in vectors(n):
+  if dot(x,R)%15==0 and not any(fits(p,x) for p in P):P.append(x)
+assert len(P)==138
+assert all(dot(u,p)>=K for p in P for u in U)
+def independent(xs,p):
+ B=[]
+ for v in [*xs,p]:
+  for row,j in B:
+   a=v[j];b=row[j];v=tuple(b*x-a*y for x,y in zip(v,row))
+   d=gcd(*v)
+   if d:v=tuple(z//d for z in v)
+  j=next((i for i,x in enumerate(v) if x),None)
+  if j is None:return False
+  B.append((v,j))
+ return True
+def greedy(cols):
+ selected=[]
+ for p in sorted(cols,key=sum,reverse=True):
+  if independent(selected,p):selected.append(p)
+  if len(selected)==7:break
+ return tuple(map(sum,selected))
+pure=[p for p in P if sum(p)==15];ordinary=[p for p in P if sum(p)<15]
+assert len(pure)==4
+runs=[greedy(ordinary+([p] if p else [])) for p in [None,*pure]]
+assert runs==[(13, 13, 12, 12, 12, 12, 7), (15, 13, 13, 12, 12, 12, 7), (15, 13, 13, 12, 12, 12, 7), (15, 13, 13, 12, 12, 12, 7), (15, 13, 13, 12, 12, 12, 7)]
+assert max(map(sum,runs))==N+1
+print('Exact ranks and caps:',runs)
+# Independent direct small predecessor replay, no bit masks and no tail congruence.
+c=0
+for n in range(1,15):
+ for x in vectors(n):
+  if dot(x,R)%15:continue
+  y=[dot(u,x) for u in U]; z=min(y)//K
+  assert any(fits(p,x) and all(dot(u,p)<=a-K*(z-1) for u,a in zip(U,y)) for p in P),x
+  c+=1
+print('Direct replay through 14:',c)
+# Count all balanced vectors independently of the sweep.
+a=[[0]*15 for _ in range(N+1)];a[0][0]=1
+for r in R:
+ b=[v[:] for v in a]
+ for n in range(1,N+1):
+  for s in range(15):b[n][s]+=b[n-1][(s-r)%15]
+ a=b
+v=[row[0] for row in a]
+print('Census',sum(v[1:]),'fingerprint',v[1:8],'last four',v[-4:])
+import sys
+if len(sys.argv)>1:
+ counts=[tuple(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]
+ assert [x[0] for x in counts]==list(range(1,N+1))
+ assert all(x[1]==v[x[0]] for x in counts)
+ assert counts[-1][3]==sum(v[1:])
+ print('All primary sweep counts matched independently.')
+```
+
+See [Group 13 Volume I collection index](README.md) and [the fifteenth support](mod15-fifteenth-support-floor-equality.md).
+
+
+---
+
+## Source: [mod15-all-residue-types-floor-equality.md](mod15-all-residue-types-floor-equality.md)
+
+Source blob: `fe6e41c6fc86a7d493324dc6e66287ccfdf0c9a2`.
+
+# Exact configuration-LP floor equality for all balanced multisets modulo 15
+
+**Group 13 collective research credit · Working paper · 24 December 2026.** Exact reductions and sixteen computational certificates, not a claim of priority, external peer review or a prize.
+
+**Theorem.** Let (x) be any finite multiset of residues in the cyclic group (\\mathbb Z/15\\mathbb Z) whose total is zero. Let (I(x)) be the maximum number of nonempty zero-sum groups into which all entries can be partitioned. Let (L(x)) be the optimum over nonnegative real combinations of primitive zero-sum multisets reproducing (x) exactly, maximizing the sum of their coefficients. Then
+\[
+I(x)=\\lfloor L(x)\\rfloor.
+\]
+This covers every support and arbitrary multiplicities, including residue zero. It is a specific theorem for modulus 15, not a theorem for all moduli or an unrelated conjecture.
+
+## 1. Extracting zero and opposite pairs exactly
+
+A primitive zero-sum multiset containing residue zero must be the singleton zero: otherwise it contains a proper nonempty zero-sum submultiset. Hence removing a zero coordinate decreases both integer and configuration-LP optima by exactly one.
+
+For nonzero residue (a), suppose both (a) and (-a) occur, and let (P={a,-a}). If a primitive multiset contains both residues it equals (P), by minimality. Let (m=\\min(x_a,x_{-a})).
+
+**Integer exchange.** Choose an optimal primitive partition maximizing the number of (P) groups. If that number is less than (m), there is a distinct primitive group (A) containing an unused (a), and a distinct primitive group (B) containing an unused (-a). Both groups have length at least two, since (a
+e0). Removing these two selected entries from (A\\cup B) leaves a nonempty balanced multiset, hence admits a primitive partition into at least one group. Replace (A,B) by (P) and that partition. The number of groups does not decrease, and the number of (P) groups increases. This contradicts optimality or its tie-breaking criterion. Therefore one optimum contains exactly (m) copies of (P). Removing them and using the reverse extension proves (I(x)=m+I(x-mP)).
+
+**LP exchange.** The same argument applies to fractional primitive columns. The LP feasible set is compact: each nonempty primitive has nonnegative entries and coefficient bounded by the total length, and the primitive catalogue is finite (all primitives have length ≤15, by distinct prefix sums). Choose an optimal feasible decomposition maximizing the coefficient of (P). If that coefficient is less than (m), there are positive coefficients on two distinct non-(P) primitive columns (A,B) containing (a) and (-a), respectively. Choose positive \\(\delta\\) no greater than either coefficient. Reduce both by \\(\delta\\), add \\(\delta\\) copies of (P), and add \\(\delta\\) copies of every primitive in a fixed partition of the nonempty balanced residual (A+B-P). This leaves all coordinate equalities unchanged, keeps coefficients nonnegative, and increases or preserves the objective because the residual has at least one primitive. It increases the coefficient of (P) by at least \\(\delta\\), a contradiction to the optimal maximum. Thus an optimum has coefficient (m) on (P). The remaining solution is optimal for (x-mP), otherwise replacing it would improve the original optimum; adding (mP) also proves the reverse bound. Hence (L(x)=m+L(x-mP)).
+
+Since (m) is an integer, floor equality is preserved by these exact removals. Repeat for all seven opposite pairs and remove zero singletons. The remaining balanced multiset has opposite-free nonzero support. Each such support extends to a maximal support by choosing exactly one residue from every unordered opposite pair. Multiplication by a unit modulo 15 is a bijection of residues preserving balanced multisets, primitive columns and both optima.
+
+## 2. Exhausting the maximal opposite-free supports
+
+There are (2^7=128) raw maximal supports and eight units \\(1,2,4,7,8,11,13,14\\). Direct exact enumeration yields sixteen orbits, each of size eight, with the canonical lexicographically smallest representatives below. Any subset of a represented support inherits a certificate because a nonnegative primitive combination cannot use a coordinate absent in the target.
+
+| Orbit | Canonical support | Primitive count | Dual rows | Remainder cap | Checked finite vectors | Paper |
+|---:|---|---:|---:|---:|---:|---|
+| 1 | {1,2,3,4,5,6,7} | 197 | 10 | 92 | 992,468,766 | [certificate](mod15-first-support-floor-equality.md) |
+| 2 | {1,2,3,4,5,6,8} | 245 | 12 | 93 | 1,067,170,788 | [certificate](mod15-second-support-floor-equality.md) |
+| 3 | {1,2,3,4,5,7,9} | 176 | 13 | 89 | 794,612,831 | [certificate](mod15-third-support-floor-equality.md) |
+| 4 | {1,2,3,4,5,8,9} | 246 | 11 | 93 | 1,067,170,788 | [certificate](mod15-fourth-support-floor-equality.md) |
+| 5 | {1,2,3,4,6,7,10} | 195 | 21 | 92 | 992,466,584 | [certificate](mod15-fifth-support-floor-equality.md) |
+| 6 | {1,2,3,4,7,9,10} | 170 | 22 | 89 | 794,610,847 | [certificate](mod15-sixth-support-floor-equality.md) |
+| 7 | {1,2,3,5,6,7,11} | 188 | 11 | 92 | 992,468,583 | [certificate](mod15-seventh-support-floor-equality.md) |
+| 8 | {1,2,3,5,6,8,11} | 184 | 17 | 92 | 992,466,458 | [certificate](mod15-eighth-support-floor-equality.md) |
+| 9 | {1,2,3,5,7,9,11} | 172 | 13 | 87 | 682,391,255 | [certificate](mod15-ninth-support-floor-equality.md) |
+| 10 | {1,2,3,6,8,10,11} | 187 | 12 | 92 | 992,468,640 | [certificate](mod15-tenth-support-floor-equality.md) |
+| 11 | {1,2,4,5,7,9,12} | 164 | 16 | 89 | 794,612,888 | [certificate](mod15-eleventh-support-floor-equality.md) |
+| 12 | {1,2,4,7,9,10,12} | 159 | 21 | 89 | 794,610,904 | [certificate](mod15-twelfth-support-floor-equality.md) |
+| 13 | {1,2,5,6,7,11,12} | 154 | 13 | 89 | 794,613,116 | [certificate](mod15-thirteenth-support-floor-equality.md) |
+| 14 | {1,2,5,7,9,11,12} | 142 | 18 | 84 | 539,599,403 | [certificate](mod15-fourteenth-support-floor-equality.md) |
+| 15 | {1,3,4,5,6,7,13} | 144 | 19 | 87 | 682,392,154 | [certificate](mod15-fifteenth-support-floor-equality.md) |
+| 16 | {1,3,4,6,7,10,13} | 138 | 23 | 83 | 498,037,502 | [certificate](mod15-sixteenth-support-floor-equality.md) |
+
+Each linked paper establishes floor equality for **all lengths** within its support using an exact dual/predecessor finite verifier plus a basic-LP fractional remainder reduction. The largest conservative remainder cap is 93. The sum of finite case counts across the sixteen representative sweeps is **13,472,161,507** (not necessarily distinct across overlapping support subsets). Each paper contains its own verifier and scope. The final sixteenth certificate includes a replay matched across all 83 length tranches, with the last eight tranches independently resumed after runtime interruption.
+
+Combining the exhaustive orbit catalogue with the supported all-length theorems and Section 1 proves the theorem, without restricting the number of residues or the multiset length.
+
+## 3. Independent synthesis audit
+
+The following audit re-enumerates all maximal supports; independently enumerates primitive multisets through length 15, checks the supplied integer LP dual rows and exact rank/length caps, checks a small direct predecessor census through length 14, and reproduces the full per-support **counts** by independent generating-function DP. This is a complement to, not a replacement for, the full predecessor sweeps in each linked working paper. Every preceding source blob was separately retrieved and verified against the catalogue, including the final corrected R16 source.
+
+Save the following as `global_audit.py` and the following JSON as `catalog16.json`, and run `python3 global_audit.py`. It uses the Python standard library only.
+
+```python
+"""Independent cross-class certificate metadata, primitive, rank, dual, small replay and census audit.
+This does not re-execute all sixteen full primary predecessor sweeps."""
+import json
+from itertools import product
+from math import gcd
+from pathlib import Path
+from fractions import Fraction
+C=json.loads(Path('catalog16.json').read_text())
+units=tuple(a for a in range(1,15) if gcd(a,15)==1)
+def canon(r):return min(tuple(sorted(a*x%15 for x in r)) for a in units)
+A={tuple(sorted(r)) for r in product(*[(i,15-i) for i in range(1,8)])}
+orbits={}
+for r in A:orbits.setdefault(canon(r),set()).add(r)
+assert len(A)==128 and len(orbits)==16 and all(len(o)==8 for o in orbits.values())
+assert sorted(orbits)==[tuple(c['R']) for c in C]
+def vectors(n,i=0,p=()):
+ if i==6:yield p+(n,)
+ else:
+  for k in range(n+1):yield from vectors(n-k,i+1,p+(k,))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fits(p,x):return all(a<=b for a,b in zip(p,x))
+def independent(xs,p):
+ # Rational Gaussian elimination independently of integer rank implementation.
+ B=[]
+ for v in [*xs,p]:
+  v=[Fraction(x) for x in v]
+  for row,j in B:
+   a=v[j];v=[x-a*y for x,y in zip(v,row)]
+  j=next((i for i,x in enumerate(v) if x),None)
+  if j is None:return False
+  B.append(([x/v[j] for x in v],j))
+ return True
+def greedy(P):
+ selected=[]
+ for p in sorted(P,key=sum,reverse=True):
+  if independent(selected,p):selected.append(p)
+  if len(selected)==7:break
+ return sum(map(sum,selected))
+for c in C:
+ R=c['R']; U=c['U']; K=c['K']; N=c['cap'];P=[]
+ for n in range(1,16):
+  for x in vectors(n):
+   if dot(x,R)%15==0 and not any(fits(p,x) for p in P):P.append(x)
+ assert len(P)==c['pcount'], (c['index'],len(P),c['pcount'])
+ assert all(dot(p,u)>=K for p in P for u in U)
+ pure=[p for p in P if sum(p)==15];ordinary=[p for p in P if sum(p)<15]
+ assert len(pure)==4
+ runs=[greedy(ordinary+([p] if p else [])) for p in [None,*pure]]
+ assert max(runs)==N+1,(c['index'],runs,N)
+ # Independent direct predecessor replay at all lengths through 14.
+ small=0
+ for n in range(1,15):
+  for x in vectors(n):
+   if dot(x,R)%15:continue
+   y=[dot(u,x) for u in U];z=min(y)//K
+   assert any(fits(p,x) and all(dot(u,p)<=a-K*(z-1) for u,a in zip(U,y)) for p in P), (c['index'],x)
+   small+=1
+ # Independent generating-function census.
+ a=[[0]*15 for _ in range(N+1)];a[0][0]=1
+ for r in R:
+  b=[v[:] for v in a]
+  for n in range(1,N+1):
+   for s in range(15):b[n][s]+=b[n-1][(s-r)%15]
+  a=b
+ total=sum(row[0] for row in a[1:])
+ assert total==c['count'],(c['index'],total,c['count'])
+ print(c['index'],R,len(P),len(U),K,N,runs,total,'direct<=14',small,flush=True)
+print('TOTAL',sum(c['count'] for c in C), 'orbits',len(orbits), 'maximal supports',len(A), 'max cap',max(c['cap'] for c in C))
+```
+
+Catalogue (source blobs, exact dual rows and counts):
+
+```json
+[{"index":1,"R":[1,2,3,4,5,6,7],"K":30,"U":[[6,12,18,14,10,6,12],[2,4,6,8,10,12,14],[26,22,18,14,10,6,2],[16,2,18,4,20,6,22],[8,16,24,2,10,18,26],[6,12,18,9,15,6,12],[18,6,14,12,10,18,6],[18,6,9,12,15,18,6],[22,14,6,13,20,12,4],[11,7,18,14,10,6,17]],"count":992468766,"cap":92,"pcount":197,"paper":"mod15-first-support-floor-equality.md","blob_sha":"0df6ce6cf4f9bf5284aa41b89707c8edb6768517"},{"index":2,"R":[1,2,3,4,5,6,8],"K":30,"U":[[2,4,6,8,10,12,16],[16,2,18,4,20,6,8],[8,16,24,2,10,18,4],[6,12,18,14,10,6,18],[4,8,12,16,20,24,2],[8,16,9,17,10,18,4],[12,14,6,18,10,12,6],[16,12,18,14,10,6,8],[12,9,6,18,15,12,6],[6,12,18,9,15,6,18],[11,7,18,14,10,6,13],[14,13,12,11,10,9,7]],"count":1067170788,"cap":93,"pcount":245,"paper":"mod15-second-support-floor-equality.md","blob_sha":"140e55c2c22face61ed3578c1d21c7b1b1eda3e0"},{"index":3,"R":[1,2,3,4,5,7,9],"K":90,"U":[[78,66,54,42,30,6,72],[6,12,18,24,30,42,54],[42,24,36,48,30,24,18],[66,42,18,39,60,12,54],[54,18,42,36,30,18,36],[24,48,72,6,30,78,36],[42,54,36,18,30,54,18],[48,6,54,12,60,66,72],[12,24,36,48,60,39,18],[54,18,27,36,45,18,36],[42,39,36,33,30,24,18],[27,54,36,18,45,54,18],[22,44,36,28,50,34,18]],"count":794612831,"cap":89,"pcount":176,"paper":"mod15-third-support-floor-equality.md","blob_sha":"e268f3823d79f562b435170849e0a3027a463846"},{"index":4,"R":[1,2,3,4,5,8,9],"K":90,"U":[[24,48,27,51,30,12,36],[6,12,18,24,30,48,54],[12,24,36,48,60,6,18],[36,42,18,54,30,18,54],[24,48,72,6,30,12,36],[42,54,36,18,30,36,18],[48,6,54,12,60,24,72],[42,24,36,48,30,36,18],[36,27,18,54,45,18,54],[42,39,36,33,30,21,18],[27,54,36,18,45,36,18]],"count":1067170788,"cap":93,"pcount":246,"paper":"mod15-fourth-support-floor-equality.md","blob_sha":"3d9f8f4e1861614b10a141ccc1752d930e0a8112"},{"index":5,"R":[1,2,3,4,6,7,10],"K":180,"U":[[156,132,108,84,36,12,120],[36,72,108,54,36,72,90],[132,84,36,78,72,24,60],[108,36,84,72,108,36,60],[96,12,108,24,36,132,60],[60,84,36,60,72,60,60],[12,24,36,48,72,84,120],[24,48,72,96,54,78,60],[48,96,144,12,108,156,120],[36,72,108,84,36,72,60],[72,84,36,48,72,84,60],[108,36,54,72,108,36,90],[60,84,108,60,36,60,60],[42,84,36,78,72,70,60],[60,30,90,60,90,60,60],[96,102,108,70,36,42,60],[60,60,60,60,60,60,60],[42,180,36,180,72,69,60],[180,180,180,69,36,42,60],[42,84,36,78,72,69,60],[96,102,108,69,36,42,60]],"count":992466584,"cap":92,"pcount":195,"paper":"mod15-fifth-support-floor-equality.md","blob_sha":"5afb889cee947e8b855f8c36187162978e6dedda"},{"index":6,"R":[1,2,3,4,7,9,10],"K":180,"U":[[84,48,72,96,48,36,60],[108,36,54,72,36,72,90],[24,48,72,96,78,36,60],[132,84,36,78,24,108,60],[96,102,108,24,132,54,60],[60,84,72,60,60,36,60],[12,24,36,48,84,108,120],[96,12,108,24,132,144,60],[156,132,108,84,12,144,120],[72,84,36,48,84,108,60],[54,108,72,36,108,36,90],[48,96,144,12,156,72,120],[42,84,36,78,69,108,60],[84,78,72,66,48,36,60],[84,108,72,36,108,36,60],[108,36,84,72,36,72,60],[60,30,90,60,60,90,60],[44,88,72,56,68,36,80],[78,66,54,42,96,72,60],[96,57,63,69,42,54,60],[60,84,36,60,60,108,60],[60,60,60,60,60,60,60]],"count":794610847,"cap":89,"pcount":170,"paper":"mod15-sixth-support-floor-equality.md","blob_sha":"c4beba208fc1834dce727881b4ead0891e9db394"},{"index":7,"R":[1,2,3,5,6,7,11],"K":180,"U":[[156,132,108,60,36,12,96],[36,72,108,60,36,72,36],[132,84,36,120,72,24,12],[108,36,84,60,108,36,108],[84,78,72,60,54,48,24],[12,24,36,60,72,84,132],[102,69,36,60,72,84,42],[108,36,54,90,108,36,108],[66,42,108,60,36,102,96],[96,12,108,120,36,132,156],[120,60,90,60,90,30,60]],"count":992468583,"cap":92,"pcount":188,"paper":"mod15-seventh-support-floor-equality.md","blob_sha":"6770256e6b092524f63b1afff63d695b3c912ccd"},{"index":8,"R":[1,2,3,5,6,8,11],"K":180,"U":[[72,54,36,90,72,36,72],[36,72,108,60,36,108,36],[72,84,36,60,72,36,72],[24,48,72,120,144,12,84],[96,72,108,60,36,48,66],[84,78,72,60,54,132,24],[12,24,36,60,72,96,132],[84,60,36,60,72,60,60],[96,12,108,120,36,48,156],[96,57,108,75,36,48,66],[132,84,36,120,72,156,12],[48,96,54,60,108,24,78],[102,69,36,60,72,96,42],[84,60,108,60,36,60,60],[66,42,108,60,36,78,96],[30,60,90,60,90,60,60],[60,60,60,60,60,60,60]],"count":992466458,"cap":92,"pcount":184,"paper":"mod15-eighth-support-floor-equality.md","blob_sha":"743defe88a0a2a9351b3683c278d538c11b44d19"},{"index":9,"R":[1,2,3,5,7,9,11],"K":180,"U":[[84,78,72,60,48,36,24],[108,36,54,90,36,72,108],[132,84,36,120,24,108,12],[84,48,72,60,48,36,84],[12,24,36,60,84,108,132],[24,48,72,120,78,36,84],[156,132,108,60,12,144,96],[36,72,108,60,72,84,36],[36,72,108,90,72,54,36],[102,69,36,60,84,108,42],[108,36,84,60,36,72,108],[120,60,90,60,30,90,60],[96,12,108,120,132,144,156]],"count":682391255,"cap":87,"pcount":172,"paper":"mod15-ninth-support-floor-equality.md","blob_sha":"1ed81023aeafb3220854308dca29a069ea430207"},{"index":10,"R":[1,2,3,6,8,10,11],"K":300,"U":[[20,40,60,120,160,200,220],[40,80,120,90,170,100,140],[40,80,120,240,20,100,140],[60,120,180,60,180,100,60],[70,140,60,120,110,100,170],[100,100,100,100,100,100,100],[120,90,60,120,60,150,120],[120,140,60,120,60,100,120],[136,92,108,96,68,100,116],[160,20,180,60,80,100,260],[160,95,180,60,80,100,110],[220,140,60,120,260,100,20]],"count":992468640,"cap":92,"pcount":187,"paper":"mod15-tenth-support-floor-equality.md","blob_sha":"29b2dd24670e24800452ec0500bcc3c6be4ee0cd"},{"index":11,"R":[1,2,4,5,7,9,12],"K":180,"U":[[12,24,48,60,84,108,144],[24,48,96,120,78,36,108],[36,72,54,90,72,54,72],[44,88,56,100,68,36,108],[48,96,12,60,156,72,36],[48,96,57,60,66,72,36],[54,108,36,90,108,36,108],[60,60,60,60,60,60,60],[66,42,84,60,57,54,72],[84,48,96,60,48,36,108],[84,78,66,60,48,36,108],[84,108,36,60,108,36,108],[96,12,24,120,132,144,72],[102,24,48,60,84,108,54],[108,36,72,60,36,72,36],[156,132,84,60,12,144,72]],"count":794612888,"cap":89,"pcount":164,"paper":"mod15-eleventh-support-floor-equality.md","blob_sha":"51b573ad91df67ce3728471271c251a52dc05c86"},{"index":12,"R":[1,2,4,7,9,10,12],"K":180,"U":[[12,24,48,84,108,120,144],[24,48,96,78,36,60,108],[36,72,54,72,54,90,72],[44,88,56,68,36,80,108],[48,96,12,156,72,120,36],[48,96,57,66,72,75,36],[48,96,72,66,72,60,36],[54,108,36,108,36,90,108],[60,30,60,60,90,60,90],[60,60,60,60,60,60,60],[60,84,60,60,36,60,108],[60,84,60,60,72,60,36],[78,66,42,96,72,60,36],[84,48,96,48,36,60,108],[84,78,66,48,36,60,108],[84,108,36,108,36,60,108],[96,12,24,132,144,60,72],[96,102,24,132,54,60,72],[108,36,72,36,72,60,36],[132,84,78,24,108,60,54],[156,132,84,12,144,120,72]],"count":794610904,"cap":89,"pcount":159,"paper":"mod15-twelfth-support-floor-equality.md","blob_sha":"84fd535041e16946944e009cff8661f764a16ab6"},{"index":13,"R":[1,2,5,6,7,11,12],"K":30,"U":[[2,4,10,12,14,22,24],[6,12,10,6,12,6,12],[8,16,10,18,11,13,6],[8,16,10,18,16,8,6],[11,7,10,6,17,16,12],[13,11,10,18,16,8,6],[14,13,10,9,8,4,18],[16,2,20,6,22,26,12],[17,4,10,12,14,22,9],[18,6,10,18,6,18,6],[20,10,10,15,5,10,15],[22,14,20,12,4,2,24],[26,22,10,6,2,16,12]],"count":794613116,"cap":89,"pcount":154,"paper":"mod15-thirteenth-support-floor-equality.md","blob_sha":"94297c16910305edaa40db415583ba111f1c278b"},{"index":14,"R":[1,2,5,7,9,11,12],"K":60,"U":[[4,8,20,28,36,44,48],[8,16,40,26,12,28,36],[12,24,20,24,28,12,24],[12,24,30,24,18,12,24],[16,32,20,22,24,26,12],[16,32,20,32,24,16,12],[19,23,20,28,21,14,18],[20,20,20,20,20,20,20],[22,14,20,19,18,32,24],[26,22,20,32,24,16,12],[28,16,20,16,12,28,36],[28,26,20,16,12,8,36],[32,4,40,44,48,52,24],[34,8,20,28,36,44,18],[36,12,20,12,24,36,12],[40,20,20,10,30,20,30],[44,28,40,8,36,4,48],[52,44,20,4,48,32,24]],"count":539599403,"cap":84,"pcount":142,"paper":"mod15-fourteenth-support-floor-equality.md","blob_sha":"f3135a3b889b7369cdf55a2eeb049397a1d8bb74"},{"index":15,"R":[1,3,4,5,6,7,13],"K":900,"U":[[60,180,240,300,360,420,780],[180,540,270,450,180,360,540],[180,540,420,300,180,360,540],[240,720,60,300,540,780,420],[270,360,180,450,270,540,360],[280,540,220,500,180,460,340],[285,180,240,300,360,420,330],[300,180,300,420,360,300,300],[300,300,300,300,300,300,300],[300,540,300,420,180,300,300],[330,540,420,300,180,285,240],[348,324,492,300,288,276,204],[360,180,540,300,360,420,180],[360,180,540,450,360,270,180],[420,360,780,300,720,240,60],[460,180,340,500,360,220,280],[480,540,120,600,180,660,390],[660,180,390,600,360,120,480],[780,540,420,300,180,60,240]],"count":682392154,"cap":87,"pcount":144,"paper":"mod15-fifteenth-support-floor-equality.md","blob_sha":"81010544f054826c359a36abb88271c2a5cc3b96"},{"index":16,"R":[1,3,4,6,7,10,13],"K":180,"U":[[12,36,48,72,84,120,156],[24,72,96,54,78,60,132],[36,108,54,36,72,90,108],[36,108,84,36,72,60,108],[42,36,78,72,69,60,96],[48,144,12,108,156,120,84],[54,72,36,54,108,90,72],[56,108,44,36,92,80,68],[57,36,48,72,84,75,66],[60,36,60,72,60,60,60],[60,108,60,36,60,60,60],[66,108,84,36,57,75,48],[66,108,84,36,72,60,48],[72,36,48,72,84,60,66],[72,36,108,72,54,90,36],[72,36,108,72,84,60,36],[78,54,132,108,96,60,24],[84,72,156,144,48,120,12],[92,36,68,72,44,80,56],[96,108,24,36,132,60,78],[96,108,69,36,42,60,78],[132,36,78,72,24,60,96],[156,108,84,36,12,120,48]],"count":498037502,"cap":83,"pcount":138,"paper":"mod15-sixteenth-support-floor-equality.md","blob_sha":"030a12dd8eac92d8a6cc1e9bb8d745b274cc3099"}]
+```
+
+Expected audit output:
+
+```text
+1 [1, 2, 3, 4, 5, 6, 7] 197 10 30 92 [91, 93, 93, 93, 93] 992468766 direct<=14 7751
+2 [1, 2, 3, 4, 5, 6, 8] 245 12 30 93 [93, 94, 94, 94, 94] 1067170788 direct<=14 7751
+3 [1, 2, 3, 4, 5, 7, 9] 176 13 90 89 [86, 90, 88, 88, 88] 794612831 direct<=14 7751
+4 [1, 2, 3, 4, 5, 8, 9] 246 11 90 93 [93, 94, 94, 94, 94] 1067170788 direct<=14 7751
+5 [1, 2, 3, 4, 6, 7, 10] 195 21 180 92 [91, 93, 93, 93, 93] 992466584 direct<=14 7737
+6 [1, 2, 3, 4, 7, 9, 10] 170 22 180 89 [84, 90, 86, 86, 86] 794610847 direct<=14 7737
+7 [1, 2, 3, 5, 6, 7, 11] 188 11 180 92 [91, 93, 93, 93, 93] 992468583 direct<=14 7753
+8 [1, 2, 3, 5, 6, 8, 11] 184 17 180 92 [91, 93, 93, 93, 93] 992466458 direct<=14 7737
+9 [1, 2, 3, 5, 7, 9, 11] 172 13 180 87 [86, 88, 88, 88, 88] 682391255 direct<=14 7751
+10 [1, 2, 3, 6, 8, 10, 11] 187 12 300 92 [91, 93, 93, 93, 93] 992468640 direct<=14 7751
+11 [1, 2, 4, 5, 7, 9, 12] 164 16 180 89 [86, 90, 88, 88, 88] 794612888 direct<=14 7753
+12 [1, 2, 4, 7, 9, 10, 12] 159 21 180 89 [85, 90, 87, 87, 87] 794610904 direct<=14 7739
+13 [1, 2, 5, 6, 7, 11, 12] 154 13 30 89 [88, 90, 90, 90, 90] 794613116 direct<=14 7761
+14 [1, 2, 5, 7, 9, 11, 12] 142 18 60 84 [83, 85, 85, 85, 85] 539599403 direct<=14 7751
+15 [1, 3, 4, 5, 6, 7, 13] 144 19 900 87 [85, 88, 88, 88, 88] 682392154 direct<=14 7737
+16 [1, 3, 4, 6, 7, 10, 13] 138 23 180 83 [81, 84, 84, 84, 84] 498037502 direct<=14 7646
+TOTAL 13472161507 orbits 16 maximal supports 128 max cap 93
+```
+
+For the computational proof property, independently rerun the embedded exact predecessor verifiers in the sixteen source manuscripts. The synthesis audit checks the exhaustive support reduction, primitive/dual/rank certificates, small direct predecessor tests, and full count census. It does not claim that these checks alone replace the individual full finite proofs.
+
+
 # Part VI. Finite Sidon extension
 
 ---
@@ -6966,5 +7950,141 @@ A=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 26
 D=[x-y for i,x in enumerate(A) for y in A[:i]]
 assert A==sorted(set(A)) and len(A)==18 and len(D)==len(set(D))==153
 assert A[:4]==[0,1,4,6] and A[-1]-A[4]<=193 and A[-1]==263
+```
+
+
+---
+
+## Source: [sidon-fixed-prefix-span194.md](sidon-fixed-prefix-span194.md)
+
+Source blob: `701a0aef6f913037c22f822a6530e5e7b4bdc84b`.
+
+## Independently replayed span-194 optimum 263 (24 December 2026)
+
+**Theorem extension.** With fixed prefix {0,1,4,6}, append exactly fourteen strictly later integer marks with appended span at most 194. The minimum possible final endpoint of a Sidon set is exactly **263**. This is a restricted finite theorem, not a solution of infinite Erdős #39.
+
+An attaining witness is
+```
+0,1,4,6,70,94,106,122,129,154,168,183,205,225,236,246,255,263
+```
+Its 153 positive pairwise differences are all distinct, directly checked by integer enumeration. Its appended span is 193. The established span-193 theorem gives exact optimum 263 on all smaller spans.
+
+**Exact search.** The six positive prefix differences are 1 through 6. Each of the thirteen consecutive gaps of the appended block is distinct and at least 7, and their sum at exact span 194 is 194. Enumerate all increasing gap sets in lexicographic order by selecting a next gap d with n*d+n*(n−1)/2≤s, where n gaps and sum s remain. An independent subset DP counting 13-element subsets of the integers 7,...,44 of sum 194 gives exactly 1763 sets. No larger gap is feasible, since the other twelve gaps sum to at least 7+8+...+18=150.
+
+For each gap set, enumerate permutations producing normalized marks 0=y0<...<y13=194. Premark all thirteen adjacent gap differences. On adding a new mark, test each new nonconsecutive difference against those reserved and all previously formed differences; new differences from a common endpoint are automatically distinct. This enumerates every valid ordered ruler. Reversal preserves all internal differences. The first implementation retains only permutations whose last gap exceeds their first, and tests both orientations of each resulting ruler. It additionally rejects an adjacent pair of gaps whose sum equals a reserved gap, since that would create a repeated nonconsecutive difference. This prefilter is necessary and cannot discard a valid ruler. The independent implementation enumerates both orientations without any reversal pruning, using a bitset representation of all occupied differences and endpoint distances.
+
+A first later mark T must be at least 13, since T−6 cannot repeat differences 1 through 6. To beat the old incumbent 263 at exact span 194, the shift T is in 13,...,68, exactly 56 possibilities. All cross-prefix differences T+y−a exceed 6. Distinct cross differences cannot coincide, because equality for different pairs would force an appended difference equal to a prefix difference between 1 and 6. Consequently the only possible remaining collisions are between a cross difference and an appended internal difference. Every such shift was exhaustively checked.
+
+**Independent full census.** Two methods completed and matched every row of the initial 700-set tranche in an earlier execution (rows 0–699: 489,658 oriented rulers, 27,420,848 shifts, zero improved joins). The environment restart removed the earlier raw per-row logs; the verified aggregate checkpoint was preserved in research reports. The interrupted rows 700–839 were not counted. They were restarted along with the rest. The reconstructed orientation-pruned and independent 256-bit methods matched all 1,063 new rows (700–1690 jointly logged before another runtime interruption; 1691–1762 resumed with both methods completing and matching, independently rechecking any overlapping bitmap rows) (700–1762), 377,036 rulers, 21,114,016 shifts and 0 improving joins. Total: 1,763 catalogue rows; 866,694 ordered rulers, 48,534,864 shift tests; 0 improving joins relative to endpoint 263. The full-domain exact minimum was 263, from the earlier witness and any improvement. Every possible endpoint below the prior optimum 263 was excluded or found by the independent search. No claims for larger finite spans or infinite density follow.
+
+The remaining-tranche per-row count fingerprint (SHA-256 of comma-delimited decimal counts, no newline; rows 700–1762) is `aedbd2c3e6298463080d66d708854d6e522b1d8e589ae92fc6d7cde06541da25`. Joint counts:improvements fingerprint is `da25b7da7e8cab645cefa0a718c1b9c067049e257aa2eb6c0c1b8ffad94f7022`. Complete fresh standalone replay is provided below, independent of any retained checkpoint.
+
+### Standalone independent exact bitmap verifier
+
+Compile this C++17 code and run with no arguments to enumerate every one of the 1,763 gap sets. The four 64-bit words store distances at most 194. Appending gap d left-shifts the endpoint-distance bitset by d; remove bit d to obtain the newly formed nonadjacent differences, test intersection against the occupied difference set, and set bit zero in the shifted endpoint-distance set. No truncation occurs, and d≤44. This implementation does not prune reversal pairs. Expected final output: `catalogue=1763 range=0-1762 rulers=866694 checks=48534864 better=0 best=263`.
+
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+struct B{uint64_t a,b,c,d;};
+B add(B x,B y){return B{x.a|y.a,x.b|y.b,x.c|y.c,x.d|y.d};}
+bool collide(B x,B y){return ((x.a&y.a)|(x.b&y.b)|(x.c&y.c)|(x.d&y.d))!=0;}
+B shift(B x,int k){return B{x.a<<k,(x.b<<k)|(x.a>>(64-k)),(x.c<<k)|(x.b>>(64-k)),(x.d<<k)|(x.c>>(64-k))};}
+bool test(B x,int d){if(d<0||d>=256)return false;return ((d<64?x.a:d<128?x.b:d<192?x.c:x.d)>>(d&63))&1;}
+int L=194,H=263,lo=0,hi=1763;int best=263;
+int g[13],p[14],idx=0;long long row=0,total=0,good=0,tests=0;
+void dfs(unsigned m,int k,B ends,B occupied){
+ if(m==0){++row;
+  for(int t=13;t+L<H;t++){
+   ++tests;bool ok=true;
+   for(int j=0;j<14&&ok;j++)for(int a:{0,1,4,6})if(test(occupied,t+p[j]-a)){ok=false;break;}
+   if(ok){++good;if(t+L<best){best=t+L;printf("BEST %d T=%d P=",best,t);for(int j=0;j<14;j++)printf("%d,",p[j]);puts("");fflush(stdout);}}
+  }return;
+ }
+ for(unsigned x=m;x;x&=x-1){
+  unsigned b=x&-x;int i=__builtin_ctz(b),d=g[i];
+  B newEnds=shift(ends,d);B newDif=newEnds;newDif.a^=uint64_t(1)<<d;
+  if(collide(occupied,newDif))continue;
+  p[k+1]=p[k]+d;newEnds.a|=1;dfs(m^b,k+1,newEnds,add(occupied,newDif));
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=idx++;if(z<lo||z>=hi)return;
+ B occ{0,0,0,0};for(int d:g){if(d>=64)abort();occ.a|=uint64_t(1)<<d;}row=0;long long prior=good;
+ dfs(8191,0,B{1,0,0,0},occ);total+=row;
+ printf("ROW %d %lld %lld best=%d\n",z,row,good-prior,best);fflush(stdout);return;}
+ int n=13-k;for(int d=a;n*d+n*(n-1)/2<=rem;d++){g[k]=d;gen(k+1,d+1,rem-d);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);gen(0,7,L);printf("FINAL catalogue=%d range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",idx,lo,hi-1,total,tests,good,best);}
+```
+
+Remaining-tranche expected ordered-ruler counts in zero-based catalogue order (rows 700–1762):
+```text
+454,216,256,486,504,502,508,366,400,436,372,348,340,472,366,246,300,306,378,392
+358,316,274,446,298,302,316,246,376,392,354,390,280,388,312,326,256,376,374,286
+342,342,234,190,350,394,286,402,328,340,346,328,298,446,358,458,300,438,322,208
+424,480,398,516,376,410,322,332,294,472,376,382,266,434,316,404,216,292,224,200
+348,308,418,280,368,420,362,268,370,318,420,490,250,244,354,436,252,568,256,270
+142,256,306,260,272,286,312,404,332,212,194,206,170,188,158,96,62,292,274,196
+124,134,248,198,200,160,132,166,170,100,134,180,178,180,178,258,256,192,112,170
+100,248,196,198,228,230,332,230,90,128,102,140,192,248,126,68,176,202,260,232
+750,832,606,782,474,442,464,602,646,862,702,676,454,408,606,538,618,618,598,486
+396,508,550,372,354,290,484,498,348,364,442,326,390,822,722,756,606,552,542,546
+590,496,592,412,614,572,468,414,414,492,404,558,492,372,670,604,488,546,566,444
+534,418,546,406,572,326,292,426,490,382,456,344,560,366,458,452,382,286,272,366
+446,604,368,428,252,280,360,300,366,408,238,368,472,414,376,500,402,310,378,428
+344,350,428,392,388,282,320,416,424,350,346,244,318,396,304,388,336,420,318,500
+354,482,346,372,294,414,360,440,274,374,408,352,310,506,384,482,494,362,354,398
+280,328,380,434,270,258,392,372,504,254,512,414,316,358,284,346,230,394,434,260
+180,274,252,248,210,228,208,124,98,234,164,176,126,296,158,128,152,184,218,220
+160,220,174,174,286,198,204,184,232,254,182,214,284,110,198,206,166,210,182,174
+248,240,156,180,106,68,246,256,258,160,144,104,74,290,280,192,196,110,240,266
+280,180,234,292,124,206,140,112,234,58,890,894,754,536,546,456,562,688,686,618
+482,422,360,394,424,416,468,388,370,340,490,486,282,328,406,398,368,290,410,292
+816,790,446,678,702,580,610,648,594,512,724,568,418,534,658,520,418,490,496,420
+322,412,416,526,256,306,394,330,290,184,364,346,300,300,446,386,412,466,558,342
+382,386,438,354,322,284,332,408,286,280,252,352,300,430,294,310,388,276,276,306
+296,368,308,364,582,290,480,312,312,382,240,494,426,386,430,364,328,408,428,484
+508,356,368,346,392,346,322,264,380,190,184,264,254,340,536,432,482,298,366,442
+250,330,384,366,236,300,284,262,184,162,162,230,228,240,166,210,172,124,158,150
+184,170,170,150,280,168,258,312,238,126,228,168,260,212,316,178,156,130,134,332
+176,166,164,144,174,194,144,92,166,306,316,186,268,176,220,88,286,228,162,72
+230,186,136,92,290,176,110,430,254,206,284,1186,912,882,802,704,754,556,756,552
+656,510,582,478,524,542,530,432,424,366,400,324,384,406,376,434,346,298,404,520
+534,510,636,360,524,362,452,354,450,434,328,550,480,494,292,344,234,414,254,348
+434,390,308,266,250,454,564,438,544,526,424,380,498,454,466,476,446,416,466,282
+260,252,328,346,328,440,250,266,276,300,276,308,376,314,212,502,452,500,574,614
+456,408,386,348,468,372,654,392,342,274,336,408,326,338,296,288,456,306,312,334
+400,202,278,286,180,170,314,268,230,292,232,192,226,100,178,164,182,168,256,186
+218,210,204,278,176,162,282,272,174,210,216,216,218,226,142,170,306,302,286,262
+256,236,154,146,246,196,294,242,318,306,332,222,226,108,158,962,860,662,708,548
+606,486,622,818,550,646,596,640,552,676,644,614,540,616,592,466,510,464,468,500
+418,476,444,420,312,434,460,474,530,466,306,430,412,384,346,328,414,462,308,372
+350,356,292,166,300,296,230,196,278,352,270,224,124,230,224,266,250,200,228,196
+158,152,238,164,144,430,400,424,460,376,380,564,532,446,294,464,530,420,420,470
+292,454,386,162,216,176,232,218,180,290,212,212,298,290,258,254,148,152,58,236
+230,142,156,196,290,242,216,320,264,158,96,310,144,218,130,228,302,266,258,330
+270,248,174,278,320,352,994,832,762,758,682,640,520,640,548,426,480,454,406,578
+598,416,474,398,326,436,356,614,500,478,500,548,586,372,450,416,460,290,432,438
+412,334,258,258,324,572,458,494,572,472,492,548,510,432,366,402,408,404,304,346
+386,414,310,328,292,320,260,274,306,208,340,224,284,112,210,176,188,278,318,232
+302,288,184,228,250,162,238,198,250,164,216,260,338,204,266,298,258,360,204,306
+464,300,396,282,408,372,1050,868,754,736,628,606,506,734,532,594,458,538,572,576
+484,400,434,318,424,600,518,508,440,470,590,562,476,476,364,456,424,382,378,428
+352,312,268,258,364,260,264,298,238,268,176,226,208,306,302,292,366,316,350,284
+204,214,154,50,314,222,372,302,382,190,198,292,344,342,282,310,316,250,466,356
+262,452,446
+```
+
+Every catalogue row had zero improving joins.
+
+Independent direct verification of the attaining witness:
+```python
+A=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 263]
+D=[x-y for i,x in enumerate(A) for y in A[:i]]
+assert A==sorted(set(A)) and len(A)==18 and len(D)==len(set(D))==153
+assert A[:4]==[0,1,4,6] and A[-1]-A[4]<=194 and A[-1]==263
 ```
 
