@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement
 
-**Thirty-six new working papers · Group 13 collective credit · December 24, 2026, 14:30 UTC**
+**Forty-two new working papers · Group 13 collective credit · December 24, 2026, 14:40 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 137 full-text working papers. The thirty-six items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md) and [living index](README.md). Together they contain 143 full-text working papers. The forty-two items below extend the matching chapters without replacing or renumbering earlier results. The individual proof files and their source blob identifiers are authoritative. These are not externally peer-reviewed or global solutions to the open conjectures; scopes are explicit.
 
 
 # Part II. Geometric tensor decomposition
@@ -1466,6 +1466,376 @@ int main(){
 Expected final output: `Direct enumeration: every norm row factors over integers; no survivor.`
 
 
+---
+
+## Source: [r8-positive37-one-zero-balanced-class-limit.md](r8-positive37-one-zero-balanced-class-limit.md)
+
+Source blob: `acfbdd02458e3bcf02d65dd2c7f450257270ad87`.
+
+# A balanced magnitude class has at most sixteen nodes in a one-zero positive R8 radial quartic when every level contains both signs
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact algebraic obstruction and finite integer verification; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Sign-balance and large splits](r8-positive37-one-zero-two-magnitude-sign-balance.md) · [8+28 and 10+26](r8-positive37-one-zero-two-magnitude-middle-splits.md) · [12+24](r8-positive37-one-zero-two-magnitude-12-24-exclusion.md) · [14+22](r8-positive37-one-zero-two-magnitude-14-22-exclusion.md) · [16+20 and field-square criterion](r8-positive37-one-zero-two-magnitude-16-20-exclusion.md) · [Final 18+18 exclusion](r8-positive37-one-zero-two-magnitude-18-18-exclusion.md).
+
+**Theorem (restricted).** In the 36-node spherical design induced by a positive 37-term representation of the eight-dimensional radial quartic with exactly one zero coordinate in its normalized flattening defect, suppose every nonzero absolute defect magnitude occurs with both signs. Every *sign-balanced* magnitude class then has at most sixteen nodes.
+
+In particular, if there are exactly three magnitudes and each class is sign-balanced, their unordered half-class sizes must be one of
+\[
+(2,8,8),(3,7,8),(4,6,8),(4,7,7),(5,5,8),(5,6,7),(6,6,6).
+\]
+This is an obstruction, not an existence claim for those patterns. The other classes need not be individually sign-balanced for the first theorem; they must each contain both signs. Cases with a monochromatic magnitude, unrestricted positive rank 37, signed rank and border rank remain open.
+
+## 1. One-zero data and the large-class upper bound
+
+The established one-zero reduction supplies 36 unit vectors in seven real dimensions, signed nonzero defects \(\rho_i\) and weights \(\alpha_i=(35+\rho_i^2)^{-1}\) of total one. Distinct inner products satisfy
+\[
+K(c)=(63c^2+14c-7)/2=-\rho_i\rho_j.
+\]
+Let a balanced class have \(m\) nodes of each sign and squared defect \(t>0\). If \(m<18\), all other nodes have weights strictly below \(1/35\). Thus
+\[
+1<\frac{2m}{35+t}+\frac{36-2m}{35},\qquad 0<t<\frac{35}{2m-1}.
+\]
+The displayed inequality is equivalent to the bound (the left side is the strict upper bound for actual total mass). For \(m=18\), the mass equation forces \(t=1\) and uniform weights, already excluded by the one-zero weight obstruction.
+
+For \(10\le m\le17\), exactly the same within-class arguments as the linked two-magnitude papers apply: after sign balance has been assumed, their size-dependent proofs use only \(0<t<35/(2m-1)\), two-distance Gram equations within the large class, and for the field-square proof the two opposing sign cells of that same class. Scalar substitutions using the other squared magnitude are only used there to obtain this bound. Specifically the proofs for 2+34, 4+32, 6+30, 8+28, 10+26, 12+24, 14+22 and 16+20 use, respectively, integrality, trace or adjacency spectrum, bipartite rank, rank-drop/trace and parity, or the cross-sign field-square obstruction. None requires that the remaining nodes have any particular number of levels once the bound holds.
+
+It remains to exclude \(m=9\), without assuming that the other eighteen nodes share any single magnitude.
+
+## 2. Same-sign spectra and the strengthened cross-sign condition
+
+For \(m=9\), write \(D=490-126t>0\). A same-sign cell has two permitted off-diagonal inner products \(c_\pm=(-7\pm\sqrt D)/63\). Its Gram matrix scaled by the positive difference is
+\[
+H=A-\lambda I-qee^T,\quad \lambda=-1/2-35/\sqrt D,\quad q=9/20-\lambda/10>0
+\]
+where \(A\) is a simple integral adjacency matrix and \(e\) the all-ones vector. We have \(H\succeq0\), rank at most seven. Since \(A-\lambda I=H+qee^T\) is positive semidefinite of rank at most eight, \(\lambda\) is the least eigenvalue. The bound \(t<35/17\) yields the conservative exact interval
+\[
+-57/20<\lambda<-2.
+\]
+The eigenvalue is an irrational algebraic integer, of degree \(d\ge2\). Its eigenspace, and every conjugate eigenspace, are orthogonal to \(e\): the least-eigenspace is orthogonal by positivity on it, and the rational invariant span of \(e,Ae,\ldots,A^8e\) is orthogonal to all conjugate spaces by rationality of its characteristic polynomial and symmetry.
+
+Write \(F=\mathbb Q(\lambda)\), \(D'=490+126t\), and
+\[
+ R=D'/D=(4/5)(\lambda^2+\lambda-1).
+\]
+The Gram cross block between the two sign cells equals \(C=-J/9+\sqrt{D'}S/63\), with \(S\) an integral sign matrix. If \(R\) is nonsquare in \(F\), then so is \(D'\) because \(\sqrt D\in F\). Conjugation over \(F\) flips \(\sqrt{D'}\). The columns of \(C\) belong to the range of the positive-sign diagonal Gram block (PSD full Gram); conjugation preserves the augmented algebraic rank and hence also gives this inclusion for the conjugated block \(C'\). The same holds for rows in the negative-sign diagonal block. Adding and subtracting the two blocks proves that \(e\) and the columns of \(S\) lie in the positive Gram range, and their transposed counterparts in the negative Gram range.
+
+With \(e\) in range, the Gram kernel equals the least-eigenspace of \(A\), since it is orthogonal to \(e\) and \(A-\lambda I=H+qee^T\). Let the respective least-eigenvalue multiplicities be \(r_+,r_-\ge1\). The rational invariant span generated by the columns of \(S\) and \(e\) is orthogonal to every conjugate eigenvalue space. Therefore both \(S\) and \(J\) have their columns in the complement of dimension \(m-dr_+\), with the corresponding row-space assertion. This improves the previous upper bound (which counted the all-ones term separately) to
+\[
+\operatorname{rank}C\le m-d\max(r_+,r_-).
+\]
+Sylvester's inequality on the actual two coordinate matrices gives the opposite bound
+\[
+\operatorname{rank}C\ge 2m-r_+-r_--7.
+\]
+The difference is \(m-7+(d-1)\max(r_+,r_-)-\min(r_+,r_-)\ge m-7>0\). Consequently \(R\) is square in \(F\). For a balanced 16-node class the identical argument also proves the square criterion: if \(R\) is nonsquare, field conjugation first puts \(e\) in both ranges, so \(\ker H=\ker(A-\lambda I)\) and rank at most seven ensures a least eigenvalue for \(m=8\). Its interval \(-3<\lambda<-2\), from the mass bound, then forces irrationality. (Here the field can be defined as \(\mathbb Q(\lambda)\) before eigenvalue integrality is inferred.)
+
+## 3. Degree and coefficient bounds for a nine-node sign cell
+
+Let \(r\) denote least-eigenvalue multiplicity in either cell. Every conjugate has multiplicity \(r\), and their orthogonal complement \(V\) has dimension \(n_0=9-dr\ge1\), containing \(e\). Its characteristic polynomial \(P\) is integral monic by monic polynomial division. For \(r\ge2\), \(d\le4\). For \(r=1\), the rank of \(A-\lambda I\) is eight and its Gram subtraction drops rank exactly one. On the complement of the least-eigenspace the determinant lemma gives
+\[
+1=q,e^T(A|_V-\lambda I)^{-1}e.
+\]
+Thus \(P(\lambda)+q, e^T\operatorname{adj}(\lambda I-A|_V)e=0\). The polynomial in the argument is rational of degree \(n_0\) and leading coefficient \(1-9/10=1/10\) because the adjugate has leading term \(X^{n_0-1}I\). Hence it is nonzero and \(d\le n_0=9-d\), or \(d\le4\).
+
+Let \(u\) be the sum of conjugates and \(S_0\) their sum of squares. Their contribution to the square-trace is \(r S_0\). The total square trace is twice the number of edges, at most 72. The residual trace is \(-ru\), so
+\[
+n_0r S_0+r^2u^2\le72 n_0,qquad
+|u|\le\lfloor\sqrt{72n_0}/r\rfloor.
+\]
+The PSD trace on \(V\) is \(-ru-(n_0-9/10)\lambda-81/20\), providing the upper bound \(\lambda\le(-ru-81/20)/(n_0-9/10)\), strict by irrationality. For the monic polynomial with coefficients \(1,-u,v,-w,j\) as applicable, \(S_0=u^2-2v\), \(u^2\le d S_0\). Also \(|v|\le(d-1)S_0/2\le (d-1)72/(2r)\). For degree three, \(27w^2\le S_0^3\). For degree four, each of the four triple products has magnitude at most \((S_0/3)^{3/2}\), so \(27w^2\le16 S_0^3\); and \(|j|\le S_0^2/16\). All bounds follow by Cauchy–Schwarz or AM–GM on the real conjugates. These ranges exhaust all potential graph spectra.
+
+Exact Sturm sequences reject non-real roots, repeated roots and the forbidden least-root intervals. A rational root of a monic integral polynomial is an integer bounded by \(\sqrt{S_0}\); a reducible quartic with no linear factor decomposes into monic integral quadratics whose coefficient sums and products are bounded by \(\sqrt{2S_0}\) and \(S_0/2\). Thus the finite irreducibility check is exhaustive.
+
+## 4. Square-field filters
+
+For degree two, write the smaller root as \((u-\sqrt{u^2-4v})/2\); the exact quadratic-field square test is the one verified in the linked field-square paper. For degrees three and four, \(Z^2=5(\lambda^2+\lambda-1)\) must be the square of an algebraic integer in \(F\). Indeed \(Z=(5/2)\sqrt R\) and its square is integral. Taking all \(d\) embeddings of \(Z\), including repeats if its degree drops, gives a monic integer polynomial through the characteristic polynomial of multiplication by \(Z\). All these values are real. Let \(S_1,T_1,U_1,W_1\) denote the elementary symmetric sums of their squares. For three embeddings with integer elementary symmetric sums \(a,b,c\), the necessary equations are \(a^2-2b=S_1,b^2-2ac=T_1,c^2=U_1\), and \(a^2\le3S_1\). For four embeddings they are
+\[
+a^2-2b=S_1,\quad b^2-2ac+2h=T_1,\quad c^2-2bh=U_1,\quad h^2=W_1,\quad a^2\le4S_1.
+\]
+All square-moments are computed by Newton identities. To compute the norm of \(\lambda^2+\lambda-1\), reduce the monic minimal polynomial modulo \(X^2+X-1\) to \(A+BX\). The quadratic's roots have trace −1 and product −1, so its norm/resultant is \(A^2-AB-B^2\). Multiplying by \(5^d\) gives the norm of \(Z^2\). The script checks the finite integer possibilities for \(a,b,c,h\), or \(a,b,c\), and therefore rejects only impossible cases. It accepts necessary conditions, not claimed graphs.
+
+## 5. Conjugated mass obstruction for multiplicity one
+
+For \(r=1\), the rank drops exactly one and the Gram kernel contains a vector of nonzero sum (otherwise it equals the one-dimensional least eigenspace). Thus \(e\not\in\operatorname{range}G\). For *any* other node with signed defect \(\rho_j\), the Gram column against the selected sign cell equals
+\[
+-e/9+\sqrt{490-126\sqrt t\rho_j}\,S_j/63
+\]
+with an integral sign vector. The column is in the Gram range by PSD. If its radical is zero, this would already contradict \(e\notin\operatorname{range}G\). If its radical is not in \(F\) but its square is in \(F\), conjugation forces \(e\) into that range, also impossible. To justify membership of the squares without presupposing it, use a kernel vector \(w\in F^9\) with \(w^Te\ne0\), which exists by rational linear algebra over \(F\). The column equation gives
+\[
+ \sqrt{490-126\sqrt t\rho_j}=(7w^Te)/(w^TS_j)\in F.
+\]
+The denominator is nonzero, since otherwise the column orthogonality would force \(w^Te=0\). This direct identity avoids any circular field-membership assumption.
+
+Every other magnitude class has both signs by hypothesis, so the preceding identity gives both \(\sqrt{490\pm126\sqrt{t s_j}}\in F\) and hence \(\sqrt{t s_j}\in F\) by subtracting squares. Here \(s_j\) denotes each other squared magnitude. Since \(t=(35-350/(2\lambda+1)^2)/9\in F\) is nonzero, all \(s_j\in F\). Under any embedding \(\sigma:F\to\mathbb R\), the two radical squares remain nonnegative; consequently
+\[
+0\le t^\sigma s_j^\sigma\le(35/9)^2.
+\]
+If \(-35<t^\sigma<-35/81\), this gives \(-35<s_j^\sigma\le0\) for every other node. The conjugated mass sum is then at least \(36/35>1\), contradiction. If \(t^\sigma>35/17\), then \(s_j^\sigma\ge0\), and the mass sum is at most \(18/(35+t^\sigma)+18/35<1\), also impossible. Both follow because the original mass identity equals rational 1 and field embeddings preserve nonzero denominators and equality.
+
+In terms of a real conjugate \(\lambda^\sigma\), the negative interval follows from either \(-2<\lambda^\sigma<-1\) or \(0<\lambda^\sigma<1\), since then \(1<(2\lambda^\sigma+1)^2<9\). The positive interval follows from \(\lambda^\sigma>37/20\), for then \((2\lambda^\sigma+1)^2>85/4\). All these strict conditions are independently checked by rational Sturm sequences.
+
+## 6. Exact census and exceptional quartic
+
+The verifier finds zero quadratic candidates meeting the necessary square-field test. For cubic degree only the multiplicity-one polynomial \(X^3-3X^2-9X+7\) survives the moment test and least-root bounds; it has a prohibited conjugate. For quartics the integer norm filters retain 618,159 and 2,569 coefficient records for multiplicities one and two, respectively; square-root moments retain 3,734 and 185. Exact interval, real-root and irreducibility checks leave 20 records, seventeen at multiplicity one and three at multiplicity two.
+
+For multiplicity two, \(n_0=1\) and the residual eigenvector is \(e\); the graph is regular of degree \(c=-2u\). Each remaining record fails the necessary equality \(2S_0+c^2=9c\) with \(0\le c\le8\).
+
+For multiplicity one, sixteen of seventeen records are excluded by prohibited conjugates. The only exception has polynomial \(X^4+2X^3-6X^2-7X+11\). Set \(y=\lambda^2+\lambda\); then \(y^2-7y+11=0\), and the least eigenvalue corresponds to \(y=(7+\sqrt5)/2\). Write \(E=\mathbb Q(\sqrt5)\), \(h=15+2\sqrt5\), so \(F=E(\sqrt h)\) and \(R=(2/5)(5+\sqrt5)\in E\). The norm of \(h\) is 205 and is not a rational square, hence \(h\) is nonsquare in \(E\). For an element of \(E\) to be square in \(F\), either it or its quotient by \(h\) must be square in \(E\), by expanding \((a+b\sqrt h)^2\). But \(\operatorname{Norm}_{E/\mathbb Q}(R)=16/5\) and \(\operatorname{Norm}_{E/\mathbb Q}(R/h)=16/1025\) are both nonsquares, a contradiction.
+
+All branches of the balanced 18-node class are excluded. The three balanced half-class sizes sum to eighteen, each at most eight; direct enumeration gives exactly the seven partitions in the theorem.
+
+## 7. Reproduction
+
+Save the next two blocks as `verify_balanced18.py` and `verify_balanced18_quartic.cpp` in the same directory, then run `python3 verify_balanced18.py` (requires C++17 compiler). The independent local rerun reproduced the expected output below; this is exact arithmetic, not numerical eigenvalue sampling.
+
+
+```python
+from pathlib import Path
+import subprocess
+import tempfile
+from fractions import Fraction as F
+from math import isqrt
+def trim(a):
+ a=list(a)
+ while a and not a[-1]:a.pop()
+ return a
+def rem(a,b):
+ a=trim(a);b=trim(b)
+ while len(a)>=len(b):
+  q=F(a[-1],b[-1]);k=len(a)-len(b)
+  for j,x in enumerate(b):a[k+j]-=q*x
+  a=trim(a)
+ return a
+def evalp(a,x):
+ y=0
+ for c in reversed(a):y=y*x+c
+ return y
+def sign(x):return (x>0)-(x<0)
+def variations(seq):
+ s=[x for x in seq if x]
+ return sum(a!=b for a,b in zip(s,s[1:]))
+def sturmseq(a):
+ p=trim(a);q=[i*c for i,c in enumerate(p)][1:];out=[p,q]
+ while True:
+  t=[-x for x in rem(out[-2],out[-1])]
+  if not t:break
+  out.append(t)
+ return out
+def sturm_inf(seq,direction):
+ return variations(sign(p[-1])*(direction**(len(p)-1)) for p in seq)
+def sturm_at(seq,x):
+ return variations(sign(evalp(p,x)) for p in seq)
+# Exact lower and upper interval of the least eigenvalue, conservative bounds.
+L=F(-57,20);U=F(-2)
+
+def sqrt_rat(x):
+ x=F(x)
+ if x<0:return None
+ a,b=isqrt(x.numerator),isqrt(x.denominator)
+ return F(a,b) if a*a==x.numerator and b*b==x.denominator else None
+
+def sqratio2(u,v):
+ D=u*u-4*v
+ if D<=0 or isqrt(D)**2==D:return False
+ A=F(4,5)*(-v-1+F((u+1)*u,2));B=-F(2*(u+1),5)
+ z=sqrt_rat(A*A-D*B*B)
+ if z is None:return False
+ for x in (z,-z):
+  p=sqrt_rat((A+x)/2);q=sqrt_rat((A-x)/(2*D))
+  if p is not None and q is not None and 2*p*q==abs(B):return True
+ return False
+
+def powers(f,kmax):
+ d=len(f)-1;p=[d]
+ for k in range(1,kmax+1):
+  z=-sum(f[h]*p[k-h] for h in range(1,min(k,d+1)))
+  if k<=d:z-=k*f[k]
+  p.append(z)
+ return p
+
+def possible_cube(u,v,w):
+ p=powers([1,-u,v,-w],4)
+ S=5*(p[2]+p[1]-3);P2=25*(p[4]+2*p[3]-p[2]-2*p[1]+3)
+ T=(S*S-P2)//2
+ A=-u-1-w;B=2+u+v
+ N=125*(A*A-A*B-B*B)
+ if S<0 or T<0 or N<0 or isqrt(N)**2!=N:return False
+ for a in range(-isqrt(3*S),isqrt(3*S)+1):
+  if (a*a-S)%2:continue
+  b=(a*a-S)//2
+  for c in set((isqrt(N),-isqrt(N))):
+   if b*b-2*a*c==T:return True
+ return False
+
+def interval_irreducible(f,S,U0):
+ d=len(f)-1
+ if U0<=L or evalp(f,L)==0 or evalp(f,U0)==0:return None
+ seq=sturmseq(f)
+ if len(seq[-1])!=1:return None
+ vi=sturm_inf(seq,-1)
+ if vi-sturm_inf(seq,1)!=d or vi!=sturm_at(seq,L) or sturm_at(seq,L)<=sturm_at(seq,U0):return None
+ if any(evalp(f,x)==0 for x in range(-isqrt(S),isqrt(S)+1)):return None
+ if d==4:
+  u=-f[3];v=f[2];w=-f[1];j=f[0]
+  # If reducible with no linear factor, two monic integer quadratics.
+  # Pair products bounded by S/2; pair sums bounded by sqrt(2S).
+  for b in range(-S//2-1,S//2+1):
+   if not b or j%b:continue
+   d0=j//b
+   if 2*abs(d0)>S:continue
+   for a in range(-isqrt(2*S),isqrt(2*S)+1):
+    c=-u-a
+    if a*c+b+d0==v and a*d0+b*c==-w:return None
+ return seq
+
+def bad_conjugate(seq):
+ # lambda in (-2,-1) or (0,1) => -35<t^sigma<-35/81;
+ # lambda>37/20 => t^sigma>35/17.
+ return (sturm_at(seq,F(-2))>sturm_at(seq,F(-1))
+      or sturm_at(seq,F(0))>sturm_at(seq,F(1))
+      or sturm_at(seq,F(37,20))>sturm_inf(seq,1))
+
+for deg in (2,3):
+ for r in range(1,8//deg+1):
+  n0=9-deg*r;hits=[];Ubound=isqrt(72*n0)//r
+  for u in range(-Ubound,Ubound+1):
+   U0=min(U,(-r*u-F(81,20))/(n0-F(9,10)))
+   if U0<=L:continue
+   V=(deg-1)*72//(2*r)
+   for v in range(-V,V+1):
+    S=u*u-2*v
+    if S<=0 or deg*S<u*u or n0*r*S+r*r*u*u>72*n0:continue
+    W=isqrt(S**3//27) if deg==3 else 0
+    for w in range(-W,W+1):
+     if not (sqratio2(u,v) if deg==2 else possible_cube(u,v,w)):continue
+     f=[v,-u,1] if deg==2 else [-w,v,-u,1]
+     seq=interval_irreducible(f,S,U0)
+     if seq is None:continue
+     if deg==2:raise AssertionError((r,u,v))
+     hits.append((u,v,w));assert r==1 and bad_conjugate(seq)
+  print('degree',deg,'r',r,'field/moment survivors',hits)
+  assert hits==([(3,-9,-7)] if deg==3 and r==1 else [])
+
+# The exact C++ enumeration covers all bounded quartic coefficients.
+source=Path(__file__).with_name('verify_balanced18_quartic.cpp')
+with tempfile.TemporaryDirectory() as tmp:
+ exe=Path(tmp)/'quartic'
+ subprocess.run(['g++','-O3','-std=c++17',str(source),'-o',str(exe)],check=True)
+ result=subprocess.run([str(exe)],check=True,stdout=subprocess.PIPE,text=True)
+rows=result.stdout.splitlines()
+assert len(rows)==3919
+hits=[];exception=[]
+for row in rows:
+ r,u,v,w,j=map(int,row.split());n0=9-4*r;S=u*u-2*v
+ U0=min(U,(-r*u-F(81,20))/(n0-F(9,10)))
+ f=[j,-w,v,-u,1]
+ seq=interval_irreducible(f,S,U0)
+ if seq is None:continue
+ hits.append((r,u,v,w,j))
+ if r==2:
+  # residual space dim 1 contains e, so graph regular degree -2u.
+  c=-2*u;assert not (0<=c<=8 and 2*S+c*c==9*c)
+ elif not bad_conjugate(seq):
+  exception.append((u,v,w,j))
+assert len(hits)==20 and len([x for x in hits if x[0]==2])==3
+assert exception==[(-2,-6,7,11)]
+print('quartic interval/moment survivors:',len(hits),'r2 regular failures: 3')
+print('quartic r1 conjugate exceptions:',exception)
+# Exceptional polynomial: E=Q(sqrt5), h=15+2*sqrt5,
+# R=(2/5)(5+sqrt5). If R square in F=E(sqrt h), either R or R/h
+# square in E. Their rational norms cannot be squares.
+assert sqrt_rat(F(16,5)) is None and sqrt_rat(F(16,1025)) is None
+print('Surviving necessary patterns: 0')
+
+```
+
+```cpp
+// Exact integer candidate filter for a balanced 18-node magnitude class.
+// Emits all quartic coefficient tuples surviving necessary square-root moments.
+#include <iostream>
+#include <cstdint>
+#include <cassert>
+using I=std::int64_t;
+I isq(I n){
+ assert(n>=0); I lo=0,hi=1;
+ while(hi<=n/hi) hi*=2;
+ while(hi-lo>1){I mid=(lo+hi)/2;if(mid<=n/mid)lo=mid;else hi=mid;}
+ return lo;
+}
+bool square(I n){return n>=0&&isq(n)*isq(n)==n;}
+bool square_moments(I u,I v,I w,I j,I N){
+ I f[5]={1,-u,v,-w,j},p[7]={4};
+ for(int k=1;k<=6;++k){
+  for(int h=1;h<k&&h<=4;++h)p[k]-=f[h]*p[k-h];
+  if(k<=4)p[k]-=k*f[k];
+ }
+ // Multiplication by Z²=5(lambda²+lambda−1): elementary symmetric sums.
+ I S=5*(p[2]+p[1]-4),P2=25*(p[4]+2*p[3]-p[2]-2*p[1]+4);
+ I P3=125*(p[6]+3*p[5]-5*p[3]+3*p[1]-4);
+ I T=(S*S-P2)/2,U=(S*S*S-3*S*P2+2*P3)/6,W=625*N;
+ if(S<0||T<0||U<0||W<0||!square(W))return false;
+ for(I a=-isq(4*S);a<=isq(4*S);++a){
+  if((a*a-S)%2)continue;
+  I b=(a*a-S)/2;
+  for(I d : {isq(W),-isq(W)}){
+   I C=b*b+2*d-T;
+   if(a){if(C%(2*a))continue;I c=C/(2*a);if(c*c-2*b*d==U)return true;}
+   else if(C==0&&square(U+2*b*d))return true;
+  }
+ }
+ return false;
+}
+int main(){
+ I emitted=0;
+ for(int r=1;r<=2;++r){
+  int d=4,n0=9-4*r; I U=isq(72*n0)/r,V=3*72/(2*r),normcount=0,count=0;
+  for(I u=-U;u<=U;++u){
+   // Residual Gram trace upper bound must exceed lambda lower bound -57/20.
+   if(570*n0-200*r*u<=1323)continue;
+   for(I v=-V;v<=V;++v){
+    I S=u*u-2*v;
+    if(S<=0||d*S<u*u||n0*r*S+r*r*u*u>72*n0)continue;
+    I W=isq(16*S*S*S/27),J=S*S/16;
+    for(I w=-W;w<=W;++w){
+     I B=-(3+2*u+v+w);
+     for(I j=-J;j<=J;++j){
+      I A=2+u+v+j,N=A*A-A*B-B*B;
+      if(!square(N))continue;
+      ++normcount;
+      if(!square_moments(u,v,w,j,N))continue;
+      ++count;++emitted;
+      std::cout<<r<<" "<<u<<" "<<v<<" "<<w<<" "<<j<<"\n";
+     }
+    }
+   }
+  }
+  assert(normcount==(r==1?618159:2569));
+  std::cerr<<"quartic r "<<r<<" norm rows "<<normcount<<" moment rows "<<count<<"\n";
+ }
+ assert(emitted==3919);
+}
+
+```
+
+Expected output (stderr norm rows can appear first):
+
+```text
+quartic r 1 norm rows 618159 moment rows 3734
+quartic r 2 norm rows 2569 moment rows 185
+degree 2 r 1 field/moment survivors []
+degree 2 r 2 field/moment survivors []
+degree 2 r 3 field/moment survivors []
+degree 2 r 4 field/moment survivors []
+degree 3 r 1 field/moment survivors [(3, -9, -7)]
+degree 3 r 2 field/moment survivors []
+quartic interval/moment survivors: 20 r2 regular failures: 3
+quartic r1 conjugate exceptions: [(-2, -6, 7, 11)]
+Surviving necessary patterns: 0
+
+```
+
+
 # Part III. Sparse halves
 
 ---
@@ -2723,6 +3093,138 @@ int main(){
   queue.push_back(right);queue.push_back(left);
  }
  assert(nodes==21903579&&direct==8489174&&inherited==2462616&&empty==0&&largest==1999999&&max_gate==1998990);
+ std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
+}
+```
+
+
+---
+
+## Source: [g2-sparse-half-minimum-0565.md](g2-sparse-half-minimum-0565.md)
+
+Source blob: `603b0f257baedf70789245626b4167194c474cba`.
+
+# Continuous G₂ sparse-half certificate at capacity floor 0.0565
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+**Theorem.** Let G₂ be the twelve-vertex graph previously studied in [the support-census paper](g2-independent-deletion-sparse-half-coverage.md) and [the prior floor-0.057 paper](g2-sparse-half-minimum-057.md). For every real vector $w$ with $w_v ≥ 113/2000 = 0.0565$ for each coordinate and total mass one, there exists a fractional half $h$ with $0 ≤ h_v ≤ w_v$ and total mass $1/2$, whose induced edge cost satisfies
+
+`c(h) = Σ_(uv∈E(G₂)) h_u h_v < 1/50.`
+
+This strengthens the independently checked continuous floor **0.057**, whose 21,903,579-node complete proof is in the predecessor paper. The normalized all-coordinate-floor region expands by $(322/316)^{11} ≈ 1.2299$, roughly 23.0%, relative to that floor. This is a theorem on the specified twelve-vertex graph and a restricted continuous capacity region. It does not settle arbitrary G₂ weights or [Erdős problem 128](https://www.erdosproblems.com/128).
+
+## Graph and continuous certificate
+
+The vertices 0–4 form a cycle; shadow $5+i$ meets the outer vertices $i+1$ and $i-1$ modulo 5; vertex 10 meets all shadows; vertex 11 meets 3, 5, 6, 8. The verifier lists all 24 edges.
+
+Scale capacities and half coordinates by 10,000. The normalized capacity sum is 10,000, the half sum is 5,000, and a strict half-cost certificate is an integer numerator below 2,000,000, over the denominator 100,000,000. Input capacities may remain arbitrary real numbers; integrality applies only to box bounds and explicitly constructed half witnesses.
+
+Set the common lower bound to 565 and use the upper gates
+
+```
+U = (1532,1532,1184,1579,1184,1184,1184,1184,1184,1184,1579,1184).
+```
+
+For each coordinate $i$, form the integer capacity vector having $U_i$ in that coordinate and 565 elsewhere. The verifier constructs an explicit feasible half for this vector and checks its mass, nonnegativity, componentwise bounds, and all edge products. The maximum gate witness cost numerator is 1,999,535. Any real capacity vector at or above that coordinate gate and the common floor admits the same half. Therefore only the closed box $[565,U]$ intersected with the normalized simplex remains.
+
+For each closed capacity box $[l,u]$, reject it as empty if its lower-bound sum exceeds 10,000 or its upper-bound sum is less than 10,000. Otherwise tighten each lower and upper bound using normalization. Write $L$ for the sum of the lower bounds and $H$ for the sum of the upper bounds:
+
+```
+g_i = max(l_i, 10000 - H + u_i)
+b_i = min(u_i, 10000 - L + l_i)
+```
+
+Every feasible point remains in the tightened box. Whenever all entries of $g$ are at least 570, apply the prior floor-0.057 theorem.
+
+Otherwise the direct verifier searches for a half $x$ under the tightened lower vector $g$. Each candidate fills a set of four to nine saturated coordinates and at most one additional partial coordinate. Four-to-nine is a sufficient search family, not an assumption of optimality. Masks with at least seven edges have cost at least 7 × 565² = 2,234,575, above threshold; six edges give only 1,915,350, so six-edge masks remain admitted. Filtering by the actual bound retains 2,167 candidate masks. Each accepted witness is independently checked against all edges, its mass, and the lower capacities. It fits every real capacity in the box.
+
+When neither inheritance nor a direct witness applies, split on the first longest tightened coordinate at the integer midpoint, retaining the midpoint in both children. This covers the continuous box without discretizing the underlying capacity vector. A completed binary tree obeys `nodes + 1 = 2 × (direct + inherited + empty)`.
+
+## Exact outcome
+
+The subset-mass/edge-cost dynamic programming verifier completed the entire tree:
+
+| Measure | Verified count |
+|---|---:|
+| Visited boxes | 26,279,597 |
+| Directly certified leaves | 9,780,903 |
+| Leaves inherited from previous 0.057 theorem | 3,358,896 |
+| Empty leaves | 0 |
+| Unresolved/pending boxes | 0 |
+| Largest directly certified cost numerator | 1,999,999 |
+| Largest single-coordinate gate cost numerator | 1,999,535 |
+
+The direct-sum replay below reconstructs all witnesses by direct sums over saturated vertices and the edge list, independent of the subset DP implementation. It uses the same deterministic bisection and ordering. Both completed with exact matching counts. The primary was resumed from an exact frontier checkpoint after a runtime interruption; the direct-sum replay was restarted from the root and does not depend on that checkpoint. This is independent computational reconstruction, not external peer review.
+
+## Reproduction
+
+Save the following as `verify-g2-minimum-0565.cpp`; compile `g++ -O3 -std=c++17 verify-g2-minimum-0565.cpp -o verifier` and execute `./verifier`. No external library is required. The only logical proof dependency is the previous floor-0.057 theorem. Re-run its standalone verifier when independently checking the full proof chain.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <numeric>
+#include <cassert>
+#include <chrono>
+using W=std::array<int,12>;
+struct Interval{W lower,upper;};
+struct Choice{int mask;std::vector<int> saturated;std::vector<std::pair<int,int>> internal;};
+const int threshold=2000000,total=10000,half=5000,base=565,previous=570;
+const std::vector<std::pair<int,int>> edges={{0,1},{1,2},{2,3},{3,4},{0,4},{5,1},{5,4},{6,2},{6,0},{7,3},{7,1},{8,4},{8,2},{9,0},{9,3},{10,5},{10,6},{10,7},{10,8},{10,9},{11,3},{11,5},{11,6},{11,8}};
+int main(){
+ bool A[12][12]={}; for(auto [i,j]:edges){assert(i!=j&&!A[i][j]);A[i][j]=A[j][i]=true;}
+ std::vector<Choice> all;
+ for(int m=0;m<4096;++m){
+  Choice c;c.mask=m;for(int i=0;i<12;++i)if(m>>i&1)c.saturated.push_back(i);
+  if(c.saturated.size()<4||c.saturated.size()>9)continue;
+  for(auto [i,j]:edges)if((m>>i&1)&&(m>>j&1))c.internal.emplace_back(i,j);
+  if(c.internal.size()*base*base<threshold)all.push_back(c);
+ }
+ std::sort(all.begin(),all.end(),[](auto&a,auto&b){return a.internal.size()!=b.internal.size()?a.internal.size()<b.internal.size():a.mask<b.mask;});
+ auto feasible=[&](const W&w){
+  int maxw=*std::max_element(w.begin(),w.end());
+  if(std::accumulate(w.begin(),w.end(),0)<half)return -1;
+  for(const auto &c:all){
+   int r=half;for(auto i:c.saturated)r-=w[i];
+   if(r<0||r>maxw)continue;
+   int q=0;for(auto [i,j]:c.internal)q+=w[i]*w[j];
+   if(q>=threshold)continue;
+   for(int p=0;p<12;++p)if(!(c.mask>>p&1)&&r<=w[p]){
+    int d=0;for(auto i:c.saturated)if(A[i][p])d+=w[i];
+    if(q+r*d>=threshold)continue;
+    W x{};for(int i:c.saturated)x[i]=w[i];x[p]=r;
+    int check=0;for(auto [i,j]:edges)check+=x[i]*x[j];
+    assert(check==q+r*d&&std::accumulate(x.begin(),x.end(),0)==half);
+    for(int i=0;i<12;++i)assert(x[i]>=0&&x[i]<=w[i]);
+    return check;
+   }
+  }return -1;
+ };
+ W lower,upper={1532,1532,1184,1579,1184,1184,1184,1184,1184,1184,1579,1184}; lower.fill(base);
+ int max_gate=0;
+ for(int i=0;i<12;++i){W w=lower;w[i]=upper[i];int c=feasible(w);assert(c>=0&&c<threshold);max_gate=std::max(max_gate,c);}
+ std::vector<Interval> queue{{lower,upper}};
+ long long nodes=0,direct=0,inherited=0,empty=0;
+ int largest=0;
+ while(queue.size()){
+  auto box=queue.back();queue.pop_back();++nodes;
+  auto a=box.lower,b=box.upper;
+  int L=std::accumulate(a.begin(),a.end(),0),H=std::accumulate(b.begin(),b.end(),0);
+  if(L>total||H<total){++empty;continue;}
+  W g,h;
+  for(int i=0;i<12;++i){g[i]=std::max(a[i],total-H+b[i]);h[i]=std::min(b[i],total-L+a[i]);}
+  if(*std::min_element(g.begin(),g.end())>=previous){++inherited;continue;}
+  int z=feasible(g);if(z>=0){largest=std::max(largest,z);++direct;continue;}
+  int j=0;for(int i=1;i<12;++i)if(h[i]-g[i]>h[j]-g[j])j=i;
+  assert(h[j]-g[j]>1);
+  int mid=(h[j]+g[j])/2;
+  Interval right={g,h},left={g,h};right.lower[j]=mid;left.upper[j]=mid;
+  queue.push_back(right);queue.push_back(left);
+ }
+ assert(nodes==26279597&&direct==9780903&&inherited==3358896&&empty==0&&largest==1999999&&max_gate==1999535);
  std::cout<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<largest<<" max_gate "<<max_gate<<"\n";
 }
 ```
@@ -4720,6 +5222,628 @@ if a.complete:
         assert v['children']==ch and v['empty']==em and v['residual']==re
     result['sha256']=[hashlib.sha256(f.read_bytes()).hexdigest() for f in files]
 print(json.dumps(result,indent=2))
+```
+
+
+---
+
+## Source: [ten-run-overlap-full-continuous.md](ten-run-overlap-full-continuous.md)
+
+Source blob: `1addcc000123e05987a8d5d81ece7f0b43df6bf6`.
+
+# Exact continuous overlap bound for every balanced partition with at most ten alternating runs
+
+Group 13 collective research credit. Working paper, December 24, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or novelty claim.
+
+**Theorem.** Let A and B partition [0,128] into at most ten alternating interval runs, allowing arbitrary nonnegative real run lengths, both colors of measure 64. Then max over real t of |A∩(B+t)| ≥25, or 25/64 under normalization by the measure of either color. This is a full continuous ten-run family result, not an unrestricted solution to Erdős #36.
+
+The [minimum-two ten-run theorem](ten-run-overlap-minimum-length-2.md) is the inherited theorem for certain whole center boxes below. Its proof methods for reflection/exchange and exact local feasible supports also extend to the zero-gap boundary. The present proof uses exact additional dyadic refinement of the small unresolved quarter-radius tail in two separately enumerated covering partitions.
+
+## Entire continuous domain and symmetry
+
+Exchange colors if necessary so that A occupies the first run; pad the end with zero-length alternating intervals to ten runs. Each color has five lengths summing to 64. Work with four internal cumulative prefixes per color, eight coordinates. Every feasible ordered bank has endpoints 0,64 and all five consecutive gaps nonnegative.
+
+Round each prefix to the nearest multiple of four with a common monotone tie rule, fixing endpoints. Each prefix moves at most two; monotonicity preserves nonnegative gaps. The grid includes every weak composition of 16 into five parts, i.e. binomial(20,4)=4,845 banks. Therefore every feasible profile belongs to a closed radius-two box around one of 23,474,025 full centers.
+
+Reflection of the enclosing physical interval followed by exchange of colors maps the ordered banks (A,B) to (reverse(B),reverse(A)), preserving the maximum shifted overlap. In prefix coordinates this is a signed permutation plus constants, and consequently it maps the entire feasible radius-two box to its companion box. The 4,845 fixed center pairs are exactly A=reverse(B); to cover all the centers enumerate bank indices i≤j in lexicographic order and use A=bank i, B=reverse(bank j). This leaves 11,739,435 representatives.
+
+For each bank, if its two endpoint gaps are at least four and its three internal gaps at least eight at the center, every actual gap in the radius-two box is at least two. Each endpoint gap can lose only two, whereas internal gaps can lose four. Consequently if both banks satisfy those conditions, the previous minimum-two theorem certifies the whole feasible box. Subtract the required lengths (4,8,8,8,4), leaving 32. On the nearest-four grid the number of such banks is binomial(12,4)=495, and the canonical pair count is 495·496/2=122,760. No other center inherits the theorem merely from having a boundary point with fewer runs.
+
+## Feasible supports and certificates
+
+Use quarter-length units in the main verifiers, so the bank endpoint is 256, target is 100, and radius sequence is 8,4,2,1. Inside a box of center X and radius R, each bank prefix vector x obeys
+
+    0 ≤ x_1 ≤ x_2 ≤ x_3 ≤ x_4 ≤ 256,
+    L_i=max(0,X_i−R) ≤ x_i ≤ U_i=min(256,X_i+R).
+
+There is a feasible vector iff the greedy earliest-value propagation, starting at zero and replacing each coordinate with max(previous,L_i), never exceeds U_i. The full box is feasible iff both banks are feasible.
+
+At every vertex of the ordered interval polytope each maximal equal-coordinate block is anchored at one member's lower or upper bound. Otherwise a small positive and negative perturbation of all coordinates of that block is feasible, contradicting extremality. The primary evaluator enumerates all feasible monotone coordinate assignments drawn from the clipped bounds; the independent evaluator explicitly partitions indices into consecutive equal-value blocks, assigning each block an anchored value. Both enumerate supersets that include every vertex, with every enumerated vector feasible.
+
+Every affine form f(x_A,x_B)=c+u·x_A+v·x_B has exact minimum equal to c+min(u·x_A)+min(v·x_B) over the product of the feasible bank polytopes. Each minimum is attained at a vertex. The independent evaluator caches these exact local minima for the distinct coefficient vectors used by the candidate shift formulas. The primary uses the independent ambient-box lower bound f(X)−R||grad f||_1 and clamps lower bounds for run lengths at zero.
+
+Write E_0,...,E_10 for alternating physical endpoints, which are affine in prefixes. For even i∈{0,2,4,6,8}, odd j∈{1,3,5,7,9}, and translation t, the term of cross-color overlap is
+
+    max(0,min(E_(i+1)−E_i,E_(j+1)−E_j,E_(i+1)−E_j−t,E_(j+1)−E_i+t)).
+
+This formula also holds for zero-length intervals. Sum over the 25 pairs to get overlap, since intervals within each color are interior-disjoint. The main verifiers try fifty candidate translations t=E_p−E_r with 0≤p≤9, 1≤r≤10, p+r odd. For each candidate, substitute its affine expression into the four arguments, lower bound those arguments by either exact bank affine minima or the ambient-box bound, then take the minimum, clip at zero and sum. If a sum reaches the target the shift certifies the entire feasible box. Trying a subset of translations is safe because only sufficient witnesses are required.
+
+When direct testing fails, rank candidate shifts by their clipped center overlap, considering up to four with center score at least target. For a chosen shift keep pair terms with positive center score and sum their unclipped minima of four affine forms. This sum is concave and is bounded above by actual overlap for every feasible vector: dropping terms and omitting the nonnegative clipping can only weaken the bound. If the sum reaches the target at every Cartesian bank vertex pair, it reaches the target throughout the feasible product by concavity. Selection may use an infeasible center but acceptance never does. Thus every acceptance in either verifier is sound.
+
+If neither test passes, split all eight axes into 256 closed children whose union is the parent box, and repeat through radius-one, half-radius and quarter-radius boxes. Any feasible quarter-radius box that has not passed is **not** counted as certified; its center is logged. Independently for both main verifiers, feed these logged centers to the corresponding fine-tail verifier. The fine code uses 1/64-length units (multiply the quarter-unit center by 16, root radius 16, endpoint 4096, target 1600), all 121 endpoint-aligned candidate shifts, and the same respective sound direct and vertex tests. Subdivide each uncertified box until it is accepted, discarded by exact feasibility, or reaches fine radius one. A complete proof requires absence of unresolved fine leaves and exact agreement between each main residual list and corresponding fine input.
+
+The resulting proof checks arbitrary nonnegative gaps; in particular all profiles with shorter positive runs and all zero-degenerate cases are covered. The edge cases are not excluded by any implicit positive-gap assumption.
+
+## Complete certificate census and audit
+
+Both exact primary and independent replays enumerate the entire canonical lattice and agree on all 194 contiguous root tranches for representative, represented, fixed, inherited, and feasibility counts. Their certificate partitions need not agree because their sufficient tests differ.
+
+| Disposition | Primary | Independent exact support |
+|---|---:|---:|
+| Canonical roots | 11,739,435 | 11,739,435 |
+| Full centers represented | 23,474,025 | 23,474,025 |
+| Fixed centers | 4,845 | 4,845 |
+| Inherited minimum-two boxes | 122,760 | 122,760 |
+| Infeasible roots | 0 | 0 |
+| Direct root certificates | 8,928,613 | 9,163,067 |
+| Coupled root certificates | 2,206,756 | 1,981,366 |
+| Roots split | 481,306 | 472,242 |
+| Center counterexamples | 0 | 0 |
+| Radius-one children | 123,214,336 | 120,893,952 |
+| Radius-one infeasible children | 0 | 0 |
+| Radius-one residual children | 250,496 | 246,618 |
+| Half-radius children | 64,126,976 | 63,134,208 |
+| Half-radius infeasible children | 8,901,168 | 8,491,824 |
+| Half-radius residual children | 3,190 | 3,165 |
+| Quarter-radius children | 816,640 | 810,240 |
+| Quarter-radius infeasible children | 139,200 | 135,680 |
+| Quarter-radius residual children | 1 | 1 |
+| Quarter boxes rechecked independently | 1 | 1 |
+| Fine tree nodes | 257 | 257 |
+| Fine tree empty | 0 | 0 |
+| Fine tree direct | 256 | 256 |
+| Fine tree couple | 0 | 0 |
+| Fine tree split | 1 | 1 |
+| Fine tree unresolved | 0 | 0 |
+
+All quarter residuals are matched to fine-tail trees in each corresponding independent replay, and no unresolved leaf remains. Every root is therefore certified by the previous minimum-two theorem, the direct/coupled certificates, or a fully certified subdivision. All discarded subboxes have an exact infeasibility proof. The closed boxes cover the entire continuous domain by rounding and symmetry, proving the theorem.
+
+Each main verifier was run in contiguous tranches; interruption was handled by retaining only exact complete prefix tranches and restarting at their next row. An independent audit checks full coverage and all subdivision identities, matches all root census tranches, and confirms every fine residual has exactly one complete attached tree.
+
+- primary: main log SHA-256 `8e88ed0934abd09b65975160484db8edab060d00812d88a8d7109fe7eed20edb`; fine log SHA-256 `f213c0b9092e03015232b9b6f65e77f75bdf3a9c3a93873843048c24b2a6411d`.
+- independent: main log SHA-256 `5891767a6b8267df7785873248aaccf3b77053f1ae913a8a7351e48e74db5f7a`; fine log SHA-256 `f213c0b9092e03015232b9b6f65e77f75bdf3a9c3a93873843048c24b2a6411d`.
+
+## Reproduction
+
+Save the five source files below, run:
+
+```sh
+g++ -O3 -std=c++17 full10_primary.cpp -o full10_primary
+g++ -O3 -std=c++17 fine_primary.cpp -o fine_primary
+./full10_primary 0 4845 25 > full10-primary.log
+python3 audit_full10.py --extract primary | ./fine_primary > fine-primary.log
+g++ -O3 -std=c++17 full10_independent.cpp -o full10_independent
+g++ -O3 -std=c++17 fine_independent.cpp -o fine_independent
+./full10_independent 0 4845 25 > full10-independent.log
+python3 audit_full10.py --extract independent | ./fine_independent > fine-independent.log
+python3 audit_full10.py --complete
+```
+
+The `--complete` audit is required; main executable exit alone is not completion. The reported classifications are the expected exact census.
+
+### full10_primary.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using std::array;using std::vector;
+using Bank=array<int,5>;using X=array<int,8>;using E=array<int,11>;using Q=array<int,4>;
+struct Profile{Bank lengths;Q x;};
+vector<Profile> bank;
+void generate(int n,int remain,Bank& q){
+ if(n==4){if(remain<0||remain>64||remain%4)return;q[4]=remain;Q x{};int s=0;for(int i=0;i<4;i++)x[i]=4*(s+=q[i]);bank.push_back({q,x});return;}
+ for(int k=0;k<=64;k+=4){if(remain-k<0)break;q[n]=k;generate(n+1,remain-k,q);}
+}
+E ends(X const&x){
+ auto[a,b,c,d,e,f,g,h]=x;return {0,a,a+e,b+e,b+f,c+f,c+g,d+g,d+h,256+h,512};
+}
+constexpr int mask[11]={0,1,17,18,34,36,68,72,136,128,0};
+struct Pair{int i,j;array<int,4>w;};struct Shift{int p,r;array<Pair,25> pairs;};
+vector<Shift> sh;
+int norm(int a,int b,int p,int r,int h){int n=0;for(int k=0;k<8;k++)n+=std::abs((mask[a]>>k&1)-(mask[b]>>k&1)+h*((mask[p]>>k&1)-(mask[r]>>k&1)));return n;}
+void shifts(){for(int p=0;p<10;p++)for(int r=1;r<=10;r++)if((p+r)&1){Shift t;t.p=p;t.r=r;int k=0;
+ for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)t.pairs[k++]={i,j,{norm(i+1,i,p,r,0),norm(j+1,j,p,r,0),norm(i+1,j,p,r,-1),norm(j+1,i,p,r,1)}};
+ assert(k==25);sh.push_back(t);}assert(sh.size()==50);}
+inline int min4(int a,int b,int c,int d){return std::min(std::min(a,b),std::min(c,d));}
+inline int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+bool direct(E const&e,int R){
+ for(auto&s:sh){int t=e[s.p]-e[s.r],sum=0;for(auto&q:s.pairs){int i=q.i,j=q.j;
+  // Extra valid lower bounds on each run length: feasible min0 => 0 units.
+  int m=min4(std::max(0,e[i+1]-e[i]-R*q.w[0]),std::max(0,e[j+1]-e[j]-R*q.w[1]),e[i+1]-e[j]-t-R*q.w[2],e[j+1]-e[i]+t-R*q.w[3]);
+  sum+=std::max(0,m);if(sum>=100)return true;
+ }}return false;
+}
+// Transform each bank's prefixes by subtracting 0,0,0,0. Then all y are
+// nondecreasing and within [0,256]. Every vertex has each maximal equal block
+// touching some bound. Enumerate all feasible assignments from the eight clipped
+// bounds: this includes every vertex, and any extra assignments are feasible.
+struct Intervals{Q lo,hi;};
+Intervals limits(X const&x,int R,int bank){Intervals v;
+ for(int i=0;i<4;i++){v.lo[i]=std::max(0,x[4*bank+i]-R);v.hi[i]=std::min(256,x[4*bank+i]+R);}return v;
+}
+bool feasible(Intervals const&v){int prev=0;for(int i=0;i<4;i++){prev=std::max(prev,v.lo[i]);if(prev>v.hi[i])return false;}return true;}
+void genverts(int i,Intervals const&v,vector<int>const&bounds,Q& q,vector<Q>&out){
+ if(i==4){Q p=q;for(int j=0;j<4;j++)p[j]+=0;out.push_back(p);return;}
+ for(int z:bounds)if(z>=v.lo[i]&&z<=v.hi[i]&&(!i||z>=q[i-1])){q[i]=z;genverts(i+1,v,bounds,q,out);}
+}
+vector<Q> vertices(Intervals const&v){
+ vector<int>b;for(int i=0;i<4;i++){b.push_back(v.lo[i]);b.push_back(v.hi[i]);}std::sort(b.begin(),b.end());b.erase(std::unique(b.begin(),b.end()),b.end());
+ vector<Q>out;Q q{};genverts(0,v,b,q,out);return out;
+}
+int test(X const&x,int R){
+ auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;
+ E e=ends(x);if(direct(e,R))return 1;
+ struct Candidate{int score,k;uint32_t mask;};vector<Candidate> c;
+ for(int k=0;k<50;k++){auto&s=sh[k];int t=e[s.p]-e[s.r],z=0;uint32_t mask=0;for(int j=0;j<25;j++){auto&q=s.pairs[j];int u=raw(e,t,q.i,q.j);if(u>0){z+=u;mask|=1u<<j;}}if(z>=100)c.push_back({z,k,mask});}
+ std::sort(c.begin(),c.end(),[](auto&a,auto&b){return a.score>b.score||(a.score==b.score&&a.k<b.k);});
+ if(c.empty())return 0;
+ auto u=vertices(a),v=vertices(b);assert(!u.empty()&&!v.empty());
+ for(size_t k=0;k<c.size()&&k<4;k++){auto&z=c[k];auto&s=sh[z.k];bool ok=true;
+  for(auto&p:u){for(auto&q:v){X Y={p[0],p[1],p[2],p[3],q[0],q[1],q[2],q[3]};E e2=ends(Y);int t=e2[s.p]-e2[s.r],sum=0;
+    for(int j=0;j<25;j++)if(z.mask>>j&1){auto&r=s.pairs[j];sum+=raw(e2,t,r.i,r.j);}if(sum<100){ok=false;break;}}
+    if(!ok)break;
+  }if(ok)return 2;
+ }return 0;
+}
+int fullscore(E const&e){int m=0;for(int a:e)for(int b:e){int z=0;for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)z+=std::max(0,raw(e,a-b,i,j));m=std::max(z,m);}return m;}
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,direct=0,couple=0,split=0,below=0,child[3]{},empty[3]{},childres[3]{};int minimum=10000;};
+void refine(X const&x,int R,int d,Stats&st){
+ for(int m=0;m<256;m++){X y=x;for(int k=0;k<8;k++)y[k]+=(m>>k&1)?R:-R;st.child[d]++;int z=test(y,R);if(z<0)st.empty[d]++;else if(z==0){st.childres[d]++;if(d<2)refine(y,R/2,d+1,st);else{std::cout<<"UNRESOLVED R="<<R<<" X=";for(int j:y)std::cout<<j<<",";std::cout<<std::endl;}}}
+}
+bool inherit(Bank const& b){return b[0]>=4&&b[4]>=4&&b[1]>=8&&b[2]>=8&&b[3]>=8;}
+int main(int argc,char**argv){
+ Bank q{};generate(0,64,q);assert(bank.size()==4845);shifts();int start=argc>1?std::atoi(argv[1]):0,stop=argc>2?std::atoi(argv[2]):4845,step=argc>3?std::atoi(argv[3]):25;
+ for(int a=start;a<stop;a+=step){int b=std::min(a+step,stop);Stats st;
+  // Canonical pairs by comparing A with reverse B in lexicographic bank order.
+  for(int i=a;i<b;i++)for(int j=i;j<4845;j++){
+   auto&p=bank[i];auto&r=bank[j];Q y{};int cum=0;for(int k=0;k<4;k++)y[k]=4*(cum+=r.lengths[4-k]);X x={p.x[0],p.x[1],p.x[2],p.x[3],y[0],y[1],y[2],y[3]};
+   st.canon++;st.fixed+=i==j;st.full+=i==j?1:2;
+   if(inherit(p.lengths)&&inherit(r.lengths)){st.inherited++;continue;} int z=test(x,8);if(z<0){st.rootempty++;continue;}
+   if(z==1)st.direct++;else if(z==2)st.couple++;else{
+    st.split++;int m=fullscore(ends(x));st.minimum=std::min(st.minimum,m);
+    if(m<100){st.below++;std::cout<<"CENTER_BELOW "<<m<<" ";for(int w:x)std::cout<<w<<",";std::cout<<std::endl;}
+    else refine(x,4,0,st);
+   }
+  }
+  std::cout<<"{\"range\":["<<a<<","<<b<<"],\"canon\":"<<st.canon<<",\"full\":"<<st.full<<",\"fixed\":"<<st.fixed<<",\"inherited\":"<<st.inherited<<",\"rootempty\":"<<st.rootempty<<",\"direct\":"<<st.direct<<",\"couple\":"<<st.couple<<",\"split\":"<<st.split<<",\"below\":"<<st.below<<",\"minimum\":"<<st.minimum<<",\"child\":["<<st.child[0]<<","<<st.child[1]<<","<<st.child[2]<<"],\"empty\":["<<st.empty[0]<<","<<st.empty[1]<<","<<st.empty[2]<<"],\"childres\":["<<st.childres[0]<<","<<st.childres[1]<<","<<st.childres[2]<<"]}"<<std::endl;
+  assert(st.canon==st.inherited+st.rootempty+st.direct+st.couple+st.split&&st.child[0]==256*(st.split-st.below)&&st.child[1]==256*st.childres[0]&&st.child[2]==256*st.childres[1]);
+  if(st.below)return 1;
+ }
+}
+
+
+```
+
+### full10_independent.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,4>;using B=array<int,5>;using X=array<int,8>;using E=array<int,11>;
+struct Profile{B gaps;Q x;int lo;};
+vector<Profile>P;
+struct Local{vector<Q> verts;vector<int16_t> mn;};
+vector<Q>C;
+map<Q,int> idx;
+struct Form{int a,b,h,ia,ib,k;};
+using Term=array<Form,4>;
+struct Shift{int p,r;array<Term,25>terms;};
+vector<Shift>S;
+constexpr int masks[11]={0,1,17,18,34,36,68,72,136,128,0};
+constexpr int cons[11]={0,0,0,0,0,0,0,0,0,256,512};
+int intern(Q const&q){auto it=idx.find(q);if(it!=idx.end())return it->second;int n=C.size();C.push_back(q);idx[q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){
+ Q u{},v{};for(int j=0;j<8;j++){int z=(masks[a]>>j&1)-(masks[b]>>j&1)+h*((masks[p]>>j&1)-(masks[r]>>j&1));(j<4?u[j]:v[j-4])=z;}
+ return {a,b,h,intern(u),intern(v),cons[a]-cons[b]+h*(cons[p]-cons[r])};
+}
+void setup(){
+ for(int a=0;a<=64;a+=4)for(int b=0;b<=64;b+=4)for(int c=0;c<=64;c+=4)for(int d=0;d<=64;d+=4){
+  int e=64-a-b-c-d;if(e<0||e>64)continue;
+  B gaps={a,b,c,d,e};P.push_back({gaps,{4*a,4*(a+b),4*(a+b+c),4*(64-e)},*min_element(gaps.begin(),gaps.end())});
+ }assert(P.size()==4845);
+ for(int p=0;p<10;p++)for(int r=1;r<=10;r++)if((p+r)&1){Shift s;s.p=p;s.r=r;int k=0;
+  for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};
+  S.push_back(s);
+ }assert(S.size()==50);cerr<<"coefficient bank "<<C.size()<<endl;
+}
+// Independent vertex enumeration: partition indices into consecutive blocks of
+// equal values and anchor each block to an actual clipped coordinate bound.
+void blockverts(int i,int prev,Q const&lo,Q const&hi,Q& cur,vector<Q>& out){
+ if(i==4){Q x=cur;for(int j=0;j<4;j++)x[j]+=0;out.push_back(x);return;}
+ int l=0,h=256;
+ for(int j=i;j<4;j++){
+  l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;
+  // Valid shared anchor can be a clipped lower or upper bound of any member.
+  int z[8],n=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[n++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[n++]=hi[k];}
+  sort(z,z+n);n=unique(z,z+n)-z;
+  for(int k=0;k<n;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,lo,hi,cur,out);}
+ }
+}
+uint64_t key(Q const&q,int R){uint64_t z=R;for(int a:q){assert(a>=-8&&a<=264);z=(z<<9)|(a+8);}return z;}
+unordered_map<uint64_t,unique_ptr<Local>> cache;
+constexpr size_t MAXCACHE=120000;
+unique_ptr<Local> calc(Q const& q,int R){
+ auto v=make_unique<Local>();Q lo{},hi{},u{};int prev=0;
+ for(int j=0;j<4;j++){lo[j]=max(0,q[j]-R);hi[j]=min(256,q[j]+R);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,lo,hi,u,v->verts);
+ sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());
+ assert(!v->verts.empty());
+ v->mn.resize(C.size());
+ for(size_t i=0;i<C.size();i++){int m=100000;for(auto &w:v->verts){int z=0;for(int j=0;j<4;j++)z+=C[i][j]*w[j];m=min(m,z);}assert(m>=-32768&&m<=32767);v->mn[i]=m;}
+ return v;
+}
+Local const& get(Q const&q,int R){
+ auto k=key(q,R);auto it=cache.find(k);if(it!=cache.end())return *it->second;
+ return *cache.emplace(k,calc(q,R)).first->second;
+}
+E endpoints(Q const&a,Q const&b){return {0,a[0],a[0]+b[0],a[1]+b[0],a[1]+b[1],a[2]+b[1],a[2]+b[2],a[3]+b[2],a[3]+b[3],256+b[3],512};}
+int raw(E const&e,int t,Term const& q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int exactscore(E const&e,int t){int z=0;for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)z+=max(0,min(min(e[i+1]-e[i],e[j+1]-e[j]),min(e[i+1]-e[j]-t,e[j+1]-e[i]+t)));return z;}
+int test(Q const&a,Q const&b,int R){
+ if(cache.size()>MAXCACHE)cache.clear(); // both local references obtained after clearing
+ auto&A=get(a,R);if(A.verts.empty())return -1;auto&B=get(b,R);if(B.verts.empty())return -1;
+ // Exact minima of each affine argument on product feasible polytope.
+ // This uses independence of the ordered-prefix banks, not ambient-box bounds.
+ for(auto&s:S){int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=100)return 1;}}
+ E e=endpoints(a,b);
+ struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<50;k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<25;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=100)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});
+ for(size_t k=0;k<rr.size()&&k<4;k++){const auto& rk=rr[k];const auto&s=S[rk.k];bool ok=true;
+  for(const auto&x:A.verts){for(const auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<25;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;
+ }
+ return 0;
+}
+struct Stats{uint64_t canon=0,full=0,fixed=0,inherited=0,rootempty=0,direct=0,couple=0,split=0,below=0,child[3]{},empty[3]{},childres[3]{};};
+void split(Q const&a,Q const&b,int R,int depth,Stats&st){
+ for(int m=0;m<256;m++){Q x=a,y=b;for(int j=0;j<4;j++){x[j]+=((m>>j)&1)?R:-R;y[j]+=((m>>(j+4))&1)?R:-R;}
+ st.child[depth]++;int z=test(x,y,R);if(z<0){st.empty[depth]++;continue;}if(z>0)continue;
+ st.childres[depth]++;if(depth<2)split(x,y,R/2,depth+1,st);else{cout<<"UNRESOLVED R="<<R<<" X=";for(int t:x)cout<<t<<",";for(int t:y)cout<<t<<",";cout<<endl;}
+ }
+}
+bool inherit(B const& b){return b[0]>=4&&b[4]>=4&&b[1]>=8&&b[2]>=8&&b[3]>=8;}
+int main(int argc,char**argv){
+ setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):4845,step=argc>3?atoi(argv[3]):25;
+ for(int a=start;a<stop;a+=step){int b=min(a+step,stop);Stats st;
+  for(int i=a;i<b;i++)for(int j=i;j<4845;j++){
+   auto&p=P[i];auto&q=P[j];Q x=p.x,y;int c=0;for(int k=0;k<4;k++)y[k]=4*(c+=q.gaps[4-k]);st.canon++;st.fixed+=i==j;st.full+=i==j?1:2;
+   if(inherit(p.gaps)&&inherit(q.gaps)){st.inherited++;continue;}
+   int z=test(x,y,8);
+   if(z<0)st.rootempty++;else if(z==1)st.direct++;else if(z==2)st.couple++;else{st.split++;split(x,y,4,0,st);}
+  }
+  cout<<"{\"range\":["<<a<<","<<b<<"],\"canon\":"<<st.canon<<",\"full\":"<<st.full<<",\"fixed\":"<<st.fixed<<",\"inherited\":"<<st.inherited<<",\"rootempty\":"<<st.rootempty<<",\"direct\":"<<st.direct<<",\"couple\":"<<st.couple<<",\"split\":"<<st.split<<",\"below\":"<<st.below<<",\"child\":["<<st.child[0]<<","<<st.child[1]<<","<<st.child[2]<<"],\"empty\":["<<st.empty[0]<<","<<st.empty[1]<<","<<st.empty[2]<<"],\"childres\":["<<st.childres[0]<<","<<st.childres[1]<<","<<st.childres[2]<<"]}"<<endl;
+  assert(st.canon==st.inherited+st.rootempty+st.direct+st.couple+st.split&&st.child[0]==256*st.split&&st.child[1]==256*st.childres[0]&&st.child[2]==256*st.childres[1]);
+ }
+}
+
+
+```
+
+### fine_primary.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using std::array;using std::vector;
+using Bank=array<int,5>;using X=array<int,8>;using E=array<int,11>;using Q=array<int,4>;
+struct Profile{Bank lengths;Q x;};
+vector<Profile> bank;
+void generate(int n,int remain,Bank& q){
+ if(n==4){if(remain<0||remain>64||remain%4)return;q[4]=remain;Q x{};int s=0;for(int i=0;i<4;i++)x[i]=4*(s+=q[i]);bank.push_back({q,x});return;}
+ for(int k=0;k<=64;k+=4){if(remain-k<0)break;q[n]=k;generate(n+1,remain-k,q);}
+}
+E ends(X const&x){
+ auto[a,b,c,d,e,f,g,h]=x;return {0,a,a+e,b+e,b+f,c+f,c+g,d+g,d+h,4096+h,8192};
+}
+constexpr int mask[11]={0,1,17,18,34,36,68,72,136,128,0};
+struct Pair{int i,j;array<int,4>w;};struct Shift{int p,r;array<Pair,25> pairs;};
+vector<Shift> sh;
+int norm(int a,int b,int p,int r,int h){int n=0;for(int k=0;k<8;k++)n+=std::abs((mask[a]>>k&1)-(mask[b]>>k&1)+h*((mask[p]>>k&1)-(mask[r]>>k&1)));return n;}
+void shifts(){for(int p=0;p<=10;p++)for(int r=0;r<=10;r++){Shift t;t.p=p;t.r=r;int k=0;
+ for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)t.pairs[k++]={i,j,{norm(i+1,i,p,r,0),norm(j+1,j,p,r,0),norm(i+1,j,p,r,-1),norm(j+1,i,p,r,1)}};
+ assert(k==25);sh.push_back(t);}assert(sh.size()==121);}
+inline int min4(int a,int b,int c,int d){return std::min(std::min(a,b),std::min(c,d));}
+inline int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+bool direct(E const&e,int R){
+ for(auto&s:sh){int t=e[s.p]-e[s.r],sum=0;for(auto&q:s.pairs){int i=q.i,j=q.j;
+  // Extra valid lower bounds on each run length: feasible min0 => 0 units.
+  int m=min4(std::max(0,e[i+1]-e[i]-R*q.w[0]),std::max(0,e[j+1]-e[j]-R*q.w[1]),e[i+1]-e[j]-t-R*q.w[2],e[j+1]-e[i]+t-R*q.w[3]);
+  sum+=std::max(0,m);if(sum>=1600)return true;
+ }}return false;
+}
+// Transform each bank's prefixes by subtracting 0,0,0,0. Then all y are
+// nondecreasing and within [0,4096]. Every vertex has each maximal equal block
+// touching some bound. Enumerate all feasible assignments from the eight clipped
+// bounds: this includes every vertex, and any extra assignments are feasible.
+struct Intervals{Q lo,hi;};
+Intervals limits(X const&x,int R,int bank){Intervals v;
+ for(int i=0;i<4;i++){v.lo[i]=std::max(0,x[4*bank+i]-R);v.hi[i]=std::min(4096,x[4*bank+i]+R);}return v;
+}
+bool feasible(Intervals const&v){int prev=0;for(int i=0;i<4;i++){prev=std::max(prev,v.lo[i]);if(prev>v.hi[i])return false;}return true;}
+void genverts(int i,Intervals const&v,vector<int>const&bounds,Q& q,vector<Q>&out){
+ if(i==4){Q p=q;for(int j=0;j<4;j++)p[j]+=0;out.push_back(p);return;}
+ for(int z:bounds)if(z>=v.lo[i]&&z<=v.hi[i]&&(!i||z>=q[i-1])){q[i]=z;genverts(i+1,v,bounds,q,out);}
+}
+vector<Q> vertices(Intervals const&v){
+ vector<int>b;for(int i=0;i<4;i++){b.push_back(v.lo[i]);b.push_back(v.hi[i]);}std::sort(b.begin(),b.end());b.erase(std::unique(b.begin(),b.end()),b.end());
+ vector<Q>out;Q q{};genverts(0,v,b,q,out);return out;
+}
+int test(X const&x,int R){
+ auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;
+ E e=ends(x);if(direct(e,R))return 1;
+ struct Candidate{int score,k;uint32_t mask;};vector<Candidate> c;
+ for(int k=0;k<121;k++){auto&s=sh[k];int t=e[s.p]-e[s.r],z=0;uint32_t mask=0;for(int j=0;j<25;j++){auto&q=s.pairs[j];int u=raw(e,t,q.i,q.j);if(u>0){z+=u;mask|=1u<<j;}}if(z>=1600)c.push_back({z,k,mask});}
+ std::sort(c.begin(),c.end(),[](auto&a,auto&b){return a.score>b.score||(a.score==b.score&&a.k<b.k);});
+ if(c.empty())return 0;
+ auto u=vertices(a),v=vertices(b);assert(!u.empty()&&!v.empty());
+ for(size_t k=0;k<c.size()&&k<4;k++){auto&z=c[k];auto&s=sh[z.k];bool ok=true;
+  for(auto&p:u){for(auto&q:v){X Y={p[0],p[1],p[2],p[3],q[0],q[1],q[2],q[3]};E e2=ends(Y);int t=e2[s.p]-e2[s.r],sum=0;
+    for(int j=0;j<25;j++)if(z.mask>>j&1){auto&r=s.pairs[j];sum+=raw(e2,t,r.i,r.j);}if(sum<1600){ok=false;break;}}
+    if(!ok)break;
+  }if(ok)return 2;
+ }return 0;
+}
+int fullscore(E const&e){int m=0;for(int a:e)for(int b:e){int z=0;for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)z+=std::max(0,raw(e,a-b,i,j));m=std::max(z,m);}return m;}
+
+struct TailStats{uint64_t nodes=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+int checkTail(X const&x,int R){return test(x,R);}
+void walk(X const&x,int R,TailStats& st){
+ st.nodes++;
+ int z=checkTail(x,R);if(z<0){st.empty++;return;}if(z==1){st.direct++;return;}if(z==2){st.couple++;return;}
+ if(R==1){st.unresolved++;std::cout<<"FINE_UNRESOLVED ";for(int a:x)std::cout<<a<<",";std::cout<<std::endl;return;}
+ st.split++;int r=R/2;
+ for(int m=0;m<256;m++){X y=x;for(int j=0;j<8;j++)y[j]+=(m>>j&1)?r:-r;walk(y,r,st);}
+}
+int main(){
+ shifts();
+ X x{};uint64_t n=0;
+ while(std::cin>>x[0]){
+  for(int j=1;j<8;j++){if(!(std::cin>>x[j]))return 3;}
+  X y=x;for(int j=0;j<8;j++)y[j]*=16;
+  TailStats st;walk(y,16,st);n++;
+  assert(st.nodes==1+256*st.split&&st.nodes==st.empty+st.direct+st.couple+st.split+st.unresolved);
+  std::cout<<"{\"quarter_index\":"<<n<<",\"center\":[";
+  for(int j=0;j<8;j++){if(j)std::cout<<",";std::cout<<x[j];}
+  std::cout<<"],\"nodes\":"<<st.nodes<<",\"empty\":"<<st.empty<<",\"direct\":"<<st.direct<<",\"couple\":"<<st.couple<<",\"split\":"<<st.split<<",\"unresolved\":"<<st.unresolved<<"}"<<std::endl;
+ }
+}
+
+
+```
+
+### fine_independent.cpp
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,4>;using B=array<int,5>;using X=array<int,8>;using E=array<int,11>;
+struct Profile{B gaps;Q x;int lo;};
+vector<Profile>P;
+struct Local{vector<Q> verts;vector<int> mn;};
+vector<Q>C;
+map<Q,int> idx;
+struct Form{int a,b,h,ia,ib,k;};
+using Term=array<Form,4>;
+struct Shift{int p,r;array<Term,25>terms;};
+vector<Shift>S;
+constexpr int masks[11]={0,1,17,18,34,36,68,72,136,128,0};
+constexpr int cons[11]={0,0,0,0,0,0,0,0,0,4096,8192};
+int intern(Q const&q){auto it=idx.find(q);if(it!=idx.end())return it->second;int n=C.size();C.push_back(q);idx[q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){
+ Q u{},v{};for(int j=0;j<8;j++){int z=(masks[a]>>j&1)-(masks[b]>>j&1)+h*((masks[p]>>j&1)-(masks[r]>>j&1));(j<4?u[j]:v[j-4])=z;}
+ return {a,b,h,intern(u),intern(v),cons[a]-cons[b]+h*(cons[p]-cons[r])};
+}
+void setup(){
+ for(int a=0;a<=64;a+=4)for(int b=0;b<=64;b+=4)for(int c=0;c<=64;c+=4)for(int d=0;d<=64;d+=4){
+  int e=64-a-b-c-d;if(e<0||e>64)continue;
+  B gaps={a,b,c,d,e};P.push_back({gaps,{4*a,4*(a+b),4*(a+b+c),4*(64-e)},*min_element(gaps.begin(),gaps.end())});
+ }assert(P.size()==4845);
+ for(int p=0;p<=10;p++)for(int r=0;r<=10;r++){Shift s;s.p=p;s.r=r;int k=0;
+  for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};
+  S.push_back(s);
+ }assert(S.size()==121);cerr<<"coefficient bank "<<C.size()<<endl;
+}
+// Independent vertex enumeration: partition indices into consecutive blocks of
+// equal values and anchor each block to an actual clipped coordinate bound.
+void blockverts(int i,int prev,Q const&lo,Q const&hi,Q& cur,vector<Q>& out){
+ if(i==4){Q x=cur;for(int j=0;j<4;j++)x[j]+=0;out.push_back(x);return;}
+ int l=0,h=4096;
+ for(int j=i;j<4;j++){
+  l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;
+  // Valid shared anchor can be a clipped lower or upper bound of any member.
+  int z[8],n=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[n++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[n++]=hi[k];}
+  sort(z,z+n);n=unique(z,z+n)-z;
+  for(int k=0;k<n;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,lo,hi,cur,out);}
+ }
+}
+uint64_t key(Q const&q,int R){uint64_t z=R;for(int a:q){assert(a>=-128&&a<=4224);z=(z<<13)|(a+128);}return z;}
+unordered_map<uint64_t,unique_ptr<Local>> cache;
+constexpr size_t MAXCACHE=120000;
+unique_ptr<Local> calc(Q const& q,int R){
+ auto v=make_unique<Local>();Q lo{},hi{},u{};int prev=0;
+ for(int j=0;j<4;j++){lo[j]=max(0,q[j]-R);hi[j]=min(4096,q[j]+R);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,lo,hi,u,v->verts);
+ sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());
+ assert(!v->verts.empty());
+ v->mn.resize(C.size());
+ for(size_t i=0;i<C.size();i++){int m=100000;for(auto &w:v->verts){int z=0;for(int j=0;j<4;j++)z+=C[i][j]*w[j];m=min(m,z);}assert(m>=-100000&&m<=100000);v->mn[i]=m;}
+ return v;
+}
+Local const& get(Q const&q,int R){
+ auto k=key(q,R);auto it=cache.find(k);if(it!=cache.end())return *it->second;
+ return *cache.emplace(k,calc(q,R)).first->second;
+}
+E endpoints(Q const&a,Q const&b){return {0,a[0],a[0]+b[0],a[1]+b[0],a[1]+b[1],a[2]+b[1],a[2]+b[2],a[3]+b[2],a[3]+b[3],4096+b[3],8192};}
+int raw(E const&e,int t,Term const& q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int exactscore(E const&e,int t){int z=0;for(int i=0;i<10;i+=2)for(int j=1;j<10;j+=2)z+=max(0,min(min(e[i+1]-e[i],e[j+1]-e[j]),min(e[i+1]-e[j]-t,e[j+1]-e[i]+t)));return z;}
+int test(Q const&a,Q const&b,int R){
+ if(cache.size()>MAXCACHE)cache.clear(); // both local references obtained after clearing
+ auto&A=get(a,R);if(A.verts.empty())return -1;auto&B=get(b,R);if(B.verts.empty())return -1;
+ // Exact minima of each affine argument on product feasible polytope.
+ // This uses independence of the ordered-prefix banks, not ambient-box bounds.
+ for(auto&s:S){int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=1600)return 1;}}
+ E e=endpoints(a,b);
+ struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<121;k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<25;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=1600)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});
+ for(size_t k=0;k<rr.size()&&k<4;k++){const auto& rk=rr[k];const auto&s=S[rk.k];bool ok=true;
+  for(const auto&x:A.verts){for(const auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<25;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<1600){ok=false;break;}}if(!ok)break;}if(ok)return 2;
+ }
+ return 0;
+}
+
+struct TailStats{uint64_t nodes=0,empty=0,direct=0,couple=0,split=0,unresolved=0;};
+int checkTail(X const&x,int R){Q a={x[0],x[1],x[2],x[3]},b={x[4],x[5],x[6],x[7]};return test(a,b,R);}
+void walk(X const&x,int R,TailStats& st){
+ st.nodes++;
+ int z=checkTail(x,R);if(z<0){st.empty++;return;}if(z==1){st.direct++;return;}if(z==2){st.couple++;return;}
+ if(R==1){st.unresolved++;std::cout<<"FINE_UNRESOLVED ";for(int a:x)std::cout<<a<<",";std::cout<<std::endl;return;}
+ st.split++;int r=R/2;
+ for(int m=0;m<256;m++){X y=x;for(int j=0;j<8;j++)y[j]+=(m>>j&1)?r:-r;walk(y,r,st);}
+}
+int main(){
+ setup();
+ X x{};uint64_t n=0;
+ while(std::cin>>x[0]){
+  for(int j=1;j<8;j++){if(!(std::cin>>x[j]))return 3;}
+  X y=x;for(int j=0;j<8;j++)y[j]*=16;
+  TailStats st;walk(y,16,st);n++;
+  assert(st.nodes==1+256*st.split&&st.nodes==st.empty+st.direct+st.couple+st.split+st.unresolved);
+  std::cout<<"{\"quarter_index\":"<<n<<",\"center\":[";
+  for(int j=0;j<8;j++){if(j)std::cout<<",";std::cout<<x[j];}
+  std::cout<<"],\"nodes\":"<<st.nodes<<",\"empty\":"<<st.empty<<",\"direct\":"<<st.direct<<",\"couple\":"<<st.couple<<",\"split\":"<<st.split<<",\"unresolved\":"<<st.unresolved<<"}"<<std::endl;
+ }
+}
+
+
+```
+
+### audit_full10.py
+
+```python
+"""Verify full10 main tranches and finer residual logs. Partial mode permits active runs."""
+import argparse,collections,hashlib,json,re
+from pathlib import Path
+p=argparse.ArgumentParser()
+p.add_argument('--complete',action='store_true')
+p.add_argument('--extract',choices=['primary','independent'])
+p.add_argument('--skip',type=int,default=0)
+a=p.parse_args()
+names=['primary','independent']
+def parse_main(name):
+    f=Path('full10-'+name+'.log')
+    rows=[];res=[];pending=[]
+    for line in f.read_text().splitlines():
+        if line.startswith('UNRESOLVED R=1 X='):
+            q=line.split('X=',1)[1]
+            if not q.endswith(','):
+                assert not a.complete
+                break
+            v=list(map(int,q.rstrip(',').split(',')));assert len(v)==8
+            pending.append(v)
+        elif line.startswith('{'):
+            try:r=json.loads(line)
+            except json.JSONDecodeError:
+                assert not a.complete;break
+            assert len(pending)==r['childres'][2]
+            rows.append(r);res.extend(pending);pending=[]
+        elif line:
+            assert not line.startswith('CENTER_BELOW'),line
+            assert not a.complete,line
+    if a.complete:assert not pending
+    n=0;t=collections.Counter();ch=[0]*3;em=[0]*3;re=[0]*3
+    for r in rows:
+        x,y=r['range'];assert x==n and y==min(x+25,4845);n=y
+        assert r['canon']==sum(4845-k for k in range(x,y))
+        assert r['fixed']==y-x and r['full']==2*r['canon']-r['fixed']
+        assert r['canon']==sum(r[k] for k in ('inherited','rootempty','direct','couple','split'))
+        assert r['below']==0 and r['rootempty']==0
+        assert r['child'][0]==256*r['split'] and r['child'][1]==256*r['childres'][0] and r['child'][2]==256*r['childres'][1]
+        for k,z in [('child',ch),('empty',em),('childres',re)]:
+            for i,v in enumerate(r[k]):z[i]+=v
+        t.update({k:r[k] for k in ('canon','full','fixed','inherited','rootempty','direct','couple','split','below')})
+    assert sum(1 for _ in res)==re[2]
+    if a.complete:
+        assert n==4845 and (t['canon'],t['full'],t['fixed'],t['inherited'])==(11739435,23474025,4845,122760)
+    return f,rows,res,{'rows':n,'tranches':len(rows),'total':dict(t),'children':ch,'empty':em,'residual':re}
+if a.extract:
+    _,_,res,_=parse_main(a.extract)
+    assert 0<=a.skip<=len(res)
+    for x in res[a.skip:]: print(*x)
+    raise SystemExit
+logs=[parse_main(n) for n in names]
+for x,y in zip(logs[0][1],logs[1][1]):
+    assert all(x[k]==y[k] for k in ('range','canon','full','fixed','inherited','rootempty'))
+out={}
+for n,(f,rows,res,s) in zip(names,logs):
+    s['quarter_boxes']=len(res)
+    tail=Path('fine-'+n+'.log')
+    t=collections.Counter();ix=0
+    if tail.exists():
+        for l in tail.read_text().splitlines():
+            if not l.startswith('{'):
+                assert not l.startswith('FINE_UNRESOLVED'),l
+                if a.complete:raise ValueError(l)
+                continue
+            try:r=json.loads(l)
+            except json.JSONDecodeError:
+                assert not a.complete;break
+            assert ix<len(res) and r['center']==res[ix]
+            ix+=1
+            assert r['quarter_index']==ix
+            assert r['nodes']==1+256*r['split']
+            assert r['nodes']==sum(r[k] for k in ('empty','direct','couple','split','unresolved'))
+            assert r['unresolved']==0
+            t.update({k:r[k] for k in ('nodes','empty','direct','couple','split','unresolved')})
+    s['fine_confirmed']=ix;s['fine_totals']=dict(t)
+    if a.complete:
+        assert ix==len(res)
+        s['main_sha256']=hashlib.sha256(f.read_bytes()).hexdigest()
+        s['fine_sha256']=hashlib.sha256(tail.read_bytes()).hexdigest()
+    out[n]=s
+out['matching_tranches']=min(len(r[1]) for r in logs)
+out['complete']=all(s['rows']==4845 and s['quarter_boxes']==s['fine_confirmed'] for s in (out['primary'],out['independent']))
+if a.complete:assert out['complete']
+print(json.dumps(out,indent=2))
+
 ```
 
 
@@ -7372,6 +8496,979 @@ TOTAL 13472161507 orbits 16 maximal supports 128 max cap 93
 ```
 
 For the computational proof property, independently rerun the embedded exact predecessor verifiers in the sixteen source manuscripts. The synthesis audit checks the exhaustive support reduction, primitive/dual/rank certificates, small direct predecessor tests, and full count census. It does not claim that these checks alone replace the individual full finite proofs.
+
+
+---
+
+## Source: [signed-pair-lattice-projection.md](signed-pair-lattice-projection.md)
+
+Source blob: `b0015451cae1f5dc14ea3092df7a8035ac828626`.
+
+# Exact signed-pair lattice projections for locked correction ranking
+
+**Group 13 — working paper, December 24, 2026.** Elementary exact finite certificate with independently checked synthetic evidence. No novelty or peer-review claim.
+
+## Abstract
+
+Ordinary block-sum projections are blind to pair-opposed residuals. We give a signed-pair remedy: the sharp attainable integer energy lower bound conditioned on either a pair sum or a pair difference is the same parity-corrected quadratic. Combining disjoint pairs yields a feasible-tuple screening rule. We additionally choose signs from exact second moments of finite correction libraries and examine the componentwise maximum of both signed bounds. Across 80 synthetic fixtures all 400 policy-instance minima agree with independent direct exhaustive enumeration. Screening costs and limitations are reported; no full optimizer or timing generalization is asserted.
+
+## 1. Sharp pair certificate
+
+Let integer coordinates be a,b, and let s be either +1 or -1. Condition on z=a+s b. Put w=a-s b. Then 2(a²+b²)=z²+w², and w and z have the same parity. Accordingly w² is at least 0 when z is even and at least 1 when z is odd. Conversely, for any integer z take w=0 if z is even and w=1 otherwise, and recover a=(z+w)/2, b=s(z-w)/2. Both are integers. Therefore the exact minimum is
+
+    h(z) = (z² + (z mod 2))/2.
+
+Here mod 2 is the nonnegative parity remainder, valid even for negative z. This attains an integer exactly. An independent bounded enumeration of the pair minima checks both signs for z=-32,...,32 (130 cases). The construction is a statement about unrestricted integer completions, not necessarily a completion within a finite candidate library or an additive lock.
+
+For an even-dimensional integer residual X partitioned into adjacent pairs, any choice of sign s_i yields
+
+    ||X||² >= sum_i h(X_(2i) + s_i X_(2i+1)).
+
+This is sharp with respect to the signed-pair observables alone because the pairs are disjoint. Since both signs are admissible, the per-pair maximum
+
+    ||X||² >= sum_i max(h(X_(2i)+X_(2i+1)), h(X_(2i)-X_(2i+1)))
+
+dominates every single-sign choice. From the Pythagorean identity, both full signed summaries recover exact energy using the sum of squares divided by two; the maximum construction is merely a lower bound. Opposite pairs (a,-a) have zero sum but difference 2a; the difference bound is exact for them. Conversely equal pairs (a,a) are blind under difference alone, so no fixed sign dominates uniformly.
+
+## 2. Deterministic adaptive sign without tuple enumeration
+
+Let residual X=r+V1+V2+V3, where each correction is independently sampled uniformly from its own finite library of common size n. For any particular sign and pair, denote the scalar feature of r by r_s and the feature values in library j by t_jk. Write S_j=sum_k t_jk and Q_j=sum_k t_jk². Expanding the expectation by independence gives
+
+    n² E[(r_s + sum_j t_j)²]
+      = (n r_s + sum_j S_j)² + sum_j(n Q_j-S_j²).
+
+Select the sign with the greater expression for each pair, choosing plus on equality. This is exact integer arithmetic. The independent brute-force computation in moment_check.py enumerates every n=3 Cartesian tuple across forty fixtures, and matches all 640 per-pair sign decisions. The sign rule ignores the lock, so it is a heuristic for larger captured squared projections, not a claim of optimal pruning on the feasible set. Once chosen, the sign remains fixed for that fixture; exactness comes only from the valid lower bound above. The componentwise maximum avoids a fixed-sign choice, at the cost of twice as many projected components.
+
+## 3. Locked ranking and independent reference
+
+The test problem is synthetic: three finite integer-vector libraries in dimension 32. A triple is feasible when the sum of its three corrections in the first eight coordinates is zero. Grouping each library by its integer lock signature gives an exact feasible join. The reference independently enumerates every Cartesian tuple by forming direct residual vectors and checking the raw lock, then squares residual coordinates to obtain the exact minimum. Lexicographic ties are resolved by the tuple indices. The tested policies share an independent-term seed (an exact scored feasible incumbent), discard only candidates whose lower bounds strictly exceed that incumbent, and use the same exact Gram expansion for all remaining candidates. The seed is counted exactly once; candidates tied with its objective remain eligible. This preserves the exact optimum and its lexicographic index. No candidate-generation or dominance assumption about arbitrary constraints is needed, since only actually joined feasible tuples are screened.
+
+Across 11,038,720 Cartesian lock checks (including repeated synthetic fixtures), the independently verified feasible tuple count was 3,089,398. Directly evaluated feasible residuals check every proposed bound, and every returned policy minimum matches. Both summary parity and full signed Pythagorean energy are checked on the same residuals. The maxpair candidate survivors are a subset of every other screened policy's survivors.
+
+## 4. Results
+
+The 80 fixtures are eight seeds for each of five synthetic modes and two library sizes. Counts below include the incumbent. Timing is the median of each fixture's three order-rotated repeats, then the group median, in microseconds for the full Python/NumPy solve (join, Gram products, projections and final selection). Host is shared and timing is descriptive only.
+
+| Fixture group | eager | sum | difference | adaptive | maxpair | median wall µs (same order) |
+|---|---:|---:|---:|---:|---:|---|
+| 24_dense | 2785 | 2371 | 2338 | 2003 | 828 | 434.7 / 603.6 / 607.5 / 734.2 / 697.1 |
+| 24_block_aligned | 7507 | 3343 | 7507 | 3343 | 3343 | 696.2 / 1041.4 / 1047.2 / 1199.8 / 1337.0 |
+| 24_pair_opposed | 110592 | 110592 | 14837 | 14837 | 14837 | 7946.1 / 13146.5 / 13318.5 / 13786.3 / 18035.9 |
+| 24_sparse_unit | 21089 | 7635 | 7314 | 1772 | 524 | 1613.2 / 2303.5 / 2334.6 / 2360.2 / 2861.0 |
+| 24_mixed | 12090 | 7528 | 9008 | 7331 | 4579 | 1002.9 / 1448.5 / 1483.9 / 1536.6 / 1794.6 |
+| 64_dense | 54907 | 43552 | 42044 | 38312 | 17019 | 5061.3 / 8287.1 / 7562.2 / 6711.5 / 9520.3 |
+| 64_block_aligned | 145511 | 40485 | 145511 | 40485 | 40485 | 12160.5 / 22193.7 / 23218.6 / 19361.1 / 25356.8 |
+| 64_pair_opposed | 2097152 | 2097152 | 197317 | 197317 | 197317 | 151701.5 / 244907.8 / 244742.0 / 247741.2 / 349803.3 |
+| 64_sparse_unit | 407228 | 110629 | 91089 | 19300 | 5915 | 30966.9 / 52939.4 / 57569.1 / 47096.9 / 69321.6 |
+| 64_mixed | 230537 | 130911 | 173354 | 125998 | 61886 | 16334.9 / 26750.9 / 24770.3 / 22796.4 / 34582.1 |
+
+Total exact scores, same order: [3089398, 2554198, 690319, 450698, 346733]. Projected component evaluations: [0, 49429088, 49429088, 49429088, 98858176]. Matched fixture timing wins versus eager: [0, 0, 0, 2, 0]. Every screened group median was slower than eager, although adaptive won two individual matched fixtures. Pair-opposed sum screening removed zero candidates; difference and adaptive scores were 14,837/110,592 in the n=24 bank and 197,317/2,097,152 in the n=64 bank. All results are recorded, including unfavorable modes; fewer exact score lookups do not imply runtime acceleration. Adaptive is based on unconditional moments, so it can lose to either fixed sign on the locked set. Maxpair spends more work and does not dominate every algorithm's wall time. Pair-opposed and block-aligned modes are deliberately structured; no typical-distribution claim follows. These are bounded synthetic integer inputs (coordinate magnitudes ≤5; residual ≤20), so all computations fit signed int64. General integer arithmetic would be necessary beyond these explicit sizes.
+
+## 5. Reproduction
+
+Save these scripts as verify.py and moment_check.py. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python verify.py` and `python moment_check.py`. NumPy is required. Wall timings vary; all mathematical counts are exact.
+
+```python
+#!/usr/bin/env python3
+"""Exact integer block-sum projection hierarchy for finite locked ranking."""
+import os,time,json,statistics,itertools
+os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
+os.environ.setdefault("OMP_NUM_THREADS","1")
+import numpy as np
+D=32; LEVELS=(8,4,2)
+MODES=("dense","block_aligned","pair_opposed","sparse_unit","mixed")
+def generate(mode,n,seed):
+    rng=np.random.default_rng(seed)
+    r=rng.integers(-3,4,size=D,dtype=np.int64)
+    if mode=="dense":
+        vs=[rng.integers(-5,6,size=(n,D),dtype=np.int64) for _ in range(3)]
+    elif mode=="block_aligned":
+        r=np.repeat(rng.integers(-3,4,size=D//8,dtype=np.int64),8)
+        vs=[np.repeat(rng.integers(-5,6,size=(n,D//8),dtype=np.int64),8,axis=1) for _ in range(3)]
+    elif mode=="pair_opposed":
+        q=rng.integers(-3,4,size=D//2,dtype=np.int64);r=np.stack((q,-q),axis=1).ravel()
+        vs=[]
+        for _ in range(3):
+            q=rng.integers(-5,6,size=(n,D//2),dtype=np.int64)
+            vs.append(np.stack((q,-q),axis=2).reshape(n,D))
+    elif mode=="sparse_unit":
+        r=rng.integers(-1,2,size=D,dtype=np.int64)
+        vs=[rng.integers(-1,2,size=(n,D),dtype=np.int64)*(rng.random((n,D))<.3) for _ in range(3)]
+    elif mode=="mixed":
+        vs=[]
+        for _ in range(3):
+            q=np.repeat(rng.integers(-3,4,size=(n,D//8),dtype=np.int64),8,axis=1)
+            z=rng.integers(-2,3,size=(n,D//2),dtype=np.int64)
+            vs.append(q+np.stack((z,-z),axis=2).reshape(n,D))
+    else:raise ValueError(mode)
+    assert max(np.max(np.abs(v)) for v in [r,*vs])<=5
+    return r,vs
+def lock_groups(a):
+    out={}
+    for i,x in enumerate(a[:,:8].sum(axis=1)):out.setdefault(int(x),[]).append(i)
+    return out
+def feasible(vs):
+    a,b,c=map(lock_groups,vs)
+    out=[(i,j,k) for sa,A in a.items() for sb,B in b.items() for i in A for j in B for k in c.get(-sa-sb,[])]
+    if not out:return np.empty((0,3),dtype=np.int64)
+    # lex order retained across filtering, irrespective of dictionary order.
+    x=np.array(out,dtype=np.int64);return x[np.lexsort((x[:,2],x[:,1],x[:,0]))]
+def features(x,sign):
+    return x[...,::2]+sign*x[...,1::2]
+def lb(z):
+    return np.sum((z*z+(z%2))//2,axis=-1)
+def adaptive(r,vs):
+    n=len(vs[0]);assert all(len(v)==n for v in vs)
+    def moment(sign):
+        ts=[features(v,sign) for v in vs]
+        sums=[t.sum(axis=0) for t in ts]
+        return (n*features(r,sign)+sum(sums))**2+sum(n*np.sum(t*t,axis=0)-s*s for t,s in zip(ts,sums))
+    return np.where(moment(1)>=moment(-1),1,-1)
+def independent(r,vs):
+    best=None;count=0;W=vs[1][:,None,:]+vs[2][None,:,:];sign=adaptive(r,vs)
+    for i,a in enumerate(vs[0]):
+        corr=a[None,None,:]+W;mask=corr[:,:,:8].sum(axis=2)==0
+        if not mask.any():continue
+        x=(r[None,None,:]+corr)[mask];v=np.sum(x*x,axis=1);j,k=np.argwhere(mask)[int(np.argmin(v))]
+        rec=(int(v.min()),(i,int(j),int(k)));best=rec if best is None else min(best,rec);count+=len(v)
+        plus,minus=features(x,1),features(x,-1)
+        assert np.array_equal(np.sum(plus*plus+minus*minus,axis=1)//2,v)
+        for s in [1,-1,sign]:
+            assert np.all(lb(features(x,s))<=v)
+        assert np.all(np.sum(np.maximum(plus*plus+plus%2,minus*minus+minus%2)//2,axis=1)<=v)
+    return best,count
+def solve(r,vs,policy):
+    ids=feasible(vs);n=len(ids)
+    if not n:return None,0,0,0
+    costs=[2*(v@r)+np.sum(v*v,axis=1) for v in vs];E=int(r@r)
+    G={(i,j):vs[i]@vs[j].T for i,j in itertools.combinations(range(3),2)}
+    def score(js):return E+sum(costs[i][js[:,i]] for i in range(3))+2*sum(G[i,j][js[:,i],js[:,j]] for i,j in G)
+    def best(vals,js):
+        p=int(np.argmin(vals));return int(vals[p]),tuple(map(int,js[p]))
+    if policy=='eager':return best(score(ids),ids),n,0,0
+    p=int(np.argmin(sum(costs[i][ids[:,i]] for i in range(3))));seed=ids[p:p+1];old=best(score(seed),seed);ids=np.delete(ids,p,axis=0)
+    def projected(s):
+        P=[features(v,s) for v in vs];return features(r,s)+sum(P[i][ids[:,i]] for i in range(3))
+    if policy=='maxpair':
+        x,y=projected(1),projected(-1);bound=np.sum(np.maximum(x*x+x%2,y*y+y%2)//2,axis=1);work=x.size+y.size
+    else:
+        s={'sum':1,'difference':-1}.get(policy)
+        if s is None:s=adaptive(r,vs)
+        x=projected(s);bound=lb(x);work=x.size
+    ids=ids[bound<=old[0]]
+    return (old if not len(ids) else min(old,best(score(ids),ids))),len(ids)+1,work,int(n-len(ids)-1)
+def theorem_check():
+    checked=0
+    for s in (1,-1):
+        for z in range(-32,33):
+            vals=[a*a+b*b for a in range(-32,33) for b in range(-32,33) if a+s*b==z]
+            assert min(vals)==(z*z+z%2)//2
+            checked+=1
+    return checked
+def main():
+    pol=('eager','sum','difference','adaptive','maxpair');out={}
+    for n in (24,64):
+        for mode in MODES:
+            obs=[];timing=[];none=0
+            for seed in range(8):
+                args=generate(mode,n,31990+seed);ref,count=independent(*args);none+=ref is None
+                x=[solve(*args,p) for p in pol]
+                assert all(a[0]==ref for a in x) and x[0][1]==count
+                assert x[-1][1]<=min(a[1] for a in x[1:-1])
+                times={p:[] for p in pol}
+                for rep in range(3):
+                    rot=(seed+rep)%len(pol)
+                    for p in pol[rot:]+pol[:rot]:
+                        t=time.perf_counter_ns();o=solve(*args,p);dt=time.perf_counter_ns()-t
+                        assert o==x[pol.index(p)];times[p].append(dt)
+                obs.append(x);timing.append([statistics.median(times[p])/1000 for p in pol])
+            out[f'{n}_{mode}']={'fixtures':len(obs),'infeasible':none,'exact_scores':[sum(x[i][1] for x in obs) for i in range(len(pol))],'projected_components':[sum(x[i][2] for x in obs) for i in range(len(pol))],'median_fixture_wall_us':[round(statistics.median(x[i] for x in timing),2) for i in range(len(pol))],'matched_fixture_wins_vs_eager':[sum(x[i]<x[0] for x in timing) for i in range(len(pol))]}
+    print(json.dumps({'numpy':np.__version__,'dimension':D,'policies':pol,'tuples':40*(24**3+64**3),'fixtures':80,'independent_pair_min_checks':theorem_check(),'groups':out},indent=2))
+if __name__=='__main__':main()
+```
+
+```python
+"""Independent exact brute-force check of adaptive sign decisions."""
+import verify, numpy as np, itertools
+count=0
+for mode in verify.MODES:
+ for seed in range(8):
+  r,vs=verify.generate(mode,3,490+seed)
+  x=np.array([r+vs[0][i]+vs[1][j]+vs[2][k] for i,j,k in itertools.product(range(3),repeat=3)])
+  z=x[:,::2];w=x[:,1::2]
+  signs=np.where(np.sum((z+w)**2,axis=0)>=np.sum((z-w)**2,axis=0),1,-1)
+  assert np.array_equal(signs,verify.adaptive(r,vs))
+  count+=16
+print('Independent exact moment sign comparisons',count)
+```
+
+Exact results and measured timings:
+
+```json
+{
+  "numpy": "2.3.5",
+  "dimension": 32,
+  "policies": [
+    "eager",
+    "sum",
+    "difference",
+    "adaptive",
+    "maxpair"
+  ],
+  "tuples": 11038720,
+  "fixtures": 80,
+  "independent_pair_min_checks": 130,
+  "groups": {
+    "24_dense": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        2785,
+        2371,
+        2338,
+        2003,
+        828
+      ],
+      "projected_components": [
+        0,
+        44432,
+        44432,
+        44432,
+        88864
+      ],
+      "median_fixture_wall_us": [
+        434.66,
+        603.63,
+        607.47,
+        734.17,
+        697.11
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "24_block_aligned": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        7507,
+        3343,
+        7507,
+        3343,
+        3343
+      ],
+      "projected_components": [
+        0,
+        119984,
+        119984,
+        119984,
+        239968
+      ],
+      "median_fixture_wall_us": [
+        696.18,
+        1041.37,
+        1047.16,
+        1199.75,
+        1337.02
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "24_pair_opposed": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        110592,
+        110592,
+        14837,
+        14837,
+        14837
+      ],
+      "projected_components": [
+        0,
+        1769344,
+        1769344,
+        1769344,
+        3538688
+      ],
+      "median_fixture_wall_us": [
+        7946.1,
+        13146.53,
+        13318.46,
+        13786.34,
+        18035.91
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "24_sparse_unit": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        21089,
+        7635,
+        7314,
+        1772,
+        524
+      ],
+      "projected_components": [
+        0,
+        337296,
+        337296,
+        337296,
+        674592
+      ],
+      "median_fixture_wall_us": [
+        1613.2,
+        2303.52,
+        2334.59,
+        2360.24,
+        2860.98
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "24_mixed": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        12090,
+        7528,
+        9008,
+        7331,
+        4579
+      ],
+      "projected_components": [
+        0,
+        193312,
+        193312,
+        193312,
+        386624
+      ],
+      "median_fixture_wall_us": [
+        1002.88,
+        1448.46,
+        1483.94,
+        1536.57,
+        1794.62
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "64_dense": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        54907,
+        43552,
+        42044,
+        38312,
+        17019
+      ],
+      "projected_components": [
+        0,
+        878384,
+        878384,
+        878384,
+        1756768
+      ],
+      "median_fixture_wall_us": [
+        5061.32,
+        8287.08,
+        7562.25,
+        6711.51,
+        9520.34
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "64_block_aligned": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        145511,
+        40485,
+        145511,
+        40485,
+        40485
+      ],
+      "projected_components": [
+        0,
+        2328048,
+        2328048,
+        2328048,
+        4656096
+      ],
+      "median_fixture_wall_us": [
+        12160.53,
+        22193.66,
+        23218.56,
+        19361.11,
+        25356.75
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "64_pair_opposed": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        2097152,
+        2097152,
+        197317,
+        197317,
+        197317
+      ],
+      "projected_components": [
+        0,
+        33554304,
+        33554304,
+        33554304,
+        67108608
+      ],
+      "median_fixture_wall_us": [
+        151701.53,
+        244907.82,
+        244742.02,
+        247741.18,
+        349803.26
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "64_sparse_unit": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        407228,
+        110629,
+        91089,
+        19300,
+        5915
+      ],
+      "projected_components": [
+        0,
+        6515520,
+        6515520,
+        6515520,
+        13031040
+      ],
+      "median_fixture_wall_us": [
+        30966.91,
+        52939.38,
+        57569.09,
+        47096.9,
+        69321.58
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "64_mixed": {
+      "fixtures": 8,
+      "infeasible": 0,
+      "exact_scores": [
+        230537,
+        130911,
+        173354,
+        125998,
+        61886
+      ],
+      "projected_components": [
+        0,
+        3688464,
+        3688464,
+        3688464,
+        7376928
+      ],
+      "median_fixture_wall_us": [
+        16334.9,
+        26750.87,
+        24770.28,
+        22796.44,
+        34582.07
+      ],
+      "matched_fixture_wins_vs_eager": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
+```
+
+
+---
+
+## Source: [mod16-first-support-floor-equality.md](mod16-first-support-floor-equality.md)
+
+Source blob: `ec5bddf18a61a9a07709a91527515cd8e7f444ce`.
+
+# Modulo-16 first maximal support: exact all-length configuration-LP floor equality with arbitrary self-inverse multiplicity
+
+Group 13 · 24 December 2026 · Working paper · Exact certificate, not an external peer-review or priority claim.
+
+**Theorem.** For every finite balanced multiset on `R={1,2,3,4,5,6,7,8}` in the cyclic group C16, the maximum number I(x) of nonempty zero-sum groups in an integer partition equals floor(L(x)), where L maximizes total nonnegative real coefficients of primitive nonempty balanced multisets with exact coordinate sums x. The same holds on all subsets and unit multiples of this support. This is the first of 22 maximal opposite-free ordinary support orbits modulo 16, **not** yet a general theorem for modulus 16.
+
+## Exact extraction of self-inverse residue 8
+
+Let P={8,8}. A primitive containing two copies of 8 must equal P. If an optimal integer partition maximizing the number of P groups contains fewer than floor(x_8/2), at least two distinct non-P groups A,B contain an 8 each. Removing one 8 from each leaves a nonempty balanced multiset A+B−P (each group had length at least two). Replace A,B with P plus any primitive partition of the remainder. Objective cannot decrease, and the count of P increases, contradicting the tie-breaking optimum. Thus I(x)=floor(x_8/2)+I(x−floor(x_8/2)P).
+
+For an optimal LP solution maximizing λ_P, suppose λ_P<x_8/2. At least one non-P primitive A containing exactly one 8 has positive coefficient. Reduce its coefficient by 2δ for sufficiently small positive δ. Add δ copies of P and δ copies of each primitive in an integer partition of the nonempty balanced multiset 2A−P. This preserves all coordinates, does not decrease the objective, and increases λ_P. Contradiction. Compactness ensures the maximizing optimum exists (finite columns, every column nonempty). Therefore λ_P=x_8/2 is achievable, and extracting any integer number up to floor(x_8/2) preserves optimum additively. We need only prove equality for x_8 in {0,1}.
+
+For any such x, the LP may allocate all 8 mass to P. The remaining ordinary atoms (those with zero 8) provide an LP optimum for the remaining ordinary coordinates, even when their total residue is 8 rather than zero. Choose an optimal basic representation on these seven coordinates; its positive ordinary columns are linearly independent.
+
+## Exact bound on the LP fractional remainder
+
+Every primitive has length <=16 via distinct prefix sums before the final entry. For length 16, every permutation has all 16 prefix sums distinct, thus all residues appear. Swapping unequal adjacent entries would change only one intermediate prefix sum and destroy distinctness. Accordingly the only such primitives are pure vectors 16 e_r where r is a unit.
+
+At most one pure length-16 column can occur with positive LP coefficient. If two distinct units r,s had pure columns positive, complementary slackness would force dual prices for r and s to be 1/16. The least positive integer a with ar+s=0 modulo 16 satisfies a<=14 because r differs from s. The multiset a copies of r plus one s is primitive: r has order 16, and balance with the single s requires all a r's. Its dual cost (a+1)/16<1 contradicts dual feasibility.
+
+For the ordinary atom family excluding all pure columns and each family allowing exactly one designated pure column, the independent column sets form a linear matroid. Greedy descending-length selection finds a maximum-weight independent set (all lengths positive). Independent exact rational rank elimination yields length lists:
+- No pure: [15,15,14,14,14,13,13], sum 98.
+- Two pure-choice families: [16,15,15,14,14,14,13], sum 101.
+- Other two pure-choice families: [16,15,15,14,14,13,13], sum 100.
+
+Floor each positive ordinary LP coefficient and subtract the resulting integer atom combination. At most one residual 8 remains. The residual ordinary length is strictly below 101 if the basic support is nonempty; including the possible singleton 8 makes full remainder length <=101 (if no ordinary atoms, this is immediate). The remainder is integer, balanced, and has at most one 8. The fractional coefficients together with the remaining P coefficient are optimal for the remainder, since replacing them with a better solution would improve the original optimum. Thus proving floor equality for that finite domain proves it for arbitrary length, after adding back integer atom groups and extracted pairs.
+
+## Finite exact certificate
+
+There are 268 primitive atoms in R. Nine integer dual numerator rows U with denominator 48 satisfy u·p>=48 on every primitive atom p. Consequently F(x)=min_u floor(u·x/48) is an upper bound on floor(L(x)). The exact verifier checks every nonempty balanced vector of length <=101 with x_8<=1. It proves existence of a primitive p<=x such that for every u, u·p <= u·x−48(F(x)−1). Then F(x−p)>=F(x)−1. Induction with F(0)=0 proves I(x)>=F(x), while I(x)<=floor(L(x))<=F(x); all are equal.
+
+The verifier recursively fixes five ordinary counts, with remaining counts a=x_6, b=x_7 and a+b=t, ordinary weighted partial sum w including 8 x_8. Balance requires a=w+7t mod16, so the loop over a in [0,t] steps by16. Primitive coordinate and dual-cutoff bitsets represent exactly the inequalities above; no numerical tolerance. An independent Python audit uses a composition enumerator, exact rational rank elimination, integer dual feasibility, direct predecessor checks for lengths through12, and independent generating-function DP counts. Full C++ replay reproduces the complete per-length count and zero-coordinate census exactly.
+
+**Verified count:** 3,372,450,886 nonzero balanced vectors across lengths1–101; no missing predecessor. Last four full sweep rows:
+```text
+98 184201444 126259844 2750255492
+99 195420357 133660665 2945675849
+100 207203143 141413339 3152878992
+101 219571894 149539970 3372450886
+```
+
+## Canonical maximal support orbits
+
+The ordinary opposite-free maximal supports choose one of each pair {a,16−a}, a=1..7. There are 128 such supports. Multiplication by the eight units yields 22 orbits: twelve size8, six size4 and four size2. The smallest representative is {1,..,7}; the residue8 is fixed by every unit. Arbitrary ordinary opposite pairs and zeros extract by the usual integer/LP exchange proof (see the modulo-15 synthesis); however the other 21 mod16 representatives **remain open**. This proof does not establish an all-moduli statement.
+
+## Standalone exact verifier
+
+Save as verify.cpp; compile `g++ -O3 -std=c++17 verify.cpp -o verify` and execute `./verify 1 101 > sweep.log`. Any failed predecessor aborts immediately.
+
+```cpp
+#include <array>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <cstdlib>
+constexpr int K=48,M=9,N=268,W=(N+63)/64,CAP=101;
+constexpr int R[8]={1,2,3,4,5,6,7,8};
+constexpr int U[M][8]={{3,6,9,12,15,18,21,24},{9,18,27,36,21,6,15,24},{15,30,13,12,27,26,9,24},{15,30,21,12,27,18,9,24},{18,36,30,24,18,12,6,24},{21,42,15,36,9,30,3,24},{30,12,18,24,6,36,18,24},{33,18,3,36,21,6,39,24},{39,30,21,12,3,42,33,24}};
+using V=std::array<int,8>;
+std::vector<V> P;
+void primitive(int n,int i,int r,V &x){
+ if(i==7){
+  x[i]=n;if((r+n*R[i])%16)return;
+  for(const auto &p:P){bool fits=true;for(int j=0;j<8;j++)fits&=p[j]<=x[j];if(fits)return;}
+  P.push_back(x);return;
+ }
+ for(int a=0;a<=n;a++){x[i]=a;primitive(n-a,i+1,r+a*R[i],x);}
+}
+struct Bits{std::array<uint64_t,W> a; bool empty()const{uint64_t v=0;for(auto x:a)v|=x;return v==0;} void intersect(const Bits &b){for(int k=0;k<W;k++)a[k]&=b.a[k];} void add(int i){a[i>>6]|=1ull<<(i&63);}};
+Bits coord[8][17],full;
+std::vector<Bits> dual[M];
+int maxQ[M];
+int x[8];
+uint64_t count=0, sparse=0;
+void setup(){
+ V p{}; for(int n=1;n<=16;n++)primitive(n,0,0,p); if(P.size()!=N)std::abort();
+ for(int p=0;p<N;p++){
+  int len=0,w=0;
+  for(int i=0;i<8;i++){len+=P[p][i];w+=P[p][i]*R[i];}
+  if(len<1||len>16||w%16)std::abort();
+  for(int i=0;i<N;i++)if(i!=p){bool less=true;for(int j=0;j<8;j++)less&=P[i][j]<=P[p][j];if(less)std::abort();}
+  full.add(p);
+  for(int i=0;i<8;i++)for(int j=P[p][i];j<=16;j++)coord[i][j].add(p);
+ }
+ for(int j=0;j<M;j++){
+  std::array<int,N> q;int mx=0;
+  for(int p=0;p<N;p++){int s=0;for(int i=0;i<8;i++)s+=U[j][i]*P[p][i];if(s<K)std::abort();q[p]=s;mx=std::max(mx,s);}
+  maxQ[j]=mx;
+  dual[j].resize(mx+1);
+  for(int p=0;p<N;p++)for(int i=q[p];i<=mx;i++)dual[j][i].add(p);
+ }
+}
+inline bool check(const int y[M], const Bits &fit, int a, int b){
+ int min=*std::min_element(y,y+M);
+ int c=K*(min/K-1);
+ Bits bm=fit;
+ if(a<16)bm.intersect(coord[5][a]);
+ if(b<16)bm.intersect(coord[6][b]);
+ for(int j=0;j<M;j++)if(y[j]-c<maxQ[j]){if(y[j]-c<0)return false;bm.intersect(dual[j][y[j]-c]);}
+ return !bm.empty();
+}
+void go(int t,int i,int w,const int z[M], const Bits& fit,bool sp){
+ if(i==5){
+  int a=(w+7*t)%16;
+  if(a>t)return;
+  int y[M], dy[M];
+  for(int j=0;j<M;j++){y[j]=z[j]+U[j][5]*a+U[j][6]*(t-a);dy[j]=16*(U[j][5]-U[j][6]);}
+  for(;a<=t;a+=16){x[5]=a;x[6]=t-a;count++;sparse+=sp||a==0||a==t;
+   if(!check(y,fit,a,t-a)){
+    fprintf(stderr,"MISS x=[");for(int k=0;k<8;k++)fprintf(stderr,"%d,",x[k]);fprintf(stderr,"]\n");std::exit(2);
+   }
+   for(int j=0;j<M;j++)y[j]+=dy[j];
+  }
+  return;
+ }
+ int y[M];std::copy(z,z+M,y);
+ for(int a=0;a<=t;a++){
+  x[i]=a;Bits f=fit;if(a<16)f.intersect(coord[i][a]);
+  go(t-a,i+1,(w+R[i]*a)%16,y,f,sp||a==0);
+  for(int j=0;j<M;j++)y[j]+=U[j][i];
+ }
+}
+int main(int argc,char**argv){
+ setup();int lo=argc>1?atoi(argv[1]):1,hi=argc>2?atoi(argv[2]):CAP;
+ uint64_t total=0;
+ for(int n=lo;n<=hi;n++){count=sparse=0;int z[M]={};for(int e=0;e<=1&&e<=n;e++){x[7]=e;for(int j=0;j<M;j++)z[j]=U[j][7]*e;Bits f=full;f.intersect(coord[7][e]);go(n-e,0,8*e,z,f,e==0);}total+=count;printf("%d %llu %llu %llu\n",n,(unsigned long long)count,(unsigned long long)sparse,(unsigned long long)total);fflush(stdout);}
+}
+```
+
+## Independent audit
+
+Save data.json and cap.json below; save the Python script as independent.py then execute `python3 independent.py sweep.log`. The catalog data contain exact integer dual numerators; each is checked anew, all primitive columns are independently generated, and rank/census checks do not depend on the C++ recursion.
+
+```json
+{"R":[1,2,3,4,5,6,7,8],"P":[[0,0,0,0,0,0,0,2],[0,0,0,0,2,1,0,0],[0,0,0,1,0,2,0,0],[0,0,0,1,1,0,1,0],[0,0,0,2,0,0,0,1],[0,0,1,0,0,1,1,0],[0,0,1,0,1,0,0,1],[0,1,0,0,0,0,2,0],[0,1,0,0,0,1,0,1],[1,0,0,0,0,0,1,1],[0,0,0,4,0,0,0,0],[0,0,1,2,1,0,0,0],[0,0,2,0,2,0,0,0],[0,0,2,1,0,1,0,0],[0,0,3,0,0,0,1,0],[0,1,0,1,2,0,0,0],[0,1,0,2,0,1,0,0],[0,1,1,0,1,1,0,0],[0,1,1,1,0,0,1,0],[0,1,2,0,0,0,0,1],[0,2,0,0,0,2,0,0],[0,2,0,0,1,0,1,0],[0,2,0,1,0,0,0,1],[1,0,0,0,3,0,0,0],[1,0,0,1,1,1,0,0],[1,0,0,2,0,0,1,0],[1,0,1,0,0,2,0,0],[1,0,1,0,1,0,1,0],[1,0,1,1,0,0,0,1],[1,1,0,0,0,1,1,0],[1,1,0,0,1,0,0,1],[2,0,0,0,0,0,2,0],[2,0,0,0,0,1,0,1],[0,0,0,0,0,3,2,0],[0,0,0,0,0,4,0,1],[0,0,0,0,1,1,3,0],[0,0,0,0,1,2,1,1],[0,0,0,0,2,0,2,1],[0,0,0,1,0,0,4,0],[0,0,0,1,0,1,2,1],[0,0,1,0,0,0,3,1],[0,0,4,1,0,0,0,0],[0,1,2,2,0,0,0,0],[0,1,3,0,1,0,0,0],[0,2,0,3,0,0,0,0],[0,2,1,1,1,0,0,0],[0,2,2,0,0,1,0,0],[0,3,0,0,2,0,0,0],[0,3,0,1,0,1,0,0],[0,3,1,0,0,0,1,0],[0,4,0,0,0,0,0,1],[1,0,1,3,0,0,0,0],[1,0,2,1,1,0,0,0],[1,0,3,0,0,1,0,0],[1,1,0,2,1,0,0,0],[1,1,1,0,2,0,0,0],[1,1,1,1,0,1,0,0],[1,1,2,0,0,0,1,0],[1,2,0,0,1,1,0,0],[1,2,0,1,0,0,1,0],[1,2,1,0,0,0,0,1],[2,0,0,1,2,0,0,0],[2,0,0,2,0,1,0,0],[2,0,1,0,1,1,0,0],[2,0,1,1,0,0,1,0],[2,0,2,0,0,0,0,1],[2,1,0,0,0,2,0,0],[2,1,0,0,1,0,1,0],[2,1,0,1,0,0,0,1],[3,0,0,0,0,1,1,0],[3,0,0,0,1,0,0,1],[0,0,0,0,5,0,1,0],[0,0,0,1,4,0,0,1],[0,0,0,3,0,1,2,0],[0,0,1,0,1,4,0,0],[0,0,1,0,3,0,2,0],[0,0,1,2,0,0,3,0],[0,0,2,0,0,3,0,1],[0,0,2,0,1,0,3,0],[0,0,2,1,0,0,2,1],[0,1,0,0,0,5,0,0],[0,1,0,0,1,3,1,0],[0,1,0,0,3,0,1,1],[0,2,4,0,0,0,0,0],[0,3,2,1,0,0,0,0],[0,4,0,2,0,0,0,0],[0,4,1,0,1,0,0,0],[0,5,0,0,0,1,0,0],[1,0,0,0,0,4,1,0],[1,0,0,0,1,2,2,0],[1,0,0,0,1,3,0,1],[1,0,0,0,2,0,3,0],[1,0,0,1,0,1,3,0],[1,0,1,0,0,0,4,0],[1,0,5,0,0,0,0,0],[1,1,3,1,0,0,0,0],[1,2,1,2,0,0,0,0],[1,2,2,0,1,0,0,0],[1,3,0,1,1,0,0,0],[1,3,1,0,0,1,0,0],[1,4,0,0,0,0,1,0],[2,0,2,2,0,0,0,0],[2,0,3,0,1,0,0,0],[2,1,0,3,0,0,0,0],[2,1,1,1,1,0,0,0],[2,1,2,0,0,1,0,0],[2,2,0,0,2,0,0,0],[2,2,0,1,0,1,0,0],[2,2,1,0,0,0,1,0],[2,3,0,0,0,0,0,1],[3,0,0,2,1,0,0,0],[3,0,1,0,2,0,0,0],[3,0,1,1,0,1,0,0],[3,0,2,0,0,0,1,0],[3,1,0,0,1,1,0,0],[3,1,0,1,0,0,1,0],[3,1,1,0,0,0,0,1],[4,0,0,0,0,2,0,0],[4,0,0,0,1,0,1,0],[4,0,0,1,0,0,0,1],[0,0,0,0,0,1,6,0],[0,0,0,0,0,2,4,1],[0,0,0,0,1,0,5,1],[0,0,0,3,4,0,0,0],[0,0,1,1,5,0,0,0],[0,0,2,3,0,0,2,0],[0,0,3,0,1,3,0,0],[0,0,4,0,0,2,0,1],[0,1,0,0,6,0,0,0],[0,1,1,0,4,0,1,0],[0,1,2,0,0,4,0,0],[0,2,0,0,4,0,0,1],[0,5,2,0,0,0,0,0],[0,6,0,1,0,0,0,0],[1,0,2,1,0,0,3,0],[1,1,0,0,1,4,0,0],[1,3,3,0,0,0,0,0],[1,4,1,1,0,0,0,0],[1,5,0,0,1,0,0,0],[2,0,0,0,0,5,0,0],[2,0,0,0,1,3,1,0],[2,1,4,0,0,0,0,0],[2,2,2,1,0,0,0,0],[2,3,0,2,0,0,0,0],[2,3,1,0,1,0,0,0],[2,4,0,0,0,1,0,0],[3,0,3,1,0,0,0,0],[3,1,1,2,0,0,0,0],[3,1,2,0,1,0,0,0],[3,2,0,1,1,0,0,0],[3,2,1,0,0,1,0,0],[3,3,0,0,0,0,1,0],[4,0,0,3,0,0,0,0],[4,0,1,1,1,0,0,0],[4,0,2,0,0,1,0,0],[4,1,0,0,2,0,0,0],[4,1,0,1,0,1,0,0],[4,1,1,0,0,0,1,0],[4,2,0,0,0,0,0,1],[5,0,0,0,1,1,0,0],[5,0,0,1,0,0,1,0],[5,0,1,0,0,0,0,1],[0,0,0,0,0,8,0,0],[0,0,0,0,1,6,1,0],[0,0,0,0,4,0,4,0],[0,0,1,0,2,0,5,0],[0,0,2,0,0,0,6,0],[0,0,5,0,1,2,0,0],[0,0,6,0,0,1,0,1],[0,1,4,0,0,3,0,0],[0,2,1,0,5,0,0,0],[0,8,0,0,0,0,0,0],[1,0,0,0,0,2,5,0],[1,0,0,0,1,0,6,0],[1,6,1,0,0,0,0,0],[2,4,2,0,0,0,0,0],[2,5,0,1,0,0,0,0],[3,0,0,0,1,4,0,0],[3,2,3,0,0,0,0,0],[3,3,1,1,0,0,0,0],[3,4,0,0,1,0,0,0],[4,0,4,0,0,0,0,0],[4,1,2,1,0,0,0,0],[4,2,0,2,0,0,0,0],[4,2,1,0,1,0,0,0],[4,3,0,0,0,1,0,0],[5,0,1,2,0,0,0,0],[5,0,2,0,1,0,0,0],[5,1,0,1,1,0,0,0],[5,1,1,0,0,1,0,0],[5,2,0,0,0,0,1,0],[6,0,0,0,2,0,0,0],[6,0,0,1,0,1,0,0],[6,0,1,0,0,0,1,0],[6,1,0,0,0,0,0,1],[0,0,0,0,0,0,8,1],[0,0,0,0,8,0,0,1],[0,0,2,0,0,7,0,0],[0,0,7,0,1,1,0,0],[0,0,8,0,0,0,0,1],[0,1,6,0,0,2,0,0],[1,0,0,0,1,7,0,0],[2,7,0,0,0,0,0,0],[3,5,1,0,0,0,0,0],[4,3,2,0,0,0,0,0],[4,4,0,1,0,0,0,0],[5,1,3,0,0,0,0,0],[5,2,1,1,0,0,0,0],[5,3,0,0,1,0,0,0],[6,0,2,1,0,0,0,0],[6,1,0,2,0,0,0,0],[6,1,1,0,1,0,0,0],[6,2,0,0,0,1,0,0],[7,0,0,1,1,0,0,0],[7,0,1,0,0,1,0,0],[7,1,0,0,0,0,1,0],[8,0,0,0,0,0,0,1],[0,0,0,0,3,0,7,0],[0,0,0,2,8,0,0,0],[0,0,1,0,1,0,8,0],[0,0,1,0,9,0,0,0],[0,0,4,0,0,6,0,0],[0,0,9,0,1,0,0,0],[0,1,8,0,0,1,0,0],[1,0,0,0,0,0,9,0],[4,6,0,0,0,0,0,0],[5,4,1,0,0,0,0,0],[6,2,2,0,0,0,0,0],[6,3,0,1,0,0,0,0],[7,0,3,0,0,0,0,0],[7,1,1,1,0,0,0,0],[7,2,0,0,1,0,0,0],[8,0,0,2,0,0,0,0],[8,0,1,0,1,0,0,0],[8,1,0,0,0,1,0,0],[9,0,0,0,0,0,1,0],[0,0,6,0,0,5,0,0],[0,1,10,0,0,0,0,0],[6,5,0,0,0,0,0,0],[7,3,1,0,0,0,0,0],[8,1,2,0,0,0,0,0],[8,2,0,1,0,0,0,0],[9,0,1,1,0,0,0,0],[9,1,0,0,1,0,0,0],[10,0,0,0,0,1,0,0],[0,0,0,0,2,0,10,0],[0,0,1,0,0,0,11,0],[0,0,8,0,0,4,0,0],[8,4,0,0,0,0,0,0],[9,2,1,0,0,0,0,0],[10,0,2,0,0,0,0,0],[10,1,0,1,0,0,0,0],[11,0,0,0,1,0,0,0],[0,0,0,1,12,0,0,0],[0,0,10,0,0,3,0,0],[10,3,0,0,0,0,0,0],[11,1,1,0,0,0,0,0],[12,0,0,1,0,0,0,0],[0,0,0,0,1,0,13,0],[0,0,12,0,0,2,0,0],[12,2,0,0,0,0,0,0],[13,0,1,0,0,0,0,0],[0,0,14,0,0,1,0,0],[14,1,0,0,0,0,0,0],[0,0,0,0,0,0,16,0],[0,0,0,0,16,0,0,0],[0,0,16,0,0,0,0,0],[16,0,0,0,0,0,0,0]],"U":[[3,6,9,12,15,18,21,24],[9,18,27,36,21,6,15,24],[15,30,13,12,27,26,9,24],[15,30,21,12,27,18,9,24],[18,36,30,24,18,12,6,24],[21,42,15,36,9,30,3,24],[30,12,18,24,6,36,18,24],[33,18,3,36,21,6,39,24],[39,30,21,12,3,42,33,24]],"K":48}
+```
+cap.json (conservative 8-dimensional rank data; the tighter ordinary cap is independently computed in the script):
+```json
+{"cap": 109, "runs": [[15, 15, 14, 14, 14, 13, 13, 9], [16, 15, 15, 14, 14, 14, 13, 9], [16, 15, 15, 14, 14, 14, 13, 9], [16, 15, 15, 14, 14, 13, 13, 9], [16, 15, 15, 14, 14, 13, 13, 9]]}
+```
+```python
+from itertools import product
+from math import gcd
+from collections import Counter
+import json,sys
+D=json.load(open('data.json'));R=tuple(D['R']);K=D['K'];U=D['U'];P=[]
+N=101
+units=[u for u in range(1,16) if gcd(u,16)==1]
+A={tuple(sorted(r)) for r in product(*[(a,16-a) for a in range(1,8)])}
+orbits={min(tuple(sorted(u*x%16 for x in r)) for u in units):{tuple(sorted(u*x%16 for x in r)) for u in units} for r in A}
+assert len(A)==128 and len(orbits)==22 and Counter(map(len,orbits.values()))=={8:12,4:6,2:4} and min(orbits)==R[:-1]
+def vectors(n,i=0,p=()):
+ if i==7:yield p+(n,)
+ else:
+  for k in range(n+1):yield from vectors(n-k,i+1,p+(k,))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fits(p,x):return all(a<=b for a,b in zip(p,x))
+for n in range(1,17):
+ for x in vectors(n):
+  if dot(x,R)%16==0 and not any(fits(p,x) for p in P):P.append(x)
+assert P==[tuple(p) for p in D['P']]
+assert all(dot(u,p)>=K for p in P for u in U)
+def rank(A):
+ from fractions import Fraction
+ a=[list(map(Fraction,r)) for r in A];nr=0
+ for j in range(8):
+  k=next((k for k in range(nr,len(a)) if a[k][j]),None)
+  if k is None:continue
+  a[nr],a[k]=a[k],a[nr];r=a[nr]
+  for k in range(nr+1,len(a)):
+   f=a[k][j]/r[j]
+   if f:a[k]=[x-f*y for x,y in zip(a[k],r)]
+  nr+=1
+ return nr
+pure=[p for p in P if sum(p)==16];ord=[p for p in P if sum(p)<16]
+assert len(pure)==4
+runs=[]
+for p in [None,*pure]:
+ sel=[]
+ for v in sorted(ord+([p] if p else []),key=sum,reverse=True):
+  if rank(sel+[v])>len(sel):sel.append(v)
+ runs.append(list(map(sum,sel)))
+assert runs==json.load(open('cap.json'))['runs'] and max(map(sum,runs))==110
+P0=[p for p in P if p[-1]==0];pure0=[p for p in P0 if sum(p)==16];ord0=[p for p in P0 if sum(p)<16]
+runs0=[]
+for p in [None,*pure0]:
+ sel=[]
+ for v in sorted(ord0+([p] if p else []),key=sum,reverse=True):
+  if rank(sel+[v])>len(sel):sel.append(v)
+ runs0.append(list(map(sum,sel)))
+assert max(map(sum,runs0))==N
+print('Exact rank caps:',runs,'ordinary caps:',runs0,flush=True)
+c=0
+for n in range(1,13):
+ for x in vectors(n):
+  if x[-1]>1 or dot(x,R)%16:continue
+  y=[dot(u,x) for u in U];z=min(y)//K
+  assert any(fits(p,x) and all(dot(u,p)<=a-K*(z-1) for u,a in zip(U,y)) for p in P),x
+  c+=1
+print('Direct replay through 12:',c,flush=True)
+a=[[0]*16 for _ in range(N+1)];a[0][0]=1
+for r in R[:-1]:
+ b=[v[:] for v in a]
+ for n in range(1,N+1):
+  for s in range(16):b[n][s]+=b[n-1][(s-r)%16]
+ a=b
+v=[a[0][0]]+[a[n][0]+a[n-1][8] for n in range(1,N+1)]
+print('Census',sum(v[1:]),'fingerprint',v[1:8],'last four',v[-4:],flush=True)
+if len(sys.argv)>1:
+ counts=[tuple(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]
+ assert all(x[1]==v[x[0]] for x in counts)
+ assert counts[-1][3]==sum(v[1:counts[-1][0]+1])
+ print('All primary sweep counts matched independently.',flush=True)
+```
+
+
+---
+
+## Source: [mod16-second-support-floor-equality.md](mod16-second-support-floor-equality.md)
+
+Source blob: `cba508b94cbf93c4c0f4d98c4c23c5d64fd9befd`.
+
+# Modulo-16 second maximal support: exact all-length floor equality
+
+Group 13 · 24 December 2026 · Working paper, exact finite certificate and remainder reduction; not a priority or external peer-review claim.
+
+**Theorem.** For the support R={1,2,3,4,5,6,8,9} in C16, every finite balanced multiset has integer maximum zero-sum partition count I(x) equal to floor(L(x)), where L is the real configuration LP over primitive nonempty balanced columns. The result covers arbitrary multiplicities, including the self-inverse residue8, and every subset and unit multiple of R. It is the second of 22 ordinary maximal opposite-free support orbits; all mod16 remains open. Coordinate order in certificates is [1, 2, 3, 4, 5, 6, 9, 8].
+
+## Exact reductions and finite proof
+
+The [first-support theorem and self-inverse extraction](mod16-first-support-floor-equality.md) proves that both optima decrease by exactly one when removing a pair of 8s. In an LP optimum maximizing the pair coefficient, all 8 mass may be placed into P={8,8} with coefficient x8/2: otherwise decrease a nonpair primitive containing one copy of 8 by 2δ, add δ P and δ copies of a primitive partition of the nonempty balanced residual 2A−P. Objective does not decrease but pair mass increases. Integer exchange uses two distinct nonpair groups. After extracting integer pairs, x8≤1. Choose an optimal basic solution on the remaining ordinary coordinates, keeping x8/2 on P. Even when ordinary coordinates have nonzero residue sum, the ordinary LP is feasible by this exchange, its matrix has seven rows, and an optimal basic support is linearly independent. At most one length16 pure column is positive: primitive length16 implies pure unit by adjacent swapping of prefix sums; two distinct pure units would force dual prices 1/16 and violate a shorter primitive dual constraint, as proved in the first-support paper.
+
+Rank-bound greedy selection on ordinary primitive columns, descending by length, independently checked with rational elimination, gives these five length lists (no length16 pure, then each permitted single length16 pure): [[15, 15, 15, 14, 14, 13, 13], [16, 15, 15, 15, 14, 13, 13], [16, 15, 15, 15, 14, 14, 13], [16, 15, 15, 15, 14, 13, 13], [16, 15, 15, 15, 14, 13, 13]]. The maximum sum is 102. Removing the integer parts of ordinary LP coefficients leaves ordinary length strictly below 102, plus at most one copy of 8. Thus a fractional remainder is balanced, has residue8 multiplicity at most one, and length <= 102. Its fractional solution is optimal, as replacement by a better solution would improve the parent LP. This extends the finite proof to all lengths.
+
+The exact primary verifier enumerates 321 primitive columns (length<=16) and checks 11 integer dual numerator rows U with denominator 48, so F(x)=min_u floor(u·x/48) upper bounds floor(L(x)). For every nonempty balanced x of length <= 102 with x8<=1 the certificate finds a primitive p<=x such that u·p<=u·x−48(F(x)−1) for all rows u. Induction gives I(x)>=F(x); weak duality gives I(x)<=floor(L(x))<=F(x), hence equality.
+
+The tail recursion fixes the first five ordinary counts (plus x8). For a=x_6, b=x_9 with a+b=t, balance gives −3a+9t+w=0 mod16; multiply by 11 to obtain a=11(w+9t) mod16. The verifier enumerates those normalized a in [0,t], stepping by16. Independent generating-function count checks exact per-length balance counts, not just total. Coordinate and dual bitsets implement the predecessor inequalities exactly.
+
+## Verification
+
+Full primary and independent fresh C++ replay matched every one of 102 length rows byte-for-byte. They enumerated **3,605,000,871** nonempty balanced vectors, zero missing predecessor. Replay SHA256 e37a28f6670cbbff8b96fead7632f0401efe7bdacc300294f6ab4e091ee5dcc1. Independent exact Python catalog, dual, rank and count audit, plus direct predecessor proof on every balanced vector through length12, passed. Last four sweep rows (length, balanced vector count, zero-coordinate count, cumulative):
+
+```text
+99 195420356 133660736 2945675764
+100 207203304 141413578 3152879068
+101 219571897 149539895 3372450965
+102 232549906 158045334 3605000871
+```
+
+## Reproduction source
+
+Save as verify.cpp; compile g++ -O3 -std=c++17 verify.cpp -o verify and run ./verify > sweep.log.
+
+```cpp
+#include <array>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <cstdlib>
+constexpr int K=48,M=11,N=321,W=(N+63)/64,CAP=102;
+constexpr int R[8]={1,2,3,4,5,6,9,8};
+constexpr int U[M][8]={{3,6,9,12,15,18,27,24},{6,12,18,24,30,36,6,24},{9,18,27,12,21,30,9,24},{9,18,27,36,21,6,33,24},{12,24,12,24,12,24,12,24},{12,24,24,12,12,24,12,24},{19,22,25,12,15,18,11,24},{27,6,33,12,39,18,3,24},{30,12,18,24,6,36,30,24},{33,18,3,36,21,6,9,24},{39,30,21,12,3,42,15,24}};
+using V=std::array<int,8>;
+std::vector<V> P;
+void primitive(int n,int i,int r,V &x){
+ if(i==7){
+  x[i]=n;if((r+n*R[i])%16)return;
+  for(const auto &p:P){bool fits=true;for(int j=0;j<8;j++)fits&=p[j]<=x[j];if(fits)return;}
+  P.push_back(x);return;
+ }
+ for(int a=0;a<=n;a++){x[i]=a;primitive(n-a,i+1,r+a*R[i],x);}
+}
+struct Bits{std::array<uint64_t,W> a; bool empty()const{uint64_t v=0;for(auto x:a)v|=x;return v==0;} void intersect(const Bits &b){for(int k=0;k<W;k++)a[k]&=b.a[k];} void add(int i){a[i>>6]|=1ull<<(i&63);}};
+Bits coord[8][17],full;
+std::vector<Bits> dual[M];
+int maxQ[M];
+int x[8];
+uint64_t count=0, sparse=0;
+void setup(){
+ V p{}; for(int n=1;n<=16;n++)primitive(n,0,0,p); if(P.size()!=N)std::abort();
+ for(int p=0;p<N;p++){
+  int len=0,w=0;
+  for(int i=0;i<8;i++){len+=P[p][i];w+=P[p][i]*R[i];}
+  if(len<1||len>16||w%16)std::abort();
+  for(int i=0;i<N;i++)if(i!=p){bool less=true;for(int j=0;j<8;j++)less&=P[i][j]<=P[p][j];if(less)std::abort();}
+  full.add(p);
+  for(int i=0;i<8;i++)for(int j=P[p][i];j<=16;j++)coord[i][j].add(p);
+ }
+ for(int j=0;j<M;j++){
+  std::array<int,N> q;int mx=0;
+  for(int p=0;p<N;p++){int s=0;for(int i=0;i<8;i++)s+=U[j][i]*P[p][i];if(s<K)std::abort();q[p]=s;mx=std::max(mx,s);}
+  maxQ[j]=mx;
+  dual[j].resize(mx+1);
+  for(int p=0;p<N;p++)for(int i=q[p];i<=mx;i++)dual[j][i].add(p);
+ }
+}
+inline bool check(const int y[M], const Bits &fit, int a, int b){
+ int min=*std::min_element(y,y+M);
+ int c=K*(min/K-1);
+ Bits bm=fit;
+ if(a<16)bm.intersect(coord[5][a]);
+ if(b<16)bm.intersect(coord[6][b]);
+ for(int j=0;j<M;j++)if(y[j]-c<maxQ[j]){if(y[j]-c<0)return false;bm.intersect(dual[j][y[j]-c]);}
+ return !bm.empty();
+}
+void go(int t,int i,int w,const int z[M], const Bits& fit,bool sp){
+ if(i==5){
+  int a=(11*(w+9*t))%16;
+  if(a>t)return;
+  int y[M], dy[M];
+  for(int j=0;j<M;j++){y[j]=z[j]+U[j][5]*a+U[j][6]*(t-a);dy[j]=16*(U[j][5]-U[j][6]);}
+  for(;a<=t;a+=16){x[5]=a;x[6]=t-a;count++;sparse+=sp||a==0||a==t;
+   if(!check(y,fit,a,t-a)){
+    fprintf(stderr,"MISS x=[");for(int k=0;k<8;k++)fprintf(stderr,"%d,",x[k]);fprintf(stderr,"]\n");std::exit(2);
+   }
+   for(int j=0;j<M;j++)y[j]+=dy[j];
+  }
+  return;
+ }
+ int y[M];std::copy(z,z+M,y);
+ for(int a=0;a<=t;a++){
+  x[i]=a;Bits f=fit;if(a<16)f.intersect(coord[i][a]);
+  go(t-a,i+1,(w+R[i]*a)%16,y,f,sp||a==0);
+  for(int j=0;j<M;j++)y[j]+=U[j][i];
+ }
+}
+int main(int argc,char**argv){
+ setup();int lo=argc>1?atoi(argv[1]):1,hi=argc>2?atoi(argv[2]):CAP;
+ uint64_t total=0;
+ for(int n=lo;n<=hi;n++){count=sparse=0;int z[M]={};for(int e=0;e<=1&&e<=n;e++){x[7]=e;for(int j=0;j<M;j++)z[j]=U[j][7]*e;Bits f=full;f.intersect(coord[7][e]);go(n-e,0,8*e,z,f,e==0);}total+=count;printf("%d %llu %llu %llu\n",n,(unsigned long long)count,(unsigned long long)sparse,(unsigned long long)total);fflush(stdout);}
+}
+```
+
+Independent Python audit: save the exact JSON catalogs as data.json and cap.json, save the script as independent.py, then run python3 independent.py sweep.log. It independently enumerates the 128 raw ordinary supports and 22 orbits, regenerates primitive columns, checks dual constraints, all rank caps, small exact predecessor cases and per-length total census.
+
+data.json:
+```json
+{"R":[1,2,3,4,5,6,9,8],"P":[[0,0,0,0,0,0,0,2],[0,0,0,0,2,1,0,0],[0,0,0,1,0,2,0,0],[0,0,0,2,0,0,0,1],[0,0,1,0,1,0,0,1],[0,0,1,1,0,0,1,0],[0,1,0,0,0,1,0,1],[0,1,0,0,1,0,1,0],[1,0,0,0,0,1,1,0],[0,0,0,0,0,1,2,1],[0,0,0,0,1,0,3,0],[0,0,0,4,0,0,0,0],[0,0,1,2,1,0,0,0],[0,0,2,0,2,0,0,0],[0,0,2,1,0,1,0,0],[0,1,0,1,2,0,0,0],[0,1,0,2,0,1,0,0],[0,1,1,0,1,1,0,0],[0,1,2,0,0,0,0,1],[0,2,0,0,0,2,0,0],[0,2,0,1,0,0,0,1],[0,2,1,0,0,0,1,0],[1,0,0,0,3,0,0,0],[1,0,0,1,1,1,0,0],[1,0,1,0,0,2,0,0],[1,0,1,1,0,0,0,1],[1,0,2,0,0,0,1,0],[1,1,0,0,1,0,0,1],[1,1,0,1,0,0,1,0],[2,0,0,0,0,1,0,1],[2,0,0,0,1,0,1,0],[0,0,0,0,0,4,0,1],[0,0,0,0,1,3,1,0],[0,0,0,0,3,0,1,1],[0,0,0,1,1,1,1,1],[0,0,0,1,2,0,2,0],[0,0,0,2,0,1,2,0],[0,0,1,0,0,2,1,1],[0,0,1,0,1,1,2,0],[0,0,2,0,0,0,2,1],[0,0,4,1,0,0,0,0],[0,1,0,0,0,2,2,0],[0,1,0,1,0,0,2,1],[0,1,1,0,0,0,3,0],[0,1,2,2,0,0,0,0],[0,1,3,0,1,0,0,0],[0,2,0,3,0,0,0,0],[0,2,1,1,1,0,0,0],[0,2,2,0,0,1,0,0],[0,3,0,0,2,0,0,0],[0,3,0,1,0,1,0,0],[0,4,0,0,0,0,0,1],[1,0,0,0,1,0,2,1],[1,0,0,1,0,0,3,0],[1,0,1,3,0,0,0,0],[1,0,2,1,1,0,0,0],[1,0,3,0,0,1,0,0],[1,1,0,2,1,0,0,0],[1,1,1,0,2,0,0,0],[1,1,1,1,0,1,0,0],[1,2,0,0,1,1,0,0],[1,2,1,0,0,0,0,1],[1,3,0,0,0,0,1,0],[2,0,0,1,2,0,0,0],[2,0,0,2,0,1,0,0],[2,0,1,0,1,1,0,0],[2,0,2,0,0,0,0,1],[2,1,0,0,0,2,0,0],[2,1,0,1,0,0,0,1],[2,1,1,0,0,0,1,0],[3,0,0,0,1,0,0,1],[3,0,0,1,0,0,1,0],[0,0,0,0,0,2,4,0],[0,0,0,1,0,0,4,1],[0,0,0,1,4,0,0,1],[0,0,0,2,3,0,1,0],[0,0,0,3,1,1,1,0],[0,0,1,0,0,0,5,0],[0,0,1,0,1,4,0,0],[0,0,1,0,4,0,1,0],[0,0,2,0,0,3,0,1],[0,0,2,0,1,2,1,0],[0,0,3,0,0,1,1,1],[0,0,3,0,1,0,2,0],[0,1,0,0,0,5,0,0],[0,1,0,3,0,0,2,0],[0,1,1,0,0,3,1,0],[0,1,2,0,0,1,2,0],[0,2,0,1,0,1,2,0],[0,2,4,0,0,0,0,0],[0,3,0,0,0,0,2,1],[0,3,2,1,0,0,0,0],[0,4,0,2,0,0,0,0],[0,4,1,0,1,0,0,0],[0,5,0,0,0,1,0,0],[1,0,0,0,1,3,0,1],[1,0,0,1,2,0,1,1],[1,0,0,2,1,0,2,0],[1,0,1,0,2,0,2,0],[1,0,5,0,0,0,0,0],[1,1,1,0,0,0,2,1],[1,1,3,1,0,0,0,0],[1,2,0,0,0,0,3,0],[1,2,1,2,0,0,0,0],[1,2,2,0,1,0,0,0],[1,3,0,1,1,0,0,0],[1,3,1,0,0,1,0,0],[2,0,0,1,0,0,2,1],[2,0,1,0,0,0,3,0],[2,0,2,2,0,0,0,0],[2,0,3,0,1,0,0,0],[2,1,0,3,0,0,0,0],[2,1,1,1,1,0,0,0],[2,1,2,0,0,1,0,0],[2,2,0,0,2,0,0,0],[2,2,0,1,0,1,0,0],[2,3,0,0,0,0,0,1],[3,0,0,2,1,0,0,0],[3,0,1,0,2,0,0,0],[3,0,1,1,0,1,0,0],[3,1,0,0,1,1,0,0],[3,1,1,0,0,0,0,1],[3,2,0,0,0,0,1,0],[4,0,0,0,0,2,0,0],[4,0,0,1,0,0,0,1],[4,0,1,0,0,0,1,0],[0,0,0,0,0,5,2,0],[0,0,0,3,0,0,4,0],[0,0,0,3,4,0,0,0],[0,0,1,0,0,3,3,0],[0,0,1,1,5,0,0,0],[0,0,2,0,0,1,4,0],[0,0,3,0,1,3,0,0],[0,0,4,0,0,2,0,1],[0,0,4,0,1,1,1,0],[0,0,5,0,0,0,1,1],[0,1,0,0,6,0,0,0],[0,1,0,1,0,1,4,0],[0,1,2,0,0,4,0,0],[0,1,3,0,0,2,1,0],[0,1,4,0,0,0,2,0],[0,2,0,0,0,0,4,1],[0,2,0,0,4,0,0,1],[0,3,0,2,0,0,2,0],[0,4,0,0,0,1,2,0],[0,5,2,0,0,0,0,0],[0,6,0,1,0,0,0,0],[1,0,0,3,2,0,1,0],[1,0,1,0,0,0,4,1],[1,1,0,0,0,0,5,0],[1,1,0,0,1,4,0,0],[1,3,3,0,0,0,0,0],[1,4,1,1,0,0,0,0],[1,5,0,0,1,0,0,0],[2,0,0,0,0,5,0,0],[2,0,0,3,0,0,2,0],[2,1,4,0,0,0,0,0],[2,2,0,0,0,0,2,1],[2,2,2,1,0,0,0,0],[2,3,0,2,0,0,0,0],[2,3,1,0,1,0,0,0],[2,4,0,0,0,1,0,0],[3,0,1,0,0,0,2,1],[3,0,3,1,0,0,0,0],[3,1,0,0,0,0,3,0],[3,1,1,2,0,0,0,0],[3,1,2,0,1,0,0,0],[3,2,0,1,1,0,0,0],[3,2,1,0,0,1,0,0],[4,0,0,3,0,0,0,0],[4,0,1,1,1,0,0,0],[4,0,2,0,0,1,0,0],[4,1,0,0,2,0,0,0],[4,1,0,1,0,1,0,0],[4,2,0,0,0,0,0,1],[5,0,0,0,1,1,0,0],[5,0,1,0,0,0,0,1],[5,1,0,0,0,0,1,0],[0,0,0,0,0,8,0,0],[0,0,0,0,6,0,2,0],[0,0,0,1,0,1,6,0],[0,0,1,0,0,6,1,0],[0,0,2,0,0,4,2,0],[0,0,3,0,0,2,3,0],[0,0,4,0,0,0,4,0],[0,0,5,0,1,2,0,0],[0,0,6,0,0,1,0,1],[0,0,6,0,1,0,1,0],[0,1,0,0,0,0,6,1],[0,1,4,0,0,3,0,0],[0,1,5,0,0,1,1,0],[0,2,0,2,0,0,4,0],[0,2,1,0,5,0,0,0],[0,3,0,0,0,1,4,0],[0,5,0,1,0,0,2,0],[0,8,0,0,0,0,0,0],[1,0,0,0,0,0,7,0],[1,6,1,0,0,0,0,0],[2,1,0,0,0,0,4,1],[2,4,2,0,0,0,0,0],[2,5,0,1,0,0,0,0],[3,0,0,0,0,0,5,0],[3,0,0,0,1,4,0,0],[3,2,3,0,0,0,0,0],[3,3,1,1,0,0,0,0],[3,4,0,0,1,0,0,0],[4,0,4,0,0,0,0,0],[4,1,0,0,0,0,2,1],[4,1,2,1,0,0,0,0],[4,2,0,2,0,0,0,0],[4,2,1,0,1,0,0,0],[4,3,0,0,0,1,0,0],[5,0,0,0,0,0,3,0],[5,0,1,2,0,0,0,0],[5,0,2,0,1,0,0,0],[5,1,0,1,1,0,0,0],[5,1,1,0,0,1,0,0],[6,0,0,0,2,0,0,0],[6,0,0,1,0,1,0,0],[6,1,0,0,0,0,0,1],[7,0,0,0,0,0,1,0],[0,0,0,0,0,0,8,1],[0,0,0,0,8,0,0,1],[0,0,0,1,7,0,1,0],[0,0,2,0,0,7,0,0],[0,0,3,0,0,5,1,0],[0,0,4,0,0,3,2,0],[0,0,5,0,0,1,3,0],[0,0,7,0,1,1,0,0],[0,0,8,0,0,0,0,1],[0,1,0,2,0,0,6,0],[0,1,6,0,0,2,0,0],[0,1,7,0,0,0,1,0],[0,2,0,0,0,1,6,0],[0,4,0,1,0,0,4,0],[0,7,0,0,0,0,2,0],[1,0,0,0,1,7,0,0],[2,0,0,0,0,0,6,1],[2,7,0,0,0,0,0,0],[3,5,1,0,0,0,0,0],[4,0,0,0,0,0,4,1],[4,3,2,0,0,0,0,0],[4,4,0,1,0,0,0,0],[5,1,3,0,0,0,0,0],[5,2,1,1,0,0,0,0],[5,3,0,0,1,0,0,0],[6,0,0,0,0,0,2,1],[6,0,2,1,0,0,0,0],[6,1,0,2,0,0,0,0],[6,1,1,0,1,0,0,0],[6,2,0,0,0,1,0,0],[7,0,0,1,1,0,0,0],[7,0,1,0,0,1,0,0],[8,0,0,0,0,0,0,1],[0,0,0,2,0,0,8,0],[0,0,0,2,8,0,0,0],[0,0,1,0,9,0,0,0],[0,0,4,0,0,6,0,0],[0,0,5,0,0,4,1,0],[0,0,6,0,0,2,2,0],[0,0,7,0,0,0,3,0],[0,0,9,0,1,0,0,0],[0,1,0,0,0,1,8,0],[0,1,8,0,0,1,0,0],[0,3,0,1,0,0,6,0],[0,6,0,0,0,0,4,0],[4,6,0,0,0,0,0,0],[5,4,1,0,0,0,0,0],[6,2,2,0,0,0,0,0],[6,3,0,1,0,0,0,0],[7,0,3,0,0,0,0,0],[7,1,1,1,0,0,0,0],[7,2,0,0,1,0,0,0],[8,0,0,2,0,0,0,0],[8,0,1,0,1,0,0,0],[8,1,0,0,0,1,0,0],[0,0,0,0,0,1,10,0],[0,0,6,0,0,5,0,0],[0,0,7,0,0,3,1,0],[0,0,8,0,0,1,2,0],[0,1,10,0,0,0,0,0],[0,2,0,1,0,0,8,0],[0,5,0,0,0,0,6,0],[6,5,0,0,0,0,0,0],[7,3,1,0,0,0,0,0],[8,1,2,0,0,0,0,0],[8,2,0,1,0,0,0,0],[9,0,1,1,0,0,0,0],[9,1,0,0,1,0,0,0],[10,0,0,0,0,1,0,0],[0,0,0,0,11,0,1,0],[0,0,8,0,0,4,0,0],[0,0,9,0,0,2,1,0],[0,0,10,0,0,0,2,0],[0,1,0,1,0,0,10,0],[0,4,0,0,0,0,8,0],[8,4,0,0,0,0,0,0],[9,2,1,0,0,0,0,0],[10,0,2,0,0,0,0,0],[10,1,0,1,0,0,0,0],[11,0,0,0,1,0,0,0],[0,0,0,1,0,0,12,0],[0,0,0,1,12,0,0,0],[0,0,10,0,0,3,0,0],[0,0,11,0,0,1,1,0],[0,3,0,0,0,0,10,0],[10,3,0,0,0,0,0,0],[11,1,1,0,0,0,0,0],[12,0,0,1,0,0,0,0],[0,0,12,0,0,2,0,0],[0,0,13,0,0,0,1,0],[0,2,0,0,0,0,12,0],[12,2,0,0,0,0,0,0],[13,0,1,0,0,0,0,0],[0,0,14,0,0,1,0,0],[0,1,0,0,0,0,14,0],[14,1,0,0,0,0,0,0],[0,0,0,0,0,0,16,0],[0,0,0,0,16,0,0,0],[0,0,16,0,0,0,0,0],[16,0,0,0,0,0,0,0]],"U":[[3,6,9,12,15,18,27,24],[6,12,18,24,30,36,6,24],[9,18,27,12,21,30,9,24],[9,18,27,36,21,6,33,24],[12,24,12,24,12,24,12,24],[12,24,24,12,12,24,12,24],[19,22,25,12,15,18,11,24],[27,6,33,12,39,18,3,24],[30,12,18,24,6,36,30,24],[33,18,3,36,21,6,9,24],[39,30,21,12,3,42,15,24]],"K":48}
+```
+cap.json:
+```json
+{"cap":102,"runs":[[15,15,15,14,14,13,13,9],[16,15,15,15,14,13,13,9],[16,15,15,15,14,14,13,9],[16,15,15,15,14,13,13,9],[16,15,15,15,14,13,13,9]],"runs0":[[15,15,15,14,14,13,13],[16,15,15,15,14,13,13],[16,15,15,15,14,14,13],[16,15,15,15,14,13,13],[16,15,15,15,14,13,13]]}
+```
+```python
+from itertools import product
+from math import gcd
+from collections import Counter
+import json,sys
+D=json.load(open('data.json'));R=tuple(D['R']);K=D['K'];U=D['U'];P=[]
+N=json.load(open('cap.json'))['cap']
+units=[u for u in range(1,16) if gcd(u,16)==1]
+A={tuple(sorted(r)) for r in product(*[(a,16-a) for a in range(1,8)])}
+orbits={min(tuple(sorted(u*x%16 for x in r)) for u in units):{tuple(sorted(u*x%16 for x in r)) for u in units} for r in A}
+assert len(A)==128 and len(orbits)==22 and Counter(map(len,orbits.values()))=={8:12,4:6,2:4} and sorted(orbits)[1]==R[:-1]
+def vectors(n,i=0,p=()):
+ if i==7:yield p+(n,)
+ else:
+  for k in range(n+1):yield from vectors(n-k,i+1,p+(k,))
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def fits(p,x):return all(a<=b for a,b in zip(p,x))
+for n in range(1,17):
+ for x in vectors(n):
+  if dot(x,R)%16==0 and not any(fits(p,x) for p in P):P.append(x)
+assert P==[tuple(p) for p in D['P']]
+assert all(dot(u,p)>=K for p in P for u in U)
+def rank(A):
+ from fractions import Fraction
+ a=[list(map(Fraction,r)) for r in A];nr=0
+ for j in range(8):
+  k=next((k for k in range(nr,len(a)) if a[k][j]),None)
+  if k is None:continue
+  a[nr],a[k]=a[k],a[nr];r=a[nr]
+  for k in range(nr+1,len(a)):
+   f=a[k][j]/r[j]
+   if f:a[k]=[x-f*y for x,y in zip(a[k],r)]
+  nr+=1
+ return nr
+pure=[p for p in P if sum(p)==16];ord=[p for p in P if sum(p)<16]
+assert len(pure)==4
+runs=[]
+for p in [None,*pure]:
+ sel=[]
+ for v in sorted(ord+([p] if p else []),key=sum,reverse=True):
+  if rank(sel+[v])>len(sel):sel.append(v)
+ runs.append(list(map(sum,sel)))
+assert runs==json.load(open('cap.json'))['runs']
+P0=[p for p in P if p[-1]==0];pure0=[p for p in P0 if sum(p)==16];ord0=[p for p in P0 if sum(p)<16]
+runs0=[]
+for p in [None,*pure0]:
+ sel=[]
+ for v in sorted(ord0+([p] if p else []),key=sum,reverse=True):
+  if rank(sel+[v])>len(sel):sel.append(v)
+ runs0.append(list(map(sum,sel)))
+assert runs0==json.load(open('cap.json'))['runs0'] and max(map(sum,runs0))==N
+print('Exact rank caps:',runs,'ordinary caps:',runs0,flush=True)
+c=0
+for n in range(1,13):
+ for x in vectors(n):
+  if x[-1]>1 or dot(x,R)%16:continue
+  y=[dot(u,x) for u in U];z=min(y)//K
+  assert any(fits(p,x) and all(dot(u,p)<=a-K*(z-1) for u,a in zip(U,y)) for p in P),x
+  c+=1
+print('Direct replay through 12:',c,flush=True)
+a=[[0]*16 for _ in range(N+1)];a[0][0]=1
+for r in R[:-1]:
+ b=[v[:] for v in a]
+ for n in range(1,N+1):
+  for s in range(16):b[n][s]+=b[n-1][(s-r)%16]
+ a=b
+v=[a[0][0]]+[a[n][0]+a[n-1][8] for n in range(1,N+1)]
+print('Census',sum(v[1:]),'fingerprint',v[1:8],'last four',v[-4:],flush=True)
+if len(sys.argv)>1:
+ counts=[tuple(map(int,l.split())) for l in open(sys.argv[1]) if l.strip()]
+ assert all(x[1]==v[x[0]] for x in counts)
+ assert counts[-1][3]==sum(v[1:counts[-1][0]+1])
+ print('All primary sweep counts matched independently.',flush=True)
+```
 
 
 # Part VI. Finite Sidon extension
