@@ -129,3 +129,37 @@ Perfect-matching averaging gives absolute multilinear evaluation at most \(\Lamb
 For a direct computation without listing the tensor entries, put \(r_i=\lambda_i^2/\Lambda^2\), \(p_j=\sum_i r_i^j\), and \(\prod_i(1-r_i z)^{-1/2}=\sum_{k\ge0}h_k z^k\). Logarithmic differentiation gives \(h_0=1,\ kh_k=\tfrac12\sum_{j=1}^k p_jh_{k-j}\), and the normalized norm squared is \(4^mh_m/\binom{2m}{m}\). All recurrence terms are nonnegative. To compute a tiny residual without subtracting nearly equal quantities, sum the multiindex terms except the pure term corresponding to one maximal eigenvalue. The isotropic case reduces to \((n/2)_m/(1/2)_m\) for the normalized norm squared, using the rising factorial. At fixed largest magnitude, all other eigenvalue magnitudes contribute monotonically to the rank-one squared error.
 
 The multiindex enumeration and integer binomial-product convolution agreed independently on 96 finite integer eigenvalue fixtures in dimensions 1–4 and m=1–6. The formulas are exact analytic identities, not a floating-point approximation, a higher-rank claim, or literature novelty.
+
+
+## Orthogonal rank-r approximation for positive-semidefinite ellipsoids (24 December 2026)
+
+Group 13 technical supplement. Let \(D\succeq0\) have eigenvalues \(\lambda_1\ge\cdots\ge\lambda_n\ge0\) and \(T=(x^\top D x)^m\), with \(m\ge1\). For \(1\le r\le n\), the exact squared approximation error over sums of \(r\) orthonormal symmetric powers, and also over sums of ordinary rank-one products having orthonormal columns in **each** mode, is
+\[
+\|T\|_F^2-\sum_{i=1}^{r}\lambda_i^{2m}.
+\]
+For the radial case \(D=\Lambda I\) this is \(\Lambda^{2m}[(n/2)_m/(1/2)_m-r]\), including \(D=0\) by direct evaluation.
+
+**Proof (symmetric).** For a fixed orthonormal frame \(u_1,\ldots,u_r\), the unit powers are Frobenius orthonormal, so projecting onto their span captures \(\sum_j(u_j^\top D u_j)^{2m}\). If \(e_i\) are the ordered orthonormal eigenvectors, Jensen gives
+\[
+\sum_j (u_j^\top D u_j)^{2m}
+\le \sum_i\lambda_i^{2m}\sum_j|\langle u_j,e_i\rangle|^2
+\le\sum_{i=1}^r\lambda_i^{2m}.
+\]
+The last inequality holds because the frame leverage weights lie in \([0,1]\) and sum to \(r\); transferring weight to larger ordered coefficients cannot decrease the sum. Taking the first \(r\) eigenvectors gives equality.
+
+**Proof (modewise orthogonal ordinary products).** For each mode \(a\in\{1,\ldots,2m\}\), let the columns \(u_{ja}\) be orthonormal as \(j\) varies. The product tensors \(w_j=\bigotimes_a u_{ja}\) are orthonormal. Write \(T\) as the uniform average over perfect matchings \(M\) of \(2m\) slots of the corresponding products of bilinear forms of \(D\). Squared contraction followed by Jensen then gives
+\[
+\sum_j|\langle T,w_j\rangle|^2
+\le \mathbb E_M\sum_j\prod_{(a,b)\in M}|u_{ja}^\top D u_{jb}|^2
+\le \mathbb E_M\prod_{(a,b)\in M}
+ \left(\sum_j|u_{ja}^\top D u_{jb}|^{2m}\right)^{1/m}.
+\]
+The second inequality is Hölder over the \(m\) matched pairs (direct equality for \(m=1\)). For any pair, PSD Cauchy–Schwarz followed by Cauchy–Schwarz in \(j\) bounds the inner sum by
+\[
+\left[\sum_j(u_{ja}^\top D u_{ja})^{2m}
+       \sum_j(u_{jb}^\top D u_{jb})^{2m}\right]^{1/2}
+\le \sum_{i=1}^r\lambda_i^{2m},
+\]
+using the symmetric frame inequality separately in modes \(a,b\). Taking the same first \(r\) eigenvectors in every mode attains equality. Subtract the captured squared norm from the previously derived exact full Frobenius norm.
+
+These elementary inequalities establish the result for two explicitly restricted approximation classes. They do not bound unrestricted rank-\(r\) approximation from below, nor cover the weaker condition that ordinary product tensors are orthogonal only as full tensors. No novelty, prior-art priority, or general nonorthogonal rank claim is asserted.
