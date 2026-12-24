@@ -6,18 +6,18 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (48 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/210bd1e854d2afcc5d6abe27169a7508fde104a2/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/210bd1e854d2afcc5d6abe27169a7508fde104a2/papers/volume-1-supplement-2026-12-24.md). Together: **149 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). Together: **152 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤16 under both-sign assumption | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤14 under both-sign assumption | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0560; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14,15; mod16 unrestricted floor equality false by exact counterexample; first two supports certified | Classification of valid mod16 support classes and higher moduli |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤194, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤195, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -73,6 +73,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero positive R⁸ rank-37: balanced 16+20 split excluded; cross-sign rank principle](r8-positive37-one-zero-two-magnitude-16-20-exclusion.md)
 - [One-zero balanced 18+18 excluded; at least three distinct nonzero defect magnitudes necessary](r8-positive37-one-zero-two-magnitude-18-18-exclusion.md)
 - [One-zero R8 balanced magnitude class size at most 16 when every level has both signs](r8-positive37-one-zero-balanced-class-limit.md)
+- [One-zero R8 balanced magnitude class size at most 14 when every level has both signs](r8-positive37-one-zero-balanced-class-limit14.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -207,6 +208,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Infinite exact modulo-16 scaled parity-gap family](mod16-scaled-gap-parity-obstruction.md)
 - [All cyclic moduli have floor equality through length five; mod16 length six is minimal](mod16-minimum-counterexample-length.md)
 - [Modulo17 length-six floor equality and prime cycle criterion](mod17-six-entry-floor-equality.md)
+- [Modulo17 exact floor equality through nine entries](mod17-nine-entry-floor-equality.md)
 
 ### Related exact candidate-ranking certificates
 
@@ -230,6 +232,7 @@ Exact finite fixed-prefix optimization. The infinite density question is separat
 - [Exact finite Sidon extension, span≤192 exact optimum270](sidon-fixed-prefix-span192.md)
 - [Exact finite Sidon extension, span≤193 exact optimum263](sidon-fixed-prefix-span193.md)
 - [Exact finite Sidon extension, span≤194 exact optimum263](sidon-fixed-prefix-span194.md)
+- [Exact finite Sidon extension, span≤195 exact optimum263](sidon-fixed-prefix-span195.md)
 
 - [Exact classical Singer family optimum 298 for the fixed Sidon prefix](sidon-singer-fixed-prefix-sharp-298.md)
 
