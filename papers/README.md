@@ -6,18 +6,18 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 93 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/70bb9a3ef63df408921fe3d85362decfc158de55/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/70bb9a3ef63df408921fe3d85362decfc158de55/papers/volume-1-collected-working-papers.md). The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
-| Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,32] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >32; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Nine of 16 modulo-15 support classes closed; remaining 7 and general theory open |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤188, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 one-zero/two-magnitude branch has four surviving balanced splits | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Sparse halves | G₂ floor 0.0615; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,34] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >34; unrestricted Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Ten of 16 modulo-15 support classes closed; remaining 6 and general theory open |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤189, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -67,6 +67,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [Zero-free positive R⁸ rank-37 requires at least three defect magnitudes](r8-positive37-zero-free-two-magnitude-exclusion.md)
 
 - [One-zero positive R⁸ rank-37 two-magnitude classes must be sign-balanced](r8-positive37-one-zero-two-magnitude-sign-balance.md)
+- [One-zero positive R⁸ rank-37: balanced 8+28 and 10+26 splits excluded](r8-positive37-one-zero-two-magnitude-middle-splits.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -77,7 +78,10 @@ Structural support optimization and continuous capacity-region certificates. The
 - [Exact sparse halves on supports with complete bipartite components](complete-bipartite-sparse-half-supports.md)
 - [Exact priced-refill optimization on complete-bipartite components](priced-complete-bipartite-refill.md)
 - [Independent-deletion support census and exact sparse-half coverage on a twelve-vertex graph](g2-independent-deletion-sparse-half-coverage.md)
-- [Continuous G₂ sparse-half coverage, current floor 0.063](g2-sparse-half-minimum-067.md)
+- [Continuous G₂ sparse-half coverage, historical floor 0.063](g2-sparse-half-minimum-067.md)
+- [Continuous G₂ sparse-half floor 0.0625](g2-sparse-half-minimum-0625.md)
+- [Continuous G₂ sparse-half floor 0.062](g2-sparse-half-minimum-062.md)
+- [Continuous G₂ sparse-half floor 0.0615](g2-sparse-half-minimum-0615.md)
 - [G₂ single exceptions 0, 1, 3 or 10 (individually)](g2-sparse-half-one-exception-3-or-10.md)
 
 ## IV. Minimum overlap (Erdős #36)
@@ -88,7 +92,7 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 - [Certified continuous overlap bound for balanced eight-run lengths in [2,26]](eight-run-overlap-bound-2-to-26.md)
 - [Certified continuous overlap bound for balanced eight-run lengths in [2,28]](eight-run-overlap-bound-2-to-28.md)
 - [Continuous eight-run overlap bound for lengths in [2,30]](eight-run-overlap-bound-2-to-30.md)
-- [Continuous eight-run overlap bound for lengths in [2,32]](eight-run-overlap-bound-2-to-32.md)
+- [Continuous eight-run overlap bound for lengths in [2,34]](eight-run-overlap-bound-2-to-32.md)
 - [Continuous eight-run overlap bound for lengths in [2,34]](eight-run-overlap-bound-2-to-34.md)
 - [Continuous eight-run overlap bound with minimum run length 2](eight-run-overlap-minimum-length-2.md)
 - [Exact continuous overlap bound for every balanced partition with at most eight alternating runs](eight-run-overlap-full-continuous.md)
@@ -110,6 +114,7 @@ A proof chain from bounded eight-run profiles to all profiles with at most eight
 - [Continuous nine-run overlap bound with lengths 2 through 28](nine-run-overlap-bound-2-to-28.md)
 - [Continuous nine-run overlap bound with lengths 2 through 30](nine-run-overlap-bound-2-to-30.md)
 - [Continuous nine-run overlap bound with lengths 2 through 32](nine-run-overlap-bound-2-to-32.md)
+- [Continuous nine-run overlap bound with lengths 2 through 34](nine-run-overlap-bound-2-to-34.md)
 
 ## V. Zero-sum partitioning and exact LP rounding
 
@@ -165,12 +170,18 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo-15 seventh maximal support: exact all-length floor equality](mod15-seventh-support-floor-equality.md)
 - [Modulo-15 eighth maximal support: exact all-length floor equality](mod15-eighth-support-floor-equality.md)
 - [Modulo-15 ninth maximal support: exact all-length floor equality](mod15-ninth-support-floor-equality.md)
+- [Modulo-15 tenth maximal support: exact all-length floor equality](mod15-tenth-support-floor-equality.md)
+
+### Related exact candidate-ranking certificates
+
+- [Integer signed-support certificates for joint-correction ranking](signed-support-pair-ranking.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
 Exact finite fixed-prefix optimization. The infinite density question is separate and remains open.
 
 - [Exact finite Sidon extension, span≤188 exact optimum270](sidon-fixed-prefix-span179.md)
+- [Exact finite Sidon extension, span≤189 exact optimum270](sidon-fixed-prefix-span189.md)
 
 - [Exact classical Singer family optimum 298 for the fixed Sidon prefix](sidon-singer-fixed-prefix-sharp-298.md)
 
