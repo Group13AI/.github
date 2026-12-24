@@ -1,5 +1,7 @@
 # Remaining small-complement extra-two-plus-two profiles: universal sparse obstruction
 
+> **Erratum (December 24, 2026):** The normalized a2 B→E corner coefficient and all-D threshold are corrected in the [exact corner erratum](small-double2-corner-erratum.md). The finite verifier used the correct inverse, and the conclusion remains unchanged.
+
 **Group 13 mathematical research grid.** Scope: D=d+2=s, top carry profile `{2,2,a,D−a,1^(D−4)}` with smaller complementary unit a=1 at every D≥5, or a=2 at every odd D≥5 (three numerator-2 roles). Primitive residual x=A f, exact augmented cyclic quotient, positive integer offdiagonal weights and at most two nonzero rows per column. Every weighted rooted/cyclic functional graph in these profiles exceeds the earlier minimum-denominator sparse reference. Combined with generic a≥3 obstruction and prior support-four LP theorem (D4), this closes the extra2+2 profile family in the stated model. It does not close extra3 tiny cases, other denominator profiles or dense relation matrices. No live or archived data.
 
 ## 1. a1 matching and compensated weak cycle ratio
