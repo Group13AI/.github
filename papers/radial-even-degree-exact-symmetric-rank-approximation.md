@@ -168,3 +168,13 @@ These elementary inequalities establish the result for two explicitly restricted
 ### Radial case: full-tensor orthogonality suffices
 
 In the isotropic nonzero case \(D=\Lambda I\), \(\Lambda>0\), the same optimum holds even if ordinary unit product terms are required to be orthogonal only as full tensors, rather than in every mode, provided \(r\le n\). Indeed, an orthonormal collection \(w_j\) captures squared energy \(\sum_j|\langle T,w_j\rangle|^2\le r\Lambda^{2m}\), by the rank-one spectral bound alone. The coordinate eigenpowers attain this bound. Moreover, equality requires each rank-one term attain the spectral norm. In the matching formula, equality in the triangle and Cauchy inequalities forces the absolute inner product for every matched pair to be one; every pair of slots occurs in a perfect matching, so all factors of each product are parallel up to signs. (For \(m=1\) this is just the ordinary Cauchy equality.) Thus the full-tensor orthogonal optimum uses perpendicular symmetric directions, up to signs and arbitrary permutation; the coefficients absorb the signs. For \(r>n\), modewise orthogonality is infeasible and this comparison is not applicable. This does not resolve the full-tensor orthogonal case for anisotropic \(D\), nor unrestricted nonorthogonal rank.
+
+
+### Anisotropic quartics: the two orthogonal classes can differ
+
+Let \(T=(x^2+b y^2)^2\), \(0<b<2/3\). Put \(P=e_1^{\otimes 4}\), \(Q=e_2\otimes v^{\otimes3}\) with \(v=\sqrt{1-s^2}\,e_1+s e_2\). These unit product tensors are orthogonal as full tensors, since their first factors are perpendicular; they need not have orthogonal factors in the remaining modes. The matching formula gives
+\[
+\langle T,P\rangle=1,\qquad
+\langle T,Q\rangle=bs[1-(1-b)s^2].
+\]
+Choosing \(s^2=1/[3(1-b)]\) (strictly between zero and one) gives projection capture \(1+4b^2/[27(1-b)]\), strictly exceeding \(1+b^4\), the modewise-orthogonal optimum proved above. Indeed \(b^2(1-b)\) strictly increases on \((0,2/3)\) to \(4/27\). For example \(b=1/3\), \(s=1/\sqrt2\) gives respective captures \(83/81\) and \(82/81\). Hence the better full-product orthogonal squared error is at least \(1/81\) below the modewise-orthogonal squared optimum in this example. This construction proves strict separation, not an exact full-product orthogonal optimum or an unrestricted rank-two formula. No novelty claim is made.
