@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Seventeen additional working papers · Group 13 collective credit · December 24, 2026, 15:32 UTC**
+**Twenty-one additional working papers · Group 13 collective credit · December 24, 2026, 15:35 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 169 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 173 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -4358,4 +4358,687 @@ for r in (1,2):
 for s in range(4):
     check(3,s,69**3*3**s)
 print("local gadget and 20 concatenated path cases passed")
+```
+
+# Part XVIII. Cross-problem proof-cache and structural refinements
+
+---
+
+## Source: [g2-shared-half-witness-cache.md](g2-shared-half-witness-cache.md)
+
+Source blob: `73d817938367813f9b3ff11ae4698648d146f51c`.
+
+# Shared exact half-witness cache for G₂ continuous certificate search
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+## Claim and scope
+
+A bounded cache of previously verified half witnesses can be safely shared between overlapping or neighboring boxes in the continuous G₂ sparse-half proof search, provided each reused witness is tested against the coordinatewise lower bound of the candidate box. Five disjoint-interior frontier fixture groups from a single ongoing floor-0.0540 search were completed by both baseline and 16-entry cache variants, with identical exact node and leaf counts in each group. This is a scoped exact fixture computation and performance observation, not a proof of the entire floor 0.0540 theorem, not a universal speedup, and not a solution to Erdős problem 128.
+
+## Certificate rule
+
+Scale capacity mass to 10,000 and half mass to 5,000. Let $[l,u]$ be a capacity box intersected with the normalized simplex. Tighten each lower bound to $g_i=\max(l_i,10000-\sum_j u_j+u_i)$. If a cached integer half vector $h$ has $h_i\ge 0$, $\sum h_i=5000$, $h_i\le g_i$ every coordinate, and $\sum_{ij\in E}h_i h_j<2,000,000$, then it certifies the entire box: every normalized capacity vector in the box dominates $g$, so the same $h$ remains feasible. Its cost is independent of the capacity vector. Failure to find a cached witness is inconclusive; fall through to the ordinary exact witness search and bisection. A valid cache hit cannot invalidate any covering argument. A previously verified half is checked again for mass, edge products and componentwise fit before use; nonnegativity follows from the original checked construction.
+
+The baseline uses subset-mass and edge-cost dynamic programming; the cache adds a first check of up to 16 recent exact witnesses. A newly found direct witness is inserted, evicting the oldest one if necessary. Existing continuous box splitting uses a closed midpoint overlap and previous-floor inheritance from [the floor-0.0545 certificate](g2-sparse-half-minimum-0545.md). Neither the active primary nor independent proof run was modified. The benchmark variants share the same implementation other than the optional cache, so they are matched algorithmic controls, not independent implementations.
+
+## Matched tests
+
+The fixtures were taken from distinct pending boxes in one copied frontier snapshot; their interiors do not overlap. Each group starts with an empty cache and four runs in order baseline/cache/cache/baseline to partially counter timing drift. All completed, and for each group `N + R = 2(D + I + E)` (roots R, direct leaves D, inherited I, empty E). The maximum exact integer cost numerator was below 2,000,000 in every run.
+
+| Fixture | Roots | Visits | Direct | Inherited | Max cost numerator | Cache hits | Baseline seconds | Cache seconds | Relative time saved |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| large-a | 1 | 523,463 | 206,595 | 55,137 | 1,999,998 | 103,873 | 12.9012 | 10.2471 | +20.6% |
+| large-b | 1 | 748,035 | 267,504 | 106,514 | 1,999,999 | 166,464 | 12.0734 | 9.6038 | +20.5% |
+| mid-a | 1 | 230,937 | 76,206 | 39,263 | 1,999,996 | 40,429 | 3.2052 | 2.8354 | +11.5% |
+| mid-b | 1 | 94,581 | 30,218 | 17,073 | 1,999,996 | 15,211 | 1.4185 | 1.1744 | +17.2% |
+| small | 9 | 3,391 | 1,294 | 406 | 1,999,974 | 577 | 0.0559 | 0.0577 | -3.3% |
+
+All five fixture groups total **1,600,407 unique visited boxes**, 581,817 direct leaves, 218,393 inherited leaves, zero empty and pending. The cache reuses 326,554 exact witnesses per complete comparison (56.1% of direct leaves). Two-run summed time is 59.308399 s baseline versus 47.836682 s cached (19.3% less). The largest two fixtures showed about 20% lower observed wall time, the smallest was about 3% slower; concurrent proof jobs and system contention mean these timings are not controlled hardware benchmarks. An earlier six-root exploratory fixture also matched 80,910 visits, 30,673 direct leaves, 9,785 inherited leaves and 14,385 hits. No count reduction was observed. Future complete-traversal benchmarks and independent replay are warranted before adoption.
+
+## Reproduction
+
+Save the source below as `h2.cpp` and compile `g++ -O3 -std=c++17 h2.cpp -o h2`. The executable reads a `fixture.txt` listing the number of roots followed by 24 integers per root: 12 lower then 12 upper bounds. For each fixture, execute `h2 540 545 0`, `h2 540 545 16`, `h2 540 545 16`, `h2 540 545 0` with the corresponding working directory. Exact counts and cache hit numbers should reproduce; timings need not. The exact G₂ graph definition and half witness construction appear in the verifier. The proof dependency is the previous floor-0.0545 theorem for inherited leaves.
+
+## Raw outputs
+
+**large-a** (`K=0,16,16,0`, all exit 0)
+
+```text
+COMPLETE 523463 206595 55137 0 1999998 cache_hits 0 seconds 17.8202
+COMPLETE 523463 206595 55137 0 1999998 cache_hits 103873 seconds 14.2186
+COMPLETE 523463 206595 55137 0 1999998 cache_hits 103873 seconds 6.27569
+COMPLETE 523463 206595 55137 0 1999998 cache_hits 0 seconds 7.98213
+```
+
+**large-b** (`K=0,16,16,0`, all exit 0)
+
+```text
+COMPLETE 748035 267504 106514 0 1999999 cache_hits 0 seconds 13.1644
+COMPLETE 748035 267504 106514 0 1999999 cache_hits 166464 seconds 8.86971
+COMPLETE 748035 267504 106514 0 1999999 cache_hits 166464 seconds 10.3378
+COMPLETE 748035 267504 106514 0 1999999 cache_hits 0 seconds 10.9824
+```
+
+**mid-a** (`K=0,16,16,0`, all exit 0)
+
+```text
+COMPLETE 230937 76206 39263 0 1999996 cache_hits 0 seconds 3.17592
+COMPLETE 230937 76206 39263 0 1999996 cache_hits 40429 seconds 2.87439
+COMPLETE 230937 76206 39263 0 1999996 cache_hits 40429 seconds 2.79635
+COMPLETE 230937 76206 39263 0 1999996 cache_hits 0 seconds 3.23455
+```
+
+**mid-b** (`K=0,16,16,0`, all exit 0)
+
+```text
+COMPLETE 94581 30218 17073 0 1999996 cache_hits 0 seconds 1.21351
+COMPLETE 94581 30218 17073 0 1999996 cache_hits 15211 seconds 1.18707
+COMPLETE 94581 30218 17073 0 1999996 cache_hits 15211 seconds 1.16168
+COMPLETE 94581 30218 17073 0 1999996 cache_hits 0 seconds 1.62353
+```
+
+**small** (`K=0,16,16,0`, all exit 0)
+
+```text
+COMPLETE 3391 1294 406 0 1999974 cache_hits 0 seconds 0.0593578
+COMPLETE 3391 1294 406 0 1999974 cache_hits 577 seconds 0.0711766
+COMPLETE 3391 1294 406 0 1999974 cache_hits 577 seconds 0.0442151
+COMPLETE 3391 1294 406 0 1999974 cache_hits 0 seconds 0.0524008
+```
+
+
+## Fixtures
+
+### large-a
+
+Save as `fixture.txt` in a separate working directory.
+
+```text
+1
+540 540 540 540 540 540 540 540 893 540 1104 540 1073 1073 893 1104 893 893 893 893 1246 1246 1669 1246
+```
+
+### large-b
+
+Save as `fixture.txt` in a separate working directory.
+
+```text
+1
+540 540 540 540 540 540 540 540 540 540 1386 540 1073 1073 893 1104 893 893 893 893 893 893 1669 893
+```
+
+### mid-a
+
+Save as `fixture.txt` in a separate working directory.
+
+```text
+1
+806 806 540 822 540 716 716 540 540 540 1104 540 1073 1073 716 1104 716 893 893 893 893 893 1386 893
+```
+
+### mid-b
+
+Save as `fixture.txt` in a separate working directory.
+
+```text
+1
+806 806 540 822 540 716 540 716 540 540 1104 540 1073 1073 716 1104 716 893 716 893 893 893 1386 893
+```
+
+### small
+
+Save as `fixture.txt` in a separate working directory.
+
+```text
+9
+806 806 540 963 540 716 540 540 716 716 1245 716 1073 1073 716 1104 716 893 716 716 893 893 1386 893 
+939 806 540 963 540 716 540 540 716 716 1104 716 1073 1073 716 1104 716 893 716 716 893 893 1245 893 
+806 939 540 963 540 716 540 540 716 716 1104 716 939 1073 716 1104 716 893 716 716 893 893 1245 893 
+806 806 540 963 540 804 540 540 716 716 1104 716 939 939 716 1104 716 893 716 716 893 893 1245 893 
+806 806 540 963 540 716 540 540 804 716 1104 716 939 939 716 1104 716 804 716 716 893 893 1245 893 
+806 806 628 963 540 716 540 540 716 804 1104 804 939 939 716 1104 716 804 716 716 804 893 1245 893 
+806 806 540 963 628 716 540 540 716 804 1104 804 939 939 628 1104 716 804 716 716 804 893 1245 893 
+806 806 540 1033 540 716 628 628 716 804 1104 804 939 939 628 1104 628 804 716 716 804 893 1245 893 
+806 806 540 963 540 716 628 628 716 804 1104 804 939 939 628 1033 628 804 716 716 804 893 1245 893
+```
+
+
+## Source
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
+using A=std::array<int,12>;
+struct Box{A l,u;};
+const int D=10000,T=5000,limit=2000000;
+std::vector<std::pair<int,int>> E;
+int adj[12]={},bit[4096]={},sz[4096]={},ec[4096]={},ms[4096]={},cost[4096]={};
+std::vector<int> order;
+std::vector<std::pair<A,int>> shared;int cacheK=0;uint64_t cacheHits=0;
+int sum(const A&a){int s=0;for(auto x:a)s+=x;return s;}
+int witness(const A&c){
+ if(sum(c)<T)return -1;
+ for(auto it=shared.rbegin();it!=shared.rend();++it){const auto &h=it->first;bool fits=true;for(int i=0;i<12;++i)if(h[i]>c[i]){fits=false;break;}if(fits){int z=0;for(auto [u,v]:E)z+=h[u]*h[v];assert(z==it->second&&z<limit&&sum(h)==T);++cacheHits;return z;}}
+ auto largest=*std::max_element(c.begin(),c.end());
+ for(int m=1;m<4096;++m){
+  int i=bit[m],rest=m&(m-1);
+  ms[m]=ms[rest]+c[i];cost[m]=cost[rest]+c[i]*ms[adj[i]&rest];
+ }
+ for(int m:order){
+   int r=T-ms[m];if(r<0||r>largest||cost[m]>=limit)continue;
+   for(int y=4095^m;y;y&=y-1){int j=bit[y];if(r>c[j])continue;
+    int z=cost[m]+r*ms[m&adj[j]];if(z<limit){
+     A h{};int check=0;for(int i=0;i<12;++i)h[i]=(m>>i&1)?c[i]:(i==j?r:0);
+     for(auto [u,v]:E)check+=h[u]*h[v];
+     assert(check==z&&sum(h)==T);
+     for(int i=0;i<12;++i)assert(h[i]>=0&&h[i]<=c[i]);
+     if(cacheK){if((int)shared.size()==cacheK)shared.erase(shared.begin());shared.push_back({h,z});}return z;
+    }
+  }
+ }
+ return -1;
+}
+int main(int argc,char**argv){
+ int base=argc>1?std::stoi(argv[1]):570,prior=argc>2?std::stoi(argv[2]):575;
+ if(base<=0||prior<=base||prior>630)return 2;
+ auto add=[](int i,int j){assert(i!=j&&!(adj[i]>>j&1));E.emplace_back(i,j);adj[i]|=1<<j;adj[j]|=1<<i;};
+ for(int i=0;i<5;++i){add(i,(i+1)%5);add(5+i,(i+1)%5);add(5+i,(i+4)%5);add(10,5+i);}
+ for(auto i:{3,5,6,8})add(11,i);
+ for(int m=1;m<4096;++m){int rest=m&(m-1),i=__builtin_ctz(m);bit[m]=i;sz[m]=sz[rest]+1;ec[m]=ec[rest]+__builtin_popcount(adj[i]&rest);if(sz[m]>=4&&sz[m]<=9&&ec[m]*base*base<limit)order.push_back(m);}
+ std::sort(order.begin(),order.end(),[](int a,int b){return ec[a]!=ec[b]?ec[a]<ec[b]:a<b;});
+ A L,U;L.fill(base);
+ for(int i=0;i<12;++i){
+  int lo=base,hi=D-11*base;A c=L;c[i]=hi;if(witness(c)<0){std::cerr<<"gate fail "<<i<<"\n";return 3;}
+  while(lo<hi){int p=(lo+hi)/2;c[i]=p;if(witness(c)>=0)hi=p;else lo=p+1;}
+  U[i]=lo;c[i]=lo;assert(witness(c)>=0);
+ }
+ std::cerr<<"gates";for(auto x:U)std::cerr<<" "<<x;std::cerr<<" mask count "<<order.size()<<"\n";
+ cacheK=std::stoi(argv[3]);shared.clear();std::vector<Box> stack;std::ifstream fi("fixture.txt");int count;fi>>count;for(int k=0;k<count;++k){Box b;for(auto&x:b.l)fi>>x;for(auto&x:b.u)fi>>x;stack.push_back(b);}assert(fi);uint64_t nodes=0,direct=0,inherited=0,empty=0;int maximum=0;
+ auto start=std::chrono::steady_clock::now();
+ auto write=[&](){std::ofstream f("g2-state-"+std::to_string(base)+".txt.tmp");f<<base<<' '<<prior<<' '<<nodes<<' '<<direct<<' '<<inherited<<' '<<empty<<' '<<maximum<<' '<<stack.size()<<"\n";for(const auto&b:stack){for(auto x:b.l)f<<x<<" ";for(auto x:b.u)f<<x<<" ";f<<"\n";}f.close();std::rename(("g2-state-"+std::to_string(base)+".txt.tmp").c_str(),("g2-state-"+std::to_string(base)+".txt").c_str());};
+ if(argc>3&&std::string(argv[3])=="resume"){std::ifstream f("g2-state-"+std::to_string(base)+".txt");int b,p;size_t n;f>>b>>p>>nodes>>direct>>inherited>>empty>>maximum>>n;if(!f||b!=base||p!=prior)return 4;stack.resize(n);for(auto&box:stack){for(auto&x:box.l)f>>x;for(auto&x:box.u)f>>x;}if(!f)return 4;}
+ while(!stack.empty()){
+  if(nodes%10000==0){std::cerr<<"checkpoint "<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<maximum<<" "<<stack.size()<<" elapsed "<<std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()<<"\n";}
+  auto [l,u]=stack.back();stack.pop_back();++nodes;
+  int sl=sum(l),su=sum(u);if(sl>D||su<D){++empty;continue;}
+  A g,h;for(int i=0;i<12;++i){g[i]=std::max(l[i],D-su+u[i]);h[i]=std::min(u[i],D-sl+l[i]);}
+  if(*std::min_element(g.begin(),g.end())>=prior){++inherited;continue;}
+  int q=witness(g);if(q>=0){++direct;maximum=std::max(maximum,q);continue;}
+  int j=0;for(int i=1;i<12;++i)if(h[i]-g[i]>h[j]-g[j])j=i;
+  if(h[j]-g[j]<=1){std::cerr<<"unresolved box\n";stack.push_back({g,h});write();return 5;}
+  int p=(g[j]+h[j])/2;A l2=g,u1=h;l2[j]=p;u1[j]=p;stack.push_back({l2,h});stack.push_back({g,u1});
+ }
+ assert(nodes+count==2*(direct+inherited+empty));
+ std::cout<<"COMPLETE "<<nodes<<" "<<direct<<" "<<inherited<<" "<<empty<<" "<<maximum<<" cache_hits "<<cacheHits<<" seconds "<<std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()<<"\n";
+}
+```
+
+---
+
+## Source: [verified-path-gadgets-improved-growth.md](verified-path-gadgets-improved-growth.md)
+
+Source blob: `c67895f265beb3b7ebf17126922db082e6356a76`.
+
+# Verified path-gadget blocks improve the logarithmic gap coefficient further
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact finite gadget certificates and an infinite concatenation theorem. No optimality, extrapolated recurrence or external priority claim.
+
+## Result
+
+For every integer r≥1 and every cyclic modulus m≥75195^r, there is an explicit primitive balanced multiset X of length 22r+1 satisfying
+\[
+I(X)=1,\qquad L(X)\ge(11r+1)/2.
+\]
+Here I is the maximum integer zero-sum partition count and L is the real primitive-atom configuration LP optimum. Thus
+\[
+\lfloor L(X)\rfloor-I(X)\ge
+\left\lfloor\frac{11r+1}{2}\right\rfloor-1.
+\]
+With r=floor(log_75195 m), this improves the asymptotic logarithmic lower coefficient to 11/(2 log 75195)≈0.48985 (natural logarithms), compared with the earlier base-three path coefficient 1/(2 log 3)≈0.45512 and block-69 coefficient 2/log 69≈0.47235. Equivalently the effective radix per edge is 75195^(1/11)≈2.77517<3.
+
+All claims concern increasing moduli, not unbounded gap at any fixed modulus. The exact LP value of these targets is not established.
+
+## 1. General finite gadget criterion
+
+A path gadget with k positive integer edge weights w=(w_1,...,w_k) defines positive entries P_i=2w_i and negative entry magnitudes
+\[
+Q=(w_1,w_1+w_2,\ldots,w_{k-1}+w_k,w_k).
+\]
+Their totals are both H=2∑w_i. Suppose their two indexed subset-sum sets intersect exactly at {0,H}. Since all magnitudes are positive, this means the only signed balanced subsets of the local gadget are the empty and full subsets.
+
+Assign such a gadget radix B=H+1. Concatenate any finite sequence of certified gadgets, sharing one vertex at each neighboring path boundary. For gadget j, scale its edge weights by the product of all preceding radices. Let B_1,...,B_r be the corresponding local radices. The global signed edge and vertex entries are P_e=2w_e and Q_v=−∑_{e∋v}w_e.
+
+The positive total and absolute negative total of the whole target are
+\[
+\sum_{j=1}^r(B_j-1)\prod_{i<j}B_i
+=\prod_{j=1}^r B_j-1.
+\]
+For a modulus m≥∏B_j, every indexed subset has signed magnitude below m, so zero-sum residue balance is equivalent to signed sum zero.
+
+For binary edge and vertex indicators the signed subset sum takes the mixed-radix form
+\[
+\sum_{j=1}^r d_j\prod_{i<j}B_i,
+\]
+where each local digit satisfies |d_j|≤B_j−1, because it is a signed subset sum of the local gadget (with its two boundary vertex indicators inherited from the global path). If the total vanishes, reduce modulo B_1: d_1 must be a multiple of B_1 in [−B_1+1,B_1−1], so it is zero. Divide by B_1 and repeat. Every local digit is zero, and the gadget certificate forces all its edge and vertex indicators equal. Shared boundary vertices tie neighboring gadgets. Hence all global indicators are zero or all one. The reduced target is primitive and I=1.
+
+For each vertex v, the balanced multiset consisting of two copies of its negative entry and one of every incident edge entry gives a fractional cover: half of all vertex multisets supplies each target entry exactly once. Any such balanced multiset may be partitioned into primitive atoms without lowering its contribution to the fractional coefficient count. If the path has K edges, its K+1 vertices give L≥(K+1)/2. As throughout the graph construction, indexed-entry projection preserves multiplicities even when residues coincide.
+
+This proves the stated mixed-radix concatenation theorem for any finite list of exactly certified local gadgets. It is a sufficient construction criterion, not a necessary characterization of primitive graph encodings.
+
+## 2. Verified local gadgets
+
+The following weights were found by finite search and successive insertions. Every row has its positive and negative subset-sum intersection exactly {0,B−1}, independently checked below. We do not claim any row is optimal among gadgets of its edge count.
+
+| k | Ordered weights | Radix B=2∑w+1 |
+|---:|---|---:|
+| 4 | 1, 8, 22, 3 | 69 |
+| 5 | 2, 5, 6, 54, 21 | 177 |
+| 6 | 2, 5, 6, 54, 147, 21 | 471 |
+| 7 | 2, 5, 6, 54, 408, 147, 21 | 1287 |
+| 8 | 2, 5, 6, 54, 408, 1131, 147, 21 | 3549 |
+| 9 | 2, 5, 6, 54, 408, 3132, 1131, 147, 21 | 9813 |
+| 10 | 2, 5, 6, 54, 408, 3132, 8673, 1131, 147, 21 | 27159 |
+| 11 | 2, 5, 6, 54, 408, 3132, 24018, 8673, 1131, 147, 21 | 75195 |
+
+Using the 11-edge row r times gives K=11r and modulus threshold B^r=75195^r, proving the main result. Other combinations are permitted by the same theorem; selection of an optimal finite mixture is outside this paper.
+
+## 3. Standalone exact verifier
+
+The verifier uses two independent exact local checks: ordinary subset-sum set enumeration and integer bitset convolution. It checks the complete gadget table without relying on the insertion search. The all-parameter mixed-radix proof above supplies the infinite extension.
+
+```python
+from itertools import combinations
+from fractions import Fraction as F
+from collections import Counter
+G={
+ 4:((1,8,22,3),69),
+ 5:((2,5,6,54,21),177),
+ 6:((2,5,6,54,147,21),471),
+ 7:((2,5,6,54,408,147,21),1287),
+ 8:((2,5,6,54,408,1131,147,21),3549),
+ 9:((2,5,6,54,408,3132,1131,147,21),9813),
+ 10:((2,5,6,54,408,3132,8673,1131,147,21),27159),
+ 11:((2,5,6,54,408,3132,24018,8673,1131,147,21),75195),
+}
+def local(w):
+    return [2*a for a in w],[w[0]]+[a+b for a,b in zip(w,w[1:])]+[w[-1]]
+def subsets(a):
+    return {sum(t) for k in range(len(a)+1) for t in combinations(a,k)}
+def bits(a):
+    z=1
+    for v in a:z|=z<<v
+    return z
+for k,(w,B) in G.items():
+    P,Q=local(w)
+    assert len(w)==k and sum(P)==sum(Q)==B-1
+    assert subsets(P)&subsets(Q)=={0,B-1}
+    assert bits(P)&bits(Q)==(1|(1<<(B-1)))
+    print(k,B,len(subsets(P)),len(subsets(Q)))
+def mixed(keys):
+    W=[];M=1
+    for k in keys:
+        w,B=G[k]
+        W += [M*a for a in w]
+        M*=B
+    P,Q=local(W)
+    assert sum(P)==sum(Q)==M-1
+    X=Counter([a%M for a in P]+[(-a)%M for a in Q])
+    cover=Counter()
+    for v,q in enumerate(Q):
+        a=[-q,-q]
+        if v>0:a.append(P[v-1])
+        if v<len(P):a.append(P[v])
+        assert sum(a)==0
+        for t in a:cover[t%M]+=F(1,2)
+    assert cover==X and sum(X.values())==2*len(W)+1
+    # Independent whole-target subset-sum replay for manageable moduli.
+    if M<=2000000:
+        assert bits(P)&bits(Q)==(1|(1<<(M-1)))
+for ks in ((4,5),(5,4),(4,4,4),(6,7),(11,11),(4,7,11)):
+    mixed(ks)
+print("all eight local gadgets and six mixed covers passed")
+```
+
+---
+
+## Source: [safe-insertion-path-gap-growth.md](safe-insertion-path-gap-growth.md)
+
+Source blob: `1c321340467f457cbb82b08553d9bb74a82aa75e`.
+
+# Safe path insertion: a cubic growth factor for primitive cyclic LP gaps
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact recursive construction and asymptotic lower bound. No optimality or external priority claim.
+
+## Main theorem
+
+Let λ be the unique real root of
+\[
+\lambda^3-3\lambda^2+\lambda-1=0,
+\]
+so λ≈2.7692923542. There is an explicit recursively constructed sequence of weighted paths, one for every edge count n≥2, with total edge weight S_n=Θ(λ^n). For every cyclic modulus m≥2S_n+1, the graph-incidence target on this path is a primitive balanced multiset of length 2n+1 with
+\[
+I(X)=1,\qquad L(X)\ge (n+1)/2.
+\]
+Thus the largest additive floor gap across targets in modulus m satisfies, as m grows,
+\[
+\max_X (\lfloor L(X)\rfloor-I(X))
+\ge \frac{\log m}{2\log\lambda}-O(1).
+\]
+The leading coefficient is approximately 0.4908737635 in natural-log units, improving the previous base-three path coefficient and all finite block certificates in the companion papers.
+
+The proof constructs an infinite path family directly, not by extrapolating numerical recurrence fits or assuming finite gadgets extend. It does not determine exact L, nor establish unbounded gaps at a fixed modulus.
+
+## 1. The signed primitive condition on a path
+
+For a path with positive integer edge weights w_e, write S=∑w_e. Use one signed edge entry P_e=2w_e and one signed vertex entry Q_v=−∑_{e∋v}w_e. Their positive and absolute negative totals are 2S. A selected indexed subset with binary edge indicators y_e and vertex indicators x_v has ordinary signed sum
+\[
+\sum_{e=uv}(2y_e-x_u-x_v)w_e.
+\]
+Call a weighted path signed-primitive if this sum can vanish only for the empty or full indexed subset, equivalently if the positive and negative-magnitude subset-sum sets meet exactly at {0,2S}.
+
+If such a path is reduced modulo any m≥2S+1, every indexed subset has signed magnitude below m. Hence the projected target is a primitive balanced multiset (any projected submultiset lifts to an indexed selection), and its integer zero-sum partition optimum is one.
+
+For each vertex, the multiset containing two Q_v copies and one copy of each incident P_e is nonempty and balanced. Half of every such multiset reproduces the target: each vertex entry is supplied twice by its own group and each edge entry once by each endpoint group. Any nonprimitive balanced group can be partitioned into primitive atoms, preserving the fractional cover and never reducing its objective. Thus for n edges and n+1 vertices the configuration LP optimum is at least (n+1)/2. This applies even if projected residue labels coincide.
+
+## 2. Safe insertion lemma
+
+Suppose a signed-primitive weighted path has two consecutive edges of weights a,b meeting at a vertex. Replace their common vertex by two vertices joined by a new edge of weight
+\[
+w=2S-\min(a,b)+1,
+\]
+where S is the old total edge weight. Keep every old edge. The resulting path is again signed-primitive.
+
+**Proof.** Take any indexed subset of the new path with signed sum zero. Let x_L,x_R∈{0,1} be the two split-vertex indicators, and y∈{0,1} the new edge indicator. Its new-edge digit is d=2y−x_L−x_R∈{−2,−1,0,1,2}. Write the total signed sum as T+dw, where T is the contribution of the old edges using the corresponding new vertex indicators.
+
+If d=0, then x_L=x_R=y, since x_L+x_R=2y and indicators are binary. Merge the split vertices, giving an indexed old-path subset with signed sum T=0. Signed primitivity of the old path forces all its indicators equal, and the new edge and both split vertices have that same value. Thus the new subset is empty or full.
+
+If d=1, then y=1 and exactly one split vertex is selected. The signed contribution from old edges is bounded below by −2S+min(a,b): the all-negative old-edge contribution −2S would require every relevant vertex incidence selected and all old edge entries omitted, but the omitted split vertex removes at least one incident weight, either a or b, from that negative contribution. Every other change from all-negative selection can only increase T. Therefore
+\[
+T\ge -2S+\min(a,b)>-w.
+\]
+So T+w cannot vanish.
+
+If d=2, the old contribution satisfies |T|≤2S because each old-edge digit lies in [−2,2]. As w>S (since min(a,b)<S), T+2w>0. Finally complementing the indexed subset replaces every edge digit by its negative, so the d=−1 and d=−2 cases reduce to the two positive cases just excluded.
+
+All possible d have been considered. The only zero signed subsets are empty and full. This proves the lemma. ∎
+
+This insertion bound is sufficient, not claimed minimal. It avoids any need to solve the new subset-sum problem numerically.
+
+## 3. Recursive path and cubic rate
+
+Start with the two-edge path (1,3). Its positive magnitudes (2,6) and negative magnitudes (1,4,3) have subset-sum intersection {0,8}; it is signed-primitive.
+
+At each step insert the new edge between the largest and second-largest edges, which are initially adjacent. If those weights are a_n and a_{n−1}, the safe rule is
+\[
+a_{n+1}=2S_n-a_{n-1}+1.
+\]
+The new weight exceeds a_n, since S_n≥a_n+a_{n−1}. It is adjacent to the previous largest edge, so the two largest remain adjacent and the process continues indefinitely. The safe lemma proves every generated path signed-primitive. We have a_1=1, a_2=3, S_2=4, and a_3=8.
+
+Using S_n=S_{n−1}+a_n and the insertion formula for a_n gives, for n≥3,
+\[
+\begin{aligned}
+a_{n+1}&=2S_{n-1}+2a_n-a_{n-1}+1\\
+&=3a_n-a_{n-1}+a_{n-2}.
+\end{aligned}
+\]
+Thus its characteristic polynomial is p(z)=z^3−3z^2+z−1.
+
+Writing z=y+1 transforms p into y^3−2y−2, which has only one real root: its local maximum at y=−√(2/3) is (4/3)√(2/3)−2<0 and its local minimum is likewise negative. The real root λ lies between 2.76 and 2.78. The other two roots are nonreal conjugates, and their product with λ is one, so their common magnitude is 1/√λ<1. The roots are distinct. The standard solution of a constant-coefficient recurrence therefore has form a_n=Cλ^n+O(λ^{−n/2}). The coefficient C is positive: if zero then a_n tends to zero, impossible for a strictly increasing positive integer sequence, and if negative it eventually becomes negative. Hence a_n=Θ(λ^n) and S_n=Θ(λ^n).
+
+For each sufficiently large modulus choose the largest n with 2S_n+1≤m. The bounds S_n=Θ(λ^n) and monotonicity imply n=log_λ m+O(1). The signed-primitive target gives I=1 and L≥(n+1)/2 by Section 1, so
+\[
+\lfloor L\rfloor-I\ge\left\lfloor\frac{n+1}{2}\right\rfloor-1
+=\frac{\log m}{2\log\lambda}-O(1).
+\]
+This proves the theorem.
+
+## 4. Supplementary exact replay
+
+The following standalone standard-library verifier checks the initial path, successive safe insertions, adjacency of the two largest weights, the cubic recurrence, signed primitivity by independent subset-sum bitsets, and the exact fractional atom covers on small generated paths. It does not extrapolate a recurrence from the checks; the recurrence and signed-primitive property were proved above for all n.
+
+```python
+from collections import Counter
+from fractions import Fraction as F
+from itertools import combinations
+def magnitudes(w):
+    return [2*x for x in w],[w[0]]+[a+b for a,b in zip(w,w[1:])]+[w[-1]]
+def subsets(a):
+    return {sum(t) for k in range(len(a)+1) for t in combinations(a,k)}
+def bits(a):
+    z=1
+    for v in a:z|=z<<v
+    return z
+def primitive(a,m):
+    return sum(a)%m==0 and all(sum(t)%m
+        for k in range(1,len(a)) for t in combinations(a,k))
+def check(w):
+    P,Q=magnitudes(w)
+    H=sum(P);m=H+1
+    assert H==sum(Q)
+    assert bits(P)&bits(Q)==(1|(1<<H))
+    if len(w)<=8:assert subsets(P)&subsets(Q)=={0,H}
+    X=Counter(a%m for a in P+[-q for q in Q])
+    c=Counter()
+    for v,q in enumerate(Q):
+        a=[(-q)%m]*2
+        if v>0:a.append(P[v-1]%m)
+        if v<len(P):a.append(P[v]%m)
+        assert primitive(a,m)
+        for z in a:c[z]+=F(1,2)
+    assert c==X and sum(c.values())==2*len(w)+1
+w=[1,3];a=[1,3]
+for n in range(2,14):
+    assert len(w)==n and sum(w)==sum(a)
+    check(w)
+    J=sorted(range(n),key=lambda i:w[i],reverse=True)[:2]
+    assert abs(J[0]-J[1])==1
+    new=2*sum(w)-min(w[i] for i in J)+1
+    assert new>max(w)
+    if n>=3:assert new==3*a[-1]-a[-2]+a[-3]
+    print(n,max(w),2*sum(w)+1)
+    w.insert(max(J),new);a.append(new)
+print("12 safe path sizes, primitive bitsets, recurrence and covers passed")
+```
+
+---
+
+## Source: [r8-positive37-one-zero-five-midpoint-valuations.md](r8-positive37-one-zero-five-midpoint-valuations.md)
+
+Source blob: `4a2233df7da5901b9f40dc7495e34b45892fe1c6`.
+
+# At least five midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact local-field, feature-rank and pole obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Four-midpoint necessary condition](r8-positive37-one-zero-four-midpoint-valuations.md).
+
+**Theorem (restricted).** In the 36-node spherical design induced by a positive 37-term representation of the eight-dimensional radial quartic with exactly one zero coordinate in its normalized flattening defect, suppose all 36 signed nonzero defects lie in a common real number field F. At every place v of F above 7, normalized by integer values and e=v(7), at least five defects must have valuation exactly e/2. No sign-balance assumption is needed. This advances the prior bound of four midpoint defects. It does not resolve the unrestricted positive rank-37 question.
+
+## 1. Local setup and preceding rank constraints
+
+The established one-zero reduction supplies 36 unit vectors, signed nonzero defects rho_i and weights alpha_i=(35+rho_i²)^(-1) of total one. Their Gram G has rank at most seven, diagonal one, distinct entries (-7 ± sqrt(14(35−9rho_i rho_j)))/63. In addition to the mass equation, we use
+
+    sum alpha_i rho_i=0,  sum alpha_i x_i=0,  sum alpha_i rho_i x_i=0.
+
+These follow from the 35-dimensional real feature map phi(x)=(1,sqrt(7)x,sqrt(63/2)(xx^T−I/7)). Its feature matrix Phi satisfies Phi^T Phi=W^(-1)−rho rho^T, where W=diag(alpha_i). The fact that rho^T W rho=1 gives Phi W rho=0 and makes (Phi W^(1/2))^T(Phi W^(1/2)) a rank-35 orthogonal projection. Therefore Phi W Phi^T=I, whose constant-linear off-block yields the unweighted-by-defect vector identity; the constant and linear coordinates of Phi W rho=0 yield the two defect identities.
+
+Extend v to a finite field containing the Gram entries, chosen fourth root of 7, square roots of the defects and a square root of −5. Write k for the residue field of characteristic seven. As in the preceding four-midpoint paper, classify nodes into low (v(rho_i)<e/2), middle (e/2) and high (>e/2), with sizes l,m,h. Put t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1), and u_i=residue(t_i) for middle nodes, so u_i!=0; high nodes have residue zero. Scale low Gram rows and columns by 7^(1/4)/sqrt(rho_i), leaving other rows and columns unchanged, and reduce the resulting integral matrix to R. The earlier local calculations give rank R<=7, low residue block S with S∘S=6(J−I), zero low-high block, and nonzero low-middle squared entries 6u_i. The middle/high residue block C has diagonal one and distinct entries satisfying
+
+    P(C_ij)=−2u_i u_j,  P(c)=2c²+2c−1.
+
+Here set u_i=0 for high nodes. In particular any distinct pair involving a high node has c=(-1±eta)/2 with eta²=3, and the high feature Gram P(C_high) is 3I. The same low/high rank constraints apply:
+
+    l−[l≡1 (mod 7)] <= r_L(r_L+1)/2,
+    h <= r_H(r_H+3)/2,    r_L+r_H<=7.
+
+The preceding paper excluded m<=3. Now suppose m=4. Enumerating l+h=32 under the rank constraints gives exactly (l,h)=(1,31) or (0,32), in both cases r_H=7. The low vector in the first case is orthogonal to a full rank-seven high span yet has nonzero middle pairings, impossible in a nondegenerate bilinear representation of R. Thus l=0,h=32, and the unscaled ordinary Gram is integral with residue C=R of rank seven.
+
+Choose seven high indices whose residue Gram principal minor is nonsingular. Such a principal minor exists because in a nondegenerate rank-seven representation of the high block, seven coordinate columns forming a basis have nonsingular Gram. The corresponding lifted principal minor B of G is integral with unit determinant. Express each actual vector x_i in this basis using coordinates B^(-1)G[I,i]; they are integral, with pairing B and norm one. We use the same letter x_i for these local coordinates and write their reductions explicitly when needed. In particular all vector moment identities above hold in these coordinates. They imply
+
+    sum b_i=7,  sum t_i b_i=0,
+    sum b_i x_i=0,  sum t_i b_i x_i=0.
+
+## 2. Feature complement and repeated residue geometry
+
+Use feature vectors z(x)=(x,x⊗x), of dimension 7+28=35, with the quadratic block represented as a symmetric tensor. Their bilinear form M_0 is block diagonal by degree and pairs unit vectors by
+
+    M_0(z(x_i),z(x_j)) = (9 c_ij²+2 c_ij−1)/2 = K(c_ij)/7.
+
+The coefficients of the quadratic form are integral in the chosen coordinates (2 is a unit); the expression −1 means the product of their norm functionals. More explicitly the quadratic block pairs tensor products by (9/2) times the induced tensor inner product minus (1/2) times the product of the traces relative to B. Consequently the exact feature Gram is
+
+    M_0(z_i,z_j)= [i=j]/b_i − t_i t_j.
+
+On reduction its unit-vector pairing is P(c)/2. The 32 high residue features are orthogonal to one another and have norm 3/2=5, nonzero, so span a nondegenerate 32-dimensional subspace. Each middle residue feature belongs to its three-dimensional orthogonal complement. No separate assumption on the nonsingularity of the full feature form is required for this complement dimension: the 32 corresponding pairing functionals are independent.
+
+We first exclude four distinct middle coordinate vectors in k. As in the preceding paper, any three distinct unit coordinate vectors have linearly independent z-features: a full-support dependence among three would give X diag(a_i) X^T=0 for their coordinate matrix X, with nonzero coefficients a_i, so its row space is totally isotropic in a nonsingular three-dimensional form and has dimension at most one. That admits at most two proportional unit vectors. Two proportional features necessarily have the same coordinate vector since their linear and quadratic scaling factors must agree. Thus if four distinct middle coordinate vectors had dependent features in the three-dimensional complement, their dependence would have all four coefficients nonzero. It would give
+
+    sum a_i x_i=0,  sum a_i x_i⊗x_i=0,  sum a_i=0,
+
+where the last equality follows by contracting the quadratic dependence with the norm functional. For Y with augmented columns (1,x_i), these identities imply Y diag(a_i) Y^T=0. Its row space is totally isotropic in a nonsingular four-dimensional form, hence rank Y<=2. Thus the four coordinate vectors lie on an affine line. Since four distinct points on that line have norm one, the degree-at-most-two norm polynomial along it is identically one. Its direction has zero squared norm and is orthogonal to one base point, so every pair of these coordinate vectors has inner product one.
+
+Whenever distinct middle nodes have the same residue coordinate vector (or otherwise have inner product one), the residue feature equation P(1)=3=−2u_i u_j gives u_i u_j=2. In the four-distinct affine-line case, this holds for every pair, hence all u_i are identical with square 2. All four are then singular middle weights of the same residue sign. We exclude this below. In all other cases at least two coordinate vectors coincide. Comparing their pairings with any different middle coordinate vector forces their associated u_i equal, because that third u is nonzero. If all four coincide then every pair of u_i has product 2 and the same equality follows. Thus there is a repeated pair of middle coordinate vectors whose associated u_i are equal to some u with u²=2. These nodes have poles in their b_i, as 5+u²=0 in k.
+
+## 3. Pole sums and the one-sign case
+
+Call a middle node singular if its residue u_i²=2; its b_i has negative valuation. Choose t_0²=−5 with residue u. Every singular node has residue epsilon*u for epsilon=+1 or −1, and the exact identity
+
+    t_i b_i=epsilon*t_0 b_i + 1/(t_i+epsilon*t_0)
+
+holds by factoring the denominator. The correction term is integral and has residue 1/(2epsilon*u). Non-singular middle nodes have integral b_i with residue A_i=1/(5+w_i²), where w_i is their nonzero residue t_i, and high nodes have b_i residue 1/5 and t_i b_i residue zero.
+
+Apply the four equations in Section 1 to f_i=1 and to f_i=x_i. The singular sign-group sums B_+(f),B_-(f) of b_i f_i have integral sum by the mass or vector-centroid equation; their difference times t_0 is integral by the defect equation and the displayed correction identity. As 2 and t_0 are units, both sign-group sums are integral. In particular a sign group cannot have just one singular node (use f=1). Thus, given the repeated singular pair from Section 2, either all singular nodes have residue u, or there are exactly two singular nodes of each residue sign. The all-singular equal-residue case identified in the four-distinct affine-line argument belongs to the first alternative, even if their coordinate vectors are distinct.
+
+Suppose there is just one singular residue sign u. Let s be the number of singular nodes, so 2<=s<=4. In the following equations f denotes the residues of either 1 or x_i. Reducing the defect equation gives
+
+    u B(f)+ sum_singular f_i/(2u) + sum_nonsingular w_i A_i f_i=0,
+
+where B(f) is the residue of the integral singular aggregate. Substitution into the mass/centroid equation, using u²=2 and 5=−u², gives the identity
+
+    (1/5) sum_high f_i = (1/4) sum_singular f_i
+                         + sum_nonsingular c_i f_i,
+    c_i=1/[u(w_i+u)].
+
+All denominators here are nonzero. For f=1, the sum of the coefficients on the right is h/5, an element of the prime field F_7. For f=x_i, take the inner product with any high coordinate vector x_j. Every distinct pair involving a high vector has inner product (-1±eta)/2 with eta²=3. If all right-hand coefficients are in F_7, the resulting equality is impossible: its constant-term mismatch between left and right is
+
+    (1/5)(1−(h−1)/2)+(h/5)/2 = 3/10 = 1 in F_7,
+
+where every remaining term is a prime-field multiple of eta. The elements 1 and eta are linearly independent over F_7 because 3 is nonsquare in F_7. This excludes s>=3, since there is at most one non-singular coefficient and the scalar identity forces it into F_7. In particular it excludes the all-singular affine-line case.
+
+If s=2 there are two non-singular nodes with residue coordinate vectors A,B. Their coefficients sum to an element of F_7. For any high node, if its signs in the two pairings with A and B agree, their combined eta coefficient also lies in F_7, producing the same constant-term contradiction. Therefore every high node must have opposite signs in these two pairings. It follows that every high vector x satisfies the affine equation
+
+    <x,A+B>=−1.
+
+For each of the seven independent linear coordinate functionals q on k^7, the polynomial q(x)(<x,A+B>+1) then vanishes at every high node. These are seven independent linear functionals on the 35-dimensional space of linear-plus-quadratic features, because their linear parts q are independent. Consequently the high feature span has dimension at most 28, contradicting its 32 independent features. The one-sign case is fully excluded.
+
+## 4. Opposite singular signs and tangent feature limits
+
+It remains to consider two singular nodes near +t_0 and two near −t_0. From Section 3 the scalar and vector aggregates B_± are integral. In each sign group separately write its two indices as 1,2 for the following local argument. Because b_1,b_2 both have negative valuation and b_1+b_2 is integral, they have the same negative valuation and b_1/b_2 reduces to −1. The integral vector sum gives
+
+    b_1(x_1−x_2)=B_vector−(b_1+b_2)x_2,
+
+an integral vector. Thus x_1−x_2 has strictly positive coordinate valuations; the two residue coordinate vectors coincide. Let A be the resulting vector for the positive sign group and B' for the negative sign group. They are distinct: their cross residue feature pairing is −u(−u)=2 in M_0, while a unit feature has norm 5.
+
+The high scalar mass has residue h/5=32/5=5. Thus the scalar sum of the two sign aggregates is −5=2. Their defect equation gives equal residues of these sums, because the two correction terms in each group cancel across the opposite signs. Each B_±(1) therefore has residue 1.
+
+For a single sign group whose residue of t_i is v_0=±u, define its tangent feature as the residue
+
+    w = reduction of b_1(z(x_1)−z(x_2)).
+
+This is well-defined and integral: the linear difference was shown integral after multiplication, and the quadratic difference factors as a sum of products of it with integral coordinate vectors. If d is the linear component and X the repeated residue coordinate vector, then
+
+    w=(d, X⊗d+d⊗X),    <X,d>=0.
+
+The tangency follows by multiplying the difference of the two unit norms by b_1 and reducing, giving 2<X,d>=0. Also
+
+    b_1(t_1−t_2) = (1−b_1/b_2)/(t_1+t_2)
+
+has residue 1/v_0. Its pairings with all high features vanish on reduction, from the exact feature Gram and the positive valuation of high t_i. Hence both tangent features w_+,w_- lie in the same three-dimensional complement as the middle features.
+
+The exact feature Gram gives all needed residue pairings in this complement. The two repeated features z_A=z(A), z_B=z(B') have norms 5, cross pairing 2. For a tangent feature of either sign, its squared norm is the residue of
+
+    (b_1/b_2)(b_1+b_2) − [b_1(t_1−t_2)]²,
+
+which equals −1−1/u²=2 in k. Its own-group pairing, calculated against z(x_2), is the residue of −b_1(t_1−t_2)t_2−b_1/b_2, which equals zero. Its opposite-group pairing is −(1/v_0)(−v_0)=1. The two tangent cross pairings use four distinct original nodes, so their value is −(1/u)(−1/u)=1/u²=4. Summarized in the order z_A,z_B,w_+,w_-, the symmetric pairing table is
+
+    [[5,2,0,1], [2,5,1,0], [0,1,2,4], [1,0,4,2]]   (mod 7).
+
+The first three have Gram determinant 37=2 in k, thus are a basis of the three-dimensional complement. Solving for w_- using its pairings with them gives
+
+    w_- = 5z_A + 2z_B + w_+ = 2(z_B−z_A)+w_+.
+
+Let d_+,d_- be the linear components of the two tangent features and V=B'−A!=0. The linear part of this equation gives d_-=d_++2V. Its homogeneous quadratic part gives
+
+    B'⊗d_-+d_-⊗B' − A⊗d_+−d_+⊗A = 2(B'⊗B'−A⊗A).
+
+Substituting d_- and simplifying yields
+
+    V⊗(d_++V)+(d_++V)⊗V=0.
+
+Over a field of characteristic not two, for V!=0 this forces d_++V=0: applying a linear functional nonzero on V to one factor first makes the other vector proportional to V, and the remaining factor of 2 forces its coefficient to vanish. Therefore d_+=A−B'. Tangency <A,d_+>=0 implies <A,B'>=1. But two unit vectors with inner product one have M_0 feature pairing 5, contradicting the opposite-residue pairing 2. This excludes the last case and completes the theorem.
+
+## 5. Scope and reproduction
+
+The proof uses local residue ranks, exact pole identities and first-order differences, without numerical approximations or a computational search over real coordinates. It rules out exactly four midpoint defects in addition to the previous exclusion of fewer than four. Every place above seven of a common number field for hypothetical one-zero defects must thus have even ramification index and at least five half-valuation defects. More midpoint defects, nonalgebraic defects, the zero-free branch and unrestricted rank 37 remain outside this result.
+
+The independent finite arithmetic verifier below confirms the size table, all residue constants and the tangent pairing solution over F_7. The argument works unchanged over any extension residue field of characteristic seven.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x)
+    return x.numerator*pow(x.denominator,-1,7)%7
+
+m=4;cases=[]
+for h in range(37-m):
+    l=36-m-h
+    rl=next(r for r in range(37) if r*(r+1)//2>=l-int(l%7==1))
+    rh=next(r for r in range(37) if r*(r+3)//2>=h)
+    if rl+rh<=7:cases.append((l,h,rl,rh))
+assert cases==[(1,31,0,7),(0,32,0,7)]
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert mod7(F(3,10))==1
+assert mod7(F(-32,5))==2
+assert mod7(F(-1)-F(1,2))==2
+# Pairings in M_0: feature norms 5, opposite signs 2,
+# tangent norms 2, own-group pairing 0, opposite-group 1, cross tangent 4.
+T=[[5,2,0,1],[2,5,1,0],[0,1,2,4],[1,0,4,2]]
+Q=[row[:3] for row in T[:3]]
+det=(Q[0][0]*(Q[1][1]*Q[2][2]-Q[1][2]*Q[2][1])
+    -Q[0][1]*(Q[1][0]*Q[2][2]-Q[1][2]*Q[2][0])
+    +Q[0][2]*(Q[1][0]*Q[2][1]-Q[1][1]*Q[2][0]))
+assert det%7==2
+sol=[]
+for a in range(7):
+ for b in range(7):
+  for c in range(7):
+   if all(sum(x*y for x,y in zip(row,(a,b,c)))%7==T[i][3] for i,row in enumerate(Q)):
+    sol.append((a,b,c))
+assert sol==[(5,2,1)]
+assert 5%7==(-2)%7 and 5!=2
+print('Four-midpoint low/high size cases:',cases)
+print('High row constant mismatch:',mod7(F(3,10)))
+print('Tangent Gram basis determinant:',det%7)
+print('Tangent relation coefficients:',sol[0])
+print('Four midpoint defects excluded.')
+
+```
+
+Exact output:
+
+```text
+Four-midpoint low/high size cases: [(1, 31, 0, 7), (0, 32, 0, 7)]
+High row constant mismatch: 1
+Tangent Gram basis determinant: 2
+Tangent relation coefficients: (5, 2, 1)
+Four midpoint defects excluded.
 ```
