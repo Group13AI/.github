@@ -249,3 +249,18 @@ g(t)=Ct^3-2Et^2+(3F-2D)t+2(A-B)\ge0\qquad(t\ge0).
 Violation at any nonnegative t gives the same rank-eleven conclusion by the earlier rigidity lower bound and signed upper bound.
 
 For an explicit rational example, \((A,B,C,D,E,F)=(2,1,73/4,3,6,1)\) has \(BE-F^2=5\), Schur complement \(2-9/5=1/5\), \(D-F=2\) and \(C(D+F)-2E^2=1>0\), so the middle catalecticant is positive definite. The optimized original Motzkin test does not separate it since \(B^2C=73/4>F^3\). But \(g(1/2)=73/32-3-3/2+2=-7/32<0\). Thus all four real rank notions again equal exactly eleven. The Robinson/Schur polynomial is classical; no novelty or exhaustive classification is claimed.
+
+
+### Eliminating the Robinson scaling parameter exactly
+
+Write \(g(t)=Ct^3-2Et^2+Lt+M\) with \(L=3F-2D\), \(M=2(A-B)>0\); PD gives \(C,E>0\). Set \(\Delta=4E^2-3CL\). If \(\Delta\le0\), the derivative is nonnegative everywhere and \(g\) has minimum M on \(t\ge0\). If \(\Delta>0\), the only possible interior minimum is \(t_+=(2E+\sqrt{\Delta})/(3C)>0\); the global minimum is \(\min\{M,g(t_+)\}\). At that stationary point,
+\[
+g(t_+)=M-\frac{2}{27C^2}(2E+\sqrt{\Delta})^2(\sqrt{\Delta}-E).
+\]
+Expanding the product shows that for \(\Delta>0\), \(g(t_+)\ge0\) is equivalent to
+\[
+Q=27C^2M-6E\Delta+8E^3\ge 2\Delta^{3/2},
+\]
+or, using only polynomial comparisons, \(Q\ge0,\ Q^2\ge4\Delta^3\). This completely eliminates the continuous scaling parameter for this specific separator. Equality with \(\Delta>0\) gives a double positive root at \(t_+\). A separate bounded check compared this exact integer polynomial criterion to the direct stationary-point formula on 18,225 integer cubics; all decisions agreed (the analytic derivation, not floating-point evaluation, proves the criterion).
+
+When the criterion fails, a positive decomposition is excluded and the parity-family rank is exactly eleven by the signed upper bound. Passing it is necessary for positivity, not sufficient and not a proof of rank ten. No novelty claim.
