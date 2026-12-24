@@ -377,3 +377,25 @@ For the ordinary real border-rank-two quartic bound, \(\delta=D+B^2\) exactly by
 \frac{\sigma_2^2-\sigma_3^2}{2\sigma_2^2}\,d_\times^2.
 \]
 It improves the previous constant and holds for \(0<b<1\). Sharpness of the projector inequality does not establish sharpness of this final tensor approximation lower bound, because the crossed rank restriction is additional. The formula uses standard matrix orthogonal projection and singular value identities; no novelty claim.
+
+
+### Exact crossed distance from two blocks
+
+For \(0<b<1\), set \(h=b/3,\Delta=\sqrt{(1-b^2)^2+4h^2}\), \(\ell=\lambda_-=(1+b^2-\Delta)/2\). The removed eigencomponent \(\lambda_- vv^\top\) in the middle diagonal block has entries \(\alpha,-\beta,-\beta,\gamma\), where
+\[
+\alpha=\tfrac{\ell}{2}(1-(1-b^2)/\Delta),\quad
+\gamma=\tfrac{\ell}{2}(1+(1-b^2)/\Delta),\quad
+\beta=\ell h/\Delta.
+\]
+The crossed truncation blocks are
+\[
+D=\begin{pmatrix}1-\alpha&h\\h&b^2-\gamma\end{pmatrix},
+\quad O=\begin{pmatrix}h&h+\beta\\h+\beta&h\end{pmatrix}.
+\]
+The first block is positive definite: the original retained middle diagonal block has positive diagonals, off-diagonal \(h+\beta\) and determinant zero; replacing the off-diagonal by \(h<h+\beta\) increases the determinant strictly. Its eigenvalues are
+\[
+\mu_\pm=\tfrac12\left[1+b^2-\ell\pm\sqrt{(1-\alpha-b^2+\gamma)^2+4h^2}\right].
+\]
+The singular values of \(O\) are \(2h+\beta,\beta\). Consequently \(d_\times^2\) is exactly the sum of the two smallest members of \(\{\mu_+^2,\mu_-^2,(2h+\beta)^2,\beta^2\}\), equivalently the minimum over six pairwise sums. This evaluates the improved lower bound \(\ell^2+(4h^2-\ell^2)d_\times^2/(8h^2)\) without deciding the spectral ordering by cases.
+
+For illustration, the resulting bare/sharpened/reflected upper squared-error values, rounded (not certified decimal intervals), are: at \(b=1/4\), \(0.003041546/0.003052220/0.003071772\); at \(b=1/2\), \(0.046066434/0.046698500/0.048365812\); at \(b=3/4\), \(0.201653036/0.205648350/0.236284427\). The algebraic expressions above, not the rounded table, are the rigorous bounds. They remain separate lower and upper bounds rather than an exact unrestricted optimum.
