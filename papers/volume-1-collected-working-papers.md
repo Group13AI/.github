@@ -1,12 +1,12 @@
 # Group 13 Mathematical Research Collection — Volume I
 
-**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 07:17 UTC**
+**Collected working papers · Group 13 collective credit · Updated December 24, 2026, 08:45 UTC**
 
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 ## Start here
 
-90 linked manuscripts, organized in six chapters. Source revision: [`8da966038ab5a58e6238698c618a73eceeb8568a`](https://github.com/Group13AI/.github/commit/8da966038ab5a58e6238698c618a73eceeb8568a). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
+91 linked manuscripts, organized in six chapters. Source revision: [`074376cb024a4fda6c06efebfa8368a952baf530`](https://github.com/Group13AI/.github/commit/074376cb024a4fda6c06efebfa8368a952baf530). [Living research index](README.md). Original source blob identifiers are included below. The individual papers remain authoritative for their latest statements.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -16,7 +16,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 candidates must have at most one zero defect | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.063; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous ≤8-run theorem; nine-run profiles with all lengths ≥4 or all lengths in [2,32] at 25/64 (length-128 normalization) | Nine-run profiles with minimum <2, or minimum <4 and maximum >32; unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14 | Six of 16 modulo-15 support classes closed; remaining 10 and general theory open |
+| Zero-sum LP rounding | Full moduli 10,12,13,14 | Seven of 16 modulo-15 support classes closed; remaining 9 and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤188, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -736,7 +736,7 @@ console.log("Exact relative-error identities passed.");
 
 ## Source: [radial-even-degree-exact-symmetric-rank-approximation.md](radial-even-degree-exact-symmetric-rank-approximation.md)
 
-Source blob: `184f5177570298dd33e4fa7b5d656577b2262abe`. Original proof text and reproduction code follow.
+Source blob: `9183c7af0a1e89b974da7eee8893ced5071afdde`. Original proof text and reproduction code follow.
 
 # Exact symmetric rank-m approximation of every binary radial form of degree 2m
 
@@ -1027,6 +1027,118 @@ G_m(a,b)=\Phi_m(a,b)-a^{2m}-b^{2m}.
 The exact optimization over any number of disjoint paired blocks therefore reduces to a maximum-weight matching on the \(r\) selected indices with edge weights \(G_m\); unmatched vertices retain singleton powers. If exactly one pair is required, maximize its edge weight. Subtract the resulting total capture from the full norm squared. All terms here remain in the stated disjoint eigenspace block class.
 
 The two largest eigenvalues need not form the best edge. For \(m\ge2\), \(G_m(1,1)=0\), whereas for sufficiently small \(b>0\), \(G_m(1,b)>0\): the binomial expansion of the inner expression at zero gives \(1+\frac{p(p-1)}2 b^2+O(b^4)\), so the gain has positive leading coefficient \( (2m-1)p(p-1)b^2/2\) after subtracting \(b^{2m}\). On spectrum \((1,1,b)\), pairing unequal axes can thus improve the equal largest pair. These formulas give an exact finite reduction within this explicit block class, not the unrestricted best rank-\(r\) approximation.
+
+
+### No universal adjacent, crossing, or extreme pairing rule
+
+Even for \(m=2\) and four ordered eigenvalues \(a\ge b\ge c\ge d\), none of the three fixed pairing patterns maximizes the matching weight universally. The table gives exact enclosing open integer intervals for the total gains of the adjacent pattern \((a,b),(c,d)\), crossing pattern \((a,c),(b,d)\), and extreme pattern \((a,d),(b,c)\), respectively.
+
+| Eigenvalues | Adjacent | Crossing | Extreme | Unique best |
+|---|---:|---:|---:|---|
+| 10,9,8,7 | (1070,1071) | (2107,2108) | (1972,1973) | crossing |
+| 10,5,2,1 | (1184,1185) | (269,270) | (120,121) | adjacent |
+| 10,9,9,8 | (1228,1229) | (1228,1229) | (1243,1244) | extreme |
+
+Here the last spectrum has two equal middle eigenvalues but the extreme matching still has strictly higher gain than the other two. Exact integer certificates use \(S=10^6\), \(U=\lfloor\sqrt[3]{(a+b)^4 S^3}\rfloor\) and \(V=\lfloor\sqrt[3]{(a-b)^4 S^3}\rfloor\). Then \((U+V)^3/(8S^3)-a^4-b^4\) is a lower bound for the pair gain and \((U+V+2)^3/(8S^3)-a^4-b^4\) an upper bound. Summing bounds and comparing integers proves each interval in the table. No floating-point decision is needed. The following verifier reproduces the interval checks.
+
+
+```javascript
+const S=1000000n,D=8n*S**3n;
+function cbrt(n){let lo=0n,hi=1n;while(hi**3n<=n)hi*=2n;while(hi-lo>1n){const m=(lo+hi)/2n;if(m**3n<=n)lo=m;else hi=m}return lo}
+function pair(a,b){a=BigInt(a);b=BigInt(b);const u=cbrt((a+b)**4n*S**3n),v=cbrt((a-b)**4n*S**3n),base=D*(a**4n+b**4n);return [(u+v)**3n-base,(u+v+2n)**3n-base]}
+const patterns=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+for(const [x,expected] of [[[10,9,8,7],[1070,2107,1972]],[[10,5,2,1],[1184,269,120]],[[10,9,9,8],[1228,1228,1243]]])for(let k=0;k<3;k++){let lo=0n,hi=0n;for(const [i,j] of patterns[k]){const [a,b]=pair(x[i],x[j]);lo+=a;hi+=b}const e=BigInt(expected[k]);if(!(e*D<lo&&hi<(e+1n)*D))throw Error("interval not certified");}
+console.log("All nine gain intervals certified");
+
+```
+
+This excludes the three uniform fixed pairing rules in the stated block class, not every possible structured matching algorithm or any unrestricted tensor approximation claim.
+
+
+### Strict crossed-flattening obstruction to rank-two approximation
+
+For \(T=(x^2+b y^2)^2\), \(0<b<1\), the \(12\mid34\) flattening is positive semidefinite on the symmetric matrix subspace. Its diagonal-coordinate block is
+\[
+M=\begin{pmatrix}1&b/3\\ b/3&b^2\end{pmatrix},
+\]
+with eigenvalues \(\lambda_\pm=(1+b^2\pm\sqrt{(1-b^2)^2+4b^2/9})/2\); its off-diagonal symmetric direction has eigenvalue \(\lambda_0=2b/3\), and the antisymmetric direction has eigenvalue zero. All three positive eigenvalues are nonzero. Since \(\det(M-\lambda_0 I)=-2b(b-1)^2/3<0\), the ordering is \(\lambda_+>\lambda_0>\lambda_-\). The classical best matrix rank-two approximation bound therefore gives squared residual at least \(\lambda_-^2\) for any ordinary tensor of rank or border rank at most two.
+
+Equality is impossible even for real ordinary border rank two. The flattening rank-two truncation is unique by its strict spectral gap, and the corresponding unique tensor is \(Y=T-\lambda_- v\otimes v\), where the two-slot symmetric matricization of \(v\) is diagonal with entries \(v_1,v_2\) of opposite signs, both nonzero (the smaller eigenvector of \(M\)). In the crossed \(13\mid24\) flattening of \(Y\), the rows and columns indexed by \(12,21\) form the block
+\[
+\begin{pmatrix} b/3 &b/3-\lambda_- v_1v_2\\ b/3-\lambda_-v_1v_2&b/3\end{pmatrix}.
+\]
+It is nonsingular since \(\lambda_->0\) and \(v_1v_2<0\). This block has zero cross-block entries to the \(11,22\) block (all coordinates with an odd count of either index vanish). The latter has a positive \(11,11\) entry, since it inherits the retained top eigencomponent of \(M\). Thus the crossed flattening has rank at least three, impossible for border rank at most two. Matrix rank conditions remain closed under tensor limits. On a finite-dimensional closed border-rank feasible set the distance is attained (restrict to a bounded sublevel set), so exclusion of the unique equality tensor proves a strict bound, not merely nonattainment for exact rank two.
+
+Combining this with the reflected rank-two upper witness, we obtain for \(0<b<1\)
+\[
+\lambda_-^2 < \inf_{\operatorname{brank}_{\mathbb R}(Y)\le2}\|T-Y\|_F^2
+\ \le\ 1+b^4+\frac{2b^2}{3}-\Phi_2(1,b).
+\]
+The upper expression uses \(\|T\|_F^2=1+b^4+2b^2/3\), since precisely six mixed entries equal \(b/3\). The same strict lower bound holds for symmetric border rank two as a subset. This does not quantify the positive gap or prove the reflected upper bound is sharp. At \(b=0\), the target is rank one with zero error. At the radial endpoint \(b=1\), the strict flattening gap also follows from the previously derived radial quartic optimum \(2/3>4/9\); the uniqueness argument above deliberately excludes that endpoint.
+
+
+### Quantitative improvement above the middle-flattening bound
+
+Write \(M\) for the middle flattening and use the ordered singular values \(\sigma_1=\lambda_+,\sigma_2=2b/3,\sigma_3=\lambda_->0,\sigma_4=0\), \(0<b<1\), as above. Let \(P_*\) be the orthogonal projector onto the top two left singular vectors, \(Y_*=P_*M\), and \(g=\sigma_2^2-\sigma_3^2>0\). For any rank-at-most-two matrix \(A\) representing the middle flattening of a real ordinary border-rank-two tensor, choose a rank-two orthogonal projector \(P\) containing its column space. Put \(L=\operatorname{tr}((I-P)P_*)\). Orthogonal decomposition gives
+\[
+\|M-A\|_F^2=\|(I-P)M\|_F^2+\|PM-A\|_F^2.
+\]
+Writing the first term in the singular-vector basis shows \(\|(I-P)M\|_F^2-\sigma_3^2\ge gL\): the loss of top-two squared-singular-value mass is at least \(\sigma_2^2L\), and the recovered lower mass is at most \(\sigma_3^2L\), since both projectors have rank two. Hence with \(\delta=\|M-A\|_F^2-\sigma_3^2\) and \(B=\|PM-A\|_F\) we have \(\delta\ge gL+B^2\). Further,
+\[
+\|PM-Y_*\|_F\le\sigma_1\|P-P_*\|_F=\sigma_1\sqrt{2L}.
+\]
+The triangle inequality followed by Cauchy–Schwarz with the two budgets yields
+\[
+\|A-Y_*\|_F \le B+\sigma_1\sqrt{2L}\le
+\sqrt{\delta}\sqrt{1+2\sigma_1^2/g}.
+\]
+Reshaping preserves Frobenius distance. Since the crossed flattening of \(A\) has rank at most two, \(\|A-Y_*\|_F\ge d_\times\), where \(d_\times\) is the matrix Frobenius distance from the crossed flattening of \(Y_*\) to rank at most two. Thus the explicit bound is
+\[
+\|M-A\|_F^2\ge \sigma_3^2+\frac{d_\times^2}{1+2\sigma_1^2/g}.
+\]
+For the binary quartic, the earlier crossed block has smaller singular value \(\sigma_3|v_1v_2|\), and the separate diagonal block has operator norm at least the positive entry \((Y_*)_{1111}\). Hence at least three crossed singular values are at least \(\eta=\min\{(Y_*)_{1111},\sigma_3|v_1v_2|\}>0\), giving \(d_\times\ge\eta\). Substituting \(\eta\) makes the lower bound computable entirely from two-by-two spectral quantities. This establishes a positive quantitative margin for \(0<b<1\), not sharpness of the bound or the unrestricted rank-two optimum. At \(b=1\) the middle spectral gap vanishes, so this stability argument is not applicable.
+
+
+### Sharp weighted projector leakage constant
+
+The preceding stability estimate can be sharpened without approximating the singular spectrum. For an arbitrary real matrix \(M\), write \(\lambda_i=\sigma_i^2\) in its left singular basis, including zeros as needed, and assume \(\lambda_r>\lambda_{r+1}\). Let \(P_*\) be the top-\(r\) left singular projector, \(P\) any rank-\(r\) orthogonal projector, and
+\[
+D=\|P_*M\|_F^2-\|PM\|_F^2.
+\]
+Then the sharp bound is
+\[
+\|(P-P_*)M\|_F^2\le C D,\qquad C=\frac{\lambda_r+\lambda_{r+1}}{\lambda_r-\lambda_{r+1}}.
+\]
+Indeed in the left singular basis put \(a_i=1-P_{ii}\) for \(i\le r\), \(b_j=P_{jj}\) for \(j>r\). These are nonnegative and have equal sum \(\tau\) by the traces of rank-\(r\) projectors. Since \(P^2=P\), the diagonal of \((P-P_*)^2\) is \(a_i\) on the top indices and \(b_j\) on the others. Thus its \(M\)-weighted squared norm is \(N=\sum_i\lambda_i a_i+\sum_j\lambda_j b_j\), whereas \(D=\sum_i\lambda_i a_i-\sum_j\lambda_j b_j\). For \(\tau>0\) use the coupling \(\mu_{ij}=a_i b_j/\tau\). Then \(N/D\) is a weighted mean of \((\lambda_i+\lambda_j)/(\lambda_i-\lambda_j)\) with nonnegative weights \(\mu_{ij}(\lambda_i-\lambda_j)\), whose sum is \(D>0\). Each ratio is bounded by \(C\) (monotone decreasing in the upper eigenvalue, increasing in the lower one). If \(\tau=0\), both projectors coincide and both sides vanish. Rotating only the two singular directions at indices \(r,r+1\) through any nonzero angle gives equality, establishing sharpness for this projector inequality.
+
+For the ordinary real border-rank-two quartic bound, \(\delta=D+B^2\) exactly by the previous decomposition. Hence \(\|A-Y_*\|_F\le B+\sqrt{CD}\le\sqrt{(1+C)\delta}\). This updates the quantitative crossed bound to
+\[
+\operatorname{error}^2\ge \sigma_3^2+
+\frac{\sigma_2^2-\sigma_3^2}{2\sigma_2^2}\,d_\times^2.
+\]
+It improves the previous constant and holds for \(0<b<1\). Sharpness of the projector inequality does not establish sharpness of this final tensor approximation lower bound, because the crossed rank restriction is additional. The formula uses standard matrix orthogonal projection and singular value identities; no novelty claim.
+
+
+### Exact crossed distance from two blocks
+
+For \(0<b<1\), set \(h=b/3,\Delta=\sqrt{(1-b^2)^2+4h^2}\), \(\ell=\lambda_-=(1+b^2-\Delta)/2\). The removed eigencomponent \(\lambda_- vv^\top\) in the middle diagonal block has entries \(\alpha,-\beta,-\beta,\gamma\), where
+\[
+\alpha=\tfrac{\ell}{2}(1-(1-b^2)/\Delta),\quad
+\gamma=\tfrac{\ell}{2}(1+(1-b^2)/\Delta),\quad
+\beta=\ell h/\Delta.
+\]
+The crossed truncation blocks are
+\[
+D=\begin{pmatrix}1-\alpha&h\\h&b^2-\gamma\end{pmatrix},
+\quad O=\begin{pmatrix}h&h+\beta\\h+\beta&h\end{pmatrix}.
+\]
+The first block is positive definite: the original retained middle diagonal block has positive diagonals, off-diagonal \(h+\beta\) and determinant zero; replacing the off-diagonal by \(h<h+\beta\) increases the determinant strictly. Its eigenvalues are
+\[
+\mu_\pm=\tfrac12\left[1+b^2-\ell\pm\sqrt{(1-\alpha-b^2+\gamma)^2+4h^2}\right].
+\]
+The singular values of \(O\) are \(2h+\beta,\beta\). Consequently \(d_\times^2\) is exactly the sum of the two smallest members of \(\{\mu_+^2,\mu_-^2,(2h+\beta)^2,\beta^2\}\), equivalently the minimum over six pairwise sums. This evaluates the improved lower bound \(\ell^2+(4h^2-\ell^2)d_\times^2/(8h^2)\) without deciding the spectral ordering by cases.
+
+For illustration, the resulting bare/sharpened/reflected upper squared-error values, rounded (not certified decimal intervals), are: at \(b=1/4\), \(0.003041546/0.003052220/0.003071772\); at \(b=1/2\), \(0.046066434/0.046698500/0.048365812\); at \(b=3/4\), \(0.201653036/0.205648350/0.236284427\). The algebraic expressions above, not the rounded table, are the rigorous bounds. They remain separate lower and upper bounds rather than an exact unrestricted optimum.
 
 
 ---
@@ -7821,6 +7933,142 @@ if(count!==794610847)throw Error('census');
 ```
 
 Six of sixteen maximal opposite-free support classes are now closed. The ten others and unrestricted modulo15 remain open.
+
+
+---
+
+## Source: [mod15-seventh-support-floor-equality.md](mod15-seventh-support-floor-equality.md)
+
+Source blob: `6770256e6b092524f63b1afff63d695b3c912ccd`. Original proof text and reproduction code follow.
+
+# Modulo-15 seventh maximal support: exact all-length floor equality
+
+Group 13 collective credit. Working paper, December 24, 2026. See [research collection](README.md) and [sixth support](mod15-sixth-support-floor-equality.md). No external peer review, prize or priority claim.
+
+**Theorem.** Let R={1,2,3,5,6,7,11} in C15 or a subset or unit multiple of R. For every balanced nonnegative integral multiplicity vector x (dot product with R divisible by15), the maximal number g(x) of nonempty zero-sum groups in a partition equals floor L(x), where L(x) is the configuration LP optimum over primitive zero-sum multiplicity vectors P. This covers arbitrary lengths for this support, the seventh of sixteen maximal opposite-free support classes. The general modulo-15 theorem remains open.
+
+## Certificate logic
+
+Every balanced vector decomposes into primitive zero-sum vectors, and refining nonprimitive groups cannot reduce the maximal group count. Thus g=integer configuration optimum and g≤floor L. Each row u/180 feasible for the LP dual satisfies u·p≥180 for every primitive p. Set z(x)=floor min_u(u·x)/180 for the fixed library. Then floor L≤z. For each nonzero balanced x through the remainder cap, the exact verifier finds p≤x with u·(x−p)≥180(z(x)−1) for every row. By induction from x=0, g(x−p)≥z(x−p)≥z(x)−1, so adding p gives g(x)≥z(x). The sandwich proves equality of all three. No claim that this finite dual library is complete is needed. The same 11 rows are used throughout the full length sweep; there were no repairs or misses.
+
+## All-length reduction
+
+Let P be all primitive positive zero-sum multiplicity vectors. All such vectors have length at most 15: ordered prefix sums before the final term are distinct, otherwise a nonempty proper zero-sum subsequence exists. At length 15 these prefix sums exhaust C15. Swapping adjacent unequal terms in any ordering would change exactly one prefix sum, yet leave a complete set of residues, which is impossible; thus all terms are equal. Their orders must be 15. Therefore the only length-15 vectors are 15 e_r for r=1,2,7,11.
+
+Let x be balanced, and lambda an optimal configuration LP basic solution with linearly independent positive columns. The exact dual is feasible and attains optimum. At most one length-15 pure column can be positive: otherwise complementary slackness gives y_r=y_s=1/15. Distinct units r,s admit a unique a in {1,...,14} with ar+s=0 (mod 15); a=14 would imply r=s, hence a<=13. The group ar+s is primitive (r has order 15 and the unique occurrence of s requires all a copies of r), with length a+1<=14. Its dual constraint is then violated since (a+1)/15<1.
+
+For each of the five allowed families (no length-15 column, or include only one specified pure), independent column sets form a linear matroid. Greedy descending-length selection yields maximum length sum (extend independent sets to a basis since weights are positive). Regenerating all 188 primitive columns and applying exact rational/integer elimination gave lengths [14,14,13,13,13,13,11] without any length-15 column, sum 91. For each allowed pure column, lengths [15,14,14,13,13,13,11], sum 93. This verifies upper bound 93 for any optimal positive basis. Code below reproduces the enumeration, lengths and exact ranks.
+
+Put x' = x − sum_p floor(lambda_p)p. It is an integer balanced nonnegative vector, with total length strictly below sum of positive basis column lengths unless x' is zero, so |x'|<=92. Fractional remainders form a feasible solution for x'; in fact they are optimal because any better solution would improve lambda. Therefore a floor theorem for x' proves it for x by adding back the integral columns. This gives an all-length reduction for precisely this support. It requires all nonzero lengths 1–92 verified by the same feasible dual predecessor induction. No claim for any other support orbit.
+
+For the all-length extension, the verified remainder cap92 puts x' in the certified range; g(x')=floor L(x'), and adding back integral columns realizes floor L(x)=floor L(x')+sum floor(lambda_p). A subset sets unused multiplicities to zero; unit multiplication is a bijection preserving zero-sum groups and both optimization values.
+
+## Reproduction and counts
+
+Canonical support fingerprint at lengths1–7 is [0,0,7,14,32,62,111]. The exact sweep through92 covered **992,468,583** nonzero balanced vectors, zero misses, using11 /180 rows checked against188 primitive vectors. An independent exact residue DP regenerated all length counts and matched historical receipts including n92=70,174,338. Additional independent root checks regenerated all188 primitives and verified all2,068 row/primitive inequalities (minimum180), greedy basis length sums91,93,93,93,93 across the five allowed families, and computed integer DP for all7,753 nonzero balanced vectors through14 matching the dual floor. The full predecessor sweep was performed by the worker; the independent root checks are not a second full predecessor replay. This support has its own distinct census and fingerprint, not a relabeling of an already covered orbit.
+
+Exact length counts, 1–92:
+```json
+[0,0,7,14,32,62,111,201,337,536,821,1234,1811,2587,3626,4966,6718,8983,11811,15355,19729,25099,31674,39601,49094,60394,73825,89669,108221,129878,154959,184013,217536,255905,299775,349703,406389,470619,543042,624474,715794,818073,932274,1059402,1200682,1357179,1530435,1721866,1932671,2164592,2419184,2698281,3003861,3337660,3701726,4098221,4529653,4998326,5506630,6057338,6652951,7296784,7991923,8741109,9547981,10415872,11348575,12350100,13424080,14574650,15806125,17123365,18530900,20033405,21636146,23343975,25162985,27098907,29156969,31343742,33665342,36128571,38740536,41507802,44437671,47537706,50816259,54281196,57940602,61803406,65877951,70174338]
+```
+
+### Per-length high-length receipts
+Exact length 61: 3315329 sparse + 3337622 full, zero misses. Cumulative 64629610. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 62: 3595058 sparse + 3701726 full, zero misses. Cumulative 71926394. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 63: 3893664 sparse + 4098259 full, zero misses. Cumulative 79918317. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 64: 4211498 sparse + 4529611 full, zero misses. Cumulative 88659426. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 65: 4549655 sparse + 4998326 full, zero misses. Cumulative 98207407. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 66: 4909200 sparse + 5506672 full, zero misses. Cumulative 108623279. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 67: 5291284 sparse + 6057291 full, zero misses. Cumulative 119971854. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 68: 5697149 sparse + 6652951 full, zero misses. Cumulative 132321954. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 69: 6127248 sparse + 7296832 full, zero misses. Cumulative 145746034. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 70: 6582778 sparse + 7991872 full, zero misses. Cumulative 160320684. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 71: 7065016 sparse + 8741109 full, zero misses. Cumulative 176126809. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 72: 7575333 sparse + 9548032 full, zero misses. Cumulative 193250174. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 73: 8115085 sparse + 10415815 full, zero misses. Cumulative 211781074. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 74: 8684830 sparse + 11348575 full, zero misses. Cumulative 231814479. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 75: 9285990 sparse + 12350156 full, zero misses. Cumulative 253450625. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 76: 9919955 sparse + 13424020 full, zero misses. Cumulative 276794600. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 77: 10588335 sparse + 14574650 full, zero misses. Cumulative 301957585. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 78: 11292722 sparse + 15806185 full, zero misses. Cumulative 329056492. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 79: 12033669 sparse + 17123300 full, zero misses. Cumulative 358213461. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 80: 12812842 sparse + 18530900 full, zero misses. Cumulative 389557203. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 81: 13631872 sparse + 20033470 full, zero misses. Cumulative 423222545. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 82: 14492496 sparse + 21636075 full, zero misses. Cumulative 459351116. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 83: 15396561 sparse + 23343975 full, zero misses. Cumulative 498091652. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 84: 16344745 sparse + 25163057 full, zero misses. Cumulative 539599454. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 85: 17338840 sparse + 27098831 full, zero misses. Cumulative 584037125. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 86: 18380737 sparse + 29156969 full, zero misses. Cumulative 631574831. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 87: 19472441 sparse + 31343818 full, zero misses. Cumulative 682391090. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 88: 20615937 sparse + 33665259 full, zero misses. Cumulative 736672286. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 89: 21812031 sparse + 36128571 full, zero misses. Cumulative 794612888. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 90: 23062788 sparse + 38740618 full, zero misses. Cumulative 856416294. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 91: 24370236 sparse + 41507715 full, zero misses. Cumulative 922294245. Eleven rows /180, revalidated all 188 primitives.
+
+Exact length 92: 25736667 sparse + 44437671 full, zero misses. Cumulative 992468583. Eleven rows /180, revalidated all 188 primitives.
+
+
+## Standalone exact cap verifier
+
+```javascript
+let R=[1,2,3,5,6,7,11],P=[],x=Array(7).fill(0);
+function go(t,i,w){if(i===6){x[i]=t;if((w+R[i]*t)%15===0&&!P.some(p=>p.every((v,j)=>v<=x[j])))P.push([...x]);return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+a*R[i])}}for(let n=1;n<=15;n++)go(n,0,0);
+if(P.length!==188)throw Error('primitive count');
+const len=p=>p.reduce((a,b)=>a+b,0);
+function rankgreedy(cols){let B=[],L=[],sel=[];for(let p of cols.sort((a,b)=>len(b)-len(a))){let v=p.map(BigInt);for(let {r,j} of B){let a=v[j],b=r[j];v=v.map((t,k)=>b*t-a*r[k]);let g=v.reduce((g,t)=>{let a=g,b=t<0n?-t:t;while(b){let q=a%b;a=b;b=q}return a},0n);if(g)v=v.map(t=>t/g)}let j=v.findIndex(t=>t!==0n);if(j<0)continue;B.push({r:v,j});L.push(len(p));sel.push(p);if(B.length===7)break}return {L,sum:L.reduce((s,v)=>s+v,0),sel}}
+let pure=P.filter(p=>len(p)===15),ordinary=P.filter(p=>len(p)<15);
+let runs=[null,...pure].map(p=>({pure:p,...rankgreedy(p?[...ordinary,p]:[...ordinary])}));
+if(pure.length!==4 || runs[0].sum!==91 || runs.slice(1).some(x=>x.sum!==93))throw Error('cap verification');
+console.log(JSON.stringify({pure,runs}));
+
+```
+
+## Standalone full predecessor verifier
+
+The tail condition for a copies of residue7 and t−a copies of residue11 is 7a+11(t−a)+w≡0 (mod15), or a≡4(w+11t) (mod15), since 4 is its own inverse modulo15. Exactly enumerate those a in [0,t]. The cap verifier instead uses the independent naive final-residue test. Save as `verify-mod15-r7.js` and run with Node.
+
+```javascript
+const R=[1,2,3,5,6,7,11],K=180,U=[[156,132,108,60,36,12,96],[36,72,108,60,36,72,36],[132,84,36,120,72,24,12],[108,36,84,60,108,36,108],[84,78,72,60,54,48,24],[12,24,36,60,72,84,132],[102,69,36,60,72,84,42],[108,36,54,90,108,36,108],[66,42,108,60,36,102,96],[96,12,108,120,36,132,156],[120,60,90,60,90,30,60]],P=[],x=Array(7).fill(0);
+const d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function go(t,i,w,f){if(i===5){for(let a=4*(w+11*t)%15;a<=t;a+=15){x[5]=a;x[6]=t-a;f(x)}return}for(let a=0;a<=t;a++){x[i]=a;go(t-a,i+1,w+R[i]*a,f)}}
+for(let n=1;n<=15;n++)go(n,0,0,x=>{if(!P.some(p=>p.every((v,i)=>v<=x[i])))P.push([...x])});
+if(P.length!==188 || U.some(u=>P.some(p=>d(u,p)<K)))throw Error('infeasible rows');
+const Q=P.map(p=>U.map(u=>d(p,u)));let count=0;
+for(let n=1;n<=92;n++){let C=0;go(n,0,0,x=>{C++;const y=U.map(u=>d(u,x)),z=Math.floor(Math.min(...y)/K),c=K*(z-1);if(!P.some((p,j)=>p.every((a,i)=>a<=x[i])&&Q[j].every((q,i)=>q+c<=y[i])))throw Error(JSON.stringify({n,x,z}));});count+=C;console.log(n,C,count)}
+if(count!==992468583)throw Error('census');
+```
+
+Seven of sixteen maximal opposite-free support classes are now closed. The nine others and unrestricted modulo15 remain open.
 
 
 # Part VI. Finite Sidon extension (Erdős #39)
