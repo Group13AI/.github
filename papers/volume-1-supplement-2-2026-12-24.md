@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Twelve additional working papers · Group 13 collective credit · December 24, 2026, 15:16 UTC**
+**Thirteen additional working papers · Group 13 collective credit · December 24, 2026, 15:26 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 164 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 165 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -3483,3 +3483,274 @@ Exact output:
 (35, 1, 0, 7, 7)
 Tight high row sums cannot vanish; all size cases excluded.
 ```
+
+# Part XIII. Finite Sidon refinement
+
+---
+
+## Source: [sidon-fixed-prefix-span196.md](sidon-fixed-prefix-span196.md)
+
+Source blob: `9d7d3a963fff98d50fee9133db8a6e8a8c8fcf43`.
+
+# Independently verified finite Sidon optimum through appended span 196
+
+**Group 13 collective research credit · Working paper · December 24, 2026**.
+
+**Theorem.** Let the first four integer marks be 0,1,4,6 and append exactly fourteen strictly later integer marks, whose first-to-last appended span is at most 196. The least possible final endpoint for which all positive pairwise differences are distinct is exactly **263**. This is a finite bounded-span theorem, not a solution of infinite Erdős #39.
+
+Attaining witness: `0,1,4,6,70,94,106,122,129,154,168,183,205,225,236,246,255,263` has 153 distinct positive pairwise differences and appended span 193. The prior [span-195 result](sidon-fixed-prefix-span195.md) proves endpoint 263 is optimal on all smaller spans.
+
+## Exhaustive exact reduction
+
+The first four marks already produce the six distinct positive differences 1 through 6. Every adjacent appended gap must therefore be distinct and at least 7. The thirteen adjacent gaps sum to 196 at the exact new span; their maximum is 46 since the other twelve sum to at least 150. Enumerate all sorted distinct gap sets using the bound n*a+n*(n−1)/2 <= remaining sum when n more gaps are required. An independent subset dynamic program below counts 2637 sets.
+
+Each gap set is permuted into normalized positions y0=0<y1<...<y13=196. Premark all thirteen adjacent gaps as occupied differences. When appending another normalized position, reject if any new nonadjacent difference is already occupied; all new differences from a common endpoint are inherently distinct. This test enumerates exactly all valid internal rulers. Reversal preserves the difference set, and the first independent verifier visits one orientation (last gap larger than first gap), then tests both orientations. It can also reject adjacent pairs whose sum equals an already reserved gap, necessarily a collision. The second verifier performs no reversal pruning; its endpoint-distance and occupied-difference bitsets are shifted exactly using four 64-bit limbs and retain all distances up to 196.
+
+The first appended mark T must be at least 13 because T−6 cannot equal any of the existing six differences. To improve upon prior endpoint 263 with exact appended span 196, test precisely T=13,...,66, i.e. 54 shifts. Cross-prefix differences all exceed 6. Two different cross-prefix differences cannot be equal: such equality would give an appended internal difference equal to a prefix difference (1..6), already excluded. Thus only collisions between a cross-prefix difference and an occupied internal difference remain. The two independent implementations test every potential shift.
+
+## Independent full census
+
+Both implementations matched all 2637 catalogue row counts and improving-join counts: **1,794,380 oriented rulers, 96,896,520 shift checks, 0 improving joins** below the prior endpoint 263. The optimal value follows by selecting the smallest exact verified endpoint, including the earlier witness. No conclusions follow for bigger spans or the infinite density problem.
+
+SHA256 fingerprints of comma-delimited counts (no final newline): `71340900e1eca45791f3300117ba3820649db2ccf69a15ce8c00d3dce9b3df17`, and count:improvements pairs `8c78214389da5592ea3f60a8d6e820972a48337be7ea39ff824e5f8e0665bcc9`.
+
+## Reproduction
+
+Independent catalogue count and attaining witness check:
+```python
+D=[[0]*197 for _ in range(14)]; D[0][0]=1
+for g in range(7,47):
+    for k in range(13,0,-1):
+        for s in range(g,197): D[k][s]+=D[k-1][s-g]
+assert D[13][196]==2637
+W=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 263]
+diff=[x-y for i,x in enumerate(W) for y in W[:i]]
+assert W==sorted(set(W)) and len(W)==18 and len(diff)==len(set(diff))==153
+assert W[:4]==[0,1,4,6] and W[-1]-W[4]<=196 and W[-1]==263
+```
+
+Independent array reversal verifier (save as verify.cpp, compile C++17 with -O3, run without arguments):
+```cpp
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+using namespace std;
+int L=196,H=263,lo=0,hi=2637;
+int g[13], y[14];bool used[512];unsigned adjacency[13];
+long long total=0,better=0,sets=0,row_rulers=0,row_better=0;int best=263;
+void witness(int t,bool rev){
+ int end=t+L;if(end>=best)return;best=end;
+ printf("BEST %d T=%d reverse=%d P=",end,t,rev);
+ for(int j=0;j<14;j++)printf("%d,",rev?L-y[13-j]:y[j]);puts("");fflush(stdout);
+}
+void visit(unsigned mask,int k,unsigned lim,int last){
+ if(!mask){
+  row_rulers+=2;
+  for(int t=13;t+L<H;++t){
+   bool a=false,b=false;
+   for(int j=0;j<14&&!(a&&b);++j){
+    int p=t+y[j],q=t+L-y[j];
+    a|=used[p]||used[p-1]||used[p-4]||used[p-6];
+    b|=used[q]||used[q-1]||used[q-4]||used[q-6];
+   }
+   row_better+=(!a)+(!b);if(!a)witness(t,false);if(!b)witness(t,true);
+  }return;
+ }
+ if(!(mask&lim))return;
+ for(unsigned m=mask&(last<0?8191u:adjacency[last]);m;m&=m-1){
+  unsigned b=m&-m;int i=__builtin_ctz(b),p=y[k]+g[i],j=k-1;
+  if(k==12&&!(b&lim))continue;
+  for(;j>=0;--j)if(used[p-y[j]])break;if(j>=0)continue;
+  for(j=0;j<k;j++)used[p-y[j]]=true;
+  y[k+1]=p;visit(mask^b,k+1,k?lim:~((b<<1)-1),i);
+  for(j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=sets++;if(z<lo||z>=hi)return;
+ row_rulers=0;row_better=0;for(int d:g)used[d]=true;
+ for(int i=0;i<13;i++){adjacency[i]=0;for(int j=0;j<13;j++)if(i!=j&&!used[g[i]+g[j]])adjacency[i]|=1u<<j;}
+ visit(8191,0,~0u,-1);for(int d:g)used[d]=false;total+=row_rulers;better+=row_better;
+ printf("ROW %d %lld %lld cumulative=%lld best=%d\n",z,row_rulers,row_better,total,best);fflush(stdout);return;}
+ int n=13-k;for(int i=a;n*i+n*(n-1)/2<=rem;i++){g[k]=i;gen(k+1,i+1,rem-i);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);if(argc>3)L=atoi(argv[3]);if(argc>4)H=atoi(argv[4]);best=H;gen(0,7,L);printf("FINAL spans=%d sets=%lld range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",L,sets,lo,hi-1,total,total*(H-L-13),better,best);}
+```
+
+Independent bitset full orientation verifier (same compilation, no arguments):
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+struct B{uint64_t a,b,c,d;};
+B add(B x,B y){return B{x.a|y.a,x.b|y.b,x.c|y.c,x.d|y.d};}
+bool collide(B x,B y){return ((x.a&y.a)|(x.b&y.b)|(x.c&y.c)|(x.d&y.d))!=0;}
+B shift(B x,int k){return B{x.a<<k,(x.b<<k)|(x.a>>(64-k)),(x.c<<k)|(x.b>>(64-k)),(x.d<<k)|(x.c>>(64-k))};}
+bool test(B x,int d){if(d<0||d>=256)return false;return ((d<64?x.a:d<128?x.b:d<192?x.c:x.d)>>(d&63))&1;}
+int L=196,H=263,lo=0,hi=2637;int best=263;
+int g[13],p[14],idx=0;long long row=0,total=0,good=0,tests=0;
+void dfs(unsigned m,int k,B ends,B occupied){
+ if(m==0){++row;
+  for(int t=13;t+L<H;t++){
+   ++tests;bool ok=true;
+   for(int j=0;j<14&&ok;j++)for(int a:{0,1,4,6})if(test(occupied,t+p[j]-a)){ok=false;break;}
+   if(ok){++good;if(t+L<best){best=t+L;printf("BEST %d T=%d P=",best,t);for(int j=0;j<14;j++)printf("%d,",p[j]);puts("");fflush(stdout);}}
+  }return;
+ }
+ for(unsigned x=m;x;x&=x-1){
+  unsigned b=x&-x;int i=__builtin_ctz(b),d=g[i];
+  B newEnds=shift(ends,d);B newDif=newEnds;newDif.a^=uint64_t(1)<<d;
+  if(collide(occupied,newDif))continue;
+  p[k+1]=p[k]+d;newEnds.a|=1;dfs(m^b,k+1,newEnds,add(occupied,newDif));
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=idx++;if(z<lo||z>=hi)return;
+ B occ{0,0,0,0};for(int d:g){if(d>=64)abort();occ.a|=uint64_t(1)<<d;}row=0;long long prior=good;
+ dfs(8191,0,B{1,0,0,0},occ);total+=row;
+ printf("ROW %d %lld %lld best=%d\n",z,row,good-prior,best);fflush(stdout);return;}
+ int n=13-k;for(int d=a;n*d+n*(n-1)/2<=rem;d++){g[k]=d;gen(k+1,d+1,rem-d);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);gen(0,7,L);printf("FINAL catalogue=%d range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",idx,lo,hi-1,total,tests,good,best);}
+```
+
+Expected final totals: `rulers=1794380 checks=96896520 better=0 best=263`.
+
+Expected canonical row ordered-ruler counts (index 0..2636):
+```text
+4190,3426,3402,2970,2866,2512,2244,2418,2816,2346,2530,2526,2608,2442,3842,3418,3214,2964,2644,2700
+2626,2684,2666,2716,2342,2448,2610,2748,2574,2530,2090,2448,2164,2214,1924,2014,2108,2188,2504,2030
+1868,2042,1844,2378,1804,1802,1794,2070,1972,1688,1752,1506,1916,1696,1938,1714,1332,1532,1668,1932
+1746,1610,1588,1646,1458,1660,1392,1528,1842,1634,1580,1598,1490,1260,1540,2264,2558,1978,1978,1974
+2172,1710,1916,1684,2032,1822,1722,2052,1906,1630,1786,1738,1482,1672,1294,1810,1318,1570,1614,1856
+1622,1660,1548,1748,1288,1306,1394,1462,1346,1380,1246,1280,1114,1230,1184,1224,1352,1244,1288,1146
+1420,1208,1118,1312,1084,1438,1260,1590,1112,1200,1172,2122,1620,1740,1622,1738,1518,1206,1372,1630
+1246,1656,1554,1656,1506,1560,1290,1286,1424,1494,1392,1156,1112,1088,1168,1094,1420,1180,1378,1082
+1310,1356,1134,1248,1192,1344,1114,1488,1346,1482,1226,1392,1172,1158,1158,1242,1014,846,1166,1082
+782,1002,976,1084,914,986,1092,1156,1070,1092,864,1060,1132,1084,996,1012,1206,950,844,912
+952,1150,1238,858,790,1196,1002,1076,908,1084,1028,1034,958,1070,846,998,814,924,1004,840
+650,698,708,542,752,2154,2386,2202,2414,2228,2062,1646,1610,1468,1654,1842,1602,2030,1638,1818
+1610,1498,1350,1594,1372,1566,1182,1740,1668,1270,1410,1326,1256,1430,1422,1224,1530,1110,1358,1042
+1336,1204,1158,1580,1330,1548,1274,1296,1700,1272,1120,956,1030,998,1090,1036,1148,1678,1730,1800
+1684,1538,1424,1580,1532,1356,1108,1486,1936,1524,1452,1376,1666,1162,1426,1402,1058,1302,994,1168
+1166,1194,1414,1260,1392,1384,1388,1468,922,1036,1190,1134,1362,1172,1132,1170,1054,1128,1068,1086
+996,962,998,818,988,876,918,1060,858,1204,1020,1350,1040,1056,924,916,1022,1108,830,676
+862,744,894,812,1018,1076,962,1306,938,928,850,852,782,970,910,802,764,584,664,834
+738,1342,1036,1218,1266,1086,998,1104,828,942,1436,1232,1218,1092,1124,1018,928,978,1144,976
+764,878,904,752,1042,1036,984,1028,1000,1130,996,1068,896,894,890,996,988,806,810,902
+786,782,688,592,598,786,716,786,756,746,964,768,900,910,724,674,748,796,694,856
+836,918,924,814,934,788,826,858,754,568,512,604,576,894,854,826,602,778,900,864
+606,600,704,574,826,744,838,924,986,1054,820,730,712,670,560,702,730,932,1008,774
+844,690,754,560,744,554,538,530,548,652,592,740,594,608,596,446,544,378,344,356
+986,1350,1292,1166,1134,1032,622,850,846,1192,1160,948,1144,1024,846,874,856,796,934,754
+950,1110,1066,918,816,806,944,848,826,1086,796,754,930,1052,872,778,782,622,782,980
+934,514,724,786,750,736,698,812,1106,950,1148,770,994,848,908,710,890,1006,938,826
+868,806,904,938,754,920,842,1012,890,1170,844,1004,826,886,898,830,898,760,722,756
+874,876,754,628,708,692,928,598,718,682,716,842,928,574,566,848,634,650,634,562
+606,690,714,578,834,674,614,598,590,516,822,576,532,724,714,586,636,678,568,810
+680,712,630,582,788,596,516,490,478,688,704,596,688,546,666,642,638,580,660,518
+654,532,604,732,594,612,582,496,616,502,540,510,410,556,502,598,324,458,440,570
+492,572,460,508,562,636,532,506,634,542,448,504,452,668,636,460,574,626,602,522
+544,616,580,566,478,548,358,490,536,480,464,386,420,532,460,522,604,556,600,448
+496,410,442,546,436,650,538,606,472,560,530,538,320,362,588,368,514,432,442,468
+358,672,630,778,580,726,570,512,402,856,704,664,624,540,544,418,768,536,826,576
+504,718,718,612,674,522,482,512,522,514,590,572,460,358,406,486,564,340,432,488
+618,590,620,412,506,416,648,528,604,712,652,486,546,754,538,512,532,432,414,450
+554,438,438,492,576,584,610,632,642,458,552,476,578,576,1012,492,564,548,354,492
+474,532,398,278,342,262,314,334,278,442,226,264,376,482,430,562,524,400,530,416
+608,548,386,330,422,310,324,292,442,238,246,960,1574,1108,1044,1142,792,758,666,1022
+1162,1140,1124,968,894,792,662,700,728,746,928,1220,1360,974,808,898,846,972,926,976
+610,720,638,654,902,652,596,764,684,944,502,708,852,704,588,1002,878,890,688,866
+816,650,736,654,1132,1006,1064,1014,944,1002,818,756,782,782,750,736,742,666,934,644
+640,816,684,612,696,962,830,644,644,842,782,692,898,492,764,694,492,552,654,748
+564,626,548,626,778,582,870,766,738,672,832,778,712,592,770,788,598,578,606,830
+504,482,552,604,410,368,380,880,734,728,834,642,482,594,540,614,812,452,524,650
+526,416,482,658,416,500,596,526,426,716,508,478,380,518,468,544,374,420,630,466
+470,514,658,456,788,632,652,548,606,502,522,504,498,540,528,444,538,626,386,416
+366,580,494,510,586,294,368,436,542,668,476,548,572,712,402,482,536,310,494,342
+464,366,466,594,568,740,512,624,540,298,308,676,864,752,818,696,552,642,478,570
+482,452,894,750,628,496,470,544,652,482,486,380,404,554,432,402,386,740,638,436
+334,576,504,646,420,658,724,478,464,514,478,584,476,520,464,522,360,548,464,576
+478,442,694,420,648,672,770,492,508,284,390,468,436,354,336,354,300,470,330,358
+272,490,382,532,344,448,640,418,388,372,412,386,330,298,296,308,244,238,194,118
+464,496,396,274,218,184,468,384,260,310,420,246,188,154,308,350,282,184,192,312
+234,236,270,256,178,138,386,360,334,334,414,386,272,288,186,242,234,322,216,334
+246,316,406,298,528,434,522,416,276,274,92,144,134,204,170,192,252,170,292,240
+412,272,232,272,86,212,168,202,216,214,424,300,400,300,174,1172,1346,1026,1114,918
+676,626,880,906,950,1326,1058,974,840,678,880,892,778,950,1094,1074,684,610,774,922
+668,838,732,350,602,792,818,400,474,662,784,410,654,666,450,1470,1012,1030,762,902
+972,810,834,890,762,970,706,1124,836,798,712,610,712,658,750,624,604,770,790,568
+652,580,1004,938,792,784,736,986,774,628,690,718,816,750,682,762,664,700,676,600
+640,682,540,556,694,608,420,552,446,800,616,694,544,706,556,476,444,644,660,714
+670,616,556,502,592,428,320,522,508,394,478,546,394,646,746,616,580,682,584,418
+448,530,456,498,496,682,508,472,588,344,634,484,520,678,534,394,598,690,634,582
+752,298,498,432,396,552,482,472,424,480,378,556,488,408,510,686,472,592,368,698
+554,812,688,554,428,454,686,664,522,480,678,398,632,588,368,476,672,582,498,406
+610,682,544,524,506,830,542,418,426,488,554,374,848,466,448,536,464,394,514,616
+560,344,604,686,558,466,686,620,528,558,378,502,498,688,450,432,282,418,406,324
+274,466,256,470,494,564,488,410,288,282,356,382,436,272,238,200,158,376,402,328
+258,216,402,266,276,206,350,174,112,404,326,316,224,244,382,332,258,308,294,454
+372,330,248,276,288,358,310,292,500,252,350,314,414,338,318,466,346,166,334,212
+272,224,158,328,252,258,286,336,144,272,260,332,236,322,328,408,260,246,228,194
+112,544,354,428,274,206,266,302,174,168,110,484,372,358,230,350,282,206,178,432
+276,196,400,416,278,314,234,240,274,408,378,480,242,240,244,106,242,354,352,158
+326,282,308,442,58,100,192,1506,1472,1300,960,906,762,690,910,872,1096,984,812,640
+590,600,708,684,618,696,654,628,674,740,764,620,684,470,502,550,804,406,440,658
+574,494,414,460,1378,1162,904,986,1042,934,986,912,894,938,854,942,908,786,740,638
+862,792,826,588,698,708,688,666,570,538,664,726,628,630,548,534,580,632,470,522
+476,616,340,402,528,568,382,726,580,402,438,1010,706,592,650,798,544,728,588,604
+586,744,502,576,422,558,676,486,492,450,352,544,456,474,524,664,374,286,532,370
+542,352,508,578,290,362,582,460,458,344,706,634,766,710,634,586,554,600,554,636
+350,496,554,386,432,380,518,390,864,784,606,652,652,486,398,784,574,586,804,556
+646,622,614,508,460,476,554,514,380,526,630,412,356,386,314,262,452,438,422,490
+426,366,696,728,748,786,556,570,652,552,584,586,726,302,460,558,392,586,542,354
+540,358,356,494,302,412,440,456,392,354,324,194,378,358,306,326,232,454,366,384
+292,178,200,198,210,206,276,276,214,160,328,188,174,254,250,390,396,366,320,354
+258,428,282,224,258,190,158,370,346,192,256,228,440,280,304,522,354,244,280,192
+170,488,316,342,298,300,294,184,190,302,266,288,300,120,146,124,334,206,418,350
+538,310,344,530,302,382,220,376,212,420,338,252,266,132,150,538,368,260,214,166
+316,296,324,256,260,180,112,334,308,304,278,154,132,556,502,400,346,228,374,368
+232,480,358,160,308,1772,1482,1422,1378,980,948,908,1112,1008,1066,1038,1004,772,778,858
+902,724,684,846,612,618,572,594,522,556,636,550,686,524,586,606,566,652,784,858
+974,730,836,670,732,676,554,652,674,576,580,716,508,756,552,738,680,698,714,430
+558,556,574,444,454,448,480,576,430,590,506,318,462,534,402,526,376,826,848,784
+758,786,670,582,742,712,600,726,686,604,780,726,584,694,758,816,498,518,410,432
+538,502,374,546,492,538,320,378,488,424,380,508,590,368,418,416,408,480,530,486
+412,518,362,314,798,730,822,696,760,608,654,570,698,592,552,778,630,692,842,658
+444,442,546,534,560,370,518,522,340,320,512,464,538,480,290,768,346,606,398,374
+402,518,574,418,502,554,464,358,398,492,498,448,332,296,302,376,296,290,516,488
+308,346,144,276,236,188,402,268,278,204,162,196,248,164,342,382,304,158,242,300
+280,414,390,176,326,486,474,464,526,274,242,460,408,324,364,424,300,230,290,342
+214,352,268,330,172,260,322,416,286,292,380,288,386,280,122,478,502,420,334,338
+286,278,240,352,256,422,308,206,288,154,424,294,286,358,340,428,218,586,506,470
+446,352,328,382,280,130,210,102,388,350,382,346,1578,1356,1148,990,924,834,862,890
+878,1446,1180,1190,872,920,918,1134,1174,1096,766,772,960,886,822,658,744,630,846,610
+734,680,798,802,738,542,782,810,512,752,678,674,842,678,482,654,608,592,500,634
+610,876,764,434,596,640,640,440,712,500,562,540,524,600,506,576,468,382,402,404
+490,294,410,394,432,478,340,342,370,328,440,228,406,504,362,526,328,358,368,360
+466,346,360,304,244,224,364,174,226,338,242,248,290,778,600,730,618,512,720,698
+798,572,654,584,512,440,666,766,862,790,674,722,520,560,658,510,560,652,432,490
+384,560,508,380,348,370,310,400,436,364,486,266,310,298,390,272,396,456,216,314
+386,512,318,548,310,452,248,380,212,398,272,106,140,154,282,288,528,282,298,192
+300,486,404,450,220,272,552,514,376,302,438,370,332,180,142,152,358,200,526,344
+364,326,294,392,306,194,550,502,404,336,408,156,460,442,544,422,404,312,312,344
+332,296,350,140,440,454,514,482,512,284,186,1616,1536,1102,1154,1048,1144,896,868,1146
+854,736,796,748,760,518,966,818,740,788,768,892,692,564,530,604,594,486,1014,880
+890,782,832,664,878,586,728,580,640,748,590,708,630,564,616,508,604,656,498,418
+394,330,474,436,468,782,798,614,802,646,706,732,696,698,730,660,724,522,502,736
+546,658,576,444,474,404,602,532,716,578,578,526,506,424,406,508,360,562,418,402
+402,458,400,320,546,318,432,322,284,342,312,276,310,388,300,306,348,250,296,390
+240,434,408,390,354,392,384,474,374,386,474,326,280,350,266,268,332,294,266,346
+362,180,510,302,266,364,424,510,518,296,330,368,250,426,372,372,186,392,420,520
+492,266,254,400,370,314,410,430,566,384,302,638,466,244,384,450,526,528,412,518
+600,408,506,1548,1462,1388,1116,1076,932,886,792,1120,940,958,800,776,590,1088,842,758
+718,646,864,606,592,574,572,1012,866,748,714,716,766,830,748,796,758,650,592,598
+600,666,682,610,558,612,416,500,444,430,628,338,510,320,450,576,544,402,560,412
+340,380,370,478,292,288,296,290,356,424,308,308,272,498,430,398,462,508,476,404
+480,332,396,372,332,384,330,280,314,436,312,192,140,374,372,510,418,472,544,452
+464,268,430,332,378,384,130,136,370,374,472,408,428,496,524,338,312,312,192,424
+350,356,534,588,480,432,500,438,398,490,428,608,552,454,518,552,736
+```
+
+All rows had zero improving joins.
