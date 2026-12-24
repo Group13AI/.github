@@ -251,3 +251,24 @@ The derivative sign is the sign of \(b-3z+3bz^2-z^3\), after removing positive f
 z_*=\tanh\!\left(\frac{\operatorname{arctanh}b}{3}\right),
 \]
 using the hyperbolic tangent triple-angle identity; for \(b=1\), \(z_*=1\). The endpoints give captures 1 and \(b^4\), strictly less than the interior maximum when \(b>0\); the formula thus determines the infimal error in this reflected family, including its endpoint limits. For \(b=1/2\), the rational choice \(z=1/6\) gives \(28561/24208>17/16\), the modewise-orthogonal optimum. It also exceeds the specific earlier rotated-basis witness \(88209/78608\) (not an upper bound for that class). This is a nonorthogonal symmetric rank-two family with reflection and free coefficients, not a proof that general rank-two approximants have this form. No novelty claim.
+
+
+### Closed-form reflected pair for every binary even degree
+
+Let \(T=(x^2+b y^2)^m\), \(m\ge1,\ 0\le b\le1\), and set \(d=2m\). The two normalized reflected powers \(v_\pm^{\otimes d}\), \(v_\pm=(1,\pm\sqrt z)/\sqrt{1+z}\), have Gram off-diagonal \(((1-z)/(1+z))^d\) and equal inner product \(((1+bz)/(1+z))^m\) with \(T\). Their projection captures
+\[
+E(z)=\frac{2(1+bz)^d}{(1+z)^d+(1-z)^d}.
+\]
+For \(z>0\) the derivative sign, by clearing positive factors, is the sign of
+\[
+(b-1)(1+z)^{d-1}+(b+1)(1-z)^{d-1}.
+\]
+If \(0<b<1\), this is strictly decreasing for \(z\ge0\) (differentiate; \(d-2\) is even), positive at zero and negative at one, with unique root
+\[
+z_*=\tanh\!\left(\frac{\operatorname{arctanh}b}{d-1}\right).
+\]
+Equivalently, put \(p=(1+b)^{1/(d-1)},q=(1-b)^{1/(d-1)}\). Then \(z_*=(p-q)/(p+q)\). Direct substitution yields the captured optimum
+\[
+E_*=\left[\frac{(1+b)^{d/(d-1)}+(1-b)^{d/(d-1)}}2\right]^{d-1}.
+\]
+At \(b=1\) the derivative sign is that of \(1-z\); \(z_*=1,E_*=2\). At \(b=0\) the maximum is the collision limit \(z\to0,E_*=1\), attained by the rank-one target itself if degenerate pairs are permitted. The vertical limit \(z\to\infty\) captures \(b^d\); the horizontal limit captures one. For \(m=1\), the formula reduces to \(1+b^2=\|T\|_F^2\) and gives an exact matrix decomposition. In all cases subtract \(E_*\) from the earlier exact squared Frobenius norm to obtain the reflected-class squared approximation error. This analytically optimizes the reflected symmetric pair (or its closure at a degenerate endpoint); unrestricted rank-two approximation is not asserted.
