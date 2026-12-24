@@ -272,3 +272,18 @@ Equivalently, put \(p=(1+b)^{1/(d-1)},q=(1-b)^{1/(d-1)}\). Then \(z_*=(p-q)/(p+q
 E_*=\left[\frac{(1+b)^{d/(d-1)}+(1-b)^{d/(d-1)}}2\right]^{d-1}.
 \]
 At \(b=1\) the derivative sign is that of \(1-z\); \(z_*=1,E_*=2\). At \(b=0\) the maximum is the collision limit \(z\to0,E_*=1\), attained by the rank-one target itself if degenerate pairs are permitted. The vertical limit \(z\to\infty\) captures \(b^d\); the horizontal limit captures one. For \(m=1\), the formula reduces to \(1+b^2=\|T\|_F^2\) and gives an exact matrix decomposition. In all cases subtract \(E_*\) from the earlier exact squared Frobenius norm to obtain the reflected-class squared approximation error. This analytically optimizes the reflected symmetric pair (or its closure at a degenerate endpoint); unrestricted rank-two approximation is not asserted.
+
+
+### Disjoint eigenspace blocks: exact finite matching reduction
+
+For the PSD ellipsoid \(T=(x^\top Dx)^m\), order the eigenvalues \(\lambda_1\ge\cdots\ge\lambda_n\ge0\). Select \(r\le n\) distinct eigenaxes and partition them into singleton blocks and disjoint pairs. Each singleton contributes its unit eigenvector power; each pair contributes two reflected powers in that eigenplane, with optimal coefficients and freely chosen slope. The total number of terms is \(r\), allowing degeneracies or zero coefficients where relevant. Tensor subspaces supported in disjoint eigenaxis blocks are orthogonal, so their projection captures add exactly. By homogeneity and the binary theorem above, a pair with eigenvalues \(a,b\ge0\) captures
+\[
+\Phi_m(a,b)=\left[\frac{(a+b)^p+|a-b|^p}{2}\right]^{2m-1},\qquad p=\frac{2m}{2m-1}.
+\]
+A singleton captures \(\lambda^{2m}\). The pair function is nondecreasing in both arguments: for \(a\ge b\), the two derivatives of the inner expression are proportional to \((a+b)^{p-1}\pm(a-b)^{p-1}\), both nonnegative; the other order follows from symmetry. It follows by replacing used eigenaxes with omitted larger ones (preserving their block positions) that an optimum can use the largest \(r\) eigenvalues. Define the excess capture
+\[
+G_m(a,b)=\Phi_m(a,b)-a^{2m}-b^{2m}.
+\]
+The exact optimization over any number of disjoint paired blocks therefore reduces to a maximum-weight matching on the \(r\) selected indices with edge weights \(G_m\); unmatched vertices retain singleton powers. If exactly one pair is required, maximize its edge weight. Subtract the resulting total capture from the full norm squared. All terms here remain in the stated disjoint eigenspace block class.
+
+The two largest eigenvalues need not form the best edge. For \(m\ge2\), \(G_m(1,1)=0\), whereas for sufficiently small \(b>0\), \(G_m(1,b)>0\): the binomial expansion of the inner expression at zero gives \(1+\frac{p(p-1)}2 b^2+O(b^4)\), so the gain has positive leading coefficient \( (2m-1)p(p-1)b^2/2\) after subtracting \(b^{2m}\). On spectrum \((1,1,b)\), pairing unequal axes can thus improve the equal largest pair. These formulas give an exact finite reduction within this explicit block class, not the unrestricted best rank-\(r\) approximation.
