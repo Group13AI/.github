@@ -335,3 +335,25 @@ Combining this with the reflected rank-two upper witness, we obtain for \(0<b<1\
 \ \le\ 1+b^4+\frac{2b^2}{3}-\Phi_2(1,b).
 \]
 The upper expression uses \(\|T\|_F^2=1+b^4+2b^2/3\), since precisely six mixed entries equal \(b/3\). The same strict lower bound holds for symmetric border rank two as a subset. This does not quantify the positive gap or prove the reflected upper bound is sharp. At \(b=0\), the target is rank one with zero error. At the radial endpoint \(b=1\), the strict flattening gap also follows from the previously derived radial quartic optimum \(2/3>4/9\); the uniqueness argument above deliberately excludes that endpoint.
+
+
+### Quantitative improvement above the middle-flattening bound
+
+Write \(M\) for the middle flattening and use the ordered singular values \(\sigma_1=\lambda_+,\sigma_2=2b/3,\sigma_3=\lambda_->0,\sigma_4=0\), \(0<b<1\), as above. Let \(P_*\) be the orthogonal projector onto the top two left singular vectors, \(Y_*=P_*M\), and \(g=\sigma_2^2-\sigma_3^2>0\). For any rank-at-most-two matrix \(A\) representing the middle flattening of a real ordinary border-rank-two tensor, choose a rank-two orthogonal projector \(P\) containing its column space. Put \(L=\operatorname{tr}((I-P)P_*)\). Orthogonal decomposition gives
+\[
+\|M-A\|_F^2=\|(I-P)M\|_F^2+\|PM-A\|_F^2.
+\]
+Writing the first term in the singular-vector basis shows \(\|(I-P)M\|_F^2-\sigma_3^2\ge gL\): the loss of top-two squared-singular-value mass is at least \(\sigma_2^2L\), and the recovered lower mass is at most \(\sigma_3^2L\), since both projectors have rank two. Hence with \(\delta=\|M-A\|_F^2-\sigma_3^2\) and \(B=\|PM-A\|_F\) we have \(\delta\ge gL+B^2\). Further,
+\[
+\|PM-Y_*\|_F\le\sigma_1\|P-P_*\|_F=\sigma_1\sqrt{2L}.
+\]
+The triangle inequality followed by Cauchy–Schwarz with the two budgets yields
+\[
+\|A-Y_*\|_F \le B+\sigma_1\sqrt{2L}\le
+\sqrt{\delta}\sqrt{1+2\sigma_1^2/g}.
+\]
+Reshaping preserves Frobenius distance. Since the crossed flattening of \(A\) has rank at most two, \(\|A-Y_*\|_F\ge d_\times\), where \(d_\times\) is the matrix Frobenius distance from the crossed flattening of \(Y_*\) to rank at most two. Thus the explicit bound is
+\[
+\|M-A\|_F^2\ge \sigma_3^2+\frac{d_\times^2}{1+2\sigma_1^2/g}.
+\]
+For the binary quartic, the earlier crossed block has smaller singular value \(\sigma_3|v_1v_2|\), and the separate diagonal block has operator norm at least the positive entry \((Y_*)_{1111}\). Hence at least three crossed singular values are at least \(\eta=\min\{(Y_*)_{1111},\sigma_3|v_1v_2|\}>0\), giving \(d_\times\ge\eta\). Substituting \(\eta\) makes the lower bound computable entirely from two-by-two spectral quantities. This establishes a positive quantitative margin for \(0<b<1\), not sharpness of the bound or the unrestricted rank-two optimum. At \(b=1\) the middle spectral gap vanishes, so this stability argument is not applicable.
