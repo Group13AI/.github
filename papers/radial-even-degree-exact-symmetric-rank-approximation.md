@@ -287,3 +287,29 @@ G_m(a,b)=\Phi_m(a,b)-a^{2m}-b^{2m}.
 The exact optimization over any number of disjoint paired blocks therefore reduces to a maximum-weight matching on the \(r\) selected indices with edge weights \(G_m\); unmatched vertices retain singleton powers. If exactly one pair is required, maximize its edge weight. Subtract the resulting total capture from the full norm squared. All terms here remain in the stated disjoint eigenspace block class.
 
 The two largest eigenvalues need not form the best edge. For \(m\ge2\), \(G_m(1,1)=0\), whereas for sufficiently small \(b>0\), \(G_m(1,b)>0\): the binomial expansion of the inner expression at zero gives \(1+\frac{p(p-1)}2 b^2+O(b^4)\), so the gain has positive leading coefficient \( (2m-1)p(p-1)b^2/2\) after subtracting \(b^{2m}\). On spectrum \((1,1,b)\), pairing unequal axes can thus improve the equal largest pair. These formulas give an exact finite reduction within this explicit block class, not the unrestricted best rank-\(r\) approximation.
+
+
+### No universal adjacent, crossing, or extreme pairing rule
+
+Even for \(m=2\) and four ordered eigenvalues \(a\ge b\ge c\ge d\), none of the three fixed pairing patterns maximizes the matching weight universally. The table gives exact enclosing open integer intervals for the total gains of the adjacent pattern \((a,b),(c,d)\), crossing pattern \((a,c),(b,d)\), and extreme pattern \((a,d),(b,c)\), respectively.
+
+| Eigenvalues | Adjacent | Crossing | Extreme | Unique best |
+|---|---:|---:|---:|---|
+| 10,9,8,7 | (1070,1071) | (2107,2108) | (1972,1973) | crossing |
+| 10,5,2,1 | (1184,1185) | (269,270) | (120,121) | adjacent |
+| 10,9,9,8 | (1228,1229) | (1228,1229) | (1243,1244) | extreme |
+
+Here the last spectrum has two equal middle eigenvalues but the extreme matching still has strictly higher gain than the other two. Exact integer certificates use \(S=10^6\), \(U=\lfloor\sqrt[3]{(a+b)^4 S^3}\rfloor\) and \(V=\lfloor\sqrt[3]{(a-b)^4 S^3}\rfloor\). Then \((U+V)^3/(8S^3)-a^4-b^4\) is a lower bound for the pair gain and \((U+V+2)^3/(8S^3)-a^4-b^4\) an upper bound. Summing bounds and comparing integers proves each interval in the table. No floating-point decision is needed. The following verifier reproduces the interval checks.
+
+
+```javascript
+const S=1000000n,D=8n*S**3n;
+function cbrt(n){let lo=0n,hi=1n;while(hi**3n<=n)hi*=2n;while(hi-lo>1n){const m=(lo+hi)/2n;if(m**3n<=n)lo=m;else hi=m}return lo}
+function pair(a,b){a=BigInt(a);b=BigInt(b);const u=cbrt((a+b)**4n*S**3n),v=cbrt((a-b)**4n*S**3n),base=D*(a**4n+b**4n);return [(u+v)**3n-base,(u+v+2n)**3n-base]}
+const patterns=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+for(const [x,expected] of [[[10,9,8,7],[1070,2107,1972]],[[10,5,2,1],[1184,269,120]],[[10,9,9,8],[1228,1228,1243]]])for(let k=0;k<3;k++){let lo=0n,hi=0n;for(const [i,j] of patterns[k]){const [a,b]=pair(x[i],x[j]);lo+=a;hi+=b}const e=BigInt(expected[k]);if(!(e*D<lo&&hi<(e+1n)*D))throw Error("interval not certified");}
+console.log("All nine gain intervals certified");
+
+```
+
+This excludes the three uniform fixed pairing rules in the stated block class, not every possible structured matching algorithm or any unrestricted tensor approximation claim.
