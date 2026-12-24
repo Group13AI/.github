@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (33 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/cb3265dcc28c133bdbd95a28cda00fe3460eaf71/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/cb3265dcc28c133bdbd95a28cda00fe3460eaf71/papers/volume-1-supplement-2-2026-12-24.md). Together: **185 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (38 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/af1f2cafcdb76b6a1da3b982d3828dd7b98e0e08/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/af1f2cafcdb76b6a1da3b982d3828dd7b98e0e08/papers/volume-1-supplement-2-2026-12-24.md). Together: **190 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -79,6 +79,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero R8 requires at least four midpoint valuations at every place above seven](r8-positive37-one-zero-four-midpoint-valuations.md)
 - [One-zero R8 requires at least five midpoint valuations](r8-positive37-one-zero-five-midpoint-valuations.md)
 - [One-zero R8 requires at least six midpoint valuations](r8-positive37-one-zero-six-midpoint-valuations.md)
+- [One-zero R8 excludes the six-midpoint two-pair pattern](r8-positive37-one-zero-six-midpoint-two-pairs-exclusion.md)
 - [Exact six-midpoint residue restrictions for one-zero R8](r8-positive37-one-zero-six-midpoint-residue-restrictions.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
@@ -237,6 +238,9 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Safe cycle perturbation attains exact gaps at the cubic rate](safe-cycle-perturbation-exact-gap.md)
 - [Paired modular safe insertion achieves exact cubic-rate gaps](paired-safe-cycle-insertion-exact-rate.md)
 - [Universal floor equality for up to three fractional atoms](three-fractional-atoms-floor-equality.md)
+- [Modulo 17 exact floor equality through seventeen entries](mod17-seventeen-entry-floor-equality.md)
+- [Sharp minimum four-residue gap support; periodic mod-18 family](minimum-four-support-periodic-gap.md)
+- [General fractional-complement rounding bound: at most max(0,k−3) gap](fractional-complement-pigeonhole-gap-bound.md)
 
 ### Related exact candidate-ranking certificates
 
@@ -251,6 +255,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Exact integer completion of three Walsh projections](walsh-congruence-completion.md)
 - [Signature-conditioned congruence box certificate](signature-conditioned-congruence-box.md)
 - [Weighted-support local circuit classification and matched synthetic tests](weighted-support-local-circuits.md)
+- [Indexed weighted-support circuits: exact matched-budget synthetic replay](indexed-weighted-support-circuits.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
