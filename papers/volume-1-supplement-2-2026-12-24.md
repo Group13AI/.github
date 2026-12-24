@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Forty-three additional working papers · Group 13 collective credit · December 24, 2026, 16:17 UTC**
+**Fifty-four additional working papers · Group 13 collective credit · December 24, 2026, 16:43 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 195 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 206 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -10238,5 +10238,3374 @@ for s in range(4,13):
         assert m==667 and r==[400,587,16,663,1] and x==(4,4,4,3,2)
     print(s,m,sum(x),d,d-1)
 print("sharp support hierarchy witnesses verified")
+```
+
+
+---
+
+## Source: [sharp-support-family-scaled-periods.md](sharp-support-family-scaled-periods.md)
+
+Source blob: `9aee36416dfbd206a314a0296c8c36a1f2486fcd`.
+
+# Exact periodic gaps for the sharp support hierarchy
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact scaled classification of the preceding sharp-support construction. No external priority claim.
+
+## Theorem
+
+For every support size s≥4, let d=s−2 and take the cyclic modulus and primitive multiset X of the sharp support hierarchy construction. Then for every positive integer t, writing r for the remainder t modulo d,
+\[
+L(tX)=td,\qquad
+I(tX)=\begin{cases}
+td,&r=0,\\
+td-(d-r),&1\le r<d.
+\end{cases}
+\]
+
+Thus the additive floor gaps on the fixed constructed support follow the exact periodic sequence d−1,d−2,...,1,0. The general support upper bound s−3=d−1 is attained infinitely often, namely whenever t≡1 mod d. This is a bounded oscillation at a fixed modulus, not unbounded growth from scaling.
+
+Here tX scales multiplicities, not residue values. I is the largest integer zero-sum partition count and L the real primitive-atom configuration LP optimum.
+
+## 1. Construction recalled
+
+Put D_i=2d−1 for i≤s−2 and D_{s−1}=D_s=d+1. Let A be the s×s cyclic bidiagonal matrix with diagonal D_i and ones immediately above the diagonal cyclically (last row col 1). Thus
+\[
+(A\lambda)_i=D_i\lambda_i+\lambda_{i+1}.
+\]
+
+Define
+\[
+m=\det(A)/d=\bigl(\prod_i D_i+(-1)^{s-1}\bigr)/d,
+\qquad r_s=1,\quad r_j=-D_{j+1}r_{j+1}\pmod m.
+\]
+These are s distinct nonzero residues. The fractional cover vector and target counts are
+\[
+f=((d-1)/d,\ldots,(d-1)/d,1/d),
+\qquad x=Af,
+\]
+with ∑f_i=d. The support hierarchy theorem proves:
+- the congruence lattice Λ={b∈Z^s:r·b≡0 mod m} equals AZ^s+Zx;
+- x is a primitive balanced multiset;
+- the unique solution y of A^Ty=1 is strictly positive and is a feasible configuration-LP dual;
+- every column A_i is a primitive balanced atom of price one, and L(X)=d.
+
+In particular, because the LP constraints are homogeneous in the target multiplicities, scaling this cover and dual proves L(tX)=td exactly.
+
+We now classify the integer partition optimum.
+
+## 2. Minimum price of a nonzero fractional lattice class
+
+Every multiset vector b∈Λ can be uniquely written b=Aλ over the rationals, with λ∈Z^s+Zf. Let j∈{0,...,d−1} be the fractional class, so write
+\[
+\lambda=g_j+z,\qquad z\in\mathbb Z^s,
+\]
+where g_0=0, and for 1≤j≤d−1,
+\[
+g_j=(1-j/d,\ldots,1-j/d,j/d).
+\]
+These are exactly the coordinatewise fractional parts of j f. For nonzero j their sum is
+\[
+\sum_i(g_j)_i=s-1-(s-2)j/d=d+1-j.
+\]
+
+**Lemma.** If b=Aλ is nonnegative, then ∑_i z_i≥0.
+
+**Proof.** If all z_i≥0 there is nothing to show. Otherwise let z_i=−k with k a positive integer. Since each coordinate of g_j lies in [0,(d−1)/d], nonnegativity of row i implies
+\[
+\lambda_{i+1}\ge D_i(k-(g_j)_i)
+\ge(d+1)(k-1+1/d).
+\]
+Subtracting the next fractional part, which is at most (d−1)/d, yields
+\[
+z_{i+1}\ge(d+1)(k-1)+2/d.
+\]
+The right side is strictly positive, and its ceiling is at least k for every k≥1. Thus each negative integer coordinate z_i=−k has a positive next coordinate z_{i+1}≥k. Distinct negative indices have distinct positive successors in the cyclic index order. No successor is itself negative. Summing over these disjoint negative-positive pairs and over all remaining nonnegative coordinates proves ∑z_i≥0. ∎
+
+As a consequence, the positive dual y of the construction gives, for every nonzero balanced nonnegative b of nonzero class j,
+\[
+y\cdot b=\mathbf1^T\lambda
+=\sum_i(g_j)_i+\sum_i z_i\ge d+1-j.
+\]
+For class zero the price is at least one, by the existing full dual feasibility. This lemma is valid for all balanced supported multiset vectors, whether primitive or not, and it does not require a bound on their multiplicities.
+
+In particular the only possible price-one atoms are class zero. There λ is integral, and if any coordinate were negative the disjoint-pair proof would give sum λ≥D_min−1≥d>1: for integer class a negative coordinate −k forces its successor at least D_min k. Thus a price-one atom has a nonnegative integer coordinate vector summing to one, so is precisely one of the columns A_i.
+
+## 3. Exact integer upper bound by modular class accounting
+
+Let a partition of tX into atoms b_1,...,b_N have fractional classes j_1,...,j_N. Their coordinate vectors sum to t f. Since f has order exactly d modulo the integer coordinate lattice, the classes satisfy
+\[
+\sum_{\ell=1}^N j_\ell\equiv t\pmod d.
+\]
+
+The total dual cost is td. The preceding lemma gives for each j_ell>0 a price deficiency relative to one group of at least d−j_ell; for zero class the deficiency is nonnegative. Therefore
+\[
+td-N=\sum_{\ell=1}^N(y\cdot b_\ell-1)
+\ge\sum_{\ell:j_\ell>0}(d-j_\ell).
+\]
+The right-hand side is a nonnegative integer congruent to −t modulo d. If r=t mod d is nonzero, its smallest possible value is d−r. Consequently every partition satisfies N≤td−(d−r). If r=0, the general LP upper bound gives N≤td.
+
+## 4. Exact matching integer constructions
+
+If r=0, the coefficient vector tf is integral, so the column atoms themselves give an integer partition into td groups.
+
+Otherwise write t=q d+r, 1≤r≤d−1. Round each coordinate of tf down. These nonnegative integer coefficients give an integer sum of column atoms. The remaining count vector is
+\[
+B_r=A g_r=tx-A\lfloor tf\rfloor.
+\]
+It is an integer balanced nonnegative multiset: the right-hand expression proves integrality and balance, and the left-hand expression nonnegativity and nonzeroness. Hence it contributes at least one balanced group, which can if necessary be refined into atoms.
+
+The number of extracted column groups is ∑floor(tf)=td−∑g_r=td−(d+1−r). Adding B_r as at least one group attains td−(d−r), exactly the upper bound. Thus the scaled integer optimum is as stated. In particular B_r is itself primitive: if it were not, refining it into multiple groups would exceed the upper bound.
+
+For r=1 the residual is the original X and the gap d−1=s−3 is attained. For r=d−1 the gap is exactly one. For r=0 it vanishes. The full sequence is therefore exactly periodic.
+
+## Supplementary exact replay
+
+The following standalone standard-library verifier reconstructs the matrix and dual, verifies every fractional-class atom B_j is balanced and has the claimed cost, checks their primitivity by indexed count-vector enumeration for smaller sizes, and checks the exact lower constructions over a range of scales. The upper theorem for every scale is the class-accounting proof above, rather than a finite numerical search.
+
+```python
+from fractions import Fraction as F
+from itertools import product
+from math import prod
+def solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(t)] for row,t in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j])
+        M[i],M[j]=M[j],M[i]
+        v=M[j][j];M[j]=[u/v for u in M[j]]
+        for i in range(n):
+            if i!=j:
+                v=M[i][j];M[i]=[a-v*b for a,b in zip(M[i],M[j])]
+    return [row[-1] for row in M]
+def mul(A,q):return tuple(sum(a*b for a,b in zip(row,q)) for row in A)
+for s in range(4,11):
+    d=s-2;D=[2*d-1]*(s-2)+[d+1,d+1]
+    A=[[D[i]*(i==j)+int(j==(i+1)%s) for j in range(s)] for i in range(s)]
+    m=(prod(D)+(-1)**(s-1))//d
+    rr=[0]*s;rr[-1]=1
+    for i in range(s-2,-1,-1):rr[i]=-D[i+1]*rr[i+1]
+    rr=[r%m for r in rr]
+    y=solve(list(zip(*A)),[1]*s)
+    f=[F(d-1,d)]*(s-1)+[F(1,d)]
+    x=mul(A,f);assert all(a.denominator==1 for a in x)
+    x=tuple(map(int,x))
+    assert min(y)>0 and sum(a*b for a,b in zip(x,y))==d
+    B={}
+    for j in range(1,d):
+        g=[F(d-j,d)]*(s-1)+[F(j,d)]
+        b=mul(A,g);assert min(b)>0 and all(a.denominator==1 for a in b)
+        b=tuple(map(int,b));B[j]=b
+        assert sum(a*r for a,r in zip(b,rr))%m==0
+        assert sum(a*c for a,c in zip(b,y))==d+1-j
+        if s<=6:
+            zero=[c for c in product(*(range(a+1) for a in b))
+                  if sum(a*r for a,r in zip(c,rr))%m==0]
+            assert set(zero)=={(0,)*s,b}
+    for t in range(1,3*d+1):
+        q=[(t*a).numerator//(t*a).denominator for a in f]
+        low=mul(A,q);rem=tuple(t*a-b for a,b in zip(x,low))
+        r=t%d
+        assert rem==(B[r] if r else (0,)*s)
+        groups=sum(q)+int(bool(r))
+        assert groups==t*d-(d-r if r else 0)
+        assert sum(t*a*b for a,b in zip(x,y))==t*d
+    print(s,m,d,"period verified")
+print("exact scaled lower covers and small residual primitivity passed")
+```
+
+
+---
+
+## Source: [r8-positive37-one-zero-nine-midpoint-valuations.md](r8-positive37-one-zero-nine-midpoint-valuations.md)
+
+Source blob: `0fb5fcb3ce4755e98c8ebb1569dcf6f781c3b165`.
+
+# At least nine midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact trace-free and affine feature ranks, local pole separation and residue geometry; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Six-midpoint residue restrictions](r8-positive37-one-zero-six-midpoint-residue-restrictions.md) · [Eight-midpoint necessary condition](r8-positive37-one-zero-eight-midpoint-valuations.md).
+
+**Theorem (restricted).** If a common real number field F contains all 36 signed nonzero defects of the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic, at every place v of F above seven, with e=v(7) in integer normalization, at least nine defects have valuation exactly e/2. This excludes exactly eight midpoint nodes and advances the preceding lower bound of eight. The result has no sign-balance assumption and is not an unrestricted rank-37 exclusion.
+
+## 1. Local setup and exclusion of the 27-high branch
+
+Use the established reduction and notation of the preceding papers. There are 36 unit vectors with ordinary Gram G of rank at most seven, signed defects rho_i and weights alpha_i=(35+rho_i²)^(-1). Write t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1) in a finite local extension containing the required radicals and Gram entries, with residue field k of characteristic seven. Let l,m,h count low, middle and high nodes, determined by negative, zero and positive valuation of t_i. Middle nodes are singular when their t_i residue u_i has square 2, making b_i have negative valuation, and otherwise nonsingular. The singular signs are ±u, u²=2.
+
+The scaled residue Gram and low/high rank bounds from the eight-midpoint paper give
+
+    l−[l≡1 (mod 7)] <= r_L(r_L+1)/2−1   if r_L>0,
+    l<=1 if r_L=0,
+    h <= r_H(r_H+3)/2,   r_L+r_H<=7.
+
+The low-high block vanishes, low-middle pairing squares are nonzero and high ordinary residue pairings at distinct nodes are (-1±eta)/2, eta²=3, which are distinct. The polynomial P(c)=2c²+2c−1 vanishes off-diagonal on the high block and equals 3 on the diagonal. For m=8, l+h=28, enumerating the displayed bounds gives only (l,h)=(1,27),(0,28). In the first case the high rank is at least six; it cannot be seven because the low vector would be perpendicular to the full high span while pairing nontrivially with middle nodes. Thus r_H=6 in this case.
+
+Factor the 27-node high residue Gram as X^T B_H X with B_H a nondegenerate symmetric metric of dimension six and all columns of unit norm. The polynomial pairing P(c) is a block-diagonal bilinear form on linear-plus-quadratic features z(x)=(x,x⊗x), expressing 2c via linear features and 2c²−1 via quadratic features using unit norms. Their feature dimension is 6+21=27. The feature Gram is 3I_27, so the square feature matrix Z is nonsingular, and its block-diagonal pairing M is nonsingular with Z Z^T=3 M^(-1). Vanishing of the cross block from linear to quadratic coordinates, contracted with the norm functional on quadratic coordinates, gives sum x_i=0. Consequently each high row sum vanishes. But the high-row sum is 1−26/2+a eta/2=−12+a eta/2 for an integer sign difference a. Its constant term is nonzero in F_7 and eta is not in F_7, so this cannot vanish. This excludes the 27-high branch.
+
+Therefore l=0,h=28,r_H=7. The high vectors span the full rank-seven residue coordinate space, and the ordinary Gram is integral. As before use a high unit principal Gram minor B to coordinate all vectors integrally with unit norms. The exact mass and defect moment identities include
+
+    sum b_i=7,  sum b_i x_i=0,  sum t_i b_i=0,  sum t_i b_i x_i=0.
+
+The ordinary Gram residue factor is nondegenerate with metric B. We use z(x)=(x,x⊗x) in the 35-dimensional feature space with exact pairing
+
+    M_0(z_i,z_j)=[i=j]/b_i−t_i t_j.
+
+Its residue on unit features pairs by P(c)/2. The full residue feature form is nondegenerate, as proved in the preceding papers: its quadratic part is the induced nondegenerate tensor form perturbed by a square-zero trace rank-one operator because the trace tensor has norm seven, zero in characteristic seven. The 28 independent high features have Gram 5I and span a nondegenerate subspace; their orthogonal complement is nondegenerate of dimension seven and contains every middle feature.
+
+## 2. Sharpened high affine rank obstruction
+
+The previous eight-midpoint paper showed that if either the singular sign-and-residue-geometry aggregates are integral (including the case of no singular nodes) or if all singular nodes have one residue sign, then when l=0 and the high span has rank seven the high residue coordinate vectors lie in an affine hyperplane of nonzero constant. We recall the argument and improve the resulting rank bound.
+
+For integral geometry aggregates, let X_g denote a residue coordinate vector of a singular sign/geometry class with integral scalar aggregate b residue B_g, or a nonsingular middle node with its individual b residue B_g. The exact high-row pole cancellation of the seven- and eight-midpoint papers gives the reduced row equation
+
+    0 = (1/5)[1−(h−1)/2 + a eta/2] + sum_g B_g[−1/2+s_g eta/2],
+
+where a is an integer and s_g=±1. The scalar mass gives sum_g B_g=−h/5 in F_7, so the constant-term mismatch is 3/10 !=0, and sum_g B_g s_g belongs to F_7+kappa/eta for a fixed nonzero kappa in F_7 (here kappa=−3/5). Choose an F_7-linear functional L on k/F_7 nonzero on [kappa/eta], possible since eta is not in F_7. Writing a_g=L([B_g]), the coefficient sum is zero and every high x satisfies
+
+    <x,sum_g a_g X_g> = (eta/2)L([kappa/eta]) !=0.
+
+If there is one singular residue sign only, the elimination of its aggregate by the exact defect moment (proved in the six-midpoint residue-restrictions paper) instead gives
+
+    (1/5) sum_high f_i = (1/4) sum_singular f_i + sum_nonsingular c_i f_i,
+    c_i=1/[u(w_i+u)],
+
+for f_i=1 or residue coordinate x_i, where u is the common singular residue and w_i nonsingular residues. The scalar identity puts the coefficient sum in F_7, and a high row again gives a fixed nonzero coset condition on the nonsingular sign-weighted coefficients. Applying L similarly gives a nonzero affine hyperplane containing every high vector. No hypothesis h>28 is required to derive either hyperplane; that threshold was only used in the earlier rank contradiction.
+
+**Improved rank bound.** Suppose unit vectors in a nondegenerate seven-dimensional coordinate space lie in an affine hyperplane ell(x)=lambda with nonzero lambda. Their linear-plus-quadratic features satisfy seven independent linear constraints, obtained from polynomials q(x)(ell(x)−lambda) for seven independent linear functionals q; their linear parts are independent. They also satisfy the additional feature constraint
+
+    x^T B x − ell(x)/lambda=0.
+
+This vanishes at the unit points, but it cannot be a linear combination of the seven preceding polynomials: each of those restricts identically to zero on the affine hyperplane, whereas the new polynomial restricts to the norm minus one, whose homogeneous quadratic part on ker ell cannot vanish identically. Indeed ker ell has dimension six; if the norm vanished identically there, polarization in characteristic not two would make it totally isotropic, of dimension at most floor(7/2)=3 for a nondegenerate form. Thus the eighth constraint is independent, and the high feature span has dimension at most 35−8=27. This contradicts the 28 independent high features in our surviving branch. It follows that both the case of no singular nodes and the case with one singular residue sign are excluded, and the integral-aggregate condition suffices to exclude all other cases.
+
+## 3. Singular geometries in the seven-dimensional high complement
+
+Assume both singular residue signs occur. Normalize each singular residue feature by its t_i residue, writing y_i=z(X_i)/u_i where X_i is the coordinate residue. All its mutual pairings (including diagonal) under M_0 are −1, since 1/b_i vanishes in residue. Choose one y_0. Their difference space D=span{y_i−y_0} is totally isotropic and perpendicular to y_0. Its ambient perpendicular space inside the nondegenerate seven-dimensional high complement is nondegenerate of dimension six (since y_0 has nonzero norm). Hence dim D<=3.
+
+The normalized features lie in y_0+D. The trace functional tau on the quadratic component satisfies tau(y_i)=1/u_i, with the two distinct values ±1/u because both singular signs occur. Therefore tau is nonzero on D and the normalized features of each individual sign lie in an affine space of dimension at most two. Since each sign is a common nonzero scaling, its unnormalized residue features also lie in an affine space of dimension at most two.
+
+We need two simple geometric facts. First, any three distinct unit-coordinate features z(X) are independent, as shown earlier: a minimal dependence among three distinct features gives X diag(a_i) X^T=0 with all coefficients nonzero, so its row space is totally isotropic for a nonsingular three-dimensional diagonal form and has rank at most one. Unit coordinate vectors in dimension one admit at most two distinct proportional vectors. Two proportional features have the same coordinates, since their linear and quadratic scaling must agree. Second, no three distinct middle coordinate residue vectors can be collinear. Indeed if three distinct points lie on an affine line, the full high coordinate span guarantees some high vector pairs nontrivially with its direction. Pairing this vector with the three distinct points gives three distinct values in k. Yet every high-middle pairing is one of the two values (-1±eta)/2, impossible.
+
+Suppose a singular sign had four distinct coordinate residue vectors. Their features lie in an affine plane of dimension at most two and hence are linearly dependent (an affine plane has linear span dimension at most three). By the first fact a minimal dependence uses all four, with nonzero coefficients a_i. Its linear and quadratic parts give sum a_i X_i=0 and sum a_i X_i⊗X_i=0. Contracting with the unit-norm metric gives sum a_i=0. Thus the row space of the augmented columns (1,X_i) is totally isotropic for the nonsingular diagonal form diag(a_i) on k^4. Its rank is at most two, so their affine coordinate span is at most one. This contradicts the second fact. Hence each singular sign has at most three distinct coordinate geometries. They are affinely independent because any three distinct ones are noncollinear (and a pair of distinct points or a singleton is automatically affinely independent).
+
+## 4. Pole separation over affinely independent geometries
+
+It remains to prove individual integral geometry aggregates in this last setting, strengthening the preceding paper's separation for at most two geometries. Choose t_0²=−5 with residue u. For a singular node of residue epsilon*u,
+
+    t_i b_i=epsilon*t_0 b_i+1/(t_i+epsilon*t_0),
+
+with integral correction. The scalar mass and defect equations make the total b aggregates of each singular sign integral separately, by adding and subtracting after division by the unit t_0. Likewise on any high row j, the mass and defect vector identities paired with x_j give sum b_i G_ji=sum t_i b_i G_ji=0. High and nonsingular-rank contributions are integral, as is the pole correction because the ordinary Gram is integral. Thus the two sign-specific weighted pairing sums P_+,P_- are each integral (their sum and their difference times t_0 are integral).
+
+Fix one singular sign and a high row j. For each ordinary pairing sign on this row choose a radical R_0 satisfying R_0²=10−18 t_j epsilon*t_0 with the corresponding residue ±eta. For a singular node i of that pairing sign let R_i=9G_ji+1. Its square is 10−18t_j t_i and its residue agrees with R_0. The exact cancellation identity is
+
+    b_i(R_i−R_0)=−18t_j/[(t_i+epsilon*t_0)(R_i+R_0)].
+
+It has strictly positive valuation since t_j is high and both denominators are units. Thus the sign-specific weighted pairing sum differs by positive-valuation terms from c_+ times the scalar aggregate over the plus ordinary pairing sign plus c_- times that over the minus pairing sign, with c_± integral and distinct residues (-1±eta)/2. As this weighted sum and total singular-sign scalar aggregate are integral, each ordinary-pairing-sign subgroup aggregate is integral: subtract c_- times the total and divide by the unit c_+−c_-. If a subgroup is empty, its aggregate is zero and the assertion still holds.
+
+For the chosen singular sign, let its distinct residue coordinate geometries be X_1,...,X_g, g<=3, and M_1,...,M_g the scalar b sums over those geometry classes. All residues of high pairings to nodes with a common geometry are equal. The scalar total and the preceding subgroup identities assert that sum_i M_i and, for every high row j, sum_{i:s_ji=+1} M_i are integral, where s_ji=±1 satisfies <x_j,X_i>=(-1+eta*s_ji)/2 in k.
+
+Consider the exact coefficient matrix of these integer linear combinations: a row of ones followed by rows of plus-sign indicators (1+s_ji)/2 with integer entries zero or one. Its reduction to k has the same row span as the row of ones together with the high pairings matrix, because the two types of rows differ by invertible affine transformations using eta and constants; adding the row of ones makes this a linear row-space equivalence. The high vectors span the full nondegenerate seven-dimensional coordinate space, so their pairing matrix with the X_i has the same row span as the coordinate matrix with columns X_i. Adding the row of ones therefore yields rank g, precisely because the X_i are affinely independent. Select g rows with nonsingular square minor in the residue field. Their original zero-one coefficient matrix has unit determinant, so its inverse is integral. Solving these g integral linear combinations proves every geometry aggregate M_i integral. This works independently for both signs and covers a singleton geometry as well.
+
+Thus the aggregate hypothesis of Section 2 holds. Its affine feature bound gives rank at most 27 in the high span, contradicting the 28 independent high features. All configurations with exactly eight midpoint nodes are excluded. Together with the prior bound of eight, this proves the stated lower bound of nine exact half-valuations at every place above seven.
+
+## 5. Exact reproduction and scope
+
+The arguments use exact local Gram identities and dimension bounds; the multi-geometry pole separation is an integral minor argument, not a numerical solve. The following independent finite verifier checks the initial rank table, tight high row constants and feature dimensions, and the row-affine transformation over the exact quadratic extension F_7[eta]/(eta²−3). No calculation is restricted to this degree-two residue field in the proof itself; the rank and quotient arguments apply over all extensions.
+
+The result does not address larger midpoint counts, the zero-free branch or unrestricted positive rank 37.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x);return x.numerator*pow(x.denominator,-1,7)%7
+
+def low_bound(r):return 0 if r==0 else r*(r+1)//2-1
+
+m=8;cases=[]
+for h in range(37-m):
+    l=36-m-h
+    rl=next(r for r in range(37) if low_bound(r)>=l-int(l%7==1))
+    rh=next(r for r in range(37) if r*(r+3)//2>=h)
+    if rl+rh<=7:cases.append((l,h,rl,rh))
+assert cases==[(1,27,0,6),(0,28,0,7)]
+assert 6+6*7//2==27 and (1-26//2)%7!=0
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert 35-8==27<28 and 35-28==7 and (7-1)//2==3
+assert 7//2==3<6
+assert mod7(F(3,10))==1 and mod7(F(-3,5))!=0
+# Pair arithmetic in F_7[eta]/(eta^2-3).
+def add(x,y):return ((x[0]+y[0])%7,(x[1]+y[1])%7)
+def scale(a,x):return (a*x[0]%7,a*x[1]%7)
+def mul(x,y):return ((x[0]*y[0]+3*x[1]*y[1])%7,(x[0]*y[1]+x[1]*y[0])%7)
+eta=(0,1);eta_inv=(0,pow(3,-1,7));one=(1,0)
+assert mul(eta,eta_inv)==one
+for sign in (-1,1):
+    pairing=scale(pow(2,-1,7),(-1,sign))
+    indicator=mul(eta_inv,add(pairing,scale(pow(2,-1,7),add(one,eta))))
+    assert indicator==((1+sign)//2,0)
+print('Eight-midpoint low/high cases:',cases)
+print('Tight 27-high constant term:',(1-26//2)%7)
+print('Affine unit-feature rank bound:',35-8)
+print('Singular sign geometry bound: at most 3 affinely independent points.')
+print('Pairing-to-indicator affine row transformation verified.')
+print('Exactly eight midpoint defects excluded.')
+
+```
+
+Exact output:
+
+```text
+Eight-midpoint low/high cases: [(1, 27, 0, 6), (0, 28, 0, 7)]
+Tight 27-high constant term: 2
+Affine unit-feature rank bound: 27
+Singular sign geometry bound: at most 3 affinely independent points.
+Pairing-to-indicator affine row transformation verified.
+Exactly eight midpoint defects excluded.
+```
+
+
+---
+
+## Source: [r8-positive37-one-zero-ten-midpoint-valuations.md](r8-positive37-one-zero-ten-midpoint-valuations.md)
+
+Source blob: `67fe8fc33475835a72c9c62dec9cd3e1b9863129`.
+
+# At least ten midpoint-valuation defects at every place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact low-rank residue refinement and tight affine-quadric feature obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Eight-midpoint necessary condition](r8-positive37-one-zero-eight-midpoint-valuations.md) · [Nine-midpoint necessary condition](r8-positive37-one-zero-nine-midpoint-valuations.md).
+
+**Theorem (restricted).** Suppose a common real number field F contains all 36 signed nonzero defects of the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic. At every place v of F above seven, with e=v(7) in integer normalization, at least ten defects have valuation exactly e/2. This excludes exactly nine midpoint nodes, advancing the preceding bound of nine. It makes no sign-balance assumption and is not an unrestricted rank-37 exclusion.
+
+## 1. Local setup and refined low/high size cases
+
+Use the established reduction and preceding papers' notation. The weights and scaled defects are alpha_i=(35+rho_i²)^(-1), t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1), in a finite local extension containing the required radicals and Gram entries. The ordinary Gram G of the unit vectors has rank at most seven. Count nodes as low, middle and high when the valuation of t_i is negative, zero or positive, with sizes l,m,h. The residue field k has characteristic seven. Middle residues u_i are nonzero; those with u_i²=2 are singular, with pole weights b_i, and all other middle weights are integral.
+
+The preceding low-node scaling and residue rank inequalities give a low residue block S with diagonal zero and S∘S=6(J−I), zero low-high block and nonzero low-middle pairing squares. For S of rank r_L>0, the rank of S∘S is at most r_L(r_L+1)/2−1, by representing S with null coordinate vectors in a nondegenerate rank-r_L metric and placing their symmetric quadratic tensors in the trace-zero hyperplane. The high residue block satisfies h<=r_H(r_H+3)/2 from the full-rank entrywise polynomial P(c)=2c²+2c−1. Also r_L+r_H<=7.
+
+We further strengthen the low inequality at r_L=7. In this case the induced bilinear form on the symmetric tensor square is nondegenerate (the symmetric and alternating tensors are orthogonal complements in characteristic not two). The trace tensor g, representing the norm functional in the induced metric, has norm seven, zero in k. It is nonzero, so the trace-zero hyperplane g^perp has radical exactly span(g): its orthogonal complement is span(g), and g itself lies in the hyperplane. The pairing on trace-zero tensors therefore has rank 27−1=26, not merely dimension 27. Thus rank(S∘S)<=26 if r_L=7.
+
+Suppose m=9, so l+h=27. The earlier strengthened low bound allows exactly (l,h)=(27,0),(1,26),(0,27), with minimal high rank six in the latter two and low rank seven in the first. These finite integer cases are replayed below. The new radical refinement excludes (27,0): rank S∘S=27 (because 27 is not 1 modulo seven), while its upper bound is 26.
+
+If (l,h)=(1,26), the high rank is at least six. In a nondegenerate representation of the full residue Gram, of rank at most seven, rank-seven high span would immediately contradict the low-middle pairings, since the low vector pairs to zero to all high vectors. If the high block rank is six, its coordinate span must have dimension exactly six: dimension seven in a nondegenerate seven-dimensional space would give rank seven. Thus the high span is nondegenerate of dimension six. Its perpendicular has dimension at most one and is nondegenerate. A vector of norm zero there is necessarily zero, including the low vector (by its scaled diagonal). This again contradicts the nonzero low-middle pairings. Hence l=0,h=27.
+
+The high block cannot have rank six either. If it did, unit coordinate vectors in a nondegenerate six-dimensional form have linear-plus-quadratic feature dimension 6+21=27, and the polynomial Gram P(c) is 3I_27. Its feature pairing is block diagonal by linear/quadratic degree (the constant term is expressed by the product of unit norms). A square feature matrix Z with Z^T M Z=3I is invertible, and Z Z^T=3 M^(-1). The vanishing linear-quadratic cross block, contracted with the norm functional, gives sum of the high vectors equal to zero. Yet all off-diagonal high pairings are (-1±eta)/2 with eta²=3, so each row sum has constant term 1−26/2=−12!=0 in F_7 and remaining term an integer multiple of eta. Since eta is not in F_7 this is impossible. Consequently the high rank is seven, and its coordinate span is the full seven-dimensional residue coordinate space.
+
+## 2. The high vectors must lie in a nonzero affine hyperplane
+
+Since l=0, the original Gram is integral. Choose seven high indices with unit principal Gram minor B and express all vectors in this integral basis; all have norm one for metric B. The exact moment identities established in the preceding papers include the mass, centroid, scalar defect and defect-centroid sums
+
+    sum b_i=7,   sum b_i x_i=0,   sum t_i b_i=0,   sum t_i b_i x_i=0.
+
+With z(x)=(x,x⊗x), the feature pairing M_0 has exact Gram M_0(z_i,z_j)=[i=j]/b_i−t_i t_j. In residue it is nondegenerate as proved earlier: its quadratic form is the induced tensor form minus a square-zero trace rank-one perturbation (the trace tensor has norm seven). The 27 high features have Gram 5I and span a nondegenerate 27-dimensional subspace in dimension 35, leaving a nondegenerate complement of dimension eight containing all middle features.
+
+We first check that the affine obstruction from the previous papers still applies even though the earlier rank contradiction is no longer available at h=27. If both singular residue signs occur, normalize each singular residue feature y_i=z(X_i)/u_i. All mutual pairings are −1, including diagonals. Thus their difference span is totally isotropic inside the perpendicular of nonzero-norm y_0 in the high complement, a nondegenerate space of dimension seven. Its dimension is at most three. The trace functional takes the two distinct levels ±1/u on these normalized features, so each sign's features lie in an affine space of dimension at most two. As in the nine-midpoint paper, four distinct same-sign residue coordinate vectors would then have a feature dependence of minimal support four: three distinct unit features are independent, and the augmented row space of a full-support four-term dependence has rank at most two because it is totally isotropic in a nonsingular four-dimensional diagonal form. The four coordinate vectors would be collinear. But no three distinct middle coordinate vectors are collinear here, because some high vector pairs nontrivially with their line direction (the high span is full), yet it takes only two possible pairing values on middle vectors. Consequently each singular sign has at most three distinct coordinate geometries, and those are affinely independent.
+
+The preceding pole-separation proof applies verbatim. In particular each singular sign has integral total scalar pole aggregate by the scalar mass and defect equations; and on every high row it has an integral separate weighted pairing sum by the corresponding vector equations and the exact pole identity t_i b_i=epsilon*t_0 b_i+1/(t_i+epsilon*t_0), t_0²=−5. The exact high-pairing cancellation
+
+    b_i(R_i−R_0)=−18t_j/[(t_i+epsilon*t_0)(R_i+R_0)]
+
+for a high row j and common pairing sign has strictly positive valuation, with R_i=9G_ji+1 and R_0²=10−18t_j epsilon*t_0 chosen with the common residue. Thus the scalar pole aggregates over either ordinary pairing sign on a high row are integral. The coefficient matrix of the total sum and high plus-pairing subsets, restricted to the affinely independent residue geometries of each singular sign, has full column rank on reduction: its row span equals that of the high pairings together with a constant row, and the high span is full. An integral unit minor therefore makes every separate sign/geometry scalar aggregate integral.
+
+The generalized affine obstruction of the two preceding papers now supplies an affine hyperplane of nonzero constant containing every high vector. For completeness, if geometry aggregates are integral, let X_g denote their residue coordinates and B_g their scalar residues (also include nonsingular nodes with individual weights). The scalar sum gives sum B_g=−h/5 in F_7. Every high row of the mass equation reduces to
+
+    0 = (1/5)[1−(h−1)/2+a eta/2]+sum_g B_g[−1/2+s_g eta/2],
+
+where a is an integer and s_g=±1. It implies sum_g B_g s_g belongs to the same nonzero coset F_7+kappa/eta for fixed kappa!=0 in F_7 (the constant mismatch is 3/10). Apply an F_7-linear functional on k/F_7 nonzero on this coset's class, defining a_g from the B_g classes. Their sum is zero and every high x satisfies <x,sum_g a_g X_g>=lambda for a common lambda!=0. This also covers no singular nodes. If there is only one singular sign, the earlier exact defect-elimination formula (six-midpoint residue-restrictions paper) yields the same type of coset with nonsingular coefficients c_i=1/[u(w_i+u)]; it likewise produces a nonzero affine hyperplane. Thus in all cases the high coordinate vectors satisfy
+
+    <x,Y>=lambda !=0
+
+for one vector Y over k. Unlike in the preceding paper, the bound of 27 on affine unit-feature rank is now tight, so a separate obstruction is necessary.
+
+## 3. Nonisotropic normal: translate to a tight six-dimensional feature system
+
+The coordinate space is a nondegenerate seven-dimensional bilinear space over k. Suppose first s=<Y,Y>!=0. Put x_0=(lambda/s)Y, q=<x_0,x_0>=lambda²/s!=0. Every high vector is x=x_0+y with y in the nondegenerate six-dimensional space Y^perp and common norm t=<y,y>=1−q. For two high nodes write c'=<y_i,y_j>. Their original pairing is q+c'. Expanding the entrywise polynomial gives
+
+    P(q+c')=2(c')²+(4q+2)c'+beta,
+    beta=2q²+2q−1.
+
+### Case t!=0
+
+Use the 27-dimensional features (y,y⊗y), and represent the constant beta by (beta/t²) times the product of the two quadratic trace functionals, since both norms equal t. The resulting pairing M is block diagonal by degree, with quadratic part
+
+    M_Q(T,S)=2<T,S> + (beta/t²) tr(T) tr(S).
+
+Here <T,S> is the induced tensor form on the symmetric square of the six-dimensional metric. The Gram of the 27 high features is 3I, so their square feature matrix Z and M are nonsingular and Z Z^T=3 M^(-1). Let g denote the trace tensor, of squared norm six, and tau the trace functional. Under the induced form the quadratic operator is 2I+(beta/t²)g tau. Its eigenvalue on g is 2+6beta/t², nonzero by nonsingularity of M_Q. Thus contracting the quadratic block identity with tau on both sides gives
+
+    27 t² = 3 * 6/(2+6beta/t²).
+
+In characteristic seven 27=6, so after cancellation and rearrangement this forces
+
+    2t²+6beta=3.
+
+Substituting t=1−q and beta=2q²+2q−1, the left side reduces to 3+q modulo seven (the quadratic coefficient is 14). The equation forces q=0, contradiction to lambda!=0 and s!=0. This argument uses only exact moments of an invertible feature matrix; no real positivity is invoked after reduction.
+
+### Case t=0
+
+Now q=1. Use features (1,y,T_y), where T_y=y⊗y lies in the trace-zero symmetric-square space of dimension 20, since every y has zero norm. Together with six linear coordinates and the constant this gives dimension 27. The polynomial is P(1+c')=3+6c'+2(c')², yielding a block-diagonal feature pairing with linear block 6 times the nondegenerate six-dimensional metric. Again the square feature matrix is invertible from Gram 3I and Z Z^T=3 M^(-1). The linear block identity, contracted with the metric, gives sum_i <y_i,y_i>=3*6/6=3 in k. But every y_i has norm zero. This is impossible. The nonisotropic normal case is excluded.
+
+## 4. Isotropic normal: a tight parabolic-distance feature system
+
+Now suppose <Y,Y>=0. Since lambda!=0, Y is nonzero. Choose x_0 with <x_0,Y>=lambda and make it isotropic by shifting it by −<x_0,x_0>Y/(2lambda), preserving that pairing. The plane span(x_0,Y) is nondegenerate hyperbolic because its Gram is [[0,lambda],[lambda,0]]. Its perpendicular W has dimension five and is nondegenerate. Every vector x satisfying the affine equation and unit norm is uniquely of the form
+
+    x=x_0+y+[(1−<y,y>)/(2lambda)]Y,     y in W.
+
+Its pairing with another such vector is
+
+    c=1−d²/2,   d²=<y_i−y_j,y_i−y_j>.
+
+Therefore P(c)=3−3d²+(d²)²/2. Write n_i=<y_i,y_i>, c'=<y_i,y_j>. Expanding in d²=n_i+n_j−2c' yields
+
+    P(c)=3−3(n_i+n_j)+6c'
+         +(n_i²+n_j²)/2+n_i n_j−2(n_i+n_j)c'+2(c')².
+
+This is an exact bilinear pairing of the feature list
+
+    (1, y, y⊗y, <y,y> y, <y,y>²),
+
+of dimension 1+5+15+5+1=27. The constant term, norm-linear terms, quadratic pairings and norm-weighted linear cross terms are all represented by the listed coordinates. In particular the last scalar feature n_i² couples *only* to the constant feature with coefficient 1/2; the other terms contain no such quartic scalar.
+
+For the 27 high vectors the polynomial Gram is 3I, so this square feature matrix Z and its symmetric pairing matrix M are nonsingular. As before Z Z^T=3 M^(-1). Index the constant feature by 0 and last quartic scalar by a. The a-th row of M has its sole nonzero entry M_{a0}=1/2. Thus the (a,0) entry of M M^(-1)=I gives (1/2)(M^(-1))_{00}=0, since a!=0. Hence the constant-constant entry of Z Z^T would be zero. Every feature vector has constant coordinate one, so that entry equals 27=6 in k, contradiction. This excludes the isotropic normal case and completes the exactly-nine-midpoint exclusion.
+
+## 5. Exact reproduction and scope
+
+The local size table, trace-radical refinement and the two tight affine feature contradictions are exact algebra over fields of characteristic seven. They do not assume residue degree or positivity. The verifier below independently checks the finite count table, all polynomial constants, the trace contraction simplification to q=0, the parabolic distance expansion and feature dimensions. The arguments apply over arbitrary residue-field extensions.
+
+Together with the preceding theorem the new bound is at least ten exact half-valuation defects at every place above seven. Larger midpoint counts, nonalgebraic defects, the zero-free branch and unrestricted positive rank 37 remain outside this result.
+
+```python
+from fractions import Fraction as F
+import sympy as S
+
+def mod7(x):
+    x=F(x);return x.numerator*pow(x.denominator,-1,7)%7
+
+def old_low(r):return 0 if r==0 else r*(r+1)//2-1
+
+def refined_low(r):return old_low(r)-int(r==7)
+
+def cases(lb):
+    out=[]
+    for h in range(28):
+        l=27-h
+        rl=next(r for r in range(37) if lb(r)>=l-int(l%7==1))
+        rh=next(r for r in range(37) if r*(r+3)//2>=h)
+        if rl+rh<=7:out.append((l,h,rl,rh))
+    return out
+assert cases(old_low)==[(27,0,7,0),(1,26,0,6),(0,27,0,6)]
+assert cases(refined_low)==[(1,26,0,6),(0,27,0,6)]
+assert refined_low(7)==26 and 27%7==6
+assert 6+6*7//2==27 and (1-26//2)%7==2
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+assert 35-27==8 and (8-1)//2==3
+q,c,ni,nj=S.symbols('q c ni nj')
+P=lambda x:2*x*x+2*x-1
+beta=2*q*q+2*q-1
+assert S.expand(P(q+c)-(2*c*c+(4*q+2)*c+beta))==0
+trace_equation=2*(1-q)**2+6*beta-3
+assert S.Poly(S.expand(trace_equation-q),q,modulus=7).is_zero
+assert 1+6+(6*7//2-1)==27
+assert mod7(F(3*6,6))==3!=0
+parabolic=3-3*(ni+nj)+6*c+(ni*ni+nj*nj)/2+ni*nj-2*(ni+nj)*c+2*c*c
+assert S.expand(P(1-(ni+nj-2*c)/2)-parabolic)==0
+assert 1+5+5*6//2+5+1==27
+# Last feature n_i^2 couples only to the constant with coeff 1/2.
+assert S.Poly(parabolic,ni).coeff_monomial(ni**2)==S.Rational(1,2)
+assert mod7(F(1,2))!=0 and 27%7!=0
+print('Nine-midpoint size cases:',cases(old_low))
+print('Low trace-radical refined cases:',cases(refined_low))
+print('Nonisotropic normal: quadratic trace equation reduces to q=0.')
+print('Zero translated norm: trace contradiction 3 != 0.')
+print('Isotropic normal: 27 parabolic features, quartic scalar couples only to constant.')
+print('Exactly nine midpoint defects excluded.')
+
+```
+
+Exact output:
+
+```text
+Nine-midpoint size cases: [(27, 0, 7, 0), (1, 26, 0, 6), (0, 27, 0, 6)]
+Low trace-radical refined cases: [(1, 26, 0, 6), (0, 27, 0, 6)]
+Nonisotropic normal: quadratic trace equation reduces to q=0.
+Zero translated norm: trace contradiction 3 != 0.
+Isotropic normal: 27 parabolic features, quartic scalar couples only to constant.
+Exactly nine midpoint defects excluded.
+```
+
+
+---
+
+## Source: [general-weighted-support-circuits.md](general-weighted-support-circuits.md)
+
+Source blob: `0c2d3cc747e87f9091f12e93ef4ebfca60624fb2`.
+
+# General minimal integer null circuits for two-row-supported columns
+
+**Group 13 mathematical research grid — exact structural note.** Scope: a finite integer linear lock matrix, every column with at most two nonzero row entries. This is a self-contained gain-graph proof extending the size-three and size-four classifications. It makes no priority claim, does not use archived target factors, and establishes no nonlinear tensor feasibility or result on Omega's exponent.
+
+## 1. Support graph, gains, and rank
+
+A nonempty column set is a **minimal dependent support** if it admits a nonzero rational null vector but no proper subset does. Rational and integer dependence are equivalent by clearing denominators. A minimal set of k columns has rank k−1: deleting any one column leaves an independent set, and the full set is dependent. Every vector spanning its nullspace has all k entries nonzero.
+
+A column with two nonzero coefficients is a weighted edge between its row indices. Parallel edges are allowed, but loops are not (one row entry is a different case). A column with one nonzero coefficient is a private column, or half-edge, at its row. A zero column is a singleton minimal support and never belongs to a larger minimal support. The row-support graph consists of the touched rows and the shared edges; private columns are attached to their rows without joining two rows.
+
+For an oriented edge from u to v having nonzero coefficients a at u and b at v, define the rational gain g=−b/a. Reversing orientation replaces g by its reciprocal. The gain of an oriented path is the product of its edge gains; a simple cycle is **balanced** if the gain product equals one, unbalanced otherwise. A pair of parallel edges counts as a simple cycle of length two, using distinct edges.
+
+**Rank lemma.** For any connected row-support graph with V touched rows, the rank of the corresponding columns over the rationals is V−1 if there are no private columns and every simple cycle is balanced. Otherwise its rank is V.
+
+**Proof.** A left-null vector λ on the touched rows must satisfy aλ_u+bλ_v=0 at every shared edge, thus λ_v=λ_u/g. Propagation on a spanning tree determines the entire vector from its value at a root. The non-tree edges are consistent exactly when their fundamental cycles are balanced; in particular if all simple cycles are balanced, the tree construction yields a one-dimensional left kernel. Conversely, an unbalanced simple cycle forces its propagated value to equal a different nonzero multiple of itself, hence zero, and connectivity forces every entry zero. A private column also forces its row value zero and connectivity forces all zero. Thus the left kernel has dimension one in the first case and zero otherwise. Subtract from V to get the rank. This argument includes connected trees and an isolated row with private columns. ∎
+
+## 2. Complete classification, arbitrary support size
+
+**Theorem.** Apart from a zero singleton, the minimal dependent supports in this matrix class are exactly the following connected weighted structures, with the indicated conditions:
+
+| Shared-edge support | Private columns | Coefficient criterion |
+|---|---:|---|
+| Simple cycle (including a two-edge parallel cycle) | 0 | Cycle balanced |
+| Simple path, including a length-zero path | 2 | One private column at each endpoint; always |
+| Simple cycle with an attached path (possibly length zero) | 1 | Cycle unbalanced; private at free path endpoint |
+| Tight handcuff: two simple cycles sharing exactly one vertex | 0 | Both cycles unbalanced |
+| Loose handcuff: two disjoint simple cycles joined by a simple path | 0 | Both cycles unbalanced |
+| Theta: three internally vertex-disjoint paths between two distinct vertices | 0 | All three constituent cycles unbalanced, equivalently their three consistently oriented path gains pairwise distinct |
+
+Cycles may have length two because parallel edges are allowed. The theta paths may each have length one, giving three parallel edges. The length-zero private path is a single row with two nonzero private columns. In the cycle-with-private case, a length-zero attached path places the private column directly at a cycle vertex.
+
+### Necessity
+
+Fix a minimal support with k>1 columns, V touched rows, E shared edges and H private columns, hence k=E+H. No column is zero. Connectivity is necessary: if there were two components, a full-support null vector restricted to either would be a nonzero proper null direction. Every touched row has at least two nonzeros, since a row with exactly one forces the corresponding direction coordinate to vanish. Counting nonzeros gives 2E+H≥2V.
+
+By the rank lemma and rank k−1, there are only two cases:
+
+- k=V, with no private columns and all cycles balanced.
+- k=V+1, with either a private column or an unbalanced cycle.
+
+**Case k=V.** H=0 and E=V. Every row has shared degree two by the nonzero count. A connected degree-two multigraph is a simple cycle (including the two-vertex parallel cycle); it must be balanced. This is the first motif.
+
+**Case k=V+1.** The same count gives 2V+2−H≥2V, so H≤2.
+
+- H=2: E=V−1. A connected shared graph with this edge count is a tree. Every row has total degree two including private columns. If V=1, both private columns occur at the sole row. Otherwise all shared degrees are at most two, so the tree is a simple path; its two degree-one endpoints each require one private column.
+- H=1: E=V. The connected shared graph has one simple cycle. Every nontrivial tree attached to that cycle must have a leaf outside the cycle; each such leaf would need a private column to meet total degree at least two. There is only one private column, so the graph outside the cycle is either empty or a single path ending at that column. A branching attachment would have at least two outside leaves. If the cycle were balanced, its own columns would already form a proper dependent subset. Thus the cycle is unbalanced.
+- H=0: E=V+1. The connected shared graph is bicyclic (cycle-space dimension two) with minimum degree two and degree excess sum Σ(deg−2)=2. Either there is one degree-four vertex or two degree-three vertices, with every other degree two. Suppress maximal degree-two paths, allowing loops in the resulting description. With one degree-four vertex, the four incident half-edges pair into two loops, giving two cycles meeting only at the branch vertex (tight handcuff). With two degree-three vertices, the connected suppressed graph has either three edges joining them or one joining edge plus one loop at each; indeed if c is the number of joining edges and l_u,l_v are loop counts, c+2l_u=c+2l_v=3 and c≥1. The first is a theta and the second a loose handcuff. Degree-two paths have disjoint interiors and cannot form a separate cycle because the graph is connected. Any balanced simple cycle in these bicyclic structures would form a proper dependent subset; hence every constituent cycle must be unbalanced.
+
+The case distinctions exhaust the possible supports.
+
+### Sufficiency
+
+Each stated motif is dependent with one-dimensional nullspace by the rank lemma and its column count. To prove minimality it suffices to show every one-column deletion independent.
+
+- Balanced cycle: delete an edge, leaving a tree path. Leaf elimination makes its columns independent.
+- Two-private path: delete a private column and the remaining tree has one private root. Deleting a shared edge splits it into two tree components each with one private. Each tree with one private has rank equal to its number of touched rows, which equals its column count. For the length-zero case a deletion leaves one nonzero private column.
+- Unbalanced cycle with private: deleting the private leaves an unbalanced unicyclic component, rank equal to its V columns. Deleting a cycle edge leaves a tree with one private. Deleting an attached-path edge separates an unbalanced unicyclic component and a tree with one private. All independent.
+- Tight handcuff or theta: every edge is on a cycle. Removing any shared edge leaves a connected unicyclic graph, whose remaining cycle is unbalanced by assumption. Its column count equals its rank. Thus independent.
+- Loose handcuff: deleting a cycle edge leaves a connected unicyclic graph whose other cycle is unbalanced; deleting a connecting-path edge separates two unbalanced unicyclic components. Each is independent by the rank lemma.
+
+All cases are minimal. ∎
+
+The first two motifs include the familiar proportional nonzero pairs: two parallel shared columns with equal gain, or two private columns in a common row. The theorem is about minimal supports, not all integer nullspace moves or their objective ranking.
+
+## 3. Exact weighted path-flow construction
+
+This section gives a more direct primitive generator than determinant cofactors on an already identified circuit.
+
+For a path oriented u→v, define f to be the contribution of its first edge's direction variable to the lock equation at u. Divide f by that edge's coefficient at u to obtain the first direction variable. At each intermediate vertex, choose the next edge contribution to cancel the previous one, and divide by the next nonzero endpoint coefficient. Exact propagation yields the final contribution at v:
+~~~text
+final(v) = −G f,
+~~~
+where G is the path gain product. For a based cycle (path starting and ending at its branch vertex), the net contribution at that same vertex is therefore (1−G) f. All these quantities are rational and nonzero along the path when f is nonzero. Once the following branch flows are fixed, a one-edge private column is handled by dividing its required contribution by its nonzero coefficient. Clear the denominators of all edge variables and divide by the gcd of the resulting integers to get a primitive direction, up to overall sign.
+
+### Constructive branch solutions
+
+- **Balanced cycle:** start with f=1; net contribution zero.
+- **Two-private path:** set the first private contribution +1 and the path start f=−1; choose the last private contribution to negate the final path contribution. For path length zero choose private contributions +1 and −1 at the same row.
+- **Unbalanced cycle and private:** start cycle f=1, producing nonzero imbalance 1−G. Start the attached path at its negative, and use the terminal private to cancel the final path contribution. If the path length is zero, let the private cancel the cycle imbalance directly.
+- **Tight handcuff:** let the two cycle gains be G₁,G₂, both different from one. Start the cycles with f₁=1−G₂ and f₂=−(1−G₁); their net contributions cancel, and neither start is zero.
+- **Loose handcuff:** start the first cycle with f₁=1. Start the joining path at f_P=−(1−G₁). If its gain is P, its terminal contribution is −P f_P. Start the second cycle with f₂=P f_P/(1−G₂), which cancels that terminal contribution. All starts are nonzero.
+- **Theta:** orient all three paths from the same branch vertex u to the other branch vertex v; let their gains be G₁,G₂,G₃. Contributions fᵢ at u must satisfy Σfᵢ=0 and ΣGᵢ fᵢ=0 at v. The exact solution
+~~~text
+(f₁,f₂,f₃) = (G₂−G₃, G₃−G₁, G₁−G₂)
+~~~
+has all entries nonzero precisely when the three gains are pairwise distinct. Each pair of paths forms a cycle of gain Gᵢ/Gⱼ (or its reciprocal), so equality of two gains is exactly a balanced constituent cycle.
+
+This proves the stated weighted theta criterion and yields explicit rational flow formulas for all motifs. No numerical optimization or floating rank computation is required. We do not benchmark path propagation against cofactors here.
+
+### Independent primitive cofactor control and cap
+
+The classifier's rank guarantee also permits an independent algebraic construction: take any k−1 independent rows of the k-column support to form a (k−1)×k matrix M. The vector of signed deleted-column determinants, with entry (−1)^j det(M without column j), spans the nullspace. Its entries are all nonzero. Gcd normalization gives the same primitive sign-canonical vector as the path-flow construction, because the rational nullspace is one-dimensional. Every integer null vector on this support is an integer multiple of the primitive direction by Bézout's identity.
+
+For an integer starting vector x within coefficient cap C, both signed rays ±kv enumerate all bounded directions on the given minimal support for integers 1≤k≤2C. The bound on k follows from any nonzero primitive coordinate having magnitude at least one; a ray cannot re-enter the coordinate box after its first violation. This does not enumerate all nonminimal or larger kernel vector combinations.
+
+## 4. Unit-sign corollaries
+
+Suppose every nonzero coefficient is ±1, including private columns. The gain of every path belongs to {−1,+1}. In a theta the three path gains cannot be pairwise distinct. Therefore **no theta of any lengths is a minimal dependent support over the unit-sign alphabet**. This includes the previously excluded doubled-triangle motif of support size four as a special case. With unequal magnitudes, more gains are available and genuine weighted theta circuits exist.
+
+In a unit-sign balanced cycle or two-private path, the primitive directions have all magnitudes one, from the propagation rule. In an unbalanced cycle the gain is −1, so the net contribution at its branch vertex is exactly twice its start contribution. Consequently:
+
+- In an unbalanced cycle with attached private, primitive magnitudes are one on the cycle, two on the attached path and private column.
+- In a tight handcuff the two unbalanced cycle imbalances cancel at the common branch vertex; primitive magnitudes are one throughout.
+- In a loose handcuff the cycle magnitudes are one and the connecting-path magnitudes are two.
+
+To see primitivity, the degree-two recurrence preserves absolute magnitude when all coefficients have magnitude one. Balancing the two branch equations forces the stated ratio of magnitudes, and dividing by their gcd makes the cycle/ordinary path magnitudes one. For x=0 and cap one, unit-sign cycle-private and loose-handcuff circuits have no feasible nonzero direction despite exact rational dependence. Other starting points may change feasibility; the cap test remains necessary.
+
+## 5. Independent exact synthetic replay
+
+The verifier implements the support/gain criterion without consulting a rank calculation. An independent oracle uses exact Fraction Gaussian elimination and checks that the full column set is dependent and every single-column deletion independent. For every accepted support it also compares all bounded integer choices directly against the primitive generators.
+
+**Weighted motif microcases:** 480 tests (six motifs × four modes × 20 seeds), with path and cycle lengths varied and support size as high as 11. Modes are random signed weights, unit-sign shared edges, all-positive shared weights, and coherent gains. Private coefficients are separately sampled. The exact classifier and rank oracle agree on all 480; 266 are minimal. In each accepted case the independent path-flow construction matches the sign-canonical determinant-cofactor primitive exactly (266 comparisons). In 43 accepted unit-shared-edge cases, normalize private magnitudes separately to one, then recheck the path/cofactor identity and all primitive magnitude formulas. The direct bounded oracle at cap one performs 52,360 increment checks and finds 13 legal oriented moves; 255 of 266 minimal supports are cap-empty in this weighted microcase bank.
+
+**Exhaustive small unit theta controls:** for ordered path length triples in {1,2,3}³, exhaust every ±1 second endpoint choice after normalizing the first endpoint coefficient of each edge to +1 (column sign changes preserve dependence). There are (2+4+8)³=2,744 assignments; none gives a minimal theta, confirmed independently by the rank/deletion criterion. This finite replay corroborates the alphabet theorem for small lengths; the proof covers all lengths.
+
+**All-subsets mixed sparse controls:** 16 five-row fixtures of 12 columns each, with parallel edges, overlapping cycles, private and zero columns; four seeds per weight mode. No restriction on proposed support length is imposed: enumerate all 2¹²−1 nonempty subsets of every fixture. Fraction rank dependence of every subset and its deletions is independently compared with the classifier. All 65,520 subset decisions match exactly, with 1,051 minimal dependent supports.
+
+| Circuit type | Minimal supports | Legal cap-one oriented moves |
+|---|---:|---:|
+| Zero singleton | 16 | 32 |
+| Balanced cycle | 61 | 20 |
+| Two-private path | 320 | 10 |
+| Unbalanced cycle with private | 517 | 9 |
+| Tight handcuff | 33 | 2 |
+| Loose handcuff | 27 | 1 |
+| Theta | 77 | 0 |
+| **Total** | **1,051** | **74** |
+
+Valid supports have lengths 1 through 6 in these mixed fixtures; the microcase tests extend to length 11. The full bounded oracle performs 42,124 independent increment checks and matches every one of the 74 legal directions. Of the 1,051 minimal supports, 996 have no feasible cap-one oriented direction at the sampled starting coordinates, leaving 55 that admit at least one. The zero legal theta moves in this bank are fixture- and cap-specific; weighted theta circuits themselves are proved and verified.
+
+These are exact finite synthetic results and a complete structural theorem for linear columns of support at most two. They show why weighted topology alone does not imply useful finite corrections. No objective improvement, nonlinear lock preservation, generation speedup or result on the actual Omega optimizer is claimed. All source and evidence are synthetic and no target data is used.
+
+## Appendix: standalone reproducible verifier and aggregate output
+
+Run with Python 3 and NumPy. Rank, gcd, gain, determinant, branch-flow and cap decisions are exact integer or rational calculations. The recorded aggregate output follows the source.
+
+~~~python
+import itertools,math,json
+from fractions import Fraction
+from collections import Counter,defaultdict
+import numpy as np
+
+def determinant(M):
+    # Fraction elimination, exact; convert result to int for integer inputs.
+    a=[[Fraction(int(v)) for v in row] for row in M];n=len(a);d=Fraction(1)
+    for j in range(n):
+        k=next((i for i in range(j,n) if a[i][j]),None)
+        if k is None:return 0
+        if k!=j:a[k],a[j]=a[j],a[k];d=-d
+        p=a[j][j];d*=p
+        for i in range(j+1,n):
+            if a[i][j]:
+                f=a[i][j]/p
+                for l in range(j,n):a[i][l]-=f*a[j][l]
+    assert d.denominator==1
+    return int(d)
+
+def rank(M):
+    a=[[Fraction(int(v)) for v in row] for row in M];r=0
+    for j in range(len(a[0])):
+        k=next((i for i in range(r,len(a)) if a[i][j]),None)
+        if k is None:continue
+        a[k],a[r]=a[r],a[k];p=a[r][j]
+        for i in range(r+1,len(a)):
+            if a[i][j]:
+                f=a[i][j]/p;a[i]=[v-f*w for v,w in zip(a[i],a[r])]
+        r+=1
+        if r==len(a):break
+    return r
+
+def canonical(v):
+    g=math.gcd(*v)
+    if not g:return None
+    z=tuple(w//g for w in v)
+    return tuple(-w for w in z) if next(w for w in z if w)<0 else z
+
+def cycles(adj,edges,cols):
+    # Enumerate simple cycles including two parallel edges, by DFS; use
+    # sorted edge-id sets to identify the same undirected cycle.
+    found={}
+    for start in sorted(adj):
+        def visit(u,path,eids,gain):
+            for v,j in adj[u]:
+                if j in eids or v<start:continue
+                g=Fraction(-cols[j][v],cols[j][u])
+                if v==start:
+                    if len(path)>=2:
+                        key=tuple(sorted(eids+(j,)));balanced=gain*g==1
+                        if key in found:assert found[key]==balanced
+                        found[key]=balanced
+                elif v not in path:
+                    visit(v,path+(v,),eids+(j,),gain*g)
+        visit(start,(start,),(),Fraction(1))
+    return found
+
+def classify(cols,q):
+    s=[tuple(i for i,v in enumerate(cols[j]) if v) for j in q]
+    if len(q)==1:return (not s[0], 'zero' if not s[0] else 'invalid')
+    if any(not x or len(x)>2 for x in s):return False,'invalid'
+    rows=set().union(*s)
+    if any(sum(v in x for x in s)<2 for v in rows):return False,'invalid'
+    adj={v:[] for v in rows};priv=[];edges=[]
+    for j,z in zip(q,s):
+        if len(z)==1:priv.append(z[0])
+        else:
+            u,v=z;adj[u].append((v,j));adj[v].append((u,j));edges.append(j)
+    reached={next(iter(rows))}
+    while True:
+        new=reached|{v for u in reached for v,j in adj[u]}
+        if new==reached:break
+        reached=new
+    if reached!=rows:return False,'disconnected'
+    V=len(rows);E=len(edges);H=len(priv);K=len(q)
+    if K not in (V,V+1):return False,'wrong_count'
+    if K==V:
+        if H:return False,'wrong_count'
+        assert all(len(adj[u])==2 for u in rows)
+        c=cycles(adj,edges,cols);assert len(c)==1
+        return next(iter(c.values())),'balanced_cycle'
+    # K = V+1.
+    if H==2:
+        assert E==V-1
+        return True,'two_private_path'
+    if H==1:
+        assert E==V
+        c=cycles(adj,edges,cols);assert len(c)==1
+        return not next(iter(c.values())),'cycle_private'
+    if H==0:
+        assert E==V+1
+        c=cycles(adj,edges,cols)
+        high=sorted(len(adj[u]) for u in rows if len(adj[u])>2)
+        if high==[4]:
+            assert len(c)==2;typ='tight_handcuff'
+        else:
+            assert high==[3,3]
+            if len(c)==3:typ='theta'
+            else:assert len(c)==2;typ='loose_handcuff'
+        return not any(c.values()),typ
+    raise AssertionError('row degree count forbids H>2')
+
+def primitive(cols,q):
+    k=len(q)
+    if k==1:return (1,)
+    rows=sorted({i for j in q for i,v in enumerate(cols[j]) if v})
+    for ss in itertools.combinations(rows,k-1):
+        M=[[cols[j][i] for j in q] for i in ss]
+        v=canonical(tuple((-1)**a*determinant([[row[b] for b in range(k) if b!=a] for row in M]) for a in range(k)))
+        if v:
+            assert all(v) and all(sum(cols[j][i]*w for j,w in zip(q,v))==0 for i in rows)
+            return v
+    raise AssertionError('missing rank k-1')
+
+def legal(q,v,x,C):
+    z=set()
+    for s in (-1,1):
+        for k in range(1,2*C+1):
+            d=tuple(s*k*w for w in v)
+            if any(abs(int(x[j])+a)>C for j,a in zip(q,d)):break
+            z.add((q,d))
+    return z
+
+def brute(J,q,x,C):
+    z=set();checks=0
+    for d in itertools.product(*[[a for a in range(-C-int(x[j]),C-int(x[j])+1) if a] for j in q]):
+        checks+=1
+        if all(sum(int(J[i,j])*v for j,v in zip(q,d))==0 for i in range(J.shape[0])):z.add((q,d))
+    return z,checks
+
+class Shape:
+    def __init__(self):self.m=0;self.s=[];self.paths=[];self.private_ids=[]
+    def vertex(self):self.m+=1;return self.m-1
+    def path(self,u,v,length):
+        a=u;ids=[]
+        for i in range(length-1):
+            b=self.vertex();ids.append(len(self.s));self.s.append((a,b));a=b
+        ids.append(len(self.s));self.s.append((a,v));self.paths.append(ids)
+    def cycle(self,u,length):self.path(u,u,length)
+    def private(self,u):self.private_ids.append(len(self.s));self.s.append((u,))
+    def matrix(self,rng,mode):
+        J=np.zeros((self.m,len(self.s)),dtype=np.int64);p=rng.integers(1,4,self.m)
+        for j,s in enumerate(self.s):
+            if len(s)==1:J[s[0],j]=int(rng.integers(1,4)*rng.choice([-1,1]));continue
+            u,v=s;assert u!=v
+            if mode=='unit':J[u,j]=1;J[v,j]=int(rng.choice([-1,1]))
+            elif mode=='positive':J[u,j],J[v,j]=rng.integers(1,4,2)
+            elif mode=='coherent':
+                k=int(rng.integers(1,3));J[u,j]=int(p[u]*k);J[v,j]=-int(p[v]*k)
+            else:J[u,j],J[v,j]=rng.integers(1,4,2)*rng.choice([-1,1],2)
+        return J
+
+def micro_shape(rng,typ):
+    s=Shape();u=s.vertex()
+    if typ=='balanced_cycle':s.cycle(u,int(rng.integers(2,8)))
+    elif typ=='two_private_path':
+        length=int(rng.integers(0,7))
+        if length:v=s.vertex();s.path(u,v,length)
+        else:v=u
+        s.private(u);s.private(v)
+    elif typ=='cycle_private':
+        s.cycle(u,int(rng.integers(2,6)));length=int(rng.integers(0,4))
+        if length:v=s.vertex();s.path(u,v,length)
+        else:v=u
+        s.private(v)
+    elif typ=='tight_handcuff':
+        s.cycle(u,int(rng.integers(2,6)));s.cycle(u,int(rng.integers(2,6)))
+    elif typ=='loose_handcuff':
+        v=s.vertex();s.cycle(u,int(rng.integers(2,5)));s.cycle(v,int(rng.integers(2,5)));s.path(u,v,int(rng.integers(1,4)))
+    elif typ=='theta':
+        v=s.vertex()
+        for _ in range(3):s.path(u,v,int(rng.integers(1,5)))
+    return s
+
+def flow_direction(s,J,typ):
+    # Construct the rational direction using only weighted path propagation
+    # and one/two branch equations, independent of determinant cofactors.
+    d=[Fraction(0)]*len(s.s)
+    def gain(path):
+        G=Fraction(1)
+        for j in path:
+            u,v=s.s[j];G*=Fraction(-int(J[v,j]),int(J[u,j]))
+        return G
+    def prop(path,f):
+        first=f;G=gain(path);out=None
+        for j in path:
+            u,v=s.s[j];a=int(J[u,j]);b=int(J[v,j])
+            d[j]=f/a;out=b*d[j];f=-out
+        assert out==-G*first
+        return out
+    def private(j,f):
+        u=s.s[j][0];d[j]=f/int(J[u,j])
+    p=s.paths;h=s.private_ids
+    one=Fraction(1)
+    if typ=='balanced_cycle':assert one+prop(p[0],one)==0
+    elif typ=='two_private_path':
+        private(h[0],one)
+        private(h[1],-prop(p[0],-one) if p else -one)
+    elif typ=='cycle_private':
+        net=one+prop(p[0],one)
+        if len(p)>1:private(h[0],-prop(p[1],-net))
+        else:private(h[0],-net)
+    elif typ=='tight_handcuff':
+        f1=1-gain(p[1]);f2=-(1-gain(p[0]))
+        assert f1+prop(p[0],f1)+f2+prop(p[1],f2)==0
+    elif typ=='loose_handcuff':
+        net=one+prop(p[0],one);out=prop(p[2],-net)
+        f2=-out/(1-gain(p[1]))
+        assert out+f2+prop(p[1],f2)==0
+    elif typ=='theta':
+        a,b,c=map(gain,p)
+        f=(b-c,c-a,a-b);assert sum(f)==0
+        assert sum(prop(path,h) for path,h in zip(p,f))==0
+    assert all(d)
+    D=math.lcm(*(w.denominator for w in d))
+    return canonical(tuple(int(D*w) for w in d))
+
+def unit_magnitudes(s,typ,v):
+    expected=[1]*len(v)
+    if typ=='cycle_private':
+        for j in s.private_ids:expected[j]=2
+        if len(s.paths)>1:
+            for j in s.paths[1]:expected[j]=2
+    if typ=='loose_handcuff':
+        for j in s.paths[2]:expected[j]=2
+    assert list(map(abs,v))==expected
+def subset_fixture(rng,mode):
+    s=Shape()
+    for _ in range(5):s.vertex()
+    s.s=[(0,1),(0,1),(1,2),(0,2),(2,3),(3,4),(0,4),(2,4),(0,),(3,),(4,),()]
+    # zero separately because Shape.matrix excludes zero columns
+    s.s=s.s[:-1];J=s.matrix(rng,mode)
+    return np.column_stack([J,np.zeros(5,dtype=np.int64)])
+
+def main():
+    types=['balanced_cycle','two_private_path','cycle_private','tight_handcuff','loose_handcuff','theta']
+    modes=['random','unit','positive','coherent']
+    micros={}
+    for typ,mode in itertools.product(types,modes):
+        st=Counter()
+        for seed in range(20):
+            rng=np.random.default_rng(20261224+1000*types.index(typ)+100*modes.index(mode)+seed);s=micro_shape(rng,typ);J=s.matrix(rng,mode);q=tuple(range(J.shape[1]));cols=[tuple(map(int,v)) for v in J.T]
+            a,t=classify(cols,q);assert t==typ
+            b=rank(J)<len(q) and all(rank(J[:,r])==len(q)-1 for r in itertools.combinations(q,len(q)-1))
+            assert a==b
+            st['tests']+=1;st['minimal']+=int(a);st['max_size']=max(st['max_size'],len(q))
+            if mode=='unit' and typ=='theta':assert not a
+            if a:
+                v=primitive(cols,q)
+                assert flow_direction(s,J,typ)==v
+                st['flow_checks']+=1
+                # Unit mode has arbitrary magnitude private columns; normalize
+                # them to magnitude one in this separate signed-coefficient check.
+                if mode=='unit':
+                    U=J.copy()
+                    for j in s.private_ids:U[:,j]=np.sign(U[:,j])
+                    uv=primitive([tuple(map(int,w)) for w in U.T],q)
+                    assert flow_direction(s,U,typ)==uv
+                    unit_magnitudes(s,typ,uv);st['unit_magnitude_checks']+=1
+                x=rng.integers(-1,2,len(q));L=legal(q,v,x,1);B,c=brute(J,q,x,1);assert L==B
+                st['legal']+=len(L);st['brute_checks']+=c;st['cap_empty']+=int(not L)
+        micros[typ+':'+mode]=dict(st)
+    # Exhaust all unit-sign assignments of theta path length triples 1..3;
+    # signs at first endpoint normalized positive, no coefficient magnitudes >1.
+    theta_checks=0
+    for lens in itertools.product(range(1,4),repeat=3):
+        s=Shape();u=s.vertex();v=s.vertex()
+        for L in lens:s.path(u,v,L)
+        for signs in itertools.product((-1,1),repeat=len(s.s)):
+            J=np.zeros((s.m,len(s.s)),dtype=np.int64)
+            for j,((a,b),sgn) in enumerate(zip(s.s,signs)):J[a,j]=1;J[b,j]=sgn
+            cols=[tuple(map(int,v)) for v in J.T];q=tuple(range(J.shape[1]))
+            a,t=classify(cols,q);assert t=='theta' and not a
+            # Independent direct check: rank or a proper dependent deletion.
+            assert not (rank(J)<len(q) and all(rank(J[:,r])==len(q)-1 for r in itertools.combinations(q,len(q)-1)))
+            theta_checks+=1
+    full=Counter();bytype=Counter();bylength=Counter();legaltype=Counter();stats_mode={}
+    for mode,seed in itertools.product(modes,range(4)):
+        rng=np.random.default_rng(8179+100*modes.index(mode)+seed);J=subset_fixture(rng,mode);n=J.shape[1];cols=[tuple(map(int,v)) for v in J.T];x=rng.integers(-1,2,n)
+        dep={};st=Counter()
+        for k in range(1,n+1):
+            for q in itertools.combinations(range(n),k):
+                d=rank(J[:,q])<k;dep[q]=d
+                b=d and (k==1 or not any(dep[r] for r in itertools.combinations(q,k-1)))
+                a,t=classify(cols,q);assert a==b
+                st['subsets']+=1
+                if a:
+                    v=primitive(cols,q);L=legal(q,v,x,1);B,c=brute(J,q,x,1);assert L==B
+                    st['minimal']+=1;st['brute_checks']+=c;st['legal']+=len(L);st['cap_empty']+=int(not L)
+                    bytype[t]+=1;bylength[k]+=1;legaltype[t]+=len(L)
+        full.update(st);stats_mode.setdefault(mode,Counter()).update(st)
+    print(json.dumps(dict(micro_tests=sum(x['tests'] for x in micros.values()),micro_minimal=sum(x['minimal'] for x in micros.values()),micro_brute_checks=sum(x.get('brute_checks',0) for x in micros.values()),micro_legal=sum(x.get('legal',0) for x in micros.values()),micro_cap_empty=sum(x.get('cap_empty',0) for x in micros.values()),micro_flow_checks=sum(x.get('flow_checks',0) for x in micros.values()),micro_unit_magnitude_checks=sum(x.get('unit_magnitude_checks',0) for x in micros.values()),micro_max_support=max(x['max_size'] for x in micros.values()),micro=micros,theta_unit_exhaustive=theta_checks,full_fixtures=16,full=dict(full),bytype=dict(bytype),bylength=dict(sorted(bylength.items())),legaltype=dict(legaltype),modes=stats_mode),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "micro_tests": 480,
+  "micro_minimal": 266,
+  "micro_brute_checks": 52360,
+  "micro_legal": 13,
+  "micro_cap_empty": 255,
+  "micro_flow_checks": 266,
+  "micro_unit_magnitude_checks": 43,
+  "micro_max_support": 11,
+  "micro": {
+    "balanced_cycle:random": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 7
+    },
+    "balanced_cycle:unit": {
+      "tests": 20,
+      "minimal": 8,
+      "max_size": 7,
+      "flow_checks": 8,
+      "unit_magnitude_checks": 8,
+      "legal": 1,
+      "brute_checks": 368,
+      "cap_empty": 7
+    },
+    "balanced_cycle:positive": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 7
+    },
+    "balanced_cycle:coherent": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 7,
+      "flow_checks": 20,
+      "legal": 3,
+      "brute_checks": 764,
+      "cap_empty": 17
+    },
+    "two_private_path:random": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 8,
+      "flow_checks": 20,
+      "legal": 4,
+      "brute_checks": 1208,
+      "cap_empty": 17
+    },
+    "two_private_path:unit": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 8,
+      "flow_checks": 20,
+      "unit_magnitude_checks": 20,
+      "legal": 1,
+      "brute_checks": 1476,
+      "cap_empty": 19
+    },
+    "two_private_path:positive": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 7,
+      "flow_checks": 20,
+      "legal": 1,
+      "brute_checks": 1180,
+      "cap_empty": 19
+    },
+    "two_private_path:coherent": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 8,
+      "flow_checks": 20,
+      "legal": 3,
+      "brute_checks": 1460,
+      "cap_empty": 18
+    },
+    "cycle_private:random": {
+      "tests": 20,
+      "minimal": 19,
+      "max_size": 9,
+      "flow_checks": 19,
+      "legal": 0,
+      "brute_checks": 2768,
+      "cap_empty": 19
+    },
+    "cycle_private:unit": {
+      "tests": 20,
+      "minimal": 7,
+      "max_size": 9,
+      "flow_checks": 7,
+      "unit_magnitude_checks": 7,
+      "legal": 0,
+      "brute_checks": 768,
+      "cap_empty": 7
+    },
+    "cycle_private:positive": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 9,
+      "flow_checks": 20,
+      "legal": 0,
+      "brute_checks": 3192,
+      "cap_empty": 20
+    },
+    "cycle_private:coherent": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 9
+    },
+    "tight_handcuff:random": {
+      "tests": 20,
+      "minimal": 16,
+      "max_size": 10,
+      "flow_checks": 16,
+      "legal": 0,
+      "brute_checks": 4864,
+      "cap_empty": 16
+    },
+    "tight_handcuff:unit": {
+      "tests": 20,
+      "minimal": 6,
+      "max_size": 10,
+      "flow_checks": 6,
+      "unit_magnitude_checks": 6,
+      "legal": 0,
+      "brute_checks": 2400,
+      "cap_empty": 6
+    },
+    "tight_handcuff:positive": {
+      "tests": 20,
+      "minimal": 17,
+      "max_size": 10,
+      "flow_checks": 17,
+      "legal": 0,
+      "brute_checks": 4576,
+      "cap_empty": 17
+    },
+    "tight_handcuff:coherent": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 10
+    },
+    "loose_handcuff:random": {
+      "tests": 20,
+      "minimal": 20,
+      "max_size": 10,
+      "flow_checks": 20,
+      "legal": 0,
+      "brute_checks": 6976,
+      "cap_empty": 20
+    },
+    "loose_handcuff:unit": {
+      "tests": 20,
+      "minimal": 2,
+      "max_size": 10,
+      "flow_checks": 2,
+      "unit_magnitude_checks": 2,
+      "legal": 0,
+      "brute_checks": 576,
+      "cap_empty": 2
+    },
+    "loose_handcuff:positive": {
+      "tests": 20,
+      "minimal": 17,
+      "max_size": 10,
+      "flow_checks": 17,
+      "legal": 0,
+      "brute_checks": 4384,
+      "cap_empty": 17
+    },
+    "loose_handcuff:coherent": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 11
+    },
+    "theta:random": {
+      "tests": 20,
+      "minimal": 18,
+      "max_size": 11,
+      "flow_checks": 18,
+      "legal": 0,
+      "brute_checks": 6216,
+      "cap_empty": 18
+    },
+    "theta:unit": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 10
+    },
+    "theta:positive": {
+      "tests": 20,
+      "minimal": 16,
+      "max_size": 11,
+      "flow_checks": 16,
+      "legal": 0,
+      "brute_checks": 9184,
+      "cap_empty": 16
+    },
+    "theta:coherent": {
+      "tests": 20,
+      "minimal": 0,
+      "max_size": 11
+    }
+  },
+  "theta_unit_exhaustive": 2744,
+  "full_fixtures": 16,
+  "full": {
+    "subsets": 65520,
+    "minimal": 1051,
+    "brute_checks": 42124,
+    "legal": 74,
+    "cap_empty": 996
+  },
+  "bytype": {
+    "zero": 16,
+    "cycle_private": 517,
+    "two_private_path": 320,
+    "theta": 77,
+    "tight_handcuff": 33,
+    "loose_handcuff": 27,
+    "balanced_cycle": 61
+  },
+  "bylength": {
+    "1": 16,
+    "2": 7,
+    "3": 66,
+    "4": 158,
+    "5": 389,
+    "6": 415
+  },
+  "legaltype": {
+    "zero": 32,
+    "cycle_private": 9,
+    "two_private_path": 10,
+    "theta": 0,
+    "tight_handcuff": 2,
+    "loose_handcuff": 1,
+    "balanced_cycle": 20
+  },
+  "modes": {
+    "random": {
+      "subsets": 16380,
+      "minimal": 358,
+      "brute_checks": 15288,
+      "legal": 11,
+      "cap_empty": 352
+    },
+    "unit": {
+      "subsets": 16380,
+      "minimal": 205,
+      "brute_checks": 7764,
+      "legal": 31,
+      "cap_empty": 179
+    },
+    "positive": {
+      "subsets": 16380,
+      "minimal": 364,
+      "brute_checks": 15592,
+      "legal": 12,
+      "cap_empty": 356
+    },
+    "coherent": {
+      "subsets": 16380,
+      "minimal": 124,
+      "brute_checks": 3480,
+      "legal": 20,
+      "cap_empty": 109
+    }
+  }
+}
+~~~
+
+
+---
+
+## Source: [indexed-motif-cap-intersection.md](indexed-motif-cap-intersection.md)
+
+Source blob: `6586d18abc05fb640d6e1d9a274b1cfb3a1faabc`.
+
+# Exact indexed gain-graph circuit enumeration with local cap intersection
+
+**Group 13 mathematical research grid — synthetic algorithm note.** Scope: minimal-support integer null directions of a finite linear lock matrix with each column supported on at most two rows. This follows the arbitrary-length gain-graph classification. It uses no archived factors, makes no live optimizer changes, and makes no claim of nonlinear feasibility or objective improvement.
+
+## 1. Indexing the complete structural family
+
+Represent each shared column by a multigraph edge between its two nonzero rows (retaining its column ID), each one-row column by a private half-edge, and each zero column separately. For a weighted oriented edge u→v with coefficients a at u, b at v, its nonzero rational gain is −b/a. A path gain is the product of edge gains, and a cycle is balanced when that product is one.
+
+The previously proved classification states that a minimal dependent column support is exactly a zero singleton, balanced simple cycle, path with two terminal privates, unbalanced cycle with a path to a private, tight handcuff of two unbalanced cycles, loose handcuff of two disjoint unbalanced cycles linked by a path, or theta of three internally disjoint paths with pairwise distinct oriented gains. Parallel-edge two-cycles and length-zero private paths are allowed.
+
+**Exact motif index.** Enumerate simple paths with their full vertex and column-ID order, keyed by unordered endpoint pair (orient on demand); enumerate simple cycles by their canonical undirected edge-ID sets. Use an exact Fraction product for gains. The following joins emit each classified support:
+
+1. Every zero column and balanced cycle.
+2. For each unordered pair of distinct private columns, each simple path between their rows; if those rows coincide, use only the length-zero path.
+3. For each unbalanced cycle and a selected vertex u of that cycle, join every simple path from u to a private row v whose remaining vertices avoid the cycle. If v=u use the length-zero path.
+4. For each unordered pair of unbalanced cycles sharing exactly one vertex, join at that vertex (tight handcuff).
+5. For each unordered pair of vertex-disjoint unbalanced cycles, join each simple path between chosen vertices whose interior avoids both cycles (loose handcuff).
+6. For each endpoint pair, group its simple paths by exact oriented gain. Choose three distinct gain groups, one path from each, requiring pairwise disjoint interior vertex sets. This is precisely the unbalanced theta condition.
+
+**Proof of completeness and nonduplication.** All emitted supports meet their classification's graph and gain conditions. Conversely a classified support determines its constituent simple cycles, path endpoints, private columns and connecting paths; in the theta it determines its two branch vertices and three distinct paths. Every such piece appears in the simple path/cycle index and the appropriate join above. Canonical cycle edge sets, unordered cycle/private pairs, ordered endpoint keys, and unordered distinct gain-group triples remove orientations and permutations. A connected classified support has a unique motif type and decomposition up to these removed symmetries. Therefore every minimal support is emitted once, without testing arbitrary column subsets for dependence. ∎
+
+This algorithm is exact, not a polynomial-time claim. The number of simple paths or cycles can be exponential, and the implementation exhausts the path/cycle index before applying the cap gate below. In dense graphs that index can dominate runtime. The small synthetic fixtures explicitly bound the work.
+
+## 2. Cap intersection on primitive path blocks
+
+Decompose a motif into at most three pieces: shared paths/cycles based at their branch endpoints, and singleton private or zero columns. A cycle is treated as an oriented path returning to its branch vertex. Each path has distinct edge variables and all its interior rows have degree two within the motif. Different pieces have disjoint column-ID sets; their interiors are disjoint from other pieces; they meet only at branch endpoints.
+
+For a piece P with shared edges, fix a nonzero rational first tail contribution f=1 and propagate its direction along the path, cancelling each degree-two interior row. Clear denominators and divide by gcd to obtain a sign-canonical integer vector v_P with all entries nonzero and gcd one. A private/zero singleton has v_P=(1). Every integer direction restricted to a shared path piece with full support and zero interior residual is an integer multiple k_P v_P: the nonzero recurrence is one-dimensional over the rationals, and primitivity plus Bézout gives the integer assertion.
+
+Given integer starting coordinates x with |x_j|≤C, define two nonnegative integer capacities for each primitive piece:
+~~~text
+K_P(+) = min over j in P:
+    floor((C−x_j)/v_Pj)     if v_Pj>0,
+    floor((C+x_j)/|v_Pj|)    if v_Pj<0.
+K_P(−) = the same formula for −v_P.
+~~~
+These are exact maximum nonnegative multipliers respectively along the two orientations. Their intersection with nonzero integers gives the complete set of legal nonzero path multipliers. In particular if both are zero, no full-support feasible direction can contain this path piece. This necessary local rejection is the **path-empty gate**. It cannot discard a feasible full-support direction because every such direction projects onto a nonzero integer multiplier on every piece.
+
+For a shared path piece, retain only the two endpoint contributions of v_P; if it returns to its first endpoint, sum the two contributions there. For a private singleton retain its one row coefficient, and for a zero singleton retain zero. Call the resulting branch matrix B, whose columns correspond to pieces. Every direction formed as k_P v_P already satisfies the internal rows, so the original full lock is satisfied exactly iff Bk=0.
+
+**Theorem (exact branch compression and cap intersection).** On a minimal support indexed above, B has at most two nonzero rows and at most three columns, and its rational nullspace is one-dimensional. A primitive integer kernel vector w of B lifts to a primitive integer kernel vector of the original support by concatenating w_P v_P on the disjoint pieces. Every full-support integer direction is an integer multiple of this lifted vector. For each overall orientation s∈{+1,−1}, its exact maximum multiplier is
+~~~text
+T(s) = min over pieces P floor(K_P(sign(s w_P)) / |w_P|).
+~~~
+Every feasible full-support direction is obtained by taking one orientation s and an integer t=1,…,T(s), with lifted piece coordinates s t w_P v_P. If both T values are zero there is no cap-legal direction on that minimal support.
+
+**Proof.** Inspecting the seven motif types shows the branch rows are at most two and there are at most three pieces. The piece-lifting map from rational multipliers to full vectors satisfying interior rows is injective because their supports are disjoint; its restriction to the branch kernel is a bijection onto the original support's nullspace, since the path recurrence is complete. Minimal dependence implies nullity one, so B also has nullity one and its kernel vector w has no zero entry. The gcd of the lifted coordinates on a piece is exactly |w_P|, because v_P has gcd one; the gcd across disjoint pieces is gcd of |w_P|, equal to one. Thus lift of a primitive branch vector is primitive. All integer directions in the line are integer multiples of that primitive lift. The capacity of each piece limits t by the displayed integer division; intersecting these ranges proves the formula and exhausts all cap-feasible directions. ∎
+
+The branch primitive is computed using a unit vector for one piece, a two-value perpendicular vector for a two-piece rank-one branch, or a cross product of two independent rows for three pieces; normalize by gcd. There is no large determinant needed. Piece summaries can be cached for the same oriented path and current cap/starting coordinates. We keep a conservative local gate before computing the branch primitive, but also apply the exact final branch intersection. The local gate may pass pieces whose required global ratio is too large: this is a limitation of the local test, not a failure of the exact final method.
+
+## 3. Independent exact controls
+
+Three implementations use the same complete motif index:
+
+- **Full cofactor:** build a full primitive circuit vector by signed determinants of a suitable (k−1)×k row restriction; enumerate capped signed multiples.
+- **Compressed branch:** cache each primitive piece and local capacity, compute its tiny branch primitive for every motif, then intersect exact caps.
+- **Local-gated branch:** same compression, but reject a motif immediately when a piece's two local capacities are zero, without computing the branch primitive.
+
+All must produce exactly the same complete bounded direction set, not just the same best score. Every branch primitive is separately assembled and compared with the original full cofactor primitive, including every cap-empty motif. Every returned direction is directly checked against all lock rows and original coefficient caps. We evaluate no objective; the matched object is exact feasible direction identity.
+
+On 12 independent small fixtures (five rows, 12 columns), enumerate **every nonempty column subset** and use Fraction Gaussian elimination to derive minimality by rank and rank of single-column deletions; the oracle does not use the structural index. For each independently minimal support, directly enumerate all nonzero integer values on its columns within cap one and test the lock. The exact support sets and bounded direction sets match the indexed generator:
+
+- 49,140 nonempty subsets
+- 786 minimal dependent supports
+- 31,500 direct bounded direction checks
+- 68 legal bounded directions
+
+The full benchmark uses 24 fixtures: 12 small as above and 12 larger (six rows, 17 columns), each size testing three seeds in random signed, unit-sign, all-positive, and coherent-gain modes. Shared graph is synthetically constructed from a ring with overlapping chords and parallel edges, with extra vertices/edges in larger instances. Private and zero columns are included. Current integer coordinates lie in [−1,1], coefficient cap one. All weights are small integers. The larger fixtures compare cofactor and compressed methods on the same complete motif index, not to a separately exhaustive subset oracle.
+
+| Aggregate | Count |
+|---|---:|
+| Indexed motifs across 24 fixtures | 6,512 |
+| Exact complete policy move-set matches | 72 |
+| Full branch primitive/cofactor comparisons | 6,512 |
+| Legal bounded directions | 310 |
+| Cap-empty motifs | 6,241 |
+| Path-empty gate rejections | 5,605 |
+| Further motifs rejected by exact branch intersection | 636 |
+| Branch calls without local gate | 6,512 |
+| Branch calls with local gate | 907 |
+
+Thus the local gate avoids 5,605 of 6,512 branch solves (86.1%) on these deliberately small-cap fixtures. It does not avoid construction of the complete path/cycle index. The remaining 636 cap-empty supports are eliminated only by the global branch ratio intersection. All 310 legal directions survive and match full cofactors. The high cap-empty fraction is a feature of cap-one testing, not a general claim about other coefficient ranges.
+
+### Local timing observations, not a performance or quality guarantee
+
+One local timed pass per fixture per policy in fixed order; the table gives medians across three seeds. Common index construction is timed separately. Policy execution includes local cache construction where used, primitive construction and legal move expansion, but excludes the independent correctness checks. No timing repetitions are claimed and no objective score calls are made.
+
+| Size / weights | Common motif index ms | Full cofactor ms | Branch ms | Gated branch ms |
+|---|---:|---:|---:|---:|
+| 12 columns / random | 2.095 | 18.941 | 2.738 | 1.786 |
+| 12 / unit | 1.043 | 11.317 | 1.828 | 1.316 |
+| 12 / positive | 1.953 | 19.025 | 2.650 | 1.822 |
+| 12 / coherent | 0.926 | 5.893 | 1.147 | 0.958 |
+| 17 / random | 46.455 | 268.542 | 29.903 | 11.572 |
+| 17 / unit | 8.131 | 102.215 | 11.425 | 7.347 |
+| 17 / positive | 51.265 | 249.024 | 18.632 | 10.735 |
+| 17 / coherent | 4.334 | 43.129 | 6.210 | 5.274 |
+
+In all eight group medians branch compression and the local gate reduce the post-index computation in these particular runs. The stronger comparison is gated branch versus already-compressed branch, not just the full cofactor baseline. In the larger random and positive cases, common motif indexing is already a larger cost than the entire gated branch phase. These observations do not establish scalable polynomial enumeration, a robust hardware speedup, or improved objective ranking. A future algorithm would need to push cap tests into path/cycle generation and motif joins without excluding a legal orientation. No such end-to-end pruning result is claimed here.
+
+The exact contribution is the indexed motif enumeration proof, one-dimensional piece-to-branch compression, and exact cap intersection, supported by independent all-subset and finite-integer comparisons. No real target data or live optimizer is involved.
+
+## Appendix: standalone verifier and aggregate replay
+
+Run Python 3 with NumPy. Gain products, determinant minors, rank, primitive directions and all cap/lock decisions use exact rational or integer arithmetic. The synthetic bounds are small enough that direct NumPy integer checks cannot overflow. The code and aggregate output follow.
+
+~~~python
+import itertools,math,json,time
+from fractions import Fraction
+from collections import defaultdict,Counter
+import numpy as np
+
+def canonical(v):
+    g=math.gcd(*v)
+    if not g:return None
+    z=tuple(w//g for w in v)
+    return tuple(-w for w in z) if next(w for w in z if w)<0 else z
+
+def rank(M):
+    a=[[Fraction(int(x)) for x in row] for row in M];r=0
+    for j in range(len(a[0])):
+        k=next((i for i in range(r,len(a)) if a[i][j]),None)
+        if k is None:continue
+        a[k],a[r]=a[r],a[k];v=a[r][j]
+        for i in range(r+1,len(a)):
+            if a[i][j]:
+                f=a[i][j]/v;a[i]=[x-f*y for x,y in zip(a[i],a[r])]
+        r+=1
+        if r==len(a):break
+    return r
+
+def det(M):
+    a=[[Fraction(int(x)) for x in row] for row in M];d=Fraction(1);n=len(a)
+    for j in range(n):
+        k=next((i for i in range(j,n) if a[i][j]),None)
+        if k is None:return 0
+        if k!=j:a[j],a[k]=a[k],a[j];d=-d
+        v=a[j][j];d*=v
+        for i in range(j+1,n):
+            if a[i][j]:
+                f=a[i][j]/v
+                for l in range(j,n):a[i][l]-=f*a[j][l]
+    assert d.denominator==1
+    return int(d)
+
+def cofactor(J,q):
+    if len(q)==1:return (1,)
+    rows=[i for i in range(J.shape[0]) if any(J[i,j] for j in q)]
+    for rr in itertools.combinations(rows,len(q)-1):
+        a=[[int(J[i,j]) for j in q] for i in rr]
+        v=canonical(tuple((-1)**k*det([[x[j] for j in range(len(q)) if j!=k] for x in a]) for k in range(len(q))))
+        if v:
+            assert all(v) and np.all(J[:,q]@np.array(v,dtype=np.int64)==0)
+            return v
+    raise AssertionError
+
+def path_gain(J,V,E):
+    g=Fraction(1)
+    for u,v,j in zip(V,V[1:],E):g*=Fraction(-int(J[v,j]),int(J[u,j]))
+    return g
+
+def motif_index(J):
+    adj=defaultdict(list);priv=[];zeros=[];paths=defaultdict(list);cycles={}
+    for j in range(J.shape[1]):
+        s=list(np.flatnonzero(J[:,j]))
+        if len(s)==0:zeros.append(j)
+        elif len(s)==1:priv.append((int(s[0]),j))
+        else:
+            assert len(s)==2;u,v=map(int,s);adj[u].append((v,j));adj[v].append((u,j))
+    for start in sorted(adj):
+        def dfs(u,V,E):
+            for v,j in adj[u]:
+                if j in E:continue
+                if v==start:
+                    if len(V)>=2 and start==min(V):
+                        Q=tuple(sorted(E+(j,)))
+                        cycles.setdefault(Q,(V+(start,),E+(j,)))
+                elif v not in V:
+                    vv=V+(v,);ee=E+(j,)
+                    if v>start:paths[(start,v)].append((vv,ee))
+                    dfs(v,vv,ee)
+        dfs(start,(start,),())
+    def get(u,v):
+        if u==v:return [((u,),())]
+        if u<v:return paths.get((u,v),[])
+        return [(V[::-1],E[::-1]) for V,E in paths.get((v,u),[])]
+    def based(c,u):
+        V,E=c;h=V[:-1].index(u);W=V[:-1];W=W[h:]+W[:h];return W+(u,),E[h:]+E[:h]
+    def pp(c):return ('p',c[0],c[1])
+    def hp(j):return ('h',j)
+    def ids(part):return part[2] if part[0]=='p' else (part[1],)
+    out={};counts=Counter()
+    def put(typ,parts):
+        q=tuple(sorted(j for p in parts for j in ids(p)))
+        assert len(q)==len(set(q)) and q not in out
+        out[q]=(typ,tuple(parts));counts[typ]+=1
+    for j in zeros:put('zero',[hp(j)])
+    unbal=[]
+    for c in cycles.values():
+        if path_gain(J,*c)==1:put('cycle',[pp(c)])
+        else:unbal.append(c)
+    for (u,i),(v,j) in itertools.combinations(priv,2):
+        for p in get(u,v):put('two_private',[hp(i)]+([pp(p)] if p[1] else [])+[hp(j)])
+    for c in unbal:
+        S=set(c[0])
+        for u in sorted(S):
+            for v,j in priv:
+                for p in get(u,v):
+                    if set(p[0][1:])&S:continue
+                    put('cycle_private',[pp(based(c,u))]+([pp(p)] if p[1] else [])+[hp(j)])
+    for a,b in itertools.combinations(unbal,2):
+        A=set(a[0]);B=set(b[0]);I=A&B
+        if len(I)==1:
+            u=next(iter(I));put('tight',[pp(based(a,u)),pp(based(b,u))])
+        elif not I:
+            for u,v in itertools.product(sorted(A),sorted(B)):
+                for p in get(u,v):
+                    if set(p[0][1:-1])&(A|B):continue
+                    put('loose',[pp(based(a,u)),pp(p),pp(based(b,v))])
+    for uv,ps in paths.items():
+        gain=defaultdict(list)
+        for p in ps:gain[path_gain(J,*p)].append(p)
+        for a,b,c in itertools.combinations(gain.values(),3):
+            for p,q,r in itertools.product(a,b,c):
+                X,Y,Z=(set(t[0][1:-1]) for t in (p,q,r))
+                if X&Y or X&Z or Y&Z:continue
+                put('theta',[pp(p),pp(q),pp(r)])
+    return out,counts
+
+def limits(w,ids,x,C):
+    def bound(sign):
+        return min((C-int(x[j]))//(sign*v) if sign*v>0 else (C+int(x[j]))//(-sign*v) for j,v in zip(ids,w))
+    return bound(1),bound(-1)
+
+def local(J,p,x,C):
+    if p[0]=='h':
+        j=p[1];ids=(j,);v=(1,);B={i:int(J[i,j]) for i in range(J.shape[0]) if J[i,j]}
+    else:
+        V,ids=p[1:];f=Fraction(1);z=[]
+        for a,b,j in zip(V,V[1:],ids):
+            d=f/int(J[a,j]);z.append(d);f=-int(J[b,j])*d
+        D=math.lcm(*(d.denominator for d in z));v=canonical(tuple(int(D*d) for d in z))
+        B=defaultdict(int);B[V[0]]+=int(J[V[0],ids[0]])*v[0];B[V[-1]]+=int(J[V[-1],ids[-1]])*v[-1];B=dict(B)
+    return ids,v,B,limits(v,ids,x,C)
+
+def branch(parts):
+    n=len(parts)
+    if n==1:return (1,)
+    rows=sorted(set().union(*(p[2].keys() for p in parts)));B=[[p[2].get(i,0) for p in parts] for i in rows]
+    if n==2:
+        a,b=next(row for row in B if any(row));v=canonical((b,-a))
+    else:
+        assert n==3
+        v=None
+        for (a,b,c),(d,e,f) in itertools.combinations(B,2):
+            v=canonical((b*f-c*e,c*d-a*f,a*e-b*d))
+            if v:break
+    assert v and all(v) and all(sum(a*b for a,b in zip(row,v))==0 for row in B)
+    return v
+
+def branch_expand(J,q,parts,x,C,cache,gate,stats):
+    z=[]
+    for p in parts:
+        if p not in cache:cache[p]=local(J,p,x,C);stats['local_computations']+=1
+        z.append(cache[p])
+        if gate and max(z[-1][3])==0:stats['path_empty']+=1;return set()
+    stats['branch_calls']+=1;v=branch(z);out=set()
+    for s in (-1,1):
+        K=min(p[3][int(s*k<0)]//abs(k) for p,k in zip(z,v))
+        for t in range(1,K+1):
+            d={j:s*t*k*w for p,k in zip(z,v) for j,w in zip(p[0],p[1])}
+            out.add((q,tuple(d[j] for j in q)))
+    if not out:stats['branch_empty']+=1
+    return out
+
+def cap_expand(q,v,x,C):
+    out=set()
+    for s in (-1,1):
+        for t in range(1,2*C+1):
+            d=tuple(s*t*w for w in v)
+            if any(abs(int(x[j])+w)>C for j,w in zip(q,d)):break
+            out.add((q,d))
+    return out
+
+def oracle(J,x,C):
+    n=J.shape[1];dep={};supports=set();moves=set();checks=0
+    for k in range(1,n+1):
+        for q in itertools.combinations(range(n),k):
+            d=rank(J[:,q])<k;dep[q]=d
+            if not d or k>1 and any(dep[s] for s in itertools.combinations(q,k-1)):continue
+            supports.add(q)
+            for z in itertools.product(*[[w for w in range(-C-int(x[j]),C-int(x[j])+1) if w] for j in q]):
+                checks+=1
+                if all(sum(int(J[i,j])*w for j,w in zip(q,z))==0 for i in range(J.shape[0])):moves.add((q,z))
+    return supports,moves,checks
+
+def fixture(rng,mode,large):
+    m=6 if large else 5
+    edges=[(0,1),(0,1),(1,2),(0,2),(2,3),(3,4),(0,4),(2,4)]
+    priv=[0,3,4]
+    if large:edges.extend([(4,5),(0,5),(2,5),(3,5)]);priv.append(5)
+    cols=[];p=rng.integers(1,4,m)
+    for u,v in edges:
+        z=np.zeros(m,dtype=np.int64)
+        if mode=='coherent':
+            k=int(rng.integers(1,3));z[u]=int(p[u]*k);z[v]=-int(p[v]*k)
+        elif mode=='unit':z[u]=1;z[v]=int(rng.choice([-1,1]))
+        elif mode=='positive':z[u],z[v]=rng.integers(1,4,2)
+        else:z[u],z[v]=rng.integers(1,4,2)*rng.choice([-1,1],2)
+        cols.append(z)
+    for i in priv:
+        z=np.zeros(m,dtype=np.int64);z[i]=1 if mode=='unit' else int(rng.integers(1,4));cols.append(z)
+    cols.append(np.zeros(m,dtype=np.int64));return np.array(cols).T
+
+def run():
+    stats=Counter();records=[]
+    for large,mode,seed in itertools.product([False,True],['random','unit','positive','coherent'],range(3)):
+        rng=np.random.default_rng(20261224+10000*large+100*['random','unit','positive','coherent'].index(mode)+seed)
+        J=fixture(rng,mode,large);x=rng.integers(-1,2,J.shape[1]);C=1
+        t=time.perf_counter_ns();motifs,counts=motif_index(J);index_ms=(time.perf_counter_ns()-t)/1e6
+        rec=dict(large=large,mode=mode,seed=seed,n=J.shape[1],motifs=len(motifs),types=dict(counts),index_ms=index_ms,policy={})
+        for policy in ('cofactor','branch','gate'):
+            t=time.perf_counter_ns();moves=set();cache={};st=Counter()
+            for q,(typ,parts) in motifs.items():
+                if policy=='cofactor':
+                    v=cofactor(J,q);st['cofactor_calls']+=1;z=cap_expand(q,v,x,C)
+                else:z=branch_expand(J,q,parts,x,C,cache,policy=='gate',st)
+                moves|=z
+            elapsed=(time.perf_counter_ns()-t)/1e6
+            rec['policy'][policy]=dict(ms=elapsed,**dict(st))
+            if policy=='cofactor':base=moves
+            else:assert moves==base
+        # Independent full primitive comparison, including every cap-empty motif.
+        cache={}
+        for q,(typ,parts) in motifs.items():
+            for p in parts:
+                if p not in cache:cache[p]=local(J,p,x,C)
+            z=[cache[p] for p in parts];w=branch(z)
+            d={j:k*v for p,k in zip(z,w) for j,v in zip(p[0],p[1])}
+            assert canonical(tuple(d[j] for j in q))==cofactor(J,q)
+        for q,d in base:
+            assert np.all(J[:,q]@np.array(d)==0) and all(abs(int(x[i])+a)<=C for i,a in zip(q,d))
+        if not large:
+            expected,legal,checks=oracle(J,x,C)
+            assert set(motifs)==expected and base==legal
+            stats['independent_fixtures']+=1;stats['subsets']+=2**J.shape[1]-1;stats['independent_supports']+=len(expected);stats['brute_checks']+=checks;stats['independent_legal']+=len(legal)
+        rec['legal']=len(base);rec['cap_empty']=len(motifs)-len({q for q,d in base})
+        records.append(rec)
+    S=dict(independent=dict(stats),fixtures=len(records),motifs=sum(x['motifs'] for x in records),legal_moves=sum(x['legal'] for x in records),cap_empty=sum(x['cap_empty'] for x in records),primitive_cofactor_checks=sum(x['motifs'] for x in records),exact_policy_matches=len(records)*3,gate_path_empty=sum(x['policy']['gate'].get('path_empty',0) for x in records),gate_branch_empty=sum(x['policy']['gate'].get('branch_empty',0) for x in records),gate_branch_calls=sum(x['policy']['gate'].get('branch_calls',0) for x in records),branch_calls=sum(x['policy']['branch'].get('branch_calls',0) for x in records),groups=[])
+    for large,mode in itertools.product([False,True],['random','unit','positive','coherent']):
+        a=[x for x in records if x['large']==large and x['mode']==mode]
+        S['groups'].append(dict(large=large,mode=mode,n=a[0]['n'],motifs=sum(x['motifs'] for x in a),legal=sum(x['legal'] for x in a),index_ms=float(np.median([x['index_ms'] for x in a])),**{p:dict(ms=float(np.median([x['policy'][p]['ms'] for x in a])),calls=sum(x['policy'][p].get('branch_calls',x['policy'][p].get('cofactor_calls',0)) for x in a),path_empty=sum(x['policy'][p].get('path_empty',0) for x in a),local_computations=sum(x['policy'][p].get('local_computations',0) for x in a)) for p in ['cofactor','branch','gate']}))
+    print(json.dumps(S,indent=2))
+if __name__=='__main__':run()
+~~~
+
+~~~json
+{
+  "independent": {
+    "independent_fixtures": 12,
+    "subsets": 49140,
+    "independent_supports": 786,
+    "brute_checks": 31500,
+    "independent_legal": 68
+  },
+  "fixtures": 24,
+  "motifs": 6512,
+  "legal_moves": 310,
+  "cap_empty": 6241,
+  "primitive_cofactor_checks": 6512,
+  "exact_policy_matches": 72,
+  "gate_path_empty": 5605,
+  "gate_branch_empty": 636,
+  "gate_branch_calls": 907,
+  "branch_calls": 6512,
+  "groups": [
+    {
+      "large": false,
+      "mode": "random",
+      "n": 12,
+      "motifs": 254,
+      "legal": 7,
+      "index_ms": 2.095463,
+      "cofactor": {
+        "ms": 18.941288,
+        "calls": 254,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 2.738229,
+        "calls": 254,
+        "path_empty": 0,
+        "local_computations": 223
+      },
+      "gate": {
+        "ms": 1.785837,
+        "calls": 32,
+        "path_empty": 222,
+        "local_computations": 193
+      }
+    },
+    {
+      "large": false,
+      "mode": "unit",
+      "n": 12,
+      "motifs": 166,
+      "legal": 41,
+      "index_ms": 1.04322,
+      "cofactor": {
+        "ms": 11.317106,
+        "calls": 166,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 1.828131,
+        "calls": 166,
+        "path_empty": 0,
+        "local_computations": 151
+      },
+      "gate": {
+        "ms": 1.316221,
+        "calls": 62,
+        "path_empty": 104,
+        "local_computations": 138
+      }
+    },
+    {
+      "large": false,
+      "mode": "positive",
+      "n": 12,
+      "motifs": 273,
+      "legal": 8,
+      "index_ms": 1.952928,
+      "cofactor": {
+        "ms": 19.024563,
+        "calls": 273,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 2.650267,
+        "calls": 273,
+        "path_empty": 0,
+        "local_computations": 234
+      },
+      "gate": {
+        "ms": 1.822241,
+        "calls": 30,
+        "path_empty": 243,
+        "local_computations": 193
+      }
+    },
+    {
+      "large": false,
+      "mode": "coherent",
+      "n": 12,
+      "motifs": 93,
+      "legal": 12,
+      "index_ms": 0.925632,
+      "cofactor": {
+        "ms": 5.893347,
+        "calls": 93,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 1.146665,
+        "calls": 93,
+        "path_empty": 0,
+        "local_computations": 102
+      },
+      "gate": {
+        "ms": 0.958041,
+        "calls": 33,
+        "path_empty": 60,
+        "local_computations": 102
+      }
+    },
+    {
+      "large": true,
+      "mode": "random",
+      "n": 17,
+      "motifs": 2085,
+      "legal": 12,
+      "index_ms": 46.454995,
+      "cofactor": {
+        "ms": 268.54226,
+        "calls": 2085,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 29.903042,
+        "calls": 2085,
+        "path_empty": 0,
+        "local_computations": 1148
+      },
+      "gate": {
+        "ms": 11.571821,
+        "calls": 101,
+        "path_empty": 1984,
+        "local_computations": 1036
+      }
+    },
+    {
+      "large": true,
+      "mode": "unit",
+      "n": 17,
+      "motifs": 1072,
+      "legal": 183,
+      "index_ms": 8.130574,
+      "cofactor": {
+        "ms": 102.21506,
+        "calls": 1072,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 11.425351,
+        "calls": 1072,
+        "path_empty": 0,
+        "local_computations": 796
+      },
+      "gate": {
+        "ms": 7.347275,
+        "calls": 448,
+        "path_empty": 624,
+        "local_computations": 743
+      }
+    },
+    {
+      "large": true,
+      "mode": "positive",
+      "n": 17,
+      "motifs": 2062,
+      "legal": 8,
+      "index_ms": 51.265171,
+      "cofactor": {
+        "ms": 249.023768,
+        "calls": 2062,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 18.632213,
+        "calls": 2062,
+        "path_empty": 0,
+        "local_computations": 1136
+      },
+      "gate": {
+        "ms": 10.735312,
+        "calls": 50,
+        "path_empty": 2012,
+        "local_computations": 995
+      }
+    },
+    {
+      "large": true,
+      "mode": "coherent",
+      "n": 17,
+      "motifs": 507,
+      "legal": 39,
+      "index_ms": 4.33366,
+      "cofactor": {
+        "ms": 43.129432,
+        "calls": 507,
+        "path_empty": 0,
+        "local_computations": 0
+      },
+      "branch": {
+        "ms": 6.209622,
+        "calls": 507,
+        "path_empty": 0,
+        "local_computations": 519
+      },
+      "gate": {
+        "ms": 5.273935,
+        "calls": 151,
+        "path_empty": 356,
+        "local_computations": 519
+      }
+    }
+  ]
+}
+~~~
+
+
+---
+
+## Source: [complementary-pair-smaller-sharp-moduli.md](complementary-pair-smaller-sharp-moduli.md)
+
+Source blob: `e60f0f1e0a7cf74e3e869258ac1d5275d7270222`.
+
+# Complementary-pair encoding gives smaller sharp-support cyclic moduli
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact refinement of the sharp support hierarchy. No modulus-minimality or external priority claim.
+
+## Theorem
+
+Let d≥2, s=d+2, and choose a,u∈{1,...,d−1} with au≡−1 modulo d. There is an explicit primitive multiset X on exactly s distinct nonzero residues of the cyclic modulus
+\[
+m_{d,a,u}=
+\frac{(d+u)(2d-1)^{d-1}(d+a)(d+1)+(-1)^{d+1}}d
+\]
+such that
+\[
+I(X)=1,\qquad L(X)=d,\qquad \lfloor L(X)\rfloor-I(X)=d-1=s-3.
+\]
+The scaled family has exact gaps d−1,d−2,...,1,0 periodically in the multiplicity scale modulo d, as in the original sharp-support family.
+
+This reduces the sufficient modulus for infinitely many sharp support sizes. In particular for d=q²+1 with q≥2, take a=u=q. The new modulus is strictly smaller than the earlier sufficient modulus
+\[
+m_d^{\rm old}=\frac{(2d-1)^d(d+1)^2+(-1)^{d+1}}d.
+\]
+Their ratio tends to 1/2 as q increases. For every odd d≥5 the choice a=2, u=(d−1)/2 likewise gives a strict improvement, with ratio tending to 3/4.
+
+The sharp support gap is unchanged; these are explicit sufficient constructions, not assertions of the smallest possible modulus.
+
+## 1. Complementary fractional profile and matrix
+
+Choose the deficit numerators
+\[
+h=(a,\underbrace{1,\ldots,1}_{d\text{ entries}},d-a),
+\qquad f_i=1-h_i/d.
+\]
+All f_i lie strictly between zero and one. Since ∑h_i=2d and s=d+2, their sum is ∑f_i=d. The minimal common denominator is d because of the ordinary coordinates with numerator d−1. Also gcd(a,d)=1, since au≡−1.
+
+Let A be the s×s cyclic bidiagonal matrix, with diagonal
+\[
+D=(d+u,\underbrace{2d-1,\ldots,2d-1}_{d-1\text{ entries}},d+a,d+1)
+\]
+and one in column i+1 cyclically in row i. Thus (Aλ)_i=D_iλ_i+λ_{i+1}. Every D_i>d.
+
+For the fractional target x=Af, each row is integral and strictly between 0 and D_i. To see this, write
+\[
+x_i=D_i+1-(D_ih_i+h_{i+1})/d.
+\]
+The row deficit quotient is integral and at least two:
+- row 1: (d+u)a+1=d a+(au+1), divisible by d with quotient at least two;
+- an ordinary row followed by an ordinary row: (2d−1)+1=2d;
+- the last ordinary row: (d+a)+(d−a)=2d;
+- the last row: (d+1)(d−a)+a=d(d−a+1), quotient at least two.
+
+Positivity follows directly from x=Af with all f_i>0. Thus 0<x_i<D_i for every row.
+
+Let P=∏D_i. The determinant is P+(-1)^{s−1}. This is divisible by d: reducing the diagonal product modulo d gives ua(-1)^{d−1}=(-1)^d, canceled by the cyclic permutation determinant term. Set m=det A/d, as displayed in the theorem.
+
+## 2. Cyclic residue lattice and distinct support
+
+Use signed residues R_s=1, R_j=−D_{j+1}R_{j+1} for j<s, and reduce modulo m. As in the original cyclic bidiagonal construction,
+\[
+R\cdot A_j=0\quad(j\ge2),\qquad R\cdot A_1=(-1)^{s-1}\det A.
+\]
+Every column is balanced modulo m, and R·x is also an integer multiple of m because f_1=(d−a)/d.
+
+The signed residue magnitudes decrease strictly. The largest two have sum
+\[
+|R_1|+|R_2|=\frac{P}{D_1}\left(1+\frac1{D_2}\right)<m.
+\]
+For the inequality, D_1≥d+1 and D_2=2d−1 give D_1D_2−d(D_2+1)≥d−1>0. Multiplying the positive relative margin by P yields a quantity strictly greater than one, since P/(D_1D_2)>1. This is enough even if det A=P−1. Thus all signed magnitudes are below m, and the nonzero differences of distinct signed values have magnitude below m. Residue projection yields exactly s distinct nonzero support coordinates.
+
+The congruence lattice Λ={b∈Z^s:R·b≡0 mod m} has index m because R_s=1. The lattice AZ^s has index dm. The order of x modulo AZ^s equals d, as the minimal denominator of f is d and A is nonsingular. Hence
+\[
+\Lambda=AZ^s+\mathbb Zx.
+\]
+Indeed the right side is a sublattice of Λ of index m. Every balanced vector b=Aλ therefore has λ∈Z^s+Zf.
+
+## 3. Primitivity and exact LP optimum
+
+Let y be a balanced integer submultiset of x, 0≤y≤x, and λ=A^{-1}y. As in the general sharp construction, λ≥0. To verify this for the new profile, let D_min>d and F=max_i f_i=(d−1)/d. If min λ=−t<0, the nonnegative row at a minimizing coordinate forces max λ≥D_min t. At a maximizing coordinate, the upper bound y≤x gives max λ≤F(1+1/D_min)+t/D_min. Therefore t≤F/(D_min−1)<1/d. Since all coordinates of λ are integer multiples of 1/d, a negative coordinate is impossible.
+
+For the integral fractional class, any nonzero coordinate λ_i≥1 forces y_i≥D_i>x_i. For class one, the fractional parts are exactly f, so nonnegativity implies λ≥f and the box upper bound forces equality. For any other nonzero class j∈{2,...,d−1}, the special first and last fractional coordinates are
+\[
+\{j(d-a)/d\},\quad\{ja/d\}.
+\]
+They are both nonzero and sum one. The latter differs from f_s=a/d since gcd(a,d)=1 and j≠1. Thus one of these two coordinates exceeds its corresponding f coordinate by at least 1/d. At that row i, nonnegativity of the integer parts implies λ_i−f_i≥1/d and λ_{i+1}−f_{i+1}>−1. Consequently
+\[
+y_i-x_i=D_i(\lambda_i-f_i)+(\lambda_{i+1}-f_{i+1})>0
+\]
+because D_i>d. Contradiction. Only y=0 and y=x remain, proving primitivity and I(X)=1.
+
+The dual z solving A^Tz=1 is strictly positive: if min z_i=−t≤0, the previous coordinate in the corresponding column equation is at least 1+D_min t, while the equation at a maximum coordinate bounds it above by (1+t)/D_min, impossible. For any nonempty nonnegative balanced b=Aλ, its dual cost is z·b=∑λ_i, a positive integer because λ∈Z^s+Zf and ∑f_i=d. Thus z is a valid full configuration-LP dual. Each nonempty balanced column A_i costs exactly one and is therefore primitive. The cover x=Af has total coefficient d, and the matching dual cost is d. Hence L(X)=d exactly.
+
+## 4. Scaled periodic gaps are preserved
+
+For nonzero fractional class j modulo d, the two special fractional coordinates sum one and the d ordinary coordinates all equal 1−j/d. Thus the fractional vector g_j has sum d+1−j. As before, a nonnegative balanced vector b=A(g_j+z) with integer z has ∑z≥0: if z_i=−k<0, row nonnegativity forces
+\[
+z_{i+1}\ge D_i(k-(g_j)_i)-(g_j)_{i+1}
+\ge(d+1)(k-1)+2/d.
+\]
+Its integer value is at least k. Distinct negative coordinates have distinct positive successors, so pairing them proves the sum bound.
+
+Therefore any atom of nonzero class j has price at least d+1−j, while class-zero atoms have price at least one. In a partition of tX, the nonzero classes sum to t modulo d. If t≡r mod d with 1≤r<d, the total deficiency td−I is at least the sum of d−j over these classes, a positive integer congruent to −r modulo d and hence at least d−r. Conversely, extract floor(tf) copies of the column atoms and use the remaining integer nonempty balanced multiset A g_r as one group. This gives td−(d−r) groups. If d divides t, the full coefficient vector tf is integral and gives td groups. Scaling the dual and cover gives L(tX)=td always.
+
+This proves the same exact periodic gaps as the original construction.
+
+## 5. Explicit sufficient-modulus improvement
+
+The product ratio of the new diagonal entries to the original sharp-support matrix is
+\[
+\frac{P}{P_{old}}=\frac{(d+u)(d+a)}{(2d-1)(d+1)}.
+\]
+The determinant sign and division by d are the same in both families, so a strict product improvement is a strict modulus improvement.
+
+**Square-plus-one family.** Let d=q²+1 with q≥2, a=u=q. Then au=q²=d−1≡−1 modulo d. The product comparison is strict because
+\[
+(2d-1)(d+1)-(d+q)^2=d(d-2q)=d(q-1)^2>0.
+\]
+Its ratio tends to 1/2 as q→∞, and the same limit holds for the modulus ratio since products diverge. For example d=5, a=u=2 gives s=7 and modulus 385787 instead of 425153.
+
+**Odd-d family.** Let d odd≥5, a=2, u=(d−1)/2. Then au=d−1, and the product ratio is
+\[
+\frac{(3d-1)(d+2)}{2(2d-1)(d+1)}<1,
+\]
+because the denominator minus numerator is d(d−3)>0. Its ratio tends to 3/4.
+
+These refinements lower the explicit modulus by constant factors, without changing the superexponential order in d of this sharp-support construction. They establish neither a general lower bound on the optimal modulus nor optimality among matrices.
+
+## Supplementary exact replay
+
+The following standalone standard-library verifier checks matrix integrality, residue distinctness, balanced columns, positive exact duals and scaled residuals across small parameters. For small support sizes it directly enumerates every bounded target submultiset and verifies primitivity. It also checks the two strict improvement sequences.
+
+```python
+from math import gcd,prod
+from fractions import Fraction as F
+from itertools import product
+def solve(A,b):
+    n=len(A);M=[list(map(F,row))+[F(t)] for row,t in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j]);M[i],M[j]=M[j],M[i]
+        v=M[j][j];M[j]=[a/v for a in M[j]]
+        for i in range(n):
+            if i!=j:
+                v=M[i][j];M[i]=[a-v*b for a,b in zip(M[i],M[j])]
+    return [row[-1] for row in M]
+def mul(A,g):return tuple(sum(a*b for a,b in zip(row,g)) for row in A)
+def check(d,a,u,exhaust=False):
+    s=d+2
+    assert a*u%d==d-1
+    h=[a]+[1]*d+[d-a]
+    D=[d+u]+[2*d-1]*(d-1)+[d+a,d+1]
+    A=[[D[i]*(i==j)+int(j==(i+1)%s) for j in range(s)] for i in range(s)]
+    P=prod(D);det=P+(-1)**(s-1);assert det%d==0
+    m=det//d
+    rr=[0]*s;rr[-1]=1
+    for i in range(s-2,-1,-1):rr[i]=-D[i+1]*rr[i+1]
+    r=[v%m for v in rr]
+    assert len(set(r))==s and 0 not in r
+    assert all(sum(r[i]*A[i][j] for i in range(s))%m==0 for j in range(s))
+    f=[1-F(v,d) for v in h]
+    x=mul(A,f);assert all(v.denominator==1 for v in x)
+    x=tuple(map(int,x));assert all(0<v<D[i] for i,v in enumerate(x))
+    assert sum(a*b for a,b in zip(r,x))%m==0
+    z=solve(list(zip(*A)),[1]*s)
+    assert min(z)>0 and sum(a*b for a,b in zip(z,x))==d
+    if exhaust:
+        good=[b for b in product(*(range(v+1) for v in x))
+              if sum(a*c for a,c in zip(r,b))%m==0]
+        assert set(good)=={(0,)*s,x}
+    for j in range(1,d):
+        g=[(j*v)%1 for v in f]
+        B=mul(A,g)
+        assert sum(g)==d+1-j
+        assert all(v.denominator==1 and v>0 for v in B)
+        assert sum(a*b for a,b in zip(r,B))%m==0
+        assert sum(a*b for a,b in zip(z,B))==d+1-j
+    old=((2*d-1)**d*(d+1)**2+(-1)**(s-1))//d
+    return m,old
+for d in range(2,9):
+    for a in range(1,d):
+        if gcd(a,d)==1:
+            u=(-pow(a,-1,d))%d
+            check(d,a,u,d<=4)
+for q in range(2,7):
+    m,old=check(q*q+1,q,q)
+    assert m<old
+    print(q*q+1,m,old)
+for d in range(5,18,2):
+    m,old=check(d,2,(d-1)//2)
+    assert m<old
+print("complementary-pair witnesses and strict modulus improvements verified")
+```
+
+
+---
+
+## Source: [mod17-eighteen-entry-floor-equality.md](mod17-eighteen-entry-floor-equality.md)
+
+Source blob: `2319b6209e929972de4df30dfc5ebc48d64104a6`.
+
+# Modulo 17 configuration-LP floor equality through eighteen entries
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact bounded extension; no global or external priority claim.
+
+## Theorem
+
+Every balanced multiset modulo 17 of total length at most eighteen has integer zero-sum partition optimum I equal to floor(L), where L is the real primitive-zero-sum configuration LP optimum. Earlier papers certify all lengths through seventeen. This paper completes length eighteen only; the unrestricted modulus-17 question remains open.
+
+## Reduction and dual bounds
+
+Atoms are primitive nonempty balanced multisets. Every balanced multiset partitions into atoms. The configuration LP maximizes the sum of nonnegative atom coefficients under exact reproduction of target residue counts.
+
+Remove zeros and distinct opposite pairs. This decreases both integer and real optima by precisely the number of groups removed. Zero singletons are forced. For an inverse pair P={r,−r}, choose an optimum maximizing its coefficient. If below min(x_r,x_{−r}), two distinct other atoms contain those residues separately. Exchange them for P and an atom partition of their nonempty balanced remainder, preserving feasibility and not reducing objective while increasing the pair coefficient. For the LP exchange a sufficiently small common positive coefficient. Restriction of a saturated optimum and extension by removed pairs establish exact additivity. There is no nonzero self-inverse residue modulo 17.
+
+Thus the only new cases are balanced opposite-free targets of length eighteen. Every usable atom has length at least three, so L≤6. An integer partition into six triples establishes immediate equality. Otherwise an exact feasible dual with cost below I+1 is sufficient.
+
+Two dual families are used:
+- stored rational prices with each coordinate at least 1/8 and weight at least one on every balanced multiset of lengths three through seven on the support; all longer atoms automatically cost at least one;
+- for every unit a modulo 17, the analytical ordinary-sum price (ar mod 17)/17 on nonzero residue r. Every transformed atom has ordinary positive sum at least 17, so this is feasible. Its balanced-target cost is integral.
+
+For any target take the minimum c of the length bound 6, every applicable ordinary-sum dual and every applicable stored rational price. An integer partition into K=floor(c) groups gives I≥K while dual feasibility and the length bound give floor(L)≤K, certifying exact equality.
+
+## Support-first quotient and independent exact replay
+
+Every nonidentity unit modulo 17 has a power equal to −1. Therefore a nonempty opposite-free support has trivial unit stabilizer, since invariance under a nonidentity unit would imply invariance under negation. There are precisely (3^8−1)/16=410 canonical nonempty opposite-free support orbits (one orientation or absence for each inverse pair).
+
+Enumerate canonical supports first, then all positive multiplicity compositions of eighteen subject to target balance. This enumerates each reduced target unit orbit exactly once. For every target, the verifier computes the exact dual floor K and independently finds K balanced groups using bounded residue-count recursion (choose a group containing the first positive residue coordinate, subtract it, recurse). Thus each integer lower witness meets its own exact LP floor upper bound.
+
+Discovery used indexed combination partition recursion and prior rational catalogs, proposing additional numerical LP prices only where necessary. The replay uses count-vector recursion instead, checks every stored rational vector exactly, and does not rely on discovery integer optima or numerical solver precision.
+
+## Exact census
+
+There are 1,990,000 actual reduced balanced opposite-free targets, in 124,375 multiset unit orbits.
+
+| Exact I | Unit orbits |
+|---:|---:|
+| 2 | 221 |
+| 3 | 5,460 |
+| 4 | 35,659 |
+| 5 | 72,050 |
+| 6 | 10,985 |
+
+There are no primitive length-eighteen targets, since every atom modulo 17 has length at most 17 by distinct partial sums.
+
+Of the 113,390 targets needing a certificate below the next integer threshold, 85,216 are covered by analytical ordinary-sum duals and the remaining 28,174 by a compact catalog of 875 rational vectors over 295 normalized supports. Discovery required only 131 additional price vectors beyond the prior catalogs. The independently replayed maximum costs for I=2,3,4,5 respectively are 2, 319/80, 719/144, 815/136, each strictly below I+1.
+
+## Standalone exact replay
+
+The compressed certificate table's uncompressed SHA-256 is b1bdca727c136577267e4488c1175923cab6f82724ee94b768a6f6ec64ef385f. The verifier uses only the Python standard library. Every catalog row is checked exactly, clearing rational denominators in short-atom inequalities, and every required target is given a count-vector integer partition matching its certified floor upper bound.
+
+```python
+from itertools import combinations,combinations_with_replacement as cwr,product
+from functools import lru_cache
+from fractions import Fraction as F
+from math import lcm
+m=17
+def canonical_support(S):return min(tuple(sorted(a*r%m for r in S)) for a in range(1,m))
+def supports():
+    seen=set()
+    for choices in product((0,1,-1),repeat=8):
+        S=tuple(sorted((i+1 if t==1 else m-i-1) for i,t in enumerate(choices) if t))
+        if S:seen.add(canonical_support(S))
+    assert len(seen)==410
+    assert all(any(pow(a,k,m)==m-1 for k in range(1,m)) for a in range(2,m))
+    return sorted(seen)
+def comps(n,k):
+    if k==1:
+        if n>0:yield (n,)
+        return
+    for i in range(1,n-k+2):
+        for t in comps(n-i,k-1):yield (i,)+t
+@lru_cache(None)
+def columns(S):
+    return [tuple(a.count(r) for r in S) for k in range(3,8)
+            for a in cwr(S,k) if sum(a)%m==0]
+def ordinary(S,b):
+    return min(sum((a*r%m)*c for r,c in zip(S,b))//m for a in range(1,m))
+def lower_partitioner(S):
+    @lru_cache(None)
+    def can(b,k):
+        if k==1:return sum(b)>0 and sum(r*c for r,c in zip(S,b))%m==0
+        N=sum(b);L=N-3*(k-1)
+        if L<3:return False
+        first=next(i for i,c in enumerate(b) if c)
+        def groups(j,remaining,weighted,a):
+            if j==len(S):
+                if remaining==0 and weighted%m==0:yield a
+                return
+            lo=1 if j==first else 0
+            for v in range(lo,min(b[j],remaining)+1):
+                yield from groups(j+1,remaining-v,weighted+v*S[j],a+(v,))
+        for length in range(3,L+1):
+            for a in groups(0,length,0,()):
+                if can(tuple(v-u for v,u in zip(b,a)),k-1):return True
+        return False
+    return can
+def verify(n,catalog):
+    hist={};need=0;analytic=0;priced=0;maxcost={};used=set();orbits=0
+    for S in supports():
+        can=lower_partitioner(S)
+        for b in comps(n,len(S)):
+            if sum(r*c for r,c in zip(S,b))%m:continue
+            orbits+=1
+            h=ordinary(S,b)
+            cost=min([F(sum(u*v for u,v in zip(Y,b)),D) for D,Y in catalog.get(S,[])]+[F(n,3),F(h)])
+            K=cost.numerator//cost.denominator
+            assert 1<=K<=n//3
+            assert can(b,K),(S,b,K,cost)
+            hist[K]=hist.get(K,0)+1
+            if K<n//3:
+                need+=1
+                if h==K:analytic+=1
+                else:priced+=1;used.add(S)
+                maxcost[K]=max(maxcost.get(K,F(0)),cost)
+    assert used==set(catalog)
+    print(n,16*orbits,orbits,sorted(hist.items()),need,analytic,priced,sorted(maxcost.items()),flush=True)
+import base64,zlib,hashlib
+B64="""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
+yKMbf2ijmi1anp+2h63O/wHD4/Gc"""
+raw=zlib.decompress(base64.b64decode(B64))
+assert hashlib.sha256(raw).hexdigest()=="b1bdca727c136577267e4488c1175923cab6f82724ee94b768a6f6ec64ef385f"
+catalog={}
+for line in raw.decode().splitlines():
+    ss,yy=line.split(':')
+    S=tuple(map(int,ss.split(','))); y=tuple(map(F,yy.split(',')))
+    assert len(y)==len(S) and S==canonical_support(S)
+    D=lcm(*(a.denominator for a in y));Y=tuple(int(a*D) for a in y)
+    assert min(Y)*8>=D
+    for col in columns(S):assert sum(u*v for u,v in zip(Y,col))>=D
+    row=(D,Y)
+    assert row not in catalog.setdefault(S,[])
+    catalog[S].append(row)
+assert len(catalog)==295 and sum(map(len,catalog.values()))==875
+verify(18,catalog)
+print("all 875 rational rows, ordinary-sum duals and integer partitions validated")
+```
+
+Expected output:
+```text
+18 1990000 124375 [(2, 221), (3, 5460), (4, 35659), (5, 72050), (6, 10985)] 113390 85216 28174 [(2, Fraction(2, 1)), (3, Fraction(319, 80)), (4, Fraction(719, 144)), (5, Fraction(815, 136))]
+all 875 rational rows, ordinary-sum duals and integer partitions validated
+```
+
+This completes the finite theorem at length eighteen.
+
+
+---
+
+## Source: [primitive-sharp-witness-modulus-lower-bound.md](primitive-sharp-witness-modulus-lower-bound.md)
+
+Source blob: `27b2c2b1cbaddd00670bb8bc5e0ab4587eaca2b1`.
+
+# Quadratic necessary modulus growth for primitive sharp-support floor gaps
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Elementary lower bound on primitive witnesses attaining the support-gap maximum. No external priority or optimality claim.
+
+## Theorem
+
+Suppose a primitive balanced multiset X modulo m has exactly s≥4 distinct nonzero support residues and attains the sharp support floor gap
+\[
+I(X)=1,\qquad \lfloor L(X)\rfloor-I(X)=s-3.
+\]
+Here I is the integer zero-sum partition optimum and L the real primitive-atom configuration LP optimum.
+
+Then the modulus necessarily grows at least quadratically with s in this restricted primitive sharp-witness regime. In particular, for s≥16,
+\[
+m\ge |X|\ge s^2-4s^{3/2}-s.
+\]
+More explicitly, choose any integer h≥2 with h≤s−3 and s>2h. Then
+\[
+|X|\ge \frac{h}{h+1}(s-2h)^2-(s-2h).
+\]
+For an optimal rational LP with minimal positive support, the least common denominator D of its fractional coefficients also satisfies D≥s−2. The denominator condition is attained by the preceding sharp-support construction.
+
+These are lower bounds on **primitive** targets attaining the maximal gap for their support, not on all nonprimitive sharp-gap targets. They are much smaller than the current explicit sufficient moduli; no asymptotic optimality of the construction is asserted.
+
+## 1. The extremal fractional coefficients
+
+An atom is a nonempty balanced multiset with no proper nonempty balanced submultiset. Every balanced multiset partitions into atoms, and every atom modulo m has length at most m by distinct partial sums. Hence the primitive target satisfies |X|≤m.
+
+The configuration LP is a finite rational LP with nonnegative coefficients and exact residue multiplicity equations. Choose a rational optimal vertex solution. Its positive atom columns are linearly independent, so there are at most s. By the complementary fractional-pigeonhole theorem, a rational optimum with k nonintegral positive coefficients has floor gap at most max(0,k−3). Since our target attains gap s−3≥1, necessarily k=s, and all s positive coefficients are fractional.
+
+One can also see that no integer part can occur in an optimum with L>1 on a primitive target. A balanced atom fitting under X must equal X (otherwise primitivity fails), and any coefficient at least one would consume the entire target and force objective one.
+
+Denote the s used atom columns by A_i and their coefficients by f_i∈(0,1). Write
+\[
+X=\sum_{i=1}^s f_i A_i,\qquad
+\alpha_i=1-f_i\in(0,1).
+\]
+From the sharp gap, floor(L)=s−2, hence ∑f_i=L≥s−2 and
+\[
+\sum_i\alpha_i\le2.
+\]
+The complementary vector
+\[
+P=\sum_i\alpha_i A_i=\sum_i A_i-X
+\]
+is a nonnegative integer balanced multiset. Let D be the least common denominator of the α_i (equivalently the f_i), and write α_i=a_i/D with 0<a_i<D.
+
+## 2. Primitivity forbids intermediate good fractions
+
+For t∈{0,...,D−1}, put q_i(t)={tα_i}, the fractional part. If
+\[
+q_i(t)\le1-\alpha_i=f_i\quad\text{for every }i,
+\]
+call t good. For a good t,
+\[
+Q_t=\sum_i q_i(t)A_i=tP-\sum_i\lfloor t\alpha_i\rfloor A_i
+\]
+is an integer balanced multiset (right-hand side), nonnegative and coordinatewise at most X (left-hand side). Minimality of D implies all q_i(t)=0 only at t=0, and q_i(t)=f_i for all i only at t=D−1. Because every A_i is nonempty, any other good t gives Q_t nonempty and X−Q_t nonempty: their respective nonnegative coefficient vectors contain a positive entry. This violates primitivity.
+
+Thus the only good t are 0 and D−1. In particular every integer t between 1 and D−2 is bad at some coordinate, meaning {tα_i}>1−α_i.
+
+For g_i=gcd(a_i,D), the count of bad t at coordinate i in the full residue range is exactly a_i−g_i: the residues t a_i mod D run over multiples of g_i, each repeated g_i times, and precisely the multiples strictly greater than D−a_i are bad. By the union bound the number of good t is at least
+\[
+D-\sum_i(a_i-g_i)\ge D-2D+s=s-D.
+\]
+Since exactly two t are good, we obtain
+\[
+D\ge s-2.
+\]
+
+This necessary denominator bound is independent of the modulus and holds for every primitive sharp-support witness. It is exact in the original constructive family, whose optimal cover has common denominator d=s−2.
+
+## 3. Most deficit mass lies in a small set of indices
+
+Choose an integer T with 1≤T≤D−2. Every t∈{1,...,T} is bad at some coordinate. If α_i≤1/(T+1), then for such t,
+\[
+t\alpha_i\le T/(T+1)<1,qquad
+t\alpha_i\le1-\alpha_i,
+\]
+so this coordinate cannot be bad.
+
+Let H={i:α_i>1/(T+1)} be the large-deficit index set. These indices must cover all T bad times. At a fixed i, strict badness at time t implies a carry
+\[
+\lfloor(t+1)\alpha_i\rfloor-\lfloor t\alpha_i\rfloor=1.
+\]
+Hence the number of bad times 1≤t≤T is at most the telescoping sum of these increments, namely floor((T+1)α_i), since floor(α_i)=0. Summing over i∈H and using coverage,
+\[
+T\le\sum_{i\in H}\lfloor(T+1)\alpha_i\rfloor
+\le(T+1)\sum_{i\in H}\alpha_i.
+\]
+Consequently
+\[
+\sum_{i\in H}\alpha_i\ge\frac T{T+1},\qquad
+|H|\le2(T+1).
+\]
+For the remaining small-deficit index set J,
+\[
+|J|\ge s-2(T+1),\qquad
+\sum_{i\in J}\alpha_i\le1+\frac1{T+1}.
+\]
+Every α_i in J is at most 1/(T+1)≤1/2. This is the quantitative strengthening over the unconditioned total deficit bound two.
+
+## 4. Distinct witness coordinates force large multiplicities
+
+No positively used atom A_i can fit coordinatewise under X. If it did, primitivity would force A_i=X. But the optimal dual is tight on all positively used atoms, while its cost at X is L(X)>1, so A_i=X is impossible. Therefore for each used atom choose a witness coordinate r_i with
+\[
+(A_i)_{r_i}>X_{r_i}.
+\]
+Since the cover is nonnegative,
+\[
+X_{r_i}\ge f_i(A_i)_{r_i}.
+\]
+The integer difference (A_i)_{r_i}−X_{r_i} is at least one, so
+\[
+1\le\alpha_i(A_i)_{r_i},\qquad
+X_{r_i}\ge\frac{1-\alpha_i}{\alpha_i}=\frac1{\alpha_i}-1.
+\]
+
+For i,j∈J distinct, these witness coordinates cannot coincide. If both exceeded the same target count X_r, nonnegative coverage would give
+\[
+X_r\ge f_i(A_i)_r+f_j(A_j)_r
+>(f_i+f_j)X_r\ge X_r
+\]
+because f_i,f_j≥1/2. Contradiction.
+
+Writing l=|J| and using distinct witness coordinates, Cauchy's inequality gives
+\[
+|X|\ge\sum_{i\in J}\left(\frac1{\alpha_i}-1\right)
+\ge\frac{l^2}{\sum_{i\in J}\alpha_i}-l
+\ge\frac{T+1}{T+2}l^2-l.
+\]
+Set h=T+1. If h≥2 and s>2h, the last function is increasing for l≥s−2h≥1. Thus
+\[
+|X|\ge\frac h{h+1}(s-2h)^2-(s-2h).
+\]
+The denominator bound D≥s−2 ensures T=h−1≤D−2 whenever h≤s−3, so the argument covers the parameter range in the theorem.
+
+For s≥16 choose h=floor(√s/2). Then h≥2, h≤s−3 and s>2h. The explicit bound is at least
+\[
+s^2-4sh-\frac{s^2}{h+1}-s
+\ge s^2-4s^{3/2}-s,
+\]
+since h≤√s/2 and h+1>√s/2. Together with |X|≤m this gives the stated asymptotic quadratic necessary modulus growth.
+
+## 5. Scope
+
+The sharp-support family constructed earlier has support s=d+2, length 2d²−d+2 and modulus growing much faster than quadratically. The present theorem shows that primitive sharp witnesses necessarily require length of order at least s², so that family's quadratic target length is of the correct asymptotic order (within a constant factor). It does not establish the optimal length coefficient or the optimal modulus growth rate. The proof does not apply directly to nonprimitive targets with gap s−3, since it uses the impossibility of proper balanced submultisets of X.
+
+## Supplementary exact replay
+
+The following standard-library verifier checks the covering/counting inequalities for every minimal-denominator deficit numerator vector of length 4 through 7 with denominator at most 13, total deficit at most two, and only trivial good choices. It independently verifies the denominator constraint and large-deficit mass bound, and checks the Cauchy bound on the small deficits. This finite test supplements the all-parameter proof.
+
+```python
+from itertools import combinations_with_replacement as cwr
+from fractions import Fraction as F
+from math import gcd
+from functools import reduce
+cases=tests=0
+for s in range(4,8):
+    for D in range(2,14):
+        for a in cwr(range(1,D),s):
+            if sum(a)>2*D or reduce(gcd,(D,)+a)!=1:continue
+            good=[t for t in range(D)
+                  if all(t*x%D<=D-x for x in a)]
+            if good!=[0,D-1]:continue
+            cases+=1
+            assert D>=s-2
+            alpha=[F(x,D) for x in a]
+            for T in range(1,D-1):
+                H=[v for v in alpha if v>F(1,T+1)]
+                J=[v for v in alpha if v<=F(1,T+1)]
+                assert sum(H)>=F(T,T+1)
+                assert len(H)<=2*(T+1)
+                assert sum(J)<=1+F(1,T+1)
+                if J:
+                    assert sum(1/v-1 for v in J)>=F(T+1,T+2)*len(J)**2-len(J)
+                tests+=1
+print(cases,tests,"exact deficit covering tests passed")
+```
+
+
+---
+
+## Source: [eleven-run-overlap-minimum-length-4.md](eleven-run-overlap-minimum-length-4.md)
+
+Source blob: `c5a56ead595a70d386ff518a6870f2a28f510456`.
+
+# Exact continuous overlap bound for balanced eleven-run partitions with minimum run length four
+
+Group 13 collective research credit. Working paper, December 24, 2026. Part IV of the [research collection](README.md). Not externally peer reviewed; no prize or novelty claim.
+
+**Theorem.** Let A and B partition [0,128] into eleven alternating interval runs each of length at least four, with both colors of measure 64. Then max over real t of |A∩(B+t)| ≥25, or 25/64 relative to either color measure. Combined with the [full ten-run theorem](ten-run-overlap-full-continuous.md), the same bound covers arbitrary continuous partitions with at most ten alternating runs. The eleven-run theorem does not cover eleven positive runs containing a run shorter than four, and is not an unrestricted solution of Erdős #36.
+
+## Domain, symmetry, exact feasible supports and proof method
+
+The previous arbitrary continuous theorem applies to at most ten nonzero alternating runs. Eleven positive runs have one color at both endpoints (six A runs and five B), so their ordered internal prefixes use five plus four dimensions. This theorem restricts each run length to at least four ; the open gap is all eleven positive-run configurations containing a run shorter than four. No transfer of the ten-run theorem is made to interior eleven-run boxes.
+
+Subtract four from each run. The two remaining total lengths are 40 and 44. Round monotone shifted internal prefixes to the nearest multiple of four, fixing bank endpoints. Thus every feasible vector lies in a radius-two closed box around a center with all gaps >=4. There are binomial(15,5)=3003 A banks and binomial(15,4)=1365 B banks. Reflection of [0,128], without exchanging colors after labeling the endpoint color A, reverses each bank and preserves max shifted overlap. There are 21 palindromic A banks (three pair amounts sum to 5), 21 palindromic B banks (two pair amounts sum <=5, the middle uses the remainder). Therefore 441 fixed centers; 4,099,095 full centers and 2,049,768 canonical centers. Canonical enumeration compares A with reverse(A), and breaks a tie by B versus reverse(B).
+
+Both verifiers use quarter-length units, target 100, endpoint bank length 256. Remove 16(i+1) from each internal prefix, leaving monotone values in [0,160] (A) or [0,176] (B). Feasible boxes are exactly determined by greedy propagation of clipped lower/upper interval bounds. A vertex has every maximal equal-valued block anchored to a clipped bound. Primary enumerates all feasible assignments from the combined clipped bounds; independent enumerates consecutive anchored blocks and caches affine minima over their vertices. Each superset contains every vertex and only feasible points.
+
+The sum of 30 pairwise overlaps is exactly the sum of max(0,min(f1,f2,f3,f4)) with the four affine forms for interval intersection after shift. Candidate shift is E_p-E_r with p+r odd; trying 72 shifts is safe as sufficient witnesses only. Primary affine bounds use ambient L1 radii and the guaranteed min length 16. Independent derives each affine coefficient from independently generated endpoints evaluated on unit vectors, then takes exact product vertex minima. The coupled test selects positive center terms, sums their unclipped minima (a concave function bounded above by overlap), and accepts only if every feasible Cartesian vertex pair reaches 100. Subdivide a failing box into 512 closed dyadic boxes at each of three depths, checking exact feasibility; every remaining feasible quarter-radius box is logged and not certified. Primary tests every endpoint difference at failing feasible root centers for genuine counterexamples, independent does not infer a center failure from its certificate failures.
+
+
+
+## Exact verification census
+
+Both separately implemented integer verifiers exhausted all 2,049,768 reflection representatives covering all 4,099,095 root centers, including all 441 fixed representatives. Both enumerated the same 301 contiguous row tranches; an independent Python weak-composition census matches every tranche. The direct, coupled and split cases exhaust the root count. Each split creates exactly 512 closed children, whose union covers the parent. Every terminal main leaf was either certified, excluded by exact infeasibility, or logged for exact finer verification. Both fine programs separately certified the union of the main residual center lists. They use 1/64-length units with root radius 16, bank endpoint 4096, minimum run length 256, and target 1600. All fine subdivision leaves were certified or excluded; no unresolved leaf or below-target center remained. Counts differ because the two exact methods accept different boxes before subdivision.
+
+| Count | Primary | Independent |
+|---|---:|---:|
+| Canonical root boxes | 2,049,768 | 2,049,768 |
+| Full root centers | 4,099,095 | 4,099,095 |
+| Reflection-fixed roots | 441 | 441 |
+| Infeasible roots | 0 | 0 |
+| Direct root accepts | 391,886 | 612,581 |
+| Coupled root accepts | 1,092,021 | 891,646 |
+| Split roots | 565,861 | 545,541 |
+| Below-target roots | 0 | 0 |
+| Generated child boxes, depth 1 | 289,720,832 | 279,316,992 |
+| Generated child boxes, depth 2 | 547,768,320 | 462,882,304 |
+| Generated child boxes, depth 3 | 21,071,360 | 17,070,592 |
+| Infeasible child boxes, depth 1 | 0 | 0 |
+| Infeasible child boxes, depth 2 | 149,508,188 | 103,655,000 |
+| Infeasible child boxes, depth 3 | 4,537,764 | 2,501,312 |
+| Residual child boxes, depth 1 | 1,069,860 | 904,067 |
+| Residual child boxes, depth 2 | 41,155 | 33,341 |
+| Residual child boxes, depth 3 | 4,700 | 4,621 |
+
+By the nearest-four covering and reflection, exact feasible-polytope and overlap certificates, and complete finite census, every feasible point of the theorem domain is covered by an accepted box. Therefore every such partition has overlap at least 25. □
+
+## Structural maximizing-shift completeness
+
+For positive run lengths in this odd-run family, let a_i be the jumps of 1_A at E_i, namely +1 on even i, -1 on odd i (including the terminal odd index 11). Let b_j be the jumps of 1_B at E_j, for j=1,...,10, namely +1 on odd j and -1 on even j. The overlap F(t)=∫1_A(x)1_B(x-t)dx is continuous, compactly supported and piecewise linear. Distributionally, its second derivative is
+    F''(t) = -Σ_{i=0}^{11} Σ_{j=1}^{10} a_i b_j δ(t-(E_i-E_j)).
+For the slope to fall, the combined coefficient at that breakpoint must be negative, which requires at least one pair with a_i b_j>0, i.e. i+j odd. A positive global maximum exists because ∫F(t)dt=|A||B|>0. At the beginning of the leftmost maximum plateau, the incoming slope is positive and the outgoing slope nonpositive, hence a negative jump occurs at an opposite-parity endpoint alignment. Thus the 72 parity candidates already used in both verifiers include a maximizing translation (60 actual A/B parity pairs plus 12 harmless pairs involving B's omitted endpoints 0 and 11). The argument handles coincident breakpoint values by summing the signed jumps. This is a structural completeness lemma, not the numerical lower bound itself.
+
+
+## Reproduction and exact implementation
+
+Compile the two C++17 programs with e.g. g++ -O3 -std=c++17, run each with arguments 0 3003 10, recording stdout at primary.log and independent.log. Compile the fine programs and supply the union of main UNRESOLVED centers as lines of nine space-separated integers to each, saving stdout at fine-primary.log and fine-independent.log. Then run python audit.py --complete. The audit independently generates weak compositions and reflection-canonical tranches; no hash or acceptance category is assumed to substitute for the certificates.
+
+| Artifact | SHA-256 |
+|---|---|
+| primary.cpp | `9ee979cf9314bc5e82c9a7870cd0d6a1365bdc5bfd8fbdfdf7950e687db575b5` |
+| independent.cpp | `f739705b053e7219168896d87994ac530a93a0f385532de8105a6f9cde09119b` |
+| primary.log | `1e9637f3eeeb50fb01a97525484937247d51685246b0bb697b837f460677bee7` |
+| independent.log | `eb9e16797a38b2ea8bae7ea50bcae4eca39d9515b4c8aa6f8df0ba3228dc9611` |
+| fine_primary.cpp | `d86c0c1eded58e26ea6ea5874ad4508c89523ed8d1c7f1a48b62cd5ba13eded0` |
+| fine_independent.cpp | `b0f9ddf3bfb79fd0ffa39756efb8ec66f8850cbfcfe4ee60df45b34aa9221e89` |
+| fine-primary.log | `65807df5575c23f443c4e1b5222b2ea8626dedef673b818b4868fb9346f812e0` |
+| fine-independent.log | `edbc93fc94157d9eb2da56fc6056d3f7201918bde7de5bff27348af40ff85456` |
+| audit.py | `8278560a88449f3d20df89513e3e1ad490a3046caaa2790351a6334bff72a6b8` |
+
+## primary.cpp
+
+```cpp
+
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using namespace std; using X=array<int,9>; using E=array<int,12>;
+struct Bank{vector<int> lengths,pref; bool canonical,fixed;};
+vector<Bank> banks[2];
+void gen(int n,int rem,vector<int>&g,vector<Bank>&out){
+ if(n==1){g.push_back(rem);auto r=g;reverse(r.begin(),r.end());Bank b{g,{},g<=r,g==r};int s=0;for(int i=0;i+1<(int)g.size();i++)b.pref.push_back(16*(s+=g[i]+1));out.push_back(b);g.pop_back();return;}
+ for(int k=0;k<=rem;k++){g.push_back(k);gen(n-1,rem-k,g,out);g.pop_back();}
+}
+constexpr E masks={0,1,33,34,66,68,132,136,264,272,16,0};
+constexpr E con={0,0,0,0,0,0,0,0,0,0,256,512};
+E ends(X const&x){E e=con;for(int i=1;i<11;i++)for(int k=0;k<9;k++)if(masks[i]>>k&1)e[i]+=x[k];return e;}
+struct Pair{int i,j;array<int,4>w;};struct Shift{int p,r;vector<Pair> pairs;};vector<Shift> s;
+int norm(int a,int b,int p,int r,int h){int n=0;for(int k=0;k<9;k++)n+=abs((masks[a]>>k&1)-(masks[b]>>k&1)+h*((masks[p]>>k&1)-(masks[r]>>k&1)));return n;}
+void setup(){vector<int>g;gen(6,10,g,banks[0]);gen(5,11,g,banks[1]);assert(banks[0].size()==3003&&banks[1].size()==1365);for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift t{p,r,{}};for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)t.pairs.push_back({i,j,{norm(i+1,i,p,r,0),norm(j+1,j,p,r,0),norm(i+1,j,p,r,-1),norm(j+1,i,p,r,1)}});s.push_back(t);}}
+int min4(int a,int b,int c,int d){return min(min(a,b),min(c,d));}
+int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+bool direct(E const&e,int R){for(auto&t:s){int z=0,d=e[t.p]-e[t.r];for(auto&q:t.pairs){int i=q.i,j=q.j;int m=min4(max(16,e[i+1]-e[i]-R*q.w[0]),max(16,e[j+1]-e[j]-R*q.w[1]),e[i+1]-e[j]-d-R*q.w[2],e[j+1]-e[i]+d-R*q.w[3]);z+=max(0,m);if(z>=100)return true;}}return false;}
+struct Lim{vector<int>lo,hi;int K;};
+Lim limits(X const&x,int R,int b){int n=b?4:5,off=b?5:0,K=256-16*(n+1);Lim l{{},{},K};for(int i=0;i<n;i++){int z=x[off+i]-16*(i+1);l.lo.push_back(max(0,z-R));l.hi.push_back(min(K,z+R));}return l;}
+bool feasible(Lim const&l){int p=0;for(int i=0;i<(int)l.lo.size();i++){p=max(p,l.lo[i]);if(p>l.hi[i])return false;}return true;}
+void genverts(Lim const&l,int k,vector<int>const&v,vector<int>&p,vector<vector<int>>&out){if(k==(int)l.lo.size()){auto q=p;for(int j=0;j<k;j++)q[j]+=16*(j+1);out.push_back(q);return;}for(int z:v)if(z>=l.lo[k]&&z<=l.hi[k]&&(!k||z>=p[k-1])){p.push_back(z);genverts(l,k+1,v,p,out);p.pop_back();}}
+vector<vector<int>> verts(Lim const&l){auto v=l.lo;v.insert(v.end(),l.hi.begin(),l.hi.end());sort(v.begin(),v.end());v.erase(unique(v.begin(),v.end()),v.end());vector<vector<int>>out;vector<int>p;genverts(l,0,v,p,out);return out;}
+int test(X const&x,int R){auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;E e=ends(x);if(direct(e,R))return 1;struct Cand{int z,k;uint32_t mask;};vector<Cand>c;for(int k=0;k<(int)s.size();k++){auto&t=s[k];int d=e[t.p]-e[t.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){auto&q=t.pairs[j];int u=raw(e,d,q.i,q.j);if(u>0){z+=u;m|=1u<<j;}}if(z>=100)c.push_back({z,k,m});}stable_sort(c.begin(),c.end(),[](auto&a,auto&b){return a.z>b.z;});if(c.empty())return 0;auto A=verts(a),B=verts(b);assert(!A.empty()&&!B.empty());for(int k=0;k<(int)c.size()&&k<5;k++){auto&t=s[c[k].k];bool ok=true;for(auto&p:A){for(auto&q:B){X y{};copy(p.begin(),p.end(),y.begin());copy(q.begin(),q.end(),y.begin()+5);auto f=ends(y);int d=f[t.p]-f[t.r],z=0;for(int j=0;j<30;j++)if(c[k].mask>>j&1){auto&r=t.pairs[j];z+=raw(f,d,r.i,r.j);}if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+int score(E const&e){int best=0;for(int a:e)for(int b:e){int sum=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)sum+=max(0,raw(e,a-b,i,j));best=max(sum,best);}return best;}
+struct Stats{uint64_t canon=0,full=0,fixed=0,empty=0,direct=0,couple=0,split=0,below=0,child[3]{},ce[3]{},cr[3]{};};
+void refine(X const&x,int R,int d,Stats&st){for(int m=0;m<512;m++){X y=x;for(int k=0;k<9;k++)y[k]+=(m>>k&1)?R:-R;st.child[d]++;int z=test(y,R);if(z<0)st.ce[d]++;else if(!z){st.cr[d]++;if(d<2)refine(y,R/2,d+1,st);else{cout<<"UNRESOLVED "<<R<<" ";for(int w:y)cout<<w<<",";cout<<endl;}}}}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):3003,step=argc>3?atoi(argv[3]):10,depth=argc>4?atoi(argv[4]):3;for(int a=start;a<stop;a+=step){int b=min(a+step,stop);Stats t;for(int i=a;i<b;i++)for(auto&v:banks[1]){auto&u=banks[0][i];if(!u.canonical||(u.fixed&&!v.canonical))continue;X x{};copy(u.pref.begin(),u.pref.end(),x.begin());copy(v.pref.begin(),v.pref.end(),x.begin()+5);t.canon++;bool f=u.fixed&&v.fixed;t.fixed+=f;t.full+=f?1:2;int z=test(x,8);if(z<0)t.empty++;else if(z==1)t.direct++;else if(z==2)t.couple++;else{t.split++;int sc=score(ends(x));if(sc<100){t.below++;cout<<"CENTER_BELOW "<<sc<<" ";for(int w:x)cout<<w<<",";cout<<endl;}else if(depth)refine(x,4,0,t);}}cout<<"{\"range\":["<<a<<","<<b<<"],\"canon\":"<<t.canon<<",\"full\":"<<t.full<<",\"fixed\":"<<t.fixed<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"couple\":"<<t.couple<<",\"split\":"<<t.split<<",\"below\":"<<t.below<<",\"child\":["<<t.child[0]<<","<<t.child[1]<<","<<t.child[2]<<"],\"ce\":["<<t.ce[0]<<","<<t.ce[1]<<","<<t.ce[2]<<"],\"cr\":["<<t.cr[0]<<","<<t.cr[1]<<","<<t.cr[2]<<"]}"<<endl;assert(t.canon==t.empty+t.direct+t.couple+t.split);if(t.below)return 1;}}
+
+
+```
+
+## independent.cpp
+
+```cpp
+
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,5>; using E=array<int,12>;
+struct Profile{Q x;vector<int> gaps;};vector<Profile>P[2];
+struct Local{vector<Q> verts;vector<int16_t> mn;};
+vector<Q>C[2];map<Q,int> idx[2];
+struct Form{int a,b,h,ia,ib,k;};using Term=array<Form,4>;struct Shift{int p,r;array<Term,30>terms;};vector<Shift>S;
+E endpoints(Q const&a,Q const&b){E e{};int ap=0,bp=0;for(int k=1;k<12;k++){if(k%2)ap++;else bp++;e[k]=(ap==6?256:ap?a[ap-1]:0)+(bp==5?256:bp?b[bp-1]:0);}return e;}
+int intern(Q const&q,int b){auto it=idx[b].find(q);if(it!=idx[b].end())return it->second;int n=C[b].size();C[b].push_back(q);idx[b][q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){Q u{},v{},zero{};E c=endpoints(zero,zero);auto ev=[&](E const&e){return e[a]-e[b]+h*(e[p]-e[r]);};int k=ev(c);
+ for(int j=0;j<5;j++){Q q{};q[j]=1;u[j]=ev(endpoints(q,zero))-k;if(j<4)v[j]=ev(endpoints(zero,q))-k;}return {a,b,h,intern(u,0),intern(v,1),k};}
+void add(int b,vector<int> g){Q x{};int c=0;for(int i=0;i+1<(int)g.size();i++)x[i]=16*(c+=g[i]+1);P[b].push_back({x,g});}
+void setup(){
+ for(int a=0;a<=10;a++)for(int b=0;b<=10-a;b++)for(int c=0;c<=10-a-b;c++)for(int d=0;d<=10-a-b-c;d++)for(int e=0;e<=10-a-b-c-d;e++)add(0,{a,b,c,d,e,10-a-b-c-d-e});
+ for(int a=0;a<=11;a++)for(int b=0;b<=11-a;b++)for(int c=0;c<=11-a-b;c++)for(int d=0;d<=11-a-b-c;d++)add(1,{a,b,c,d,11-a-b-c-d});
+ assert(P[0].size()==3003&&P[1].size()==1365);
+ for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift s;s.p=p;s.r=r;int k=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};S.push_back(s);}assert(S.size()==72);
+ cerr<<"affine coefficient banks "<<C[0].size()<<" "<<C[1].size()<<endl;
+}
+void blockverts(int i,int prev,int n,int K,Q const&lo,Q const&hi,Q&cur,vector<Q>&out){
+ if(i==n){Q x=cur;for(int j=0;j<n;j++)x[j]+=16*(j+1);out.push_back(x);return;}
+ int l=0,h=K;
+ for(int j=i;j<n;j++){l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;int z[10],len=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[len++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[len++]=hi[k];}sort(z,z+len);len=unique(z,z+len)-z;
+  for(int k=0;k<len;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,n,K,lo,hi,cur,out);}
+ }
+}
+uint64_t key(Q const&q,int R){uint64_t z=R;for(int a:q){assert(a>=0&&a<=256);z=(z<<9)|a;}return z;}
+unordered_map<uint64_t,unique_ptr<Local>>cache[2];constexpr size_t MAXCACHE=120000;
+unique_ptr<Local>calc(Q const&q,int R,int b){auto v=make_unique<Local>();Q lo{},hi{},u{};int n=b?4:5,K=256-16*(n+1),prev=0;
+ for(int j=0;j<n;j++){int z=q[j]-16*(j+1);lo[j]=max(0,z-R);hi[j]=min(K,z+R);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,n,K,lo,hi,u,v->verts);sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());assert(!v->verts.empty());
+ v->mn.resize(C[b].size());for(size_t i=0;i<C[b].size();i++){int m=100000;for(auto&w:v->verts){int z=0;for(int j=0;j<n;j++)z+=C[b][i][j]*w[j];m=min(m,z);}v->mn[i]=m;}return v;}
+Local const&get(Q const&q,int R,int b){auto k=key(q,R);auto it=cache[b].find(k);if(it!=cache[b].end())return *it->second;return *cache[b].emplace(k,calc(q,R,b)).first->second;}
+int raw(E const&e,int t,Term const&q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int test(Q const&a,Q const&b,int R){for(int q=0;q<2;q++)if(cache[q].size()>MAXCACHE)cache[q].clear();auto&A=get(a,R,0);if(A.verts.empty())return -1;auto&B=get(b,R,1);if(B.verts.empty())return -1;
+ for(auto&s:S){int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=100)return 1;}}
+ E e=endpoints(a,b);struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<(int)S.size();k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=100)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});for(size_t k=0;k<rr.size()&&k<5;k++){auto&rk=rr[k];auto&s=S[rk.k];bool ok=true;for(auto&x:A.verts){for(auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<30;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<100){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+struct Stats{uint64_t canon=0,full=0,fixed=0,empty=0,direct=0,couple=0,split=0,child[3]{},ce[3]{},cr[3]{};};
+void split(Q const&a,Q const&b,int R,int d,Stats&st){for(int m=0;m<512;m++){Q x=a,y=b;for(int j=0;j<5;j++)x[j]+=(m>>j&1)?R:-R;for(int j=0;j<4;j++)y[j]+=(m>>(j+5)&1)?R:-R;st.child[d]++;int z=test(x,y,R);if(z<0)st.ce[d]++;else if(z==0){st.cr[d]++;if(d<2)split(x,y,R/2,d+1,st);else{cout<<"UNRESOLVED "<<R<<" ";for(int t:x)cout<<t<<",";for(int j=0;j<4;j++)cout<<y[j]<<",";cout<<endl;}}}}
+int compare(vector<int>const&x){for(size_t i=0;i<x.size()/2;i++)if(x[i]!=x[x.size()-1-i])return x[i]<x[x.size()-1-i]?-1:1;return 0;}
+int main(int argc,char**argv){setup();int start=argc>1?atoi(argv[1]):0,stop=argc>2?atoi(argv[2]):3003,step=argc>3?atoi(argv[3]):10;for(int a=start;a<stop;a+=step){int b=min(a+step,stop);Stats st;for(int i=a;i<b;i++)for(auto&v:P[1]){auto&u=P[0][i];int aa=compare(u.gaps),bb=compare(v.gaps);if(aa>0||(!aa&&bb>0))continue;st.canon++;bool fixed=!aa&&!bb;st.fixed+=fixed;st.full+=fixed?1:2;int z=test(u.x,v.x,8);if(z<0)st.empty++;else if(z==1)st.direct++;else if(z==2)st.couple++;else{st.split++;split(u.x,v.x,4,0,st);}}
+ cout<<"{\"range\":["<<a<<","<<b<<"],\"canon\":"<<st.canon<<",\"full\":"<<st.full<<",\"fixed\":"<<st.fixed<<",\"empty\":"<<st.empty<<",\"direct\":"<<st.direct<<",\"couple\":"<<st.couple<<",\"split\":"<<st.split<<",\"child\":["<<st.child[0]<<","<<st.child[1]<<","<<st.child[2]<<"],\"ce\":["<<st.ce[0]<<","<<st.ce[1]<<","<<st.ce[2]<<"],\"cr\":["<<st.cr[0]<<","<<st.cr[1]<<","<<st.cr[2]<<"]}"<<endl;assert(st.canon==st.empty+st.direct+st.couple+st.split&&st.child[0]==512*st.split&&st.child[1]==512*st.cr[0]&&st.child[2]==512*st.cr[1]);}}
+
+
+```
+
+## fine_primary.cpp
+
+```cpp
+
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using namespace std; using X=array<int,9>; using E=array<int,12>;
+struct Bank{vector<int> lengths,pref; bool canonical,fixed;};
+vector<Bank> banks[2];
+void gen(int n,int rem,vector<int>&g,vector<Bank>&out){
+ if(n==1){g.push_back(rem);auto r=g;reverse(r.begin(),r.end());Bank b{g,{},g<=r,g==r};int s=0;for(int i=0;i+1<(int)g.size();i++)b.pref.push_back(16*(s+=g[i]+1));out.push_back(b);g.pop_back();return;}
+ for(int k=0;k<=rem;k++){g.push_back(k);gen(n-1,rem-k,g,out);g.pop_back();}
+}
+constexpr E masks={0,1,33,34,66,68,132,136,264,272,16,0};
+constexpr E con={0,0,0,0,0,0,0,0,0,0,4096,8192};
+E ends(X const&x){E e=con;for(int i=1;i<11;i++)for(int k=0;k<9;k++)if(masks[i]>>k&1)e[i]+=x[k];return e;}
+struct Pair{int i,j;array<int,4>w;};struct Shift{int p,r;vector<Pair> pairs;};vector<Shift> s;
+int norm(int a,int b,int p,int r,int h){int n=0;for(int k=0;k<9;k++)n+=abs((masks[a]>>k&1)-(masks[b]>>k&1)+h*((masks[p]>>k&1)-(masks[r]>>k&1)));return n;}
+void setup(){vector<int>g;gen(6,10,g,banks[0]);gen(5,11,g,banks[1]);assert(banks[0].size()==3003&&banks[1].size()==1365);for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift t{p,r,{}};for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)t.pairs.push_back({i,j,{norm(i+1,i,p,r,0),norm(j+1,j,p,r,0),norm(i+1,j,p,r,-1),norm(j+1,i,p,r,1)}});s.push_back(t);}}
+int min4(int a,int b,int c,int d){return min(min(a,b),min(c,d));}
+int raw(E const&e,int t,int i,int j){return min4(e[i+1]-e[i],e[j+1]-e[j],e[i+1]-e[j]-t,e[j+1]-e[i]+t);}
+bool direct(E const&e,int R){for(auto&t:s){int z=0,d=e[t.p]-e[t.r];for(auto&q:t.pairs){int i=q.i,j=q.j;int m=min4(max(256,e[i+1]-e[i]-R*q.w[0]),max(256,e[j+1]-e[j]-R*q.w[1]),e[i+1]-e[j]-d-R*q.w[2],e[j+1]-e[i]+d-R*q.w[3]);z+=max(0,m);if(z>=1600)return true;}}return false;}
+struct Lim{vector<int>lo,hi;int K;};
+Lim limits(X const&x,int R,int b){int n=b?4:5,off=b?5:0,K=4096-256*(n+1);Lim l{{},{},K};for(int i=0;i<n;i++){int z=x[off+i]-256*(i+1);l.lo.push_back(max(0,z-R));l.hi.push_back(min(K,z+R));}return l;}
+bool feasible(Lim const&l){int p=0;for(int i=0;i<(int)l.lo.size();i++){p=max(p,l.lo[i]);if(p>l.hi[i])return false;}return true;}
+void genverts(Lim const&l,int k,vector<int>const&v,vector<int>&p,vector<vector<int>>&out){if(k==(int)l.lo.size()){auto q=p;for(int j=0;j<k;j++)q[j]+=256*(j+1);out.push_back(q);return;}for(int z:v)if(z>=l.lo[k]&&z<=l.hi[k]&&(!k||z>=p[k-1])){p.push_back(z);genverts(l,k+1,v,p,out);p.pop_back();}}
+vector<vector<int>> verts(Lim const&l){auto v=l.lo;v.insert(v.end(),l.hi.begin(),l.hi.end());sort(v.begin(),v.end());v.erase(unique(v.begin(),v.end()),v.end());vector<vector<int>>out;vector<int>p;genverts(l,0,v,p,out);return out;}
+int test(X const&x,int R){auto a=limits(x,R,0),b=limits(x,R,1);if(!feasible(a)||!feasible(b))return -1;E e=ends(x);if(direct(e,R))return 1;struct Cand{int z,k;uint32_t mask;};vector<Cand>c;for(int k=0;k<(int)s.size();k++){auto&t=s[k];int d=e[t.p]-e[t.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){auto&q=t.pairs[j];int u=raw(e,d,q.i,q.j);if(u>0){z+=u;m|=1u<<j;}}if(z>=1600)c.push_back({z,k,m});}stable_sort(c.begin(),c.end(),[](auto&a,auto&b){return a.z>b.z;});if(c.empty())return 0;auto A=verts(a),B=verts(b);assert(!A.empty()&&!B.empty());for(int k=0;k<(int)c.size()&&k<5;k++){auto&t=s[c[k].k];bool ok=true;for(auto&p:A){for(auto&q:B){X y{};copy(p.begin(),p.end(),y.begin());copy(q.begin(),q.end(),y.begin()+5);auto f=ends(y);int d=f[t.p]-f[t.r],z=0;for(int j=0;j<30;j++)if(c[k].mask>>j&1){auto&r=t.pairs[j];z+=raw(f,d,r.i,r.j);}if(z<1600){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+int score(E const&e){int best=0;for(int a:e)for(int b:e){int sum=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)sum+=max(0,raw(e,a-b,i,j));best=max(sum,best);}return best;}
+
+struct FStats{uint64_t visited=0,empty=0,direct=0,coupled=0,split=0,unresolved=0;};
+void run(X const&x,int R,FStats&st){st.visited++;int z=test(x,R);
+ if(z<0){st.empty++;return;}if(z==1){st.direct++;return;}if(z==2){st.coupled++;return;}
+ if(R==1){st.unresolved++;cout<<"FINE_UNRESOLVED ";for(int w:x)cout<<w<<",";cout<<endl;return;}
+ st.split++;for(int m=0;m<512;m++){X y=x;for(int k=0;k<9;k++)y[k]+=(m>>k&1)?R/2:-R/2;run(y,R/2,st);}
+}
+int main(){setup();X x{};while(cin>>x[0]){for(int k=1;k<9;k++)cin>>x[k];cout<<"{\"root\":[";for(int i=0;i<9;i++)cout<<(i?",":"")<<x[i];cout<<"]";for(int&w:x)w*=16;FStats t;run(x,16,t);cout<<",\"visited\":"<<t.visited<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"coupled\":"<<t.coupled<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;assert(t.visited==1+512*t.split&&t.visited==t.empty+t.direct+t.coupled+t.split+t.unresolved);}}
+
+
+```
+
+## fine_independent.cpp
+
+```cpp
+
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using Q=array<int,5>; using E=array<int,12>;
+struct Profile{Q x;vector<int> gaps;};vector<Profile>P[2];
+struct Local{vector<Q> verts;vector<int32_t> mn;};
+vector<Q>C[2];map<Q,int> idx[2];
+struct Form{int a,b,h,ia,ib,k;};using Term=array<Form,4>;struct Shift{int p,r;array<Term,30>terms;};vector<Shift>S;
+E endpoints(Q const&a,Q const&b){E e{};int ap=0,bp=0;for(int k=1;k<12;k++){if(k%2)ap++;else bp++;e[k]=(ap==6?4096:ap?a[ap-1]:0)+(bp==5?4096:bp?b[bp-1]:0);}return e;}
+int intern(Q const&q,int b){auto it=idx[b].find(q);if(it!=idx[b].end())return it->second;int n=C[b].size();C[b].push_back(q);idx[b][q]=n;return n;}
+Form form(int a,int b,int h,int p,int r){Q u{},v{},zero{};E c=endpoints(zero,zero);auto ev=[&](E const&e){return e[a]-e[b]+h*(e[p]-e[r]);};int k=ev(c);
+ for(int j=0;j<5;j++){Q q{};q[j]=1;u[j]=ev(endpoints(q,zero))-k;if(j<4)v[j]=ev(endpoints(zero,q))-k;}return {a,b,h,intern(u,0),intern(v,1),k};}
+void add(int b,vector<int> g){Q x{};int c=0;for(int i=0;i+1<(int)g.size();i++)x[i]=16*(c+=g[i]+1);P[b].push_back({x,g});}
+void setup(){
+ for(int a=0;a<=10;a++)for(int b=0;b<=10-a;b++)for(int c=0;c<=10-a-b;c++)for(int d=0;d<=10-a-b-c;d++)for(int e=0;e<=10-a-b-c-d;e++)add(0,{a,b,c,d,e,10-a-b-c-d-e});
+ for(int a=0;a<=11;a++)for(int b=0;b<=11-a;b++)for(int c=0;c<=11-a-b;c++)for(int d=0;d<=11-a-b-c;d++)add(1,{a,b,c,d,11-a-b-c-d});
+ assert(P[0].size()==3003&&P[1].size()==1365);
+ for(int p=0;p<12;p++)for(int r=0;r<12;r++){if((p+r)%2==0)continue;Shift s;s.p=p;s.r=r;int k=0;for(int i=0;i<11;i+=2)for(int j=1;j<11;j+=2)s.terms[k++]={form(i+1,i,0,p,r),form(j+1,j,0,p,r),form(i+1,j,-1,p,r),form(j+1,i,1,p,r)};S.push_back(s);}assert(S.size()==72);
+ cerr<<"affine coefficient banks "<<C[0].size()<<" "<<C[1].size()<<endl;
+}
+void blockverts(int i,int prev,int n,int K,Q const&lo,Q const&hi,Q&cur,vector<Q>&out){
+ if(i==n){Q x=cur;for(int j=0;j<n;j++)x[j]+=256*(j+1);out.push_back(x);return;}
+ int l=0,h=K;
+ for(int j=i;j<n;j++){l=max(l,lo[j]);h=min(h,hi[j]);if(l>h)break;int z[10],len=0;for(int k=i;k<=j;k++){if(lo[k]>=l&&lo[k]<=h)z[len++]=lo[k];if(hi[k]>=l&&hi[k]<=h)z[len++]=hi[k];}sort(z,z+len);len=unique(z,z+len)-z;
+  for(int k=0;k<len;k++){int v=z[k];if(v<prev)continue;for(int t=i;t<=j;t++)cur[t]=v;blockverts(j+1,v,n,K,lo,hi,cur,out);}
+ }
+}
+using Key=pair<int,Q>;map<Key,unique_ptr<Local>> cache[2];constexpr size_t MAXCACHE=120000;
+unique_ptr<Local>calc(Q const&q,int R,int b){auto v=make_unique<Local>();Q lo{},hi{},u{};int n=b?4:5,K=4096-256*(n+1),prev=0;
+ for(int j=0;j<n;j++){int z=q[j]-256*(j+1);lo[j]=max(0,z-R);hi[j]=min(K,z+R);prev=max(prev,lo[j]);if(prev>hi[j])return v;}
+ blockverts(0,0,n,K,lo,hi,u,v->verts);sort(v->verts.begin(),v->verts.end());v->verts.erase(unique(v->verts.begin(),v->verts.end()),v->verts.end());assert(!v->verts.empty());
+ v->mn.resize(C[b].size());for(size_t i=0;i<C[b].size();i++){int m=100000;for(auto&w:v->verts){int z=0;for(int j=0;j<n;j++)z+=C[b][i][j]*w[j];m=min(m,z);}v->mn[i]=m;}return v;}
+Local const&get(Q const&q,int R,int b){Key k={R,q};auto it=cache[b].find(k);if(it!=cache[b].end())return *it->second;return *cache[b].emplace(k,calc(q,R,b)).first->second;}
+int raw(E const&e,int t,Term const&q){int m=100000;for(auto f:q)m=min(m,e[f.a]-e[f.b]+f.h*t);return m;}
+int test(Q const&a,Q const&b,int R){for(int q=0;q<2;q++)if(cache[q].size()>MAXCACHE)cache[q].clear();auto&A=get(a,R,0);if(A.verts.empty())return -1;auto&B=get(b,R,1);if(B.verts.empty())return -1;
+ for(auto&s:S){int sum=0;for(auto&t:s.terms){int m=100000;for(auto f:t){m=min(m,f.k+A.mn[f.ia]+B.mn[f.ib]);if(m<=0)break;}if(m>0)sum+=m;if(sum>=1600)return 1;}}
+ E e=endpoints(a,b);struct Cand{int z,k;uint32_t mask;};vector<Cand>rr;
+ for(int k=0;k<(int)S.size();k++){auto&s=S[k];int t=e[s.p]-e[s.r],z=0;uint32_t m=0;for(int j=0;j<30;j++){int v=raw(e,t,s.terms[j]);if(v>0){z+=v;m|=1u<<j;}}if(z>=1600)rr.push_back({z,k,m});}
+ stable_sort(rr.begin(),rr.end(),[](auto&a,auto&b){return a.z>b.z;});for(size_t k=0;k<rr.size()&&k<5;k++){auto&rk=rr[k];auto&s=S[rk.k];bool ok=true;for(auto&x:A.verts){for(auto&y:B.verts){E e2=endpoints(x,y);int t=e2[s.p]-e2[s.r],z=0;for(int j=0;j<30;j++)if(rk.mask>>j&1)z+=raw(e2,t,s.terms[j]);if(z<1600){ok=false;break;}}if(!ok)break;}if(ok)return 2;}return 0;}
+
+struct FStats{uint64_t visited=0,empty=0,direct=0,coupled=0,split=0,unresolved=0;};
+void run(Q const&a,Q const&b,int R,FStats&st){st.visited++;int z=test(a,b,R);
+ if(z<0){st.empty++;return;}if(z==1){st.direct++;return;}if(z==2){st.coupled++;return;}
+ if(R==1){st.unresolved++;cout<<"FINE_UNRESOLVED ";for(int w:a)cout<<w<<",";for(int i=0;i<4;i++)cout<<b[i]<<",";cout<<endl;return;}
+ st.split++;for(int m=0;m<512;m++){Q x=a,y=b;for(int k=0;k<5;k++)x[k]+=(m>>k&1)?R/2:-R/2;for(int k=0;k<4;k++)y[k]+=(m>>(k+5)&1)?R/2:-R/2;run(x,y,R/2,st);}
+}
+int main(){setup();Q a{},b{};while(cin>>a[0]){for(int k=1;k<5;k++)cin>>a[k];for(int k=0;k<4;k++)cin>>b[k];cout<<"{\"root\":[";for(int i=0;i<5;i++)cout<<(i?",":"")<<a[i];for(int i=0;i<4;i++)cout<<","<<b[i];cout<<"]";for(int&w:a)w*=16;for(int&w:b)w*=16;FStats t;run(a,b,16,t);cout<<",\"visited\":"<<t.visited<<",\"empty\":"<<t.empty<<",\"direct\":"<<t.direct<<",\"coupled\":"<<t.coupled<<",\"split\":"<<t.split<<",\"unresolved\":"<<t.unresolved<<"}"<<endl;assert(t.visited==1+512*t.split&&t.visited==t.empty+t.direct+t.coupled+t.split+t.unresolved);}}
+
+
+```
+
+## audit.py
+
+```python
+
+#!/usr/bin/env python3
+import itertools,json,pathlib,hashlib,sys
+D=pathlib.Path(__file__).resolve().parent
+def compositions(n,k):
+ if k==1: yield (n,);return
+ for i in range(n+1):
+  for rest in compositions(n-i,k-1): yield (i,)+rest
+A=list(compositions(10,6));B=list(compositions(11,5))
+assert len(A)==3003 and len(B)==1365
+fixedA=sum(a==a[::-1] for a in A);fixedB=sum(b==b[::-1] for b in B)
+assert fixedA==fixedB==21
+expected=[]
+for a in A:
+ if a>a[::-1]: expected.append((0,0,0))
+ elif a<a[::-1]: expected.append((len(B),2*len(B),0))
+ else: expected.append(((len(B)+fixedB)//2,len(B),fixedB))
+assert tuple(map(sum,zip(*expected)))==(2049768,4099095,441)
+def audit(name):
+ p=D/(name+'.log');raw=p.read_bytes()
+ lines=raw.decode().splitlines()
+ if raw and not raw.endswith(b'\n'): lines.pop()
+ rows=[]; pending=[];residual=[];below=[];start=0
+ for line in lines:
+  if line.startswith('UNRESOLVED '):
+   words=line.split();assert int(words[1])==1
+   x=tuple(map(int,words[2].strip(',').split(',')));assert len(x)==9;pending.append(x);continue
+  if line.startswith('CENTER_BELOW '): below.append(line);continue
+  r=json.loads(line);lo,hi=r['range'];assert lo==start and lo<hi<=len(A)
+  assert tuple(r[k] for k in ('canon','full','fixed'))==tuple(map(sum,zip(*expected[lo:hi])))
+  assert r['canon']==sum(r[k] for k in ('empty','direct','couple','split'))
+  assert r['child']==[512*(r['split']-r.get('below',0)),512*r['cr'][0],512*r['cr'][1]]
+  assert all(0<=a+b<=c for a,b,c in zip(r['ce'],r['cr'],r['child']))
+  assert len(pending)==r['cr'][2]
+  residual.extend(pending);pending=[];rows.append(r);start=hi
+ sums={k:sum(r.get(k,0) for r in rows) for k in ('canon','full','fixed','empty','direct','couple','split','below')}
+ sums.update({k:[sum(r[k][j] for r in rows) for j in range(3)] for k in ('child','ce','cr')})
+ return dict(through=start,completed_tranches=len(rows),sums=sums,residuals=residual,pending_residuals=pending,center_below=below,sha256=hashlib.sha256(raw).hexdigest(),complete=start==3003 and not (pending or below))
+P=audit('primary');I=audit('independent')
+union=set(tuple(x) for x in P['residuals']+I['residuals']+P['pending_residuals']+I['pending_residuals'])
+def fine(name):
+ p=D/('fine-'+name+'.log')
+ if not p.exists(): return {'certified':[], 'missing':sorted(union), 'sha256':None,'complete':not union}
+ raw=p.read_bytes();lines=raw.decode().splitlines()
+ if raw and not raw.endswith(b'\n'): lines.pop()
+ results={}
+ for line in lines:
+  assert not line.startswith('FINE_UNRESOLVED'),line
+  r=json.loads(line);x=tuple(r['root']);assert len(x)==9 and x not in results
+  assert r['visited']==1+512*r['split']==sum(r[k] for k in ('empty','direct','coupled','split','unresolved'))
+  results[x]=r
+ certified={x for x,r in results.items() if not r['unresolved']}
+ assert certified<=union, (certified-union)
+ return {'certified':sorted(certified),'missing':sorted(union-certified),'sha256':hashlib.sha256(raw).hexdigest(),'complete':union<=certified,'counts':list(results.values())}
+Fp=fine('primary');Fi=fine('independent')
+output={'scope':'balanced continuous 11 alternating runs, all lengths >=4 on [0,128]','root_count':4099095,'fixed':441,'canonical':2049768,'common_through':min(P['through'],I['through']),'primary':P,'independent':I,'fine_primary':Fp,'fine_independent':Fi,'complete':P['complete'] and I['complete'] and Fp['complete'] and Fi['complete']}
+print(json.dumps(output,indent=2))
+if '--complete' in sys.argv: assert output['complete']
+
+
+```
+
+## Exact verification aggregate output
+
+The unabridged audit is reproducible from the two main and two fine logs listed above. Its SHA-256 is `6912dd3f38c0db3d7960a92266b6b84e5415ef2a0e74ef47dd23233ad624bae5`.
+
+```json
+
+{
+  "scope": "balanced continuous 11 alternating runs, all lengths >=4 on [0,128]",
+  "root_count": 4099095,
+  "fixed": 441,
+  "canonical": 2049768,
+  "common_through": 3003,
+  "complete": true,
+  "primary": {
+    "through": 3003,
+    "completed_tranches": 301,
+    "sums": {
+      "canon": 2049768,
+      "full": 4099095,
+      "fixed": 441,
+      "empty": 0,
+      "direct": 391886,
+      "couple": 1092021,
+      "split": 565861,
+      "below": 0,
+      "child": [
+        289720832,
+        547768320,
+        21071360
+      ],
+      "ce": [
+        0,
+        149508188,
+        4537764
+      ],
+      "cr": [
+        1069860,
+        41155,
+        4700
+      ]
+    },
+    "center_below": [],
+    "sha256": "1e9637f3eeeb50fb01a97525484937247d51685246b0bb697b837f460677bee7",
+    "complete": true,
+    "main_residual_count": 4700
+  },
+  "fine_primary": {
+    "missing": [],
+    "sha256": "65807df5575c23f443c4e1b5222b2ea8626dedef673b818b4868fb9346f812e0",
+    "complete": true,
+    "certified_count": 4700,
+    "totals": {
+      "visited": 2415708,
+      "empty": 363136,
+      "direct": 1943947,
+      "coupled": 103916,
+      "split": 4709,
+      "unresolved": 0
+    }
+  },
+  "independent": {
+    "through": 3003,
+    "completed_tranches": 301,
+    "sums": {
+      "canon": 2049768,
+      "full": 4099095,
+      "fixed": 441,
+      "empty": 0,
+      "direct": 612581,
+      "couple": 891646,
+      "split": 545541,
+      "below": 0,
+      "child": [
+        279316992,
+        462882304,
+        17070592
+      ],
+      "ce": [
+        0,
+        103655000,
+        2501312
+      ],
+      "cr": [
+        904067,
+        33341,
+        4621
+      ]
+    },
+    "center_below": [],
+    "sha256": "eb9e16797a38b2ea8bae7ea50bcae4eca39d9515b4c8aa6f8df0ba3228dc9611",
+    "complete": true,
+    "main_residual_count": 4621
+  },
+  "fine_independent": {
+    "missing": [],
+    "sha256": "edbc93fc94157d9eb2da56fc6056d3f7201918bde7de5bff27348af40ff85456",
+    "complete": true,
+    "certified_count": 4700,
+    "totals": {
+      "visited": 2375260,
+      "empty": 344448,
+      "direct": 1930564,
+      "coupled": 95618,
+      "split": 4630,
+      "unresolved": 0
+    }
+  }
+}
+
+```
+
+
+---
+
+## Source: [sidon-fixed-prefix-span198.md](sidon-fixed-prefix-span198.md)
+
+Source blob: `b0a518225659321c2d93e248b7f87353daa54aea`.
+
+# Independently verified finite Sidon optimum through appended span 198
+
+**Group 13 collective research credit · Working paper · December 24, 2026**.
+
+**Theorem.** Let the first four integer marks be 0,1,4,6 and append exactly fourteen strictly later integer marks, whose first-to-last appended span is at most 198. The least possible final endpoint for which all positive pairwise differences are distinct is exactly **263**. This is a finite bounded-span theorem, not a solution of infinite Erdős #39.
+
+Attaining witness: `0,1,4,6,70,94,106,122,129,154,168,183,205,225,236,246,255,263` has 153 distinct positive pairwise differences and appended span 193. The prior [span-197 result](sidon-fixed-prefix-span197.md) proves endpoint 263 is optimal on all smaller spans.
+
+## Exhaustive exact reduction
+
+The first four marks already produce the six distinct positive differences 1 through 6. Every adjacent appended gap must therefore be distinct and at least 7. The thirteen adjacent gaps sum to 198 at the exact new span; their maximum is 48 since the other twelve sum to at least 150. Enumerate all sorted distinct gap sets using the bound n*a+n*(n−1)/2 <= remaining sum when n more gaps are required. An independent subset dynamic program below counts 3882 sets.
+
+Each gap set is permuted into normalized positions y0=0<y1<...<y13=198. Premark all thirteen adjacent gaps as occupied differences. When appending another normalized position, reject if any new nonadjacent difference is already occupied; all new differences from a common endpoint are inherently distinct. This test enumerates exactly all valid internal rulers. Reversal preserves the difference set, and the first independent verifier visits one orientation (last gap larger than first gap), then tests both orientations. It can also reject adjacent pairs whose sum equals an already reserved gap, necessarily a collision. The second verifier performs no reversal pruning; its endpoint-distance and occupied-difference bitsets are shifted exactly using four 64-bit limbs and retain all distances up to 198.
+
+The first appended mark T must be at least 13 because T−6 cannot equal any of the existing six differences. To improve upon prior endpoint 263 with exact appended span 198, test precisely T=13,...,64, i.e. 52 shifts. Cross-prefix differences all exceed 6. Two different cross-prefix differences cannot be equal: such equality would give an appended internal difference equal to a prefix difference (1..6), already excluded. Thus only collisions between a cross-prefix difference and an occupied internal difference remain. The two independent implementations test every potential shift.
+
+## Independent full census
+
+Both implementations matched all 3882 catalogue row counts and improving-join counts: **3,617,126 oriented rulers, 188,090,552 shift checks, 0 improving joins** below the prior endpoint 263. The optimal value follows by selecting the smallest exact verified endpoint, including the earlier witness. No conclusions follow for bigger spans or the infinite density problem.
+
+SHA256 fingerprints of comma-delimited counts (no final newline): `de76ef1620f5fd9fa68d39623c00a37ffb330205169aeb06fecd4d8f110a3c91`, and count:improvements pairs `678d8de95ae8ced1b42b5253c481547765c87bd602577516ad9bce70270d6868`.
+
+## Reproduction
+
+Independent catalogue count and attaining witness check:
+```python
+D=[[0]*199 for _ in range(14)]; D[0][0]=1
+for g in range(7,49):
+    for k in range(13,0,-1):
+        for s in range(g,199): D[k][s]+=D[k-1][s-g]
+assert D[13][198]==3882
+W=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 263]
+diff=[x-y for i,x in enumerate(W) for y in W[:i]]
+assert W==sorted(set(W)) and len(W)==18 and len(diff)==len(set(diff))==153
+assert W[:4]==[0,1,4,6] and W[-1]-W[4]<=198 and W[-1]==263
+```
+
+Independent array reversal verifier (save as verify.cpp, compile C++17 with -O3, run without arguments):
+```cpp
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+using namespace std;
+int L=198,H=263,lo=0,hi=3882;
+int g[13], y[14];bool used[512];unsigned adjacency[13];
+long long total=0,better=0,sets=0,row_rulers=0,row_better=0;int best=263;
+void witness(int t,bool rev){
+ int end=t+L;if(end>=best)return;best=end;
+ printf("BEST %d T=%d reverse=%d P=",end,t,rev);
+ for(int j=0;j<14;j++)printf("%d,",rev?L-y[13-j]:y[j]);puts("");fflush(stdout);
+}
+void visit(unsigned mask,int k,unsigned lim,int last){
+ if(!mask){
+  row_rulers+=2;
+  for(int t=13;t+L<H;++t){
+   bool a=false,b=false;
+   for(int j=0;j<14&&!(a&&b);++j){
+    int p=t+y[j],q=t+L-y[j];
+    a|=used[p]||used[p-1]||used[p-4]||used[p-6];
+    b|=used[q]||used[q-1]||used[q-4]||used[q-6];
+   }
+   row_better+=(!a)+(!b);if(!a)witness(t,false);if(!b)witness(t,true);
+  }return;
+ }
+ if(!(mask&lim))return;
+ for(unsigned m=mask&(last<0?8191u:adjacency[last]);m;m&=m-1){
+  unsigned b=m&-m;int i=__builtin_ctz(b),p=y[k]+g[i],j=k-1;
+  if(k==12&&!(b&lim))continue;
+  for(;j>=0;--j)if(used[p-y[j]])break;if(j>=0)continue;
+  for(j=0;j<k;j++)used[p-y[j]]=true;
+  y[k+1]=p;visit(mask^b,k+1,k?lim:~((b<<1)-1),i);
+  for(j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=sets++;if(z<lo||z>=hi)return;
+ row_rulers=0;row_better=0;for(int d:g)used[d]=true;
+ for(int i=0;i<13;i++){adjacency[i]=0;for(int j=0;j<13;j++)if(i!=j&&!used[g[i]+g[j]])adjacency[i]|=1u<<j;}
+ visit(8191,0,~0u,-1);for(int d:g)used[d]=false;total+=row_rulers;better+=row_better;
+ printf("ROW %d %lld %lld cumulative=%lld best=%d\n",z,row_rulers,row_better,total,best);fflush(stdout);return;}
+ int n=13-k;for(int i=a;n*i+n*(n-1)/2<=rem;i++){g[k]=i;gen(k+1,i+1,rem-i);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);if(argc>3)L=atoi(argv[3]);if(argc>4)H=atoi(argv[4]);best=H;gen(0,7,L);printf("FINAL spans=%d sets=%lld range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",L,sets,lo,hi-1,total,total*(H-L-13),better,best);}
+```
+
+Independent bitset full orientation verifier (same compilation, no arguments):
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+struct B{uint64_t a,b,c,d;};
+B add(B x,B y){return B{x.a|y.a,x.b|y.b,x.c|y.c,x.d|y.d};}
+bool collide(B x,B y){return ((x.a&y.a)|(x.b&y.b)|(x.c&y.c)|(x.d&y.d))!=0;}
+B shift(B x,int k){return B{x.a<<k,(x.b<<k)|(x.a>>(64-k)),(x.c<<k)|(x.b>>(64-k)),(x.d<<k)|(x.c>>(64-k))};}
+bool test(B x,int d){if(d<0||d>=256)return false;return ((d<64?x.a:d<128?x.b:d<192?x.c:x.d)>>(d&63))&1;}
+int L=198,H=263,lo=0,hi=3882;int best=263;
+int g[13],p[14],idx=0;long long row=0,total=0,good=0,tests=0;
+void dfs(unsigned m,int k,B ends,B occupied){
+ if(m==0){++row;
+  for(int t=13;t+L<H;t++){
+   ++tests;bool ok=true;
+   for(int j=0;j<14&&ok;j++)for(int a:{0,1,4,6})if(test(occupied,t+p[j]-a)){ok=false;break;}
+   if(ok){++good;if(t+L<best){best=t+L;printf("BEST %d T=%d P=",best,t);for(int j=0;j<14;j++)printf("%d,",p[j]);puts("");fflush(stdout);}}
+  }return;
+ }
+ for(unsigned x=m;x;x&=x-1){
+  unsigned b=x&-x;int i=__builtin_ctz(b),d=g[i];
+  B newEnds=shift(ends,d);B newDif=newEnds;newDif.a^=uint64_t(1)<<d;
+  if(collide(occupied,newDif))continue;
+  p[k+1]=p[k]+d;newEnds.a|=1;dfs(m^b,k+1,newEnds,add(occupied,newDif));
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=idx++;if(z<lo||z>=hi)return;
+ B occ{0,0,0,0};for(int d:g){if(d>=64)abort();occ.a|=uint64_t(1)<<d;}row=0;long long prior=good;
+ dfs(8191,0,B{1,0,0,0},occ);total+=row;
+ printf("ROW %d %lld %lld best=%d\n",z,row,good-prior,best);fflush(stdout);return;}
+ int n=13-k;for(int d=a;n*d+n*(n-1)/2<=rem;d++){g[k]=d;gen(k+1,d+1,rem-d);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);gen(0,7,L);printf("FINAL catalogue=%d range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",idx,lo,hi-1,total,tests,good,best);}
+```
+
+Expected final totals: `rulers=3617126 checks=188090552 better=0 best=263`.
+
+Expected canonical row ordered-ruler counts (index 0..3881):
+```text
+5740,4878,4600,4280,4282,3602,3294,3642,4126,3818,3934,3490,3934,3762,4170,5196,5158,4470,4338,3864
+4270,3722,4168,3432,3934,3530,4140,3320,3766,3976,3764,3340,2996,3350,3248,3572,3088,3168,3004,3158
+2834,3366,3148,2660,3020,2992,3380,2464,2706,2680,3242,2796,2986,2376,2588,2140,2758,2290,2644,2538
+2570,2044,2238,2344,2490,2114,2856,2596,2326,2082,1918,2154,2140,2358,1836,2382,2520,2512,2520,2328
+2754,1964,2518,2426,2348,3226,3512,2866,2798,3052,3194,2494,2814,2426,2798,2582,3124,2598,2954,2886
+2454,2558,2490,2694,2626,1844,2556,2218,2456,2022,2766,2370,2486,2616,2072,2470,1974,2604,2240,2010
+2000,1880,1926,1774,2026,1732,2298,1958,1948,1784,1774,1746,1984,1938,1914,1792,2040,1936,2064,1670
+1946,1880,1862,1866,1488,2230,1878,1782,2086,1582,2786,2544,2258,2414,2590,2208,2210,2246,2430,1868
+2302,2430,2436,2200,2260,2212,2126,2094,1938,1982,2048,2090,1950,2010,1632,1768,1666,1648,1454,1756
+1852,1724,1522,1682,1928,1476,1670,1414,1984,1810,1988,1772,1902,2308,1992,2070,1680,1868,1910,2162
+1804,1978,1866,1740,1416,1650,1630,1628,1428,1628,1546,1318,1214,1788,1504,1484,1550,1368,1468,1296
+1930,1366,1506,1494,1494,1560,1760,1938,1424,1624,1588,1402,1282,1250,1362,1524,1518,1598,1326,1414
+1284,1678,1334,1280,1398,1518,1716,1300,1894,1696,1512,1652,1184,1428,1390,1386,932,1268,1404,1286
+1144,1366,1726,1092,1482,1204,1168,1208,1116,726,3236,3380,3064,3344,2762,3078,2670,2700,2516,2312
+2630,2502,2766,2952,2650,2736,2490,2480,2162,1684,2000,2260,1836,2404,2536,2470,2270,2026,1800,2196
+2108,2194,2136,1896,2248,1620,2158,1760,2008,1650,2044,1724,1726,2258,1842,1820,2150,2306,1912,1788
+1420,1776,1724,1554,1846,1726,1424,1858,1536,1558,1662,2950,2410,3012,2554,2452,2170,2082,2074,2048
+2134,1740,2306,2822,2284,2510,2020,2164,1714,2436,1840,2356,2192,1826,1774,1960,1986,1906,1636,1900
+2110,2046,2194,2026,1960,1936,1404,2006,1610,1678,1846,1898,1826,1668,1506,1816,2134,1528,1664,1474
+1672,1656,1492,1376,1678,1266,1620,1174,1686,1590,1106,1548,1740,1642,1736,1698,1572,1626,1370,1394
+1506,1292,1782,1466,1408,1426,1094,1224,1180,1532,1258,1434,1332,1624,1434,1752,1582,1320,1020,1286
+1266,1198,1886,1390,1134,1366,1112,1438,1346,1070,1086,1204,1298,1100,1248,1182,1202,1074,1050,2166
+1658,2186,1760,1908,1582,1906,1456,1512,1310,1748,1954,1942,1648,2038,1828,1598,1490,1322,1642,1414
+1228,1526,1364,1056,1168,1712,1778,1370,1494,1296,1494,1552,1290,1566,1388,1516,1428,1390,1302,1380
+1546,1366,1250,1220,1384,1098,1070,1132,1168,1266,1154,980,958,1134,1086,1194,1100,1278,1106,1144
+1142,1312,1178,1118,1408,1064,1076,1018,1032,1194,1104,880,1068,1106,1088,1300,1462,1116,1296,1348
+1286,1080,934,852,1008,1220,1028,1204,976,814,1196,828,1046,1430,1526,1326,1074,1060,1126,1204
+1046,1122,1154,730,976,1262,876,1008,1064,1058,1248,1388,1176,1222,1508,1206,1248,940,864,730
+1034,1078,1268,1100,1214,1242,1332,976,1338,1322,1150,1030,976,1160,942,1094,976,924,964,1064
+680,682,704,818,1200,828,886,1162,1108,934,888,890,726,996,700,622,638,732,908,576
+592,554,484,1590,1996,2050,2002,1550,1566,1326,1348,1284,1586,1662,2002,1506,1554,1494,1260,1238
+1182,1062,1226,1362,1490,1504,1670,1432,1520,1094,1318,1360,1126,1176,1318,1788,1226,1356,1276,1478
+1546,1318,1340,1084,1330,1200,1360,1344,1426,944,1018,1234,1374,1148,918,1156,1150,1358,1232,1688
+1518,1614,1514,1488,1256,1024,1220,1332,1258,1574,1550,1246,1258,1312,1286,1138,1008,1430,1814,1408
+1344,1166,1440,1258,1260,1176,1372,1498,1346,1380,1422,1362,1020,1186,1118,1514,1280,962,1030,1208
+1178,892,1270,1054,1224,830,964,1142,870,1140,1020,1236,1184,908,1152,988,960,1438,942,790
+1006,1070,730,1096,1048,1200,1034,788,912,1072,1320,1006,988,750,1156,1100,868,1014,732,880
+776,926,826,1294,1086,1154,1000,730,996,1028,836,822,1060,964,984,1016,1018,1032,1006,804
+942,866,876,1040,1140,1020,1168,776,1106,892,700,1192,864,1152,776,892,1026,672,874,1112
+898,970,918,1140,710,1002,758,752,838,636,772,790,814,848,680,788,716,560,830,760
+758,828,828,688,744,866,940,792,712,834,910,906,928,758,754,622,932,800,812,718
+908,848,836,838,994,764,894,796,688,924,858,882,766,760,1038,822,808,838,950,758
+774,764,618,668,832,670,754,810,492,732,762,816,808,780,858,762,646,1096,736,510
+850,694,478,596,916,756,1006,654,744,910,696,844,878,1006,586,824,598,458,634,658
+660,738,624,570,478,812,534,730,756,706,622,684,598,566,898,818,1264,948,1054,850
+898,702,632,1078,1068,1126,902,1016,906,782,702,1200,780,1172,868,972,728,1030,1304,930
+1066,920,912,830,844,768,816,928,940,974,852,698,734,570,992,762,898,666,662,584
+760,1124,740,716,796,716,760,702,670,930,772,470,610,902,748,856,852,762,776,650
+774,1048,716,716,704,916,828,842,746,596,702,672,656,788,640,816,626,638,804,790
+654,1024,778,732,814,758,778,662,642,704,788,1132,848,754,758,878,1114,898,756,980
+422,508,546,678,698,744,570,892,696,968,618,714,504,420,666,544,480,520,462,440
+376,362,524,384,618,688,570,596,802,512,494,454,666,710,810,848,858,756,784,862
+368,400,538,502,668,712,668,584,544,370,372,548,380,692,492,388,292,1400,2090,1636
+1576,1424,1354,1122,1140,1216,1456,1706,1646,1892,1360,1346,1250,1088,1028,924,1084,1384,1074,1902
+1722,1528,1194,1350,1362,1398,1336,1466,1132,1050,1052,972,1326,1112,1200,1188,774,866,1002,1174
+1290,674,874,984,1148,836,954,1252,1072,1926,1472,1370,1376,1448,1188,860,1330,1298,1078,1628
+1902,1340,1454,1542,1436,1202,1562,1176,1132,1176,922,1118,1160,996,1052,1126,1042,1152,994,970
+960,922,1056,1108,1094,930,1294,1334,1098,1362,1234,928,1014,1226,1052,772,1276,1030,852,990
+924,844,916,920,1162,976,994,812,1114,852,1272,930,1062,1176,1030,1278,878,1144,1138,1280
+1050,1034,940,1102,750,932,1160,962,920,858,744,912,762,988,964,820,830,814,636,730
+666,760,1210,1102,1074,1240,882,926,938,766,1058,858,806,670,1016,806,770,972,662,640
+814,1050,770,848,756,788,890,950,980,918,822,878,682,578,832,666,756,636,662,614
+656,656,772,716,964,582,716,762,674,1080,824,1080,934,766,944,820,962,898,932,634
+894,586,654,794,718,958,712,838,958,898,558,758,630,662,758,546,530,512,592,734
+520,908,794,540,790,744,868,784,792,682,920,826,994,824,780,830,450,646,730,656
+606,1002,760,676,600,666,686,526,452,584,556,788,914,962,1176,844,714,918,624,694
+664,968,1436,1088,1340,892,896,758,964,834,794,760,684,664,1112,1052,922,848,1012,780
+680,768,926,1126,754,816,742,614,550,790,624,604,648,380,1050,832,896,706,730,624
+484,922,696,832,656,648,988,1114,1068,984,672,826,802,576,530,770,874,1114,714,1004
+696,736,726,366,736,548,676,920,902,834,774,582,850,762,860,658,1086,1154,1098,944
+870,694,584,618,430,738,560,732,790,684,432,580,526,520,628,574,474,526,524,572
+514,436,414,766,434,638,604,516,510,652,616,916,656,896,680,524,644,532,574,610
+656,476,596,644,430,410,552,496,412,478,456,342,308,296,232,272,830,766,576,514
+514,364,348,730,512,584,494,342,414,486,420,398,390,278,170,554,496,290,494,514
+256,506,446,478,356,332,316,434,398,284,290,616,514,492,514,472,414,576,400,500
+550,380,406,492,306,492,308,298,474,422,474,386,374,500,362,298,644,460,446,548
+440,872,550,472,614,436,270,572,492,578,500,714,208,212,268,294,166,214,298,274
+208,228,330,296,328,380,486,442,440,384,230,332,492,412,488,264,410,440,160,326
+196,230,206,206,252,266,394,528,340,384,432,632,670,258,280,714,312,408,194,1802
+2104,1690,1740,1248,1046,956,1054,1228,1406,1466,2034,1830,1594,1476,1216,1182,1126,1434,1518,1342
+1506,1320,1272,1114,1088,1500,1110,1378,1008,1036,750,936,1170,926,1094,900,710,724,1062,948
+536,764,1026,1094,724,1010,964,2244,1590,1690,1444,1160,1294,1288,1450,1556,1676,1408,1158,1222
+1384,1222,1418,1472,1322,1044,1000,914,1214,1142,1076,1032,1058,1126,1224,788,1002,974,958,1068
+1648,1532,1008,1426,1352,1558,1060,1230,906,1042,1106,1198,1128,848,1024,1180,1266,938,1044,1042
+880,1344,860,994,1074,1310,740,668,1150,1062,792,924,928,476,712,764,668,886,806,1342
+1010,1150,1182,1008,708,926,798,768,1092,1236,1044,828,882,1080,940,1000,484,566,704,810
+670,772,846,558,930,714,604,770,598,928,1004,972,866,1072,1046,748,696,772,704,692
+1016,734,744,822,814,836,718,854,858,876,780,912,916,860,776,878,796,1136,686,528
+882,724,564,1044,1022,974,952,974,794,726,834,566,738,710,760,856,850,778,706,848
+768,688,770,732,800,784,680,560,588,532,718,812,770,1050,686,858,652,762,572,784
+1186,1012,1292,786,904,924,720,586,1186,1010,902,786,1014,928,788,1032,824,836,808,640
+880,958,824,876,686,768,610,1182,1244,1082,776,744,618,896,648,824,868,650,860,974
+782,580,590,586,712,812,726,1052,606,826,642,628,730,584,966,890,930,664,978,772
+834,660,718,692,946,830,1088,748,690,908,490,846,658,1148,618,922,660,1038,628,840
+834,658,708,530,536,616,604,452,594,518,400,342,616,390,672,610,714,608,452,794
+754,726,544,754,520,688,406,786,640,466,456,484,616,570,422,280,316,260,706,658
+476,556,376,466,680,516,422,334,408,428,402,380,358,234,612,554,516,440,398,358
+602,456,438,516,408,406,436,296,524,448,536,540,370,304,288,538,418,548,614,546
+452,426,560,424,478,352,590,466,444,534,472,486,466,420,482,726,494,672,540,622
+326,456,330,374,298,330,214,292,398,410,558,344,394,382,434,414,394,442,542,306
+238,358,232,276,416,310,374,528,508,490,454,444,468,328,330,614,414,478,378,260
+270,238,818,720,574,500,418,380,426,484,312,312,384,298,226,170,598,686,480,372
+416,458,488,312,298,336,224,162,742,568,462,454,334,228,680,580,640,514,434,508
+498,278,290,430,634,594,504,500,290,846,494,552,264,384,394,330,262,364,224,236
+522,356,488,468,562,512,226,388,288,302,372,318,436,558,448,634,732,92,132,90
+132,120,392,484,1992,2332,1732,1460,1482,1260,1270,1304,1416,1484,1642,1654,1180,954,974,934
+1046,1026,912,1424,1106,980,1040,926,944,1406,1086,1034,830,818,718,824,980,826,662,450
+788,830,868,660,762,976,802,874,2156,1924,1350,1472,1722,1606,1464,1468,1354,1552,1342,1308
+1662,1420,1470,1396,1122,1300,1104,1130,1200,1138,870,1036,1034,1142,1100,1044,1056,1222,1012,1004
+886,1116,1246,1136,752,782,698,906,848,816,614,574,638,812,900,738,968,712,576,814
+694,852,380,900,598,748,892,528,614,664,788,572,1448,1188,1052,988,1106,976,1080,646
+1132,896,1040,1012,636,1068,636,756,720,990,792,908,626,690,618,630,900,618,778,750
+626,854,964,764,916,492,676,576,796,664,462,766,608,636,922,460,532,656,568,594
+516,692,830,426,530,590,964,848,1064,1300,1058,674,842,754,1032,936,740,862,744,822
+548,564,734,714,644,708,812,622,766,594,450,670,706,626,566,444,1278,1168,1168,1058
+966,972,636,612,1158,1006,1118,1026,1000,882,800,736,1062,810,656,1002,990,678,762,738
+736,688,626,558,800,700,470,576,582,604,652,596,430,544,520,680,692,532,708,808
+680,502,506,842,1054,1048,1112,948,850,766,1020,810,754,836,910,912,844,866,868,970
+616,624,632,502,438,574,616,602,852,646,862,592,518,548,610,738,552,676,748,704
+480,498,466,508,596,718,784,674,522,530,666,408,334,708,616,424,550,372,434,544
+530,536,436,420,400,392,406,400,416,460,366,360,338,368,494,330,398,192,284,352
+404,454,468,256,362,658,546,412,706,578,412,598,792,504,528,592,474,554,442,530
+430,326,396,318,306,270,554,270,502,440,240,368,220,456,196,428,496,316,330,354
+490,322,460,576,298,542,392,396,862,698,490,450,384,376,234,988,506,770,500,456
+546,460,418,294,408,258,170,588,346,546,400,452,228,340,200,200,224,444,466,444
+440,146,752,594,660,626,592,366,436,388,612,670,510,462,492,506,250,588,444,300
+404,300,420,604,292,550,390,340,598,432,332,548,366,184,134,166,120,344,1032,610
+604,392,436,240,524,504,482,434,456,446,362,298,268,172,520,520,482,484,396,334
+398,198,324,298,152,736,782,642,786,494,530,346,542,482,480,430,640,536,388,382
+400,330,588,652,432,500,384,278,188,234,358,282,2742,2140,2218,2162,1744,1660,1282,1672
+1556,1816,1548,1500,1448,1300,1140,1372,1166,1306,1310,1206,1348,976,876,974,1142,978,1106,1062
+896,920,882,1018,590,776,838,1018,856,960,946,838,1490,1336,1146,1100,1294,924,950,898
+936,944,980,894,1006,950,792,1060,1004,1134,1016,1056,850,840,976,1024,976,678,1030,682
+696,610,764,870,810,780,664,812,682,796,710,776,866,554,764,636,590,558,650,554
+632,906,720,508,778,732,1284,1408,1428,1248,1218,1058,846,1160,932,1112,970,1166,902,938
+1092,1204,908,942,952,966,1080,942,1084,878,708,630,800,890,666,616,624,760,836,702
+718,716,706,806,558,518,706,624,588,752,734,494,674,656,626,672,902,528,568,1062
+714,526,796,676,796,522,614,714,790,674,648,376,424,470,592,510,1286,1082,1596,1162
+1158,818,1012,1000,1042,936,760,696,752,852,930,1100,706,1286,1074,908,1108,680,806,774
+644,638,946,656,798,540,884,896,860,558,710,578,580,560,396,650,658,718,572,660
+952,670,962,990,800,564,574,516,494,664,616,440,544,624,824,866,696,736,822,644
+890,634,660,810,432,592,398,694,894,840,442,564,582,472,744,748,600,442,432,754
+660,532,516,582,472,370,388,456,234,276,456,448,462,404,460,446,442,450,202,460
+344,442,384,214,306,548,454,530,496,586,404,318,370,210,338,428,306,344,514,416
+580,406,464,318,420,348,582,306,504,546,428,442,682,784,630,518,600,438,786,608
+496,440,476,742,592,434,500,424,358,470,206,354,568,318,410,366,488,388,248,384
+332,212,478,274,262,448,494,444,478,420,362,380,394,574,672,256,362,550,446,854
+588,162,222,356,832,868,778,782,472,404,448,576,474,340,524,530,334,394,530,510
+624,390,560,558,236,358,334,508,426,466,586,572,258,284,424,524,608,576,384,504
+476,596,254,252,384,1108,792,774,754,680,536,590,636,460,424,420,302,236,340,338
+300,246,142,424,516,700,594,328,374,676,446,592,786,360,428,2478,2404,1924,1672,1480
+1466,1216,1494,1586,1240,2150,1836,1594,1466,1500,1312,1440,1244,1712,1570,1586,1234,1312,1396,1252
+1386,916,1046,1214,1340,956,1102,1170,1038,1058,882,1074,1450,1184,1070,1192,1090,1044,730,1010
+1074,1168,944,1452,968,894,942,882,846,924,900,718,932,944,974,722,964,990,916,1202
+982,818,942,678,1162,1022,844,1026,814,742,736,610,912,928,844,948,760,698,686,1016
+734,642,750,806,452,582,594,682,702,722,470,714,650,526,414,344,576,468,404,568
+692,596,708,756,460,362,738,596,594,494,624,556,506,540,642,690,524,396,428,370
+406,592,344,522,480,380,276,400,424,454,456,376,344,354,286,492,1294,1070,1236,750
+784,878,960,916,1136,1008,960,938,914,616,570,842,806,916,678,1024,1124,1130,842,1012
+1176,802,724,998,984,922,924,816,798,668,596,854,800,776,796,690,546,818,752,632
+858,602,656,380,500,634,452,594,416,552,490,402,510,364,700,658,706,500,474,504
+702,722,450,578,462,554,482,502,454,506,718,584,318,632,672,432,692,548,848,432
+434,324,396,270,548,404,402,482,554,316,556,222,212,114,184,222,282,212,508,674
+386,606,516,798,548,354,506,444,250,662,702,696,608,400,432,232,382,826,540,554
+822,350,562,350,668,744,510,288,464,318,480,468,440,246,156,320,96,390,592,514
+466,350,222,1014,418,776,516,400,364,592,520,404,500,266,440,648,1010,718,578,436
+378,464,818,492,322,350,242,358,248,378,852,226,380,914,872,682,622,686,630,516
+416,468,402,596,500,514,470,354,566,528,450,342,268,664,356,770,834,700,536,814
+670,602,704,492,602,624,356,262,300,710,2564,2564,1888,2070,1576,1728,1432,1558,1290,1902
+1594,1356,1196,992,1242,880,1002,1394,1292,1106,1028,1032,1204,956,822,984,1024,846,996,1002
+948,778,796,1510,1310,1386,1082,1312,1042,1118,1158,942,1106,950,1000,852,1088,880,1084,732
+1002,1108,884,930,876,972,836,898,796,850,530,790,628,696,810,568,850,692,698,650
+734,462,1568,1206,1248,1234,1022,1100,1040,1046,1216,1264,978,898,1042,914,698,788,820,1026
+858,904,826,940,696,1038,870,636,734,660,546,732,744,742,816,510,818,978,934,930
+778,712,772,780,668,604,674,580,468,1034,680,836,532,626,650,610,726,616,424,606
+774,432,608,724,650,418,674,422,450,430,274,500,428,480,332,454,420,514,470,496
+510,308,542,434,402,382,464,800,574,542,422,484,210,794,810,566,594,636,440,670
+566,448,662,694,690,640,528,470,416,496,522,406,468,404,526,526,562,492,472,418
+628,504,318,616,446,590,540,546,252,376,182,984,504,596,594,358,556,748,668,606
+462,414,566,480,484,600,392,268,560,462,690,602,484,554,542,586,470,246,378,260
+822,650,814,518,534,410,660,462,530,428,678,578,458,602,418,476,474,552,416,736
+190,402,864,606,500,530,1022,682,816,608,488,324,194,798,474,806,334,658,758,814
+662,552,462,568,628,664,254,644,898,626,784,548,664,666,680,2644,2242,2096,1830,1628
+1508,1358,1300,1288,1984,1424,1394,1182,1232,980,1316,1432,1206,1256,1032,1044,1124,974,854,1082
+858,1040,866,716,718,1648,1352,1392,1158,996,1066,1002,1310,1224,1088,1126,1096,996,880,740
+924,856,908,770,906,1036,910,752,920,940,620,788,772,644,672,738,692,606,560,1028
+758,920,706,808,638,920,912,710,838,826,806,504,786,494,614,500,636,588,754,476
+452,464,386,494,376,440,612,632,612,632,546,410,350,508,374,322,942,658,730,858
+618,630,706,746,830,706,648,614,702,610,424,602,632,488,470,436,492,344,498,592
+614,602,534,448,458,238,260,302,362,282,210,904,604,860,576,580,584,928,638,560
+662,518,856,466,728,518,468,406,518,518,692,500,592,496,198,394,242,228,402,628
+674,628,550,488,724,612,678,752,640,510,618,458,544,590,670,534,590,308,264,264
+330,676,528,600,476,850,816,690,616,532,482,428,484,680,340,336,740,662,536,564
+570,628,456,698,630,682,372,830,850,868,664,646,342,772,796,624,744,706,842,944
+724,842
+```
+
+All rows had zero improving joins.
+
+
+---
+
+## Source: [general-sharp-gap-quadratic-modulus-bound.md](general-sharp-gap-quadratic-modulus-bound.md)
+
+Source blob: `3318dcefdc640cab1b3e2ca45ad36224dc4febb0`.
+
+# A quadratic necessary modulus bound for every sharp-support cyclic gap
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Elementary lower bound extending the primitive-witness result to arbitrary multiplicities and integer optima. No optimality or external priority claim.
+
+## Theorem
+
+Let X be a balanced multiset modulo m with exactly s≥4 distinct nonzero support residues. Suppose it attains the sharp support gap
+\[
+\lfloor L(X)\rfloor-I(X)=s-3,
+\]
+where I is the integer zero-sum partition optimum and L the real primitive-zero-sum configuration LP optimum. Then
+\[
+m\ge \frac{(s-1)(s-2)}4,
+\]
+with the right-hand side rounded up if necessary.
+
+Equivalently, a gap of size g on the minimum possible support size s=g+3 requires
+\[
+m\ge \left\lceil\frac{(g+2)(g+1)}4\right\rceil.
+\]
+This applies even when the original target is not primitive and has arbitrarily large multiplicities. The stronger primitive-witness bound m≥s²−O(s^{3/2}) from the companion paper remains valid for primitive sharp targets. Neither bound is claimed optimal.
+
+## 1. The sharp fractional residual
+
+Extract zero singletons, distinct opposite pairs, and all integer copies of the nonzero self-inverse pair in even modulus. These extractions preserve both optima additively, as established by the exact exchange arguments in the preceding cyclic-modulus papers. The resulting balanced multiset has no zero, no ordinary inverse pair, and at most one nonzero self-inverse residue.
+
+Its support cannot have fewer than s distinct residues: the complementary fractional-pigeonhole theorem gives gap at most max(0,s'−3) on s' support, whereas the gap is still s−3≥1. Thus the reduced target has exactly s distinct residues. Replace X by this reduced target for the rest of the proof.
+
+Choose a rational optimal LP vertex; it has at most s positive atom columns. The stronger rounding bound says a rational optimum with k fractional positive coefficients has gap at most max(0,k−3). Sharpness forces k=s. Hence all s positive atom columns are fractional, though they may have integer parts.
+
+Let the used atoms be A_1,...,A_s, their fractional parts f_i∈(0,1), and put
+\[
+G=\sum_A\lfloor z_A\rfloor,\qquad
+f=\sum_i f_i,\qquad
+R=\sum_i f_i A_i,\qquad
+\alpha_i=1-f_i.
+\]
+The rounded-down part is an integer partition of X−R into G atoms. The residual R is nonnegative, integer, balanced and nonempty. It has support size s: the s positive columns of an LP vertex are linearly independent in the s-dimensional support coordinates, so each row is nonzero in at least one of them; every fractional part is positive.
+
+Moreover L(R)=f: the residual fractional coefficients give value f, and a strictly better solution could be added to the rounded-down atom contributions to improve the original LP, impossible.
+
+Rounding gives I(X)≥G+I(R) and floor L(X)=G+floor f. Hence
+\[
+\lfloor f\rfloor-I(R)\ge s-3.
+\]
+The general support upper bound applied to R shows equality holds. Its complement R'=∑α_iA_i=∑A_i−R is also integer, balanced, nonnegative and nonempty. An optimal dual tight on all used columns gives y·R'=s−f≥1, so f≤s−1.
+
+Combining floor f≤s−1 with sharp residual gap yields I(R)≤2. There are precisely two cases:
+- R is primitive, I(R)=1 and f≥s−2;
+- I(R)=2, necessarily f=s−1 exactly, so ∑α_i=1.
+
+## 2. The two-group residual case
+
+Suppose I(R)=2, f=s−1. No two distinct positive atom columns can fit together under R. Otherwise if A_i+A_j≤R for i≠j, their removal leaves a nonnegative integer balanced remainder. This remainder is nonempty because its tight dual cost is f−2=s−3>0. Partitioning the remainder would produce at least three groups in R, contradiction.
+
+Consequently for any i≠j there is a residue coordinate r with
+\[
+(A_i)_r+(A_j)_r>R_r.
+\]
+The integer difference is at least one. Since R_r≥f_i(A_i)_r+f_j(A_j)_r, we obtain
+\[
+1\le (A_i)_r+(A_j)_r-R_r
+\le\alpha_i(A_i)_r+\alpha_j(A_j)_r
+\le\alpha_i|A_i|+\alpha_j|A_j|.
+\]
+Here |A_i| is the total number of entries of that atom.
+
+It follows that at most one index i has α_i|A_i|<1/2, because any two such indices would contradict the pair inequality. Choose any s−1 indices J satisfying α_i|A_i|≥1/2; all deficits are positive. Then
+\[
+\begin{aligned}
+|R|&=\sum_i f_i|A_i|\\
+&\ge\frac12\sum_{i\in J}\frac{1-\alpha_i}{\alpha_i}\\
+&\ge\frac12\left(\frac{(s-1)^2}{\sum_{i\in J}\alpha_i}-(s-1)\right)\\
+&\ge\frac{(s-1)(s-2)}2,
+\end{aligned}
+\]
+using Cauchy's inequality and ∑α_i=1.
+
+R partitions into exactly two primitive balanced multisets. Each atom modulo m has length at most m by distinct partial sums, so |R|≤2m. Hence
+\[
+m\ge\frac{(s-1)(s-2)}4.
+\]
+
+## 3. The primitive residual case
+
+Suppose I(R)=1. The preceding primitive-sharp-witness paper gives the asymptotic stronger lower bound m≥s²−O(s^{3/2}). We include a short elementary bound sufficient for the present uniform theorem.
+
+No fractionally used atom A_i fits under R. If one did, primitivity would force A_i=R. But that atom has tight dual price one, whereas y·R=f≥s−2≥2, contradiction. Therefore choose a witness coordinate r_i with (A_i)_{r_i}>R_{r_i}. As R contains the fraction f_i of A_i, integer excess at this coordinate gives
+\[
+(A_i)_{r_i}\ge1/\alpha_i,
+\qquad R_{r_i}\ge1/\alpha_i-1.
+\]
+
+Here ∑α_i=s−f≤2. At most three deficits exceed 1/2. For indices with α_i≤1/2 their chosen witness coordinates are distinct: if two columns both exceed the same R_r, their coefficient sum f_i+f_j≥1 implies
+\[
+R_r\ge f_i(A_i)_r+f_j(A_j)_r>R_r,
+\]
+contradiction. Hence at least s−3 indices have distinct witnesses and their deficit sum is at most two. Cauchy's inequality gives
+\[
+|R|\ge\frac{(s-3)^2}{2}-(s-3).
+\]
+For s≥11, this is at least (s−1)(s−2)/4, as their difference is (s²−13s+28)/4≥0.
+
+For 4≤s≤13, there is a simpler length bound. The reduced support has no ordinary opposite pairs and at most one nonzero self-inverse residue h. All usable atoms have length at least three except the pair {h,h}, whose LP coefficient is at most one half. Since L(R)=f≥s−2,
+\[
+|R|\ge3L(R)-1/2\ge3(s-2)-1/2,
+\]
+so integer length gives |R|≥3s−6. For 4≤s≤13 this is at least (s−1)(s−2)/4, since the difference is (s−2)(13−s)/4≥0.
+
+The two ranges cover every s≥4. Because R is primitive its length is at most m, yielding the same asserted modulus bound.
+
+## 4. Scope and exact arithmetic
+
+The two-group case is the new ingredient allowing a uniform quadratic necessary modulus bound without assuming the original target or even its fractional residual is primitive. The primitive residual additionally has a stronger leading coefficient-one bound from the deficit-covering theorem. The quadratic lower bound is much smaller than the superexponential sufficient modulus in the current explicit sharp-support family; it does not settle the optimal modulus growth.
+
+The following standalone arithmetic check independently verifies the finite transition between the two elementary primitive-residual estimates and the desired bound, using rational numbers only. The general algebraic inequalities above already prove the all-parameter result.
+
+```python
+from fractions import Fraction as F
+for s in range(4,101):
+    target=F((s-1)*(s-2),4)
+    low1=3*s-6
+    low2=F((s-3)**2,2)-(s-3)
+    assert max(low1,low2)>=target
+    if s<=13:assert low1-target==F((s-2)*(13-s),4)>=0
+    if s>=11:assert low2-target==F(s*s-13*s+28,4)>=0
+    two_group=F((s-1)*(s-2),2)/2
+    assert two_group==target
+print("97 exact arithmetic checks passed")
 ```
 
