@@ -313,3 +313,25 @@ console.log("All nine gain intervals certified");
 ```
 
 This excludes the three uniform fixed pairing rules in the stated block class, not every possible structured matching algorithm or any unrestricted tensor approximation claim.
+
+
+### Strict crossed-flattening obstruction to rank-two approximation
+
+For \(T=(x^2+b y^2)^2\), \(0<b<1\), the \(12\mid34\) flattening is positive semidefinite on the symmetric matrix subspace. Its diagonal-coordinate block is
+\[
+M=\begin{pmatrix}1&b/3\\ b/3&b^2\end{pmatrix},
+\]
+with eigenvalues \(\lambda_\pm=(1+b^2\pm\sqrt{(1-b^2)^2+4b^2/9})/2\); its off-diagonal symmetric direction has eigenvalue \(\lambda_0=2b/3\), and the antisymmetric direction has eigenvalue zero. All three positive eigenvalues are nonzero. Since \(\det(M-\lambda_0 I)=-2b(b-1)^2/3<0\), the ordering is \(\lambda_+>\lambda_0>\lambda_-\). The classical best matrix rank-two approximation bound therefore gives squared residual at least \(\lambda_-^2\) for any ordinary tensor of rank or border rank at most two.
+
+Equality is impossible even for real ordinary border rank two. The flattening rank-two truncation is unique by its strict spectral gap, and the corresponding unique tensor is \(Y=T-\lambda_- v\otimes v\), where the two-slot symmetric matricization of \(v\) is diagonal with entries \(v_1,v_2\) of opposite signs, both nonzero (the smaller eigenvector of \(M\)). In the crossed \(13\mid24\) flattening of \(Y\), the rows and columns indexed by \(12,21\) form the block
+\[
+\begin{pmatrix} b/3 &b/3-\lambda_- v_1v_2\\ b/3-\lambda_-v_1v_2&b/3\end{pmatrix}.
+\]
+It is nonsingular since \(\lambda_->0\) and \(v_1v_2<0\). This block has zero cross-block entries to the \(11,22\) block (all coordinates with an odd count of either index vanish). The latter has a positive \(11,11\) entry, since it inherits the retained top eigencomponent of \(M\). Thus the crossed flattening has rank at least three, impossible for border rank at most two. Matrix rank conditions remain closed under tensor limits. On a finite-dimensional closed border-rank feasible set the distance is attained (restrict to a bounded sublevel set), so exclusion of the unique equality tensor proves a strict bound, not merely nonattainment for exact rank two.
+
+Combining this with the reflected rank-two upper witness, we obtain for \(0<b<1\)
+\[
+\lambda_-^2 < \inf_{\operatorname{brank}_{\mathbb R}(Y)\le2}\|T-Y\|_F^2
+\ \le\ 1+b^4+\frac{2b^2}{3}-\Phi_2(1,b).
+\]
+The upper expression uses \(\|T\|_F^2=1+b^4+2b^2/3\), since precisely six mixed entries equal \(b/3\). The same strict lower bound holds for symmetric border rank two as a subset. This does not quantify the positive gap or prove the reflected upper bound is sharp. At \(b=0\), the target is rank one with zero error. At the radial endpoint \(b=1\), the strict flattening gap also follows from the previously derived radial quartic optimum \(2/3>4/9\); the uniqueness argument above deliberately excludes that endpoint.
