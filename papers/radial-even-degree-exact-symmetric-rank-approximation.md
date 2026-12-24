@@ -194,3 +194,13 @@ The strict inequality follows from the strict interior maximum versus \(z=1\); t
 ### Exact optimum for the fixed-first-factor class
 
 The preceding threshold is exact for the whole class of binary ordinary rank-one pairs with first factors fixed to \(e_1,e_2\), even when the remaining \(2m-1\) factors of either term can be independent. Indeed the slices \(S_i=T(e_i,\cdot,\ldots,\cdot)\) are real symmetric tensors. The classical Banach symmetry theorem for the real tensor spectral norm permits a maximizing unit product with the same vector in every remaining slot (see S. Friedland, *Best rank one approximation of real symmetric tensors can be chosen symmetric*, Frontiers of Mathematics in China 8 (2013), 19–40, [doi:10.1007/s11464-012-0262-x](https://doi.org/10.1007/s11464-012-0262-x), [preprint](https://arxiv.org/abs/1110.5689)). Orthogonality of the fixed first factors makes their independent coefficient projections additive. The first slice maximum is one by the global spectral bound, attained using \(e_1\) in the remaining slots. The second slice maximum is exactly the scalar function optimized above, with absolute \(s\) sufficient by symmetry. Thus, for \(0<b<1\), the exact fixed-first-factor class improves the modewise value strictly below the stated threshold and equals it at or above the threshold. This does not imply the threshold is optimal for an arbitrary rotated orthonormal first-factor basis or all mutually orthogonal product pairs. The invocation of Banach's theorem is established prior work.
+
+
+### Rotated first factors can improve on the fixed-eigenbasis optimum
+
+For the binary quartic \(b=1/2\), choose orthogonal first factors \(u=(e_1+e_2)/\sqrt2,\ w=(e_1-e_2)/\sqrt2\), with repeated remaining factors \(v=(4e_1+e_2)/\sqrt{17}\), \(z=(4e_1-e_2)/\sqrt{17}\), respectively. The corresponding unit products are mutually orthogonal in the first mode. By the matching identity, both absolute contractions equal \((4+b)(16+b)/(17\sqrt{34})\). Their total capture is therefore
+\[
+\frac{(4+b)^2(16+b)^2}{17^3}\bigg|_{b=1/2}
+=\frac{88209}{78608}>\frac{29}{27},
+\]
+where the right side is the exact fixed-eigenbasis optimum derived above. The inequality can be checked by integer cross multiplication. Thus allowing the first-factor basis to rotate can strictly improve the fixed-eigenbasis class. This explicit pair need not attain the rotated-class or unrestricted optimum; no such optimality is asserted.
