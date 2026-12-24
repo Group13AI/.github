@@ -264,3 +264,25 @@ Q=27C^2M-6E\Delta+8E^3\ge 2\Delta^{3/2},
 or, using only polynomial comparisons, \(Q\ge0,\ Q^2\ge4\Delta^3\). This completely eliminates the continuous scaling parameter for this specific separator. Equality with \(\Delta>0\) gives a double positive root at \(t_+\). A separate bounded check compared this exact integer polynomial criterion to the direct stationary-point formula on 18,225 integer cubics; all decisions agreed (the analytic derivation, not floating-point evaluation, proves the criterion).
 
 When the criterion fails, a positive decomposition is excluded and the parity-family rank is exactly eleven by the signed upper bound. Passing it is necessary for positivity, not sufficient and not a proof of rank ten. No novelty claim.
+
+
+## Structural reduction of the entire parity-symmetric positive cone
+
+For the six-parameter parity-symmetric family, average any nonnegative dual sextic over sign flips and exchange of x and y. Its value under the functional is unchanged, and nonnegativity is preserved. Writing \(X=x^2,Y=y^2,Z=z^2\), an averaged polynomial is
+\[
+p=a(X^3+Y^3)+bXY(X+Y)+cZ^3+d(X^2+Y^2)Z+e(X+Y)Z^2+fXYZ.
+\]
+Set \(S=X+Y,\ P=XY\). For fixed \(S,Z\ge0\), precisely \(0\le P\le S^2/4\) is feasible, and
+\[
+p=aS^3+dS^2Z+eSZ^2+cZ^3+P[(b-3a)S+(f-2d)Z].
+\]
+This is affine in P, so it is nonnegative on the entire nonnegative octant exactly when both endpoint binary cubics
+\[
+p_0=aS^3+dS^2Z+eSZ^2+cZ^3,\quad
+p_1=(a+b)S^3/4+(2d+f)S^2Z/4+eSZ^2+cZ^3
+\]
+are nonnegative for \(S,Z\ge0\).
+
+Dually, whenever a tensor in this parity-symmetric family admits a finite positive power representation, it admits one using only real directions with \(x=0\), \(y=0\), or \(x^2=y^2\). To see this without invoking a closure theorem, average each atom in the original finite representation over the symmetries. The resulting orbit functional evaluated on the six-dimensional invariant polynomial space is affine in P at fixed S,Z, as above. When S>0 it equals a convex combination of the two endpoint orbit functionals with weights \(1-4P/S^2,\ 4P/S^2\). When S=0 the point already lies on an endpoint. All three orbit functionals vanish on the kernel of averaging, so the equality holds on every degree-six polynomial. Replacing every symmetrized atom by this combination retains a finite positive representation (omitting zero weights). The other implication is immediate. An independent integer check matched all six invariant moments on 2,184 nontrivial triples \(0\le X,Y,Z\le12,\ S>0\), clearing denominators. The affine identities prove the whole region exactly.
+
+This is a complete support-direction reduction for the positive cone within the specified family, not merely a necessary separator. It may increase the number of powers, so it does not establish a rank-ten classification or a literature novelty claim.
