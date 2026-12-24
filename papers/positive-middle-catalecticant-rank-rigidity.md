@@ -367,3 +367,25 @@ For a four-variable quartic moment tensor with all odd-exponent entries zero, le
 A more explicit elementary bound applies if a coordinate pivot has entrywise nonnegative Schur complement. Its first Cholesky column gives at most eight sign powers, and its three-dimensional complement admits the elementary seven-term parity construction above. Thus at most fifteen positive powers suffice in this subclass, without requiring an unspecified cp-factorization.
 
 In a sign-invariant positive decomposition with ten distinct projective lines, no full-support direction can occur when the middle catalecticant is PD. Indeed each full-support sign orbit costs eight lines. Averaging yields one rank-one nonnegative column per orbit in M, and M has rank four, requiring at least four such orbits. The other three would cost at least one line each, exceeding ten. This is a support-count restriction on the invariant subclass, not an exclusion of general rank ten. The completely positive matrix facts are established prior art, and no novelty claim is made.
+
+
+### Complete invariant rank-ten support classification in four variables
+
+Assume a positive-definite middle catalecticant (in particular M is positive definite and its six off-diagonal entries are positive). By the preceding restriction there are no full-support sign orbits in an invariant positive ten-line decomposition. Let \(a,b,c\) count one-, two-, and three-coordinate support orbits. Their line costs are 1,2,4. Matrix rank four and coverage of all six unordered coordinate pairs imply
+\[
+a+2b+4c=10,\qquad a+b+c\ge4,\qquad b+3c\ge6.
+\]
+Enumeration of nonnegative integers satisfying the three inequalities gives only \((a,b,c)=(0,3,1)\) and \((2,0,2)\). Two triples cover at most five distinct pairs, so the latter fails. Thus exactly one three-coordinate orbit is present, and the three pair orbits must connect each member of that triple to the omitted coordinate r.
+
+On the triple, the nonnegative matrix factor column is uniquely determined by off-diagonal entries: \(v_i^2=M_{ij}M_{ik}/M_{jk}\) for all distinct i,j,k in the triple, and \(v_r=0\). Set \(e_i=M_{ii}-v_i^2\). The spoke column for i and r must have entries \(\sqrt{e_i}\) and \(M_{ir}/\sqrt{e_i}\); it is feasible with both coordinates nonzero exactly if \(e_i>0\). Its central diagonal contribution is \(M_{ir}^2/e_i\). Hence the entire factorization exists if and only if one of the four possible r satisfies
+\[
+e_i>0\quad (i\ne r),\qquad
+M_{rr}=\sum_{i\ne r}M_{ir}^2/e_i.
+\]
+The converse follows by explicitly constructing the four stated columns and sign orbits, with ten lines in total. The flattening bound certifies ordinary and symmetric real rank and border rank ten for tensors meeting this criterion.
+
+For example take columns \((1,2,3,0),(2,0,0,1),(0,3,0,2),(0,0,4,3)\). Their Gram sum is
+\[
+M=\begin{pmatrix}5&2&3&2\\2&13&6&6\\3&6&25&12\\2&6&12&14\end{pmatrix}.
+\]
+The columns are independent (the determinant is nonzero by direct elimination), and off-diagonals are positive. With the fourth coordinate omitted, \(e=(4,9,16)\) and the central equality is \(14=1+4+9\). This independently checked example has rank ten. Failure of the four tests excludes only sign-invariant positive ten-line decompositions, not symmetry-breaking rank ten. No novelty is asserted.
