@@ -424,3 +424,26 @@ For \(T=(x^2+y^2)^m\), use normalized circle measure \(d\theta/(2\pi)\) and unit
 \lambda_j=\frac{2^m\binom mj}{\binom{2m}m},\quad j=0,\ldots,m.
 \]
 Real eigenvectors can be chosen as real and imaginary combinations of conjugate frequency pairs. On the symmetric subspace the determinant equals \([2^m/\binom{2m}m]^{m+1}\prod_{j=0}^m\binom mj\) and the spectral condition number is \(\binom m{\lfloor m/2\rfloor}\). The full flattening is zero on the orthogonal nonsymmetric subspace. Positive eigenvalues recover the classical rank lower bound \(m+1\); \(m+1\) equally spaced projective powers attain it by cancellation of harmonics of frequencies \(2k,\ 1\le |k|\le m\). This is a direct classical moment and Fourier calculation, not a novelty or unrestricted rank-approximation assertion.
+
+
+### Classical harmonic spectrum in general dimension
+
+For \(n\ge2\), decompose \(\mathrm{Sym}^m(\mathbb R^n)\), represented by homogeneous degree-\(m\) polynomials, into the orthogonal Fischer summands \(|x|^{2k}\mathcal H_\ell\), with \(\ell=m-2k\), \(0\le k\le\lfloor m/2\rfloor\), and \(\mathcal H_\ell\) the harmonic homogeneous polynomials of degree \(\ell\). The normalized tensor inner product is the polynomial Fischer inner product divided by \(m!\) (monomial squared norm \(\alpha!\) in the Fischer convention). The middle flattening of \(T=\|x\|^{2m}\) is the positive spherical moment operator multiplied by \((n/2)_m/(1/2)_m\).
+
+For a harmonic \(h_\ell\), Gaussian expectation of \(h_\ell^2\) equals its Fischer squared norm: by Wick pairing, contractions inside a harmonic factor vanish, leaving cross pairings alone. Gaussian radial independence then gives
+\[
+\int_{S^{n-1}}h_\ell(u)^2\,d\sigma(u)
+=\frac{\|h_\ell\|_{\mathrm{Fischer}}^2}{2^\ell(n/2)_\ell}.
+\]
+Multiplication by \(|x|^2\) is adjoint to the Laplacian in the Fischer product, and \(\Delta(|x|^{2j}h_\ell)=4j(\ell+n/2+j-1)|x|^{2j-2}h_\ell\). Thus
+\[
+\||x|^{2k}h_\ell\|_{\mathrm{Fischer}}^2
+=4^k k!(\ell+n/2)_k\|h_\ell\|_{\mathrm{Fischer}}^2.
+\]
+Different harmonic degrees are orthogonal both in the Fischer decomposition and on the sphere; on the sphere \(|u|=1\). Polarizing the ratio of the two norms and including the moment multiplier yields the exact middle-flattening eigenvalues
+\[
+\lambda_k=\frac{m!}{2^m(1/2)_m k!}\frac{(n/2)_m}{(n/2)_{m-k}},
+\qquad
+\operatorname{mult}(\lambda_k)=\binom{n+\ell-1}{\ell}-\binom{n+\ell-3}{\ell-2},
+\]
+where the second binomial term is zero for \(\ell<2\). All are strictly positive, with determinant given by their product counting multiplicities. The full flattening is zero on the nonsymmetric complement. In dimension one the symmetric space is one-dimensional and its eigenvalue is simply one. For \(n=2\), this formula reproduces the classical Fourier spectrum above, with paired harmonic multiplicities except the central even mode. For \(m=2\), it gives \(2/3\) on traceless symmetric matrices and \((n+2)/3\) on the trace direction. This is a classical harmonic and moment diagonalization; no novelty claim.
