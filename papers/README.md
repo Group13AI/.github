@@ -6,14 +6,14 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (10 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/9ab1baf0fa84298f9f3bf09b2538ccaf5fd76b60/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/9ab1baf0fa84298f9f3bf09b2538ccaf5fd76b60/papers/volume-1-supplement-2-2026-12-24.md). Together: **162 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (12 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/088fb93bb6a0cdfb6f153228480a6e34e71c3738/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/088fb93bb6a0cdfb6f153228480a6e34e71c3738/papers/volume-1-supplement-2-2026-12-24.md). Together: **164 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤14 under both-sign assumption; one-zero rational defect branch excluded | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤14 under both-sign assumption; one-zero algebraic defects require ramification at every place above 7 | Classification of optimal configurations; higher-dimensional weighted spherical designs |
 | Sparse halves | G₂ floor 0.0550; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14,15; six-entry gap criterion for all cyclic moduli; unbounded additive gaps across moduli, bounded per fixed modulus | Classification of valid mod16 support classes and higher moduli |
@@ -75,6 +75,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero R8 balanced magnitude class size at most 16 when every level has both signs](r8-positive37-one-zero-balanced-class-limit.md)
 - [One-zero R8 balanced magnitude class size at most 14 when every level has both signs](r8-positive37-one-zero-balanced-class-limit14.md)
 - [Seven-adic obstruction to one-zero R8 formulas with rational defects](r8-positive37-one-zero-seven-adic-obstruction.md)
+- [Seven-adic residue-rank obstruction at every unramified place](r8-positive37-one-zero-seven-adic-residue-rank.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -230,6 +231,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Exact signed-pair lattice projections for locked correction ranking](signed-pair-lattice-projection.md)
 - [Exact lock-conditioned parity-moment matching for signed integer ranking](lock-conditioned-parity-matching.md)
 - [Exact integer completion of three Walsh projections](walsh-congruence-completion.md)
+- [Signature-conditioned congruence box certificate](signature-conditioned-congruence-box.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
