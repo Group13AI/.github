@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (22 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/9697f8fc7bda6f616a20206d21f64a1004f88393/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/9697f8fc7bda6f616a20206d21f64a1004f88393/papers/volume-1-supplement-2026-12-24.md). Together: **123 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (23 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/3a7aa1d54fe2f87bf4907366369faaa4c017ed26/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/3a7aa1d54fe2f87bf4907366369faaa4c017ed26/papers/volume-1-supplement-2026-12-24.md). Together: **124 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.0585; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤9 runs at 25/64 (length-128 normalization) | Ten runs also certified with minimum length four; shorter runs and unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14 | Thirteen of 16 modulo-15 support classes closed; remaining 3 and general theory open |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤191, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤192, exact endpoint optimum270; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -204,6 +204,7 @@ Exact finite fixed-prefix optimization. The infinite density question is separat
 - [Exact finite Sidon extension, span≤189 exact optimum270](sidon-fixed-prefix-span189.md)
 - [Exact finite Sidon extension, span≤190 exact optimum270](sidon-fixed-prefix-span190.md)
 - [Exact finite Sidon extension, span≤191 exact optimum270](sidon-fixed-prefix-span191.md)
+- [Exact finite Sidon extension, span≤192 exact optimum270](sidon-fixed-prefix-span192.md)
 
 - [Exact classical Singer family optimum 298 for the fixed Sidon prefix](sidon-singer-fixed-prefix-sharp-298.md)
 
