@@ -237,3 +237,17 @@ A=\frac{1+bs^2}{(1+s^2)^{3/2}},\quad B=\frac{1+bt^2}{(1+t^2)^{3/2}},\quad
 r=A(1,bs)^\top,\quad q=B(bt,1)^\top .
 \]
 The capture for fixed slopes and \(h=(\cos\theta,\sin\theta)^\top\) is \(h^\top (rr^\top+qq^\top)h\). The matrix is entrywise nonnegative, so the top Rayleigh quotient has a nonnegative maximizing unit vector (replace any vector by its componentwise absolute value). Maximizing over \(\theta\) therefore gives the largest eigenvalue of this two-by-two matrix. Its value is \((\operatorname{tr}M+\sqrt{(M_{11}-M_{22})^2+4M_{12}^2})/2\) for \(M=rr^\top+qq^\top\). The exact optimum of the class is its maximum over the two slopes, with vertical directions included by limits. This is an exact reduction, not a solved global two-slope maximum or a claim that the 45-degree angle always maximizes it. The class fixes orthogonality in a specified mode and does not impose modewise orthogonality or infer an unrestricted rank-two optimum.
+
+
+## Nonorthogonal reflected symmetric pair for binary anisotropic quartics
+
+For \(T=(x^2+b y^2)^2,\ 0<b\le1\), restrict to the span of \(v_\pm^{\otimes4}\), \(v_\pm=(1,\pm\sqrt z)/\sqrt{1+z}\), \(z>0\). Both inner products with \(T\) equal \((1+bz)^2/(1+z)^2\); the unit tensor Gram matrix has off-diagonal \(((1-z)/(1+z))^4\). The unique projection coefficients are equal: if the common inner product is \(c\) and Gram off-diagonal \(g\), the coefficient of each power is \(c/(1+g)\). The captured squared norm is
+\[
+E_b(z)=\frac{2(1+bz)^4}{(1+z)^4+(1-z)^4}
+=\frac{(1+bz)^4}{1+6z^2+z^4}.
+\]
+The derivative sign is the sign of \(b-3z+3bz^2-z^3\), after removing positive factors. Its derivative is \(-3(z^2-2bz+1)\), strictly negative except at the isolated point \(b=z=1\). Hence the stationary root is unique and globally maximizing on the positive axis; it lies in \((0,1]\). For \(b<1\), the equation \(b=(3z+z^3)/(1+3z^2)\) gives
+\[
+z_*=\tanh\!\left(\frac{\operatorname{arctanh}b}{3}\right),
+\]
+using the hyperbolic tangent triple-angle identity; for \(b=1\), \(z_*=1\). The endpoints give captures 1 and \(b^4\), strictly less than the interior maximum when \(b>0\); the formula thus determines the infimal error in this reflected family, including its endpoint limits. For \(b=1/2\), the rational choice \(z=1/6\) gives \(28561/24208>17/16\), the modewise-orthogonal optimum. It also exceeds the specific earlier rotated-basis witness \(88209/78608\) (not an upper bound for that class). This is a nonorthogonal symmetric rank-two family with reflection and free coefficients, not a proof that general rank-two approximants have this form. No novelty claim.
