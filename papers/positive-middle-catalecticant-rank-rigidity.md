@@ -439,3 +439,17 @@ All denominators involving matrix entries are positive by assumption. Define \(L
 * Axis at 4: \(L_1=L_2=0,\ U>0,\ UV>M_{34}^2\). Take \(h=U\).
 
 These equations and inequalities are equivalent to the original positive variables and residual tests. Substitute affine b into each expression and clear only the positive denominators ab. One variable remains with affine equalities and polynomial sign conditions of degree at most two. In particular, even when the affine equalities are redundant, exact feasibility is determined by their real quadratic roots and the open sign intervals between them. This avoids divisions by potentially zero coefficients of the affine constraint equations. The earlier eleven-line witness has \(a=b=1,L_1=1,L_2=0,U=V=1\), checked exactly. For the radial diagonal-one/off-diagonal-one-third matrix the shared-edge relation is \(a+b=3\) and \(L_1=L_2=2/3>0\), hence this specific support pattern cannot apply. This does not exclude other sign-invariant patterns or establish unrestricted rank.
+
+
+## Five-variable parity-even quartic outside the positive cone
+
+The four-dimensional equality of doubly nonnegative and completely positive matrices fails in dimension five. Consider the following explicit rational moment matrix on the five-cycle:
+\[
+M=(9/5)I+A+(1/100)J,
+\]
+where A is the cycle adjacency matrix, J the all-ones matrix. Its entries are \(181/100\) on the diagonal, \(101/100\) on cycle edges and \(1/100\) on other edges. An independent exact determinant calculation gives leading principal minors of \(100M\) equal to
+\(181,22560,2257200,180048000,7453600000\), all positive. Thus M is positive definite and all mixed parity singleton blocks are positive. The associated parity-even quartic tensor has PD middle catalecticant rank fifteen.
+
+The classical Horn copositive matrix \(H=J-2A\) separates M from the completely positive cone. For a nonnegative vector x normalized by \(\sum_i x_i=1\), let \(f(x)=\sum_{\{i,j\}\in C_5}x_ix_j\). If two nonadjacent coordinates are positive, their sum may be redistributed entirely to one of the two, choosing the endpoint which does not decrease f, since f is affine along that redistribution. Repeating reduces support to a clique, which has size at most two. There \(f\le1/4\); hence \(x^THx=1-4f(x)\ge0\). Scaling recovers all nonnegative x. But exact pairing gives \(\langle H,M\rangle=-95/100<0\), so a decomposition \(M=\sum ss^T,\ s\ge0\) is impossible. In particular the quartic tensor has no positive fourth-power representation. The full-middle PD rigidity theorem then forces ordinary real border rank at least sixteen.
+
+An elementary signed upper bound is attained by summing \((M_{ij}/2)[(x_i+x_j)^4+(x_i-x_j)^4]\) over ten unordered pairs and adding \((M_{ii}-\sum_{j\ne i}M_{ij})x_i^4\) for each i. Each mixed even moment is correct; pure corrections are all \(-23/100\); odd moments vanish. This gives 25 signed powers, and all four real rank notions are in [16,25] for this specific tensor. The Horn copositive witness and the distinction between doubly nonnegative and completely positive cones are classical; the explicit rational example and determinant checks are supplied for reproducibility, with no literature novelty claim.
