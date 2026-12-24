@@ -330,3 +330,15 @@ If both full-support orbits are individually invariant under the swap, then each
 Otherwise the two orbits are interchanged by the swap. Their squared coordinates are \((X,Y,Z),(Y,X,Z)\) with common weight w. Their contributions are \(C=8wZ^3,\ E=4w(X+Y)Z^2,\ D+F=4w(X+Y)^2Z\), so \(C(D+F)=2E^2\). With at most two remaining lines, any additional complete swap/sign orbit that is not the pure z axis has no effect on these z-containing moments (the x/y axes or xy reflected pair). Thus the strict PD inequality cannot hold. If the pure z axis is included, at most nine lines are present, since no other size-one orbit is invariant under the swap. This violates the flattening rank ten lower bound. The orbit identity was independently checked on 648 integer choices of X,Y,Z,w.
 
 Hence no PD tensor in the family has an invariant at-most-ten-line positive decomposition with two full-support sign orbits. This does not rule out rank-ten decompositions that break the weighted-set symmetry, and does not exclude the positive-cone interior generally.
+
+
+### Complete classification of invariant positive rank-ten decompositions
+
+For a positive-definite tensor in this family, \(F>0\) requires at least one full-support sign orbit in any invariant positive decomposition. Three would require twelve lines, and two were excluded above. Exactly one remains; swap invariance forces its normalized squared coordinates to have \(X=Y\). The strict \(D>F\) condition requires an xz reflected pair and its distinct swapped yz pair, costing four further lines. A second such pair of orbits would cost another four lines. Thus eight lines are assigned and exactly two are left (the flattening rank is ten). The possible additional swap/sign orbits are one xy reflected pair with equal x,y magnitudes, or the two x/y axes. The pure z axis alone costs one line; no second allowed singleton is available. This lists every possibility for the remaining two lines.
+
+Put \(t=Z/X>0\) for the full orbit and \(u=E-Ft\). Its contribution and the two coordinate-plane pairs are forced by F, D, E. Their weights are exactly those in the earlier construction, with \(u>0\) since \(D-F>0\) must be supplied by a finite xz/yz pair with both coordinates nonzero.
+
+* If the last orbit is the xy reflected pair, the absence of x/y axes forces \(A-B-(D-F)^2/u=0\), hence \(t=(E-(D-F)^2/(A-B))/F\).
+* If the last orbit is the two axes, the absence of the xy reflected pair forces \(B-F/t=0\), hence \(t=F/B\).
+
+In either case the absence of the z axis forces \(C=Ft^2+2(E-Ft)^2/(D-F)\). Conversely these were already constructed as ten positive powers under the PD conditions, so the two resulting parameter loci are necessary and sufficient **for a positive rank-ten decomposition invariant as a weighted projective set** under the stated symmetries. They are not equivalent to the positivity boundary: for \(A=7,B=2,D=3,E=2,F=1\), the two values \(C=52/25,5/2\) both exceed \(C_{\min}=2\). Both tensors are in the positive-cone interior and have rank ten. No classification is claimed for symmetry-breaking decompositions.
