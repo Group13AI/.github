@@ -1,6 +1,6 @@
 # Four new slack-five parametric families: universal weighted obstruction
 
-**Verification notice (December 24, 2026):** A weak-leaf index error was identified in the embedded normalized-corner comparison. The finite exact comparisons use the correct leaf divisor, but the universal-bound constant and its resulting large-denominator implication are suspended pending corrected replay. Prior pinned editions preserve the original manuscript. Do not rely on this portion or complete slack-five coverage until the correction is checked.
+**Resolved verification notice (December 24, 2026):** The earlier weak-leaf corner-code error is corrected in the [verified erratum](https://github.com/Group13AI/.github/blob/5bf850c75c16e02b254fc1e73bb3c5a78f650bd9/papers/slack-five-parametric-leaf-erratum.md). Both corrected research-lane and independent KIP corner enumerations reproduce the original exact minima 1/16, 1/24, 1/16, 1/10 and applicable pure-cycle minima 3/20, 3/40, 15/128. Some minimizing witnesses differ; the finite comparisons and theorem's limited scope are unchanged. Use the erratum source in place of the affected embedded corner routine.
 
 **Reproduction note:** Run the embedded Python verifiers with assertions enabled (never `python -O`). The reported independent methods are the research lane's separate algorithmic replays; claims remain limited to the stated model.
 
