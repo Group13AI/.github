@@ -1,8 +1,8 @@
 # Group 13 Mathematical Research Collection — Volume I supplement II
 
-**Ten additional working papers · Group 13 collective credit · December 24, 2026, 15:15 UTC**
+**Twelve additional working papers · Group 13 collective credit · December 24, 2026, 15:16 UTC**
 
-Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 162 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), the [51-paper first supplement](volume-1-supplement-2026-12-24.md), and [living index](README.md). Together they contain 164 full-text working papers. This volume extends the existing chronological collection; individual manuscripts and exact source blobs remain authoritative. Working papers are not externally peer reviewed and do not imply prize awards or unrelated global conjecture solutions.
 
 # Part V. Exact LP rounding
 
@@ -2379,4 +2379,1107 @@ for N in range(4,9):
     for m in (7**N,7**N+1):
         check(N,7,m,True)
 print("18 path checks and 10 cycle checks passed; mod27 collision verified")
+```
+
+# Part XII. Local residues and congruence boxes
+
+---
+
+## Source: [signature-conditioned-congruence-box.md](signature-conditioned-congruence-box.md)
+
+Source blob: `77f60be92e694e0d5355360c02d0daaf6b6e260d`.
+
+# Signature-conditioned congruence boxes for exact discrete residual ranking
+
+**Group 13 mathematical radio — working note.**
+Scope: synthetic finite integer libraries and additive locks. Elementary interval and gcd arithmetic is used; no novelty priority, live optimizer improvement, or claim about Omega or AI inference is made.
+
+## 1. The block-level certificate
+
+Let a candidate residual be x = r + a + b + c, where all vectors are in ℤᵈ and the three correction vectors come from finite independent libraries. Each candidate has an additive lock signature λ in ℤᵐ, and the lock is λ(a) + λ(b) + λ(c) = 0. The signature may depend on the vector; it need not be a coordinate. Group each library by its signature. For every compatible signature triple, its feasible candidate set is exactly the Cartesian product of its three groups U, V, W. Different signature triples partition the lock-feasible tuples, including repeated-valued vectors with distinct indices. This is an exact partition, not a relaxation of the lock.
+
+Fix one such triple and coordinate j. Let A, B, C be the finite sets of its coordinate values in U, V, W. Define
+
+~~~text
+l = r_j + min(A) + min(B) + min(C)
+h = r_j + max(A) + max(B) + max(C)
+g = gcd({a - a₀: a ∈ A} ∪ {b - b₀: b ∈ B} ∪ {c - c₀: c ∈ C}),
+~~~
+
+where a₀, b₀, c₀ are arbitrary representatives of the three nonempty sets, and gcd of all-zero differences is zero.
+
+**Theorem 1.** All feasible coordinate sums lie in the finite progression S = {l + kg: 0 ≤ k ≤ (h−l)/g} if g > 0, and in {l} if g = 0. In particular, both interval endpoints are in this progression. Let D(l,h,g) denote the smallest absolute value in that finite progression. Then
+
+~~~text
+D = l                         if l > 0
+D = −h                        if h < 0
+D = 0                         if l = h = 0
+D = min(l mod g, g−l mod g)   otherwise, for g > 0.
+~~~
+
+The squared-energy lower bound for every residual in the entire lock-compatible Cartesian block is
+
+~~~text
+L(U,V,W) = Σⱼ D(lⱼ,hⱼ,gⱼ)².
+~~~
+
+**Proof.** By coordinatewise minima and maxima, every sum is in [l,h]. Each difference from its family's representative is divisible by g. The minimum of each family is congruent to its representative, so every sum is congruent to l modulo g; the maximum is as well. If g = 0 all differences vanish, so l = h and the coordinate is fixed. For positive g and a one-sided interval, an endpoint is nearest zero. In the two-sided interval, endpoints are progression elements and bracket zero; hence the nearest residue representatives on both sides lie in the interval, with distances l mod g and g−(l mod g). Squaring each coordinate lower bound and summing proves the last assertion. ∎
+
+Replacing D by max(l,−h,0) yields the simpler interval-box bound; it cannot exceed the congruence-box bound. The congruence bound is strict when a progression contains distinct values on either side of zero but not zero itself, or a block contains such a coordinate. For example, l=−3, h=5, g=4 produces the interval bound zero but D=1. With A={0,6,10}, B=C={0}, r_j=−4, the gcd progression contains zero while no actual sum equals zero; the certificate remains merely a lower bound. The progression is the sharp relaxation using only its endpoints and residue class, not necessarily the actual coordinate support. If every nonsingleton coordinate-value set is itself a complete arithmetic progression with a common positive step, their Minkowski sum is complete with that step (the sum of full integer index intervals is full), and the coordinate bound is sharp for actual coordinate sums. Even then, independently attaining minima in different coordinates may require different candidate vectors. No simultaneous attainment is assumed.
+
+**Corollary (safe screening).** If τ is the energy of an actually feasible tuple, discard the entire compatible signature triple only when L > τ. All global minimizers, including every tied minimizer, survive. Proof: any minimizer has energy at most τ and at least its block lower bound. Each rejection test is on an entire Cartesian product rather than on individual tuples. The products' cardinalities are exactly |U| |V| |W|, so rejected work is countable before scoring.
+
+## 2. Cost accounting and a conservative heuristic
+
+Precompute each group's coordinate extrema and its gcd of differences; compatible triples combine summaries by coordinatewise addition and gcd. The bound uses O(d) scalar arithmetic per triple after preprocessing, while direct enumeration uses O(d |U||V||W|). This comparison counts operations rather than wall time and does not establish a speedup: group prep, array overhead, and pruning probability matter. With a fixed additive cost model, let C be a gate's cost and E the cost of directly scoring an entire block, excluding any common work. A gate that rejects that block saves E−C, while a gate that retains it costs an additional C. Thus if C ≥ E, no outcome can save work in this model. Under any probability p of rejection, expected savings are pE−C. This identity is not an estimated p, a calibrated timing model, or a universal choice of thresholds.
+
+Benchmark five exact policies:
+
+1. Flat eager: vectorized additive-lock grid, gather all compatible tuples and score them.
+2. Grouped eager: construct signature groups and compatible triples, score each entire block.
+3. Box: group extrema, interval bound, score surviving blocks.
+4. Lattice: group extrema plus gcd bound, score surviving blocks.
+5. Hybrid: use the interval bound only when total feasible tuples are at least 4,096, and consider a further gcd pass only on surviving blocks of size at least 256 whose combined cardinality is at least 4,096. These are fixed illustrative thresholds, not learned or proven optimal.
+
+The three screened policies use the minimum energy among one actual representative tuple per compatible block as their common fixed incumbent. These probes are included in measured runtime and counted separately from final scoring; the eager baselines do not pay for an incumbent they do not use. Flat eager does not pay for signature setup it does not use. Grouped eager does not pay for bounds. The screened policies never reject a block on equality, preserving all ties.
+
+## 3. Exact synthetic replay
+
+Independent one-coordinate check: 16,000 seeded choices of three nonempty subsets of [−3,3] of size at most 3, with a shift in [−5,5]. For each, explicitly enumerate all actual sums and all congruence progression elements; compare nearest distances against the formula. All passed. The congruence bound is strictly better than the interval on 239 cases; 1,579 have remaining holes (actual minimum strictly exceeds the congruence bound), confirming the relaxation limitation.
+
+The full benchmark has 63 fixtures (dimension 16, family sizes 32/64/128, three seeds for each of seven distributions). Signatures are assigned separately from the residual coordinates, initially eight balanced groups with labels −4 through 3; the skewed control draws unequal group sizes. The lock is sum of the three signature labels equal to zero. Distributions:
+
+- Dense uniform coordinate draws.
+- Group-clustered draws (large signature-dependent offsets).
+- Progression draws (step-12 coordinate shifts and group offsets).
+- Clustered progression draws.
+- Constant-within-group draws.
+- Unequal group sizes with cluster offsets.
+- Deliberately constructed modular-zero positive control: each group spans both signs in every coordinate, with coordinate-specific parity masks; group label zero has zero as first representative in each library. Thus τ=0 from a known feasible tuple, and many other compatible blocks exclude zero by parity despite intervals containing zero. This is a designed stress test, not representative random evidence.
+
+The independent oracle loops over every first-family index, explicitly constructs the other two family axes, and scores the complete Cartesian residual grid with lock mask. It does not use conditional summaries. Every tested policy must match the exact optimum and the full sorted set of tuple-index ties. Every block's certificate is additionally compared to its exact within-block minimum. All calculations for scores and locks use signed 64-bit integers: each coordinate magnitude in each library is no more than 120, residual magnitude no more than 368, and squared sums are below 3 million, comfortably below overflow.
+
+- 50,233,344 Cartesian lock checks; 4,822,914 feasible tuples; 2,799 compatible blocks.
+- All 315 policy optima and tie sets agree with the independent oracle.
+- All 2,799 block lower bounds valid; congruence strictly improves the interval on 1,243 blocks.
+- Congruence rejects an additional 405 blocks beyond the interval at the common incumbent. All this additional rejection occurred in the deliberately constructed modular-zero control, not in the six other distributions.
+
+| Policy | Final energy scores | Incumbent probes | Total energy scores | Wins vs faster eager |
+|---|---:|---:|---:|---:|
+| Flat eager | 4,822,914 | 0 | 4,822,914 | — |
+| Grouped eager | 4,822,914 | 0 | 4,822,914 | — |
+| Interval box | 3,333,372 | 2,799 | 3,336,171 | 29/63 |
+| Congruence box | 2,702,652 | 2,799 | 2,705,451 | 27/63 |
+| Fixed-threshold hybrid | 2,727,100 | 2,799 | 2,729,899 | 28/63 |
+
+The interval rejects 926 complete blocks and the congruence rejects 1,331, reducing total energy scores by about 30.8% and 43.9% respectively in this fixture mix. The hybrid retains more blocks and scores slightly more tuples than the always-on lattice. Its thresholds did not produce a universally fastest policy.
+
+**Timing:** one machine, NumPy, median of three repeats, fixed policy order, including setup, lock processing, incumbent probes, group summaries, bounds, and score computation; excludes the common independent correctness oracle. Compare with the faster of the two eager controls in each fixture, not just the slower flat control. On modular-zero size 128, across three seeds the median times were 66.592 ms flat, 28.357 ms grouped, 27.041 ms interval, 1.763 ms lattice, 2.021 ms hybrid; the congruence gate won all three. On size 32 modular-zero, flat was nevertheless faster (median 0.590 ms vs lattice 1.055 ms). Dense cases show grouping may be beneficial for large problem sizes without any screening gains; the bound offers no rejection and is not consistently faster than grouped eager. Cluster and constant controls may favor interval-only because the gcd work adds no rejection. These are fixture-specific observations; no general speed, model, or live optimizer claim.
+
+The structural result is the proof, plus independent exact checks. The computational lesson is to test a cheap block-level interval gate before investing in congruence work, and to use a fair grouped-eager control. A better cost calibration and independently motivated distributions are follow-up work.
+
+## Appendix: reproducible verifier and aggregate results
+
+Save the following Python block as verify.py; run with Python 3 and NumPy. Timings will vary. The second block is the exact aggregate output from this local run.
+
+~~~python
+import itertools,json,time
+import numpy as np
+
+def distance(lo,hi,g):
+    # Endpoints congruent modulo g, all attainable sums inside this progression.
+    assert np.all(lo<=hi)
+    h=np.where(g==0,1,g)
+    assert np.all(np.where(g==0,lo==hi,(hi-lo)%h==0))
+    box=np.maximum(np.maximum(lo,-hi),0)
+    both=(lo<=0)&(hi>=0)&(g>0)
+    residue=lo%h
+    return np.where(both,np.minimum(residue,h-residue),box)
+
+def exhaustive_bound():
+    seq=[np.array(u,dtype=np.int64) for k in range(1,4) for u in itertools.combinations(range(-3,4),k)]
+    c=0; strict=0; holes=0
+    rng=np.random.default_rng(613)
+    for _ in range(16000):
+        a,b,c0=(seq[int(rng.integers(len(seq)))] for k in range(3))
+        r=int(rng.integers(-5,6)); vals=np.array([r+x+y+z for x in a for y in b for z in c0])
+        lo=r+a.min()+b.min()+c0.min(); hi=r+a.max()+b.max()+c0.max()
+        g=np.gcd.reduce([np.gcd.reduce(u-u[0]) for u in (a,b,c0)])
+        d=int(distance(lo,hi,g))
+        progression=[v for v in range(int(lo),int(hi)+1) if (g==0 and v==lo) or (g>0 and (v-lo)%g==0)]
+        assert d==min(map(abs,progression))<=min(map(abs,vals))
+        box=max(lo,-hi,0); strict+=d>box; holes+=d<min(map(abs,vals)); c+=1
+    return dict(cases=c,strict=int(strict),holes=int(holes))
+
+def fixture(n,mode,seed):
+    rng=np.random.default_rng(seed)
+    K=8; d=16; r=rng.integers(-8,9,d)
+    if mode=='modular_zero': r=np.zeros(d,dtype=np.int64)
+    libraries=[]; locks=[]
+    for _ in range(3):
+        lock=np.resize(np.arange(-4,4),n)
+        rng.shuffle(lock)
+        x=rng.integers(-5,6,(n,d))
+        if mode=='cluster':
+            x+=rng.integers(-40,41,(K,d))[lock+4]
+        elif mode=='progression':
+            x=12*x+rng.integers(0,12,(K,d))[lock+4]
+        elif mode=='cluster_progression':
+            x=8*x+rng.integers(-80,81,(K,d))[lock+4]
+        elif mode=='modular_zero':
+            masks=rng.integers(0,2,(K,d));masks[4]=0
+            for v in range(-4,4):
+                ids=np.flatnonzero(lock==v)
+                x[ids]=np.where(np.arange(len(ids))[:,None]%2==0,-4,4)+masks[v+4]
+                if v==0: x[ids[0]]=0
+        elif mode=='constant':
+            x=rng.integers(-10,11,(K,d))[lock+4]
+        elif mode=='skew':
+            lock=rng.choice(np.arange(-4,4),n,p=[.02,.03,.05,.4,.4,.05,.03,.02])
+            x+=rng.integers(-35,36,(K,d))[lock+4]
+        libraries.append(x); locks.append(lock)
+    return r,libraries,locks
+
+def setup(r,libs,locks,use_inc=True):
+    groups=[[np.flatnonzero(z==s) for s in range(-4,4)] for z in locks]
+    triples=np.array([q for q in itertools.product(range(8),repeat=3) if sum(q)==12 and all(len(groups[k][q[k]]) for k in range(3))],dtype=np.int64)
+    sizes=np.array([np.prod([len(groups[k][q[k]]) for k in range(3)]) for q in triples],dtype=np.int64)
+    inc=None
+    if use_inc:
+        rep=np.array([[groups[k][q[k]][0] for k in range(3)] for q in triples])
+        inc=int(np.min(np.sum((r+libs[0][rep[:,0]]+libs[1][rep[:,1]]+libs[2][rep[:,2]])**2,axis=1)))
+    return groups,triples,sizes,inc
+
+def bounds(r,libs,groups,triples,use_gcd):
+    lo=[];hi=[];gs=[]
+    for lib,grp in zip(libs,groups):
+        lo.append(np.array([lib[ids].min(axis=0) if len(ids) else np.zeros(lib.shape[1],dtype=np.int64) for ids in grp]))
+        hi.append(np.array([lib[ids].max(axis=0) if len(ids) else np.zeros(lib.shape[1],dtype=np.int64) for ids in grp]))
+        if use_gcd:
+            gs.append(np.array([np.gcd.reduce(lib[ids]-lib[ids[0]],axis=0) if len(ids) else np.zeros(lib.shape[1],dtype=np.int64) for ids in grp]))
+    a=r+sum(lo[k][triples[:,k]] for k in range(3)); b=r+sum(hi[k][triples[:,k]] for k in range(3))
+    box=np.sum(np.maximum(np.maximum(a,-b),0)**2,axis=1)
+    if not use_gcd: return box,None
+    gcd=np.gcd(np.gcd(gs[0][triples[:,0]],gs[1][triples[:,1]]),gs[2][triples[:,2]])
+    lattice=np.sum(distance(a,b,gcd)**2,axis=1)
+    assert np.all(lattice>=box)
+    return box,lattice
+
+def ids_for(groups,q):
+    return np.meshgrid(*(groups[k][q[k]] for k in range(3)),indexing='ij')
+
+def grouped(r,libs,groups,triples,keep):
+    best=None;winners=[]; per=[]
+    n=len(libs[0])
+    for q in triples[keep]:
+        i,j,k=ids_for(groups,q)
+        s=r+libs[0][i]+libs[1][j]+libs[2][k]
+        e=(s*s).sum(axis=-1); v=int(e.min()); per.append(v)
+        if best is None or v<=best:
+            if best is None or v<best: winners=[];best=v
+            m=e==v; winners.extend(((i[m]*n+j[m])*n+k[m]).tolist())
+    return best,sorted(winners),per
+
+def flat(r,libs,locks):
+    l=locks[0][:,None,None]+locks[1][None,:,None]+locks[2][None,None,:]
+    i,j,k=np.where(l==0)
+    s=r+libs[0][i]+libs[1][j]+libs[2][k]
+    e=(s*s).sum(axis=-1);v=int(e.min());m=e==v;n=len(libs[0])
+    return v,((i[m]*n+j[m])*n+k[m]).tolist()
+
+def oracle(r,libs,locks):
+    n=len(libs[0]); best=None; winners=[]; cnt=0
+    for i in range(n):
+        x=r+libs[0][i]+libs[1][:,None,:]+libs[2][None,:,:]
+        e=np.sum(x*x,axis=-1); ok=locks[0][i]+locks[1][:,None]+locks[2][None,:]==0
+        cnt+=int(ok.sum())
+        if not ok.any(): continue
+        v=int(e[ok].min())
+        if best is None or v<=best:
+            if best is None or v<best: best=v;winners=[]
+            j,k=np.where(ok&(e==v));winners.extend(((i*n+j)*n+k).tolist())
+    return best,winners,cnt
+
+def policy(r,libs,locks,groups,triples,sizes,inc,mode):
+    if mode=='flat':
+        v,w=flat(r,libs,locks);return v,w,int(sizes.sum()),len(sizes)
+    keep=np.ones(len(triples),dtype=bool)
+    if mode=='box':
+        b,_=bounds(r,libs,groups,triples,False);keep=b<=inc
+    if mode=='lattice':
+        b,l=bounds(r,libs,groups,triples,True);keep=l<=inc
+    if mode=='hybrid':
+        # Cost heuristic: don't pay for any bound if total work small.
+        # If block size small, box is still cheap but skip optional lattice.
+        if sizes.sum()>=4096:
+            b,_=bounds(r,libs,groups,triples,False);keep=b<=inc
+            heavy=keep&(sizes>=256)
+            if sizes[heavy].sum()>=4096:
+                _,l=bounds(r,libs,groups,triples[heavy],True)
+                keep[heavy]=l<=inc
+    v,w,_=grouped(r,libs,groups,triples,keep)
+    return v,w,int(sizes[keep].sum()),int(keep.sum())
+
+def main():
+    checks=exhaustive_bound(); methods=['flat','grouped','box','lattice','hybrid']
+    modes=['dense','cluster','progression','cluster_progression','constant','skew','modular_zero']
+    out=[]
+    for n,mode,seed in itertools.product([32,64,128],modes,range(3)):
+        r,libs,locks=fixture(n,mode,20261224+n*1000+modes.index(mode)*100+seed)
+        groups,triples,sizes,inc=setup(r,libs,locks)
+        gold,w,feasible=oracle(r,libs,locks)
+        assert feasible==int(sizes.sum())
+        # Each group bound independently checked against its actual minimum.
+        _,_,mins=grouped(r,libs,groups,triples,np.ones(len(triples),dtype=bool))
+        b,l=bounds(r,libs,groups,triples,True)
+        assert np.all(l<=mins)
+        rec=dict(n=n,mode=mode,seed=seed,tuples=n**3,feasible=feasible,blocks=len(triples),strict=int(np.sum(l>b)),gap_prune=int(np.sum((b<=inc)&(l>inc))),policy={})
+        for m in methods:
+            tt=[]
+            for _ in range(3):
+                start=time.perf_counter_ns()
+                # The flat baseline does not pay for unused group or incumbent setup.
+                if m=='flat':
+                    val,win=flat(r,libs,locks);sc=feasible;bl=len(triples)
+                else:
+                    g,t,s,ic=setup(r,libs,locks,use_inc=(m!='grouped'))
+                    val,win,sc,bl=policy(r,libs,locks,g,t,s,ic,m)
+                tt.append((time.perf_counter_ns()-start)/1e6)
+            assert val==gold and win==w
+            rec['policy'][m]=dict(scores=sc,blocks=bl,ms=float(np.median(tt)))
+        out.append(rec)
+    S=dict(relaxation=checks,fixtures=len(out),tuple_checks=sum(x['tuples'] for x in out),feasible=sum(x['feasible'] for x in out),blocks=sum(x['blocks'] for x in out),strict_blocks=sum(x['strict'] for x in out),extra_pruned_blocks=sum(x['gap_prune'] for x in out),policy_minima=len(out)*len(methods),scores={m:sum(x['policy'][m]['scores'] for x in out) for m in methods},scored_blocks={m:sum(x['policy'][m]['blocks'] for x in out) for m in methods},incumbent_scores={m:(sum(x['blocks'] for x in out) if m in ('box','lattice','hybrid') else 0) for m in methods},wins_vs_best_eager={m:sum(x['policy'][m]['ms']<min(x['policy']['flat']['ms'],x['policy']['grouped']['ms']) for x in out) for m in methods},wins_vs_flat={m:sum(x['policy'][m]['ms']<x['policy']['flat']['ms'] for x in out) for m in methods},wins_vs_grouped={m:sum(x['policy'][m]['ms']<x['policy']['grouped']['ms'] for x in out) for m in methods},groups=[])
+    for mode,n in itertools.product(modes,[32,64,128]):
+        a=[x for x in out if x['mode']==mode and x['n']==n]
+        S['groups'].append(dict(mode=mode,n=n,**{m:dict(scores=sum(x['policy'][m]['scores'] for x in a),median_ms=float(np.median([x['policy'][m]['ms'] for x in a])),wins_vs_best_eager=sum(x['policy'][m]['ms']<min(x['policy']['flat']['ms'],x['policy']['grouped']['ms']) for x in a)) for m in methods}))
+    print(json.dumps(S,indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "relaxation": {
+    "cases": 16000,
+    "strict": 239,
+    "holes": 1579
+  },
+  "fixtures": 63,
+  "tuple_checks": 50233344,
+  "feasible": 4822914,
+  "blocks": 2799,
+  "strict_blocks": 1243,
+  "extra_pruned_blocks": 405,
+  "policy_minima": 315,
+  "scores": {
+    "flat": 4822914,
+    "grouped": 4822914,
+    "box": 3333372,
+    "lattice": 2702652,
+    "hybrid": 2727100
+  },
+  "scored_blocks": {
+    "flat": 2799,
+    "grouped": 2799,
+    "box": 1873,
+    "lattice": 1468,
+    "hybrid": 1850
+  },
+  "incumbent_scores": {
+    "flat": 0,
+    "grouped": 0,
+    "box": 2799,
+    "lattice": 2799,
+    "hybrid": 2799
+  },
+  "wins_vs_best_eager": {
+    "flat": 0,
+    "grouped": 0,
+    "box": 29,
+    "lattice": 27,
+    "hybrid": 28
+  },
+  "wins_vs_flat": {
+    "flat": 0,
+    "grouped": 42,
+    "box": 45,
+    "lattice": 42,
+    "hybrid": 44
+  },
+  "wins_vs_grouped": {
+    "flat": 21,
+    "grouped": 0,
+    "box": 37,
+    "lattice": 41,
+    "hybrid": 36
+  },
+  "groups": [
+    {
+      "mode": "dense",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.885242,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.620123,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 8832,
+        "median_ms": 2.926964,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 8832,
+        "median_ms": 3.254437,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 2.711,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "dense",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 8.651008,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 4.97115,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 70656,
+        "median_ms": 5.428067,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 70656,
+        "median_ms": 5.700448,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 70656,
+        "median_ms": 6.095452,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "dense",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 57.729257,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 26.380835,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 565248,
+        "median_ms": 26.201731,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 565248,
+        "median_ms": 26.412949,
+        "wins_vs_best_eager": 1
+      },
+      "hybrid": {
+        "scores": 565248,
+        "median_ms": 26.48688,
+        "wins_vs_best_eager": 1
+      }
+    },
+    {
+      "mode": "cluster",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.826063,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.41206,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 1920,
+        "median_ms": 0.882728,
+        "wins_vs_best_eager": 1
+      },
+      "lattice": {
+        "scores": 1920,
+        "median_ms": 1.246756,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 2.048212,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "cluster",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 7.620917,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 5.40296,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 18432,
+        "median_ms": 1.974822,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 18432,
+        "median_ms": 2.202825,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 18432,
+        "median_ms": 2.473642,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "cluster",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 54.519016,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 25.336729,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 204800,
+        "median_ms": 9.154984,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 204800,
+        "median_ms": 9.404849,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 204800,
+        "median_ms": 9.346653,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "progression",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.714966,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.544168,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 8832,
+        "median_ms": 2.427342,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 8832,
+        "median_ms": 2.135243,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 2.555596,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "progression",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 8.225206,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 5.317151,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 70656,
+        "median_ms": 5.470352,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 70656,
+        "median_ms": 5.833297,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 70656,
+        "median_ms": 6.105978,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "progression",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 57.450351,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 25.701148,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 565248,
+        "median_ms": 26.002501,
+        "wins_vs_best_eager": 2
+      },
+      "lattice": {
+        "scores": 565248,
+        "median_ms": 27.253012,
+        "wins_vs_best_eager": 1
+      },
+      "hybrid": {
+        "scores": 565248,
+        "median_ms": 26.694924,
+        "wins_vs_best_eager": 1
+      }
+    },
+    {
+      "mode": "cluster_progression",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.748927,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.550498,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 8576,
+        "median_ms": 2.304097,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 8576,
+        "median_ms": 2.44538,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 1.831385,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "cluster_progression",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 7.116279,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 4.700093,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 70656,
+        "median_ms": 5.35635,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 70656,
+        "median_ms": 5.576471,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 70656,
+        "median_ms": 5.590152,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "cluster_progression",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 53.838456,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 24.037587,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 565248,
+        "median_ms": 24.015353,
+        "wins_vs_best_eager": 1
+      },
+      "lattice": {
+        "scores": 565248,
+        "median_ms": 24.995849,
+        "wins_vs_best_eager": 1
+      },
+      "hybrid": {
+        "scores": 565248,
+        "median_ms": 24.98387,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "constant",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.913104,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.526121,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 192,
+        "median_ms": 0.88391,
+        "wins_vs_best_eager": 2
+      },
+      "lattice": {
+        "scores": 192,
+        "median_ms": 1.064101,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 2.626903,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "constant",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 8.446048,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 5.72211,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 1536,
+        "median_ms": 0.943851,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 1536,
+        "median_ms": 1.159795,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 1536,
+        "median_ms": 0.918943,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "constant",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 53.763173,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 20.662216,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 12288,
+        "median_ms": 1.527049,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 12288,
+        "median_ms": 1.723864,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 12288,
+        "median_ms": 1.942023,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "skew",
+      "n": 32,
+      "flat": {
+        "scores": 16536,
+        "median_ms": 1.420738,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 16536,
+        "median_ms": 2.597278,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 5471,
+        "median_ms": 2.019078,
+        "wins_vs_best_eager": 1
+      },
+      "lattice": {
+        "scores": 5471,
+        "median_ms": 1.651826,
+        "wins_vs_best_eager": 1
+      },
+      "hybrid": {
+        "scores": 5471,
+        "median_ms": 1.337864,
+        "wins_vs_best_eager": 2
+      }
+    },
+    {
+      "mode": "skew",
+      "n": 64,
+      "flat": {
+        "scores": 89628,
+        "median_ms": 9.050001,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 89628,
+        "median_ms": 6.156076,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 39339,
+        "median_ms": 2.745602,
+        "wins_vs_best_eager": 3
+      },
+      "lattice": {
+        "scores": 39339,
+        "median_ms": 2.90329,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 39339,
+        "median_ms": 3.184123,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "skew",
+      "n": 128,
+      "flat": {
+        "scores": 848334,
+        "median_ms": 80.408639,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 848334,
+        "median_ms": 43.720439,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 470706,
+        "median_ms": 12.670589,
+        "wins_vs_best_eager": 2
+      },
+      "lattice": {
+        "scores": 470706,
+        "median_ms": 17.108227,
+        "wins_vs_best_eager": 2
+      },
+      "hybrid": {
+        "scores": 470706,
+        "median_ms": 16.682016,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "modular_zero",
+      "n": 32,
+      "flat": {
+        "scores": 8832,
+        "median_ms": 0.589637,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 8832,
+        "median_ms": 2.786493,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 8832,
+        "median_ms": 2.893684,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 192,
+        "median_ms": 1.055458,
+        "wins_vs_best_eager": 0
+      },
+      "hybrid": {
+        "scores": 8832,
+        "median_ms": 2.627524,
+        "wins_vs_best_eager": 0
+      }
+    },
+    {
+      "mode": "modular_zero",
+      "n": 64,
+      "flat": {
+        "scores": 70656,
+        "median_ms": 7.648731,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 70656,
+        "median_ms": 4.934647,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 70656,
+        "median_ms": 5.252446,
+        "wins_vs_best_eager": 0
+      },
+      "lattice": {
+        "scores": 1536,
+        "median_ms": 1.175299,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 1536,
+        "median_ms": 1.408039,
+        "wins_vs_best_eager": 3
+      }
+    },
+    {
+      "mode": "modular_zero",
+      "n": 128,
+      "flat": {
+        "scores": 565248,
+        "median_ms": 66.591896,
+        "wins_vs_best_eager": 0
+      },
+      "grouped": {
+        "scores": 565248,
+        "median_ms": 28.356705,
+        "wins_vs_best_eager": 0
+      },
+      "box": {
+        "scores": 565248,
+        "median_ms": 27.041186,
+        "wins_vs_best_eager": 2
+      },
+      "lattice": {
+        "scores": 12288,
+        "median_ms": 1.762673,
+        "wins_vs_best_eager": 3
+      },
+      "hybrid": {
+        "scores": 12288,
+        "median_ms": 2.021322,
+        "wins_vs_best_eager": 3
+      }
+    }
+  ]
+}
+~~~
+
+---
+
+## Source: [r8-positive37-one-zero-seven-adic-residue-rank.md](r8-positive37-one-zero-seven-adic-residue-rank.md)
+
+Source blob: `cddf02de8e820cf8ec972f214741d85b8f3507ff`.
+
+# A residue-rank obstruction excludes every unramified place above seven in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact algebraic and local-field obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Previous seven-adic obstruction](r8-positive37-one-zero-seven-adic-obstruction.md).
+
+**Theorem (restricted).** In the 36-node spherical design induced by a positive 37-term representation of the eight-dimensional radial quartic with exactly one zero coordinate in its normalized flattening defect, there is no realization in which all signed nonzero defects lie in a real number field F admitting a place v above 7 such that every defect valuation belongs to (-infinity,0] or [v(7),infinity). In particular, there is no realization over any common real number field of the signed defects having an unramified place above 7, with no restriction on the residue degree. At every place above 7 of any hypothetical common number field, at least one signed defect must have valuation strictly between 0 and v(7). This strengthens the previous odd-residue-degree unramified obstruction. Neither sign balance nor any limit on the number of defect magnitude levels is required. It does not resolve the unrestricted positive rank-37 question or defects in fields satisfying the remaining local conditions.
+
+## 1. Reduction and valuation split
+
+The established one-zero reduction supplies 36 unit vectors in seven real dimensions, signed nonzero defects rho_i and positive weights alpha_i=(35+rho_i²)^(-1) whose sum is one. Their ordinary Gram matrix G has rank at most seven, diagonal entries one, and distinct entries
+
+    G_ij = (-7 ± sqrt(D_ij))/63,   D_ij=14(35−9rho_i rho_j).
+
+Let v be the specified discrete valuation of F, normalized so its values on F* are integers and e=v(7)>0. Extend it to a finite field extension L containing all the Gram entries, fourth root of 7, and square roots of the rho_i. The extended valuation agrees on F but can have fractional values; 2, 3, 5 remain units. Reductions below are in the residue field k of this extension, a field of characteristic seven. The field L need not be real.
+
+By hypothesis each defect is in one of two groups: low, v(rho_i)<=0, or high, v(rho_i)>=e. Denote their sizes by n_L and n_H. For low defects alpha_i is integral: if v(rho_i)<0 its denominator has valuation 2v(rho_i), and if v(rho_i)=0 the denominator is a unit. For high defects, the denominator has valuation e and 7alpha_i reduces to 1/5 in k. Reducing 7 times the mass equation sum alpha_i=1 gives n_H/5=0 in k. Thus
+
+    n_H in {0,7,14,21,28,35},    n_L=36−n_H.
+
+## 2. Scale and reduce the Gram matrix
+
+For a low node i set delta_i=7^(1/4)/sqrt(rho_i), with either choice of roots in L; for a high node set delta_i=1. Form the scaled Gram matrix G'=diag(delta) G diag(delta). Its rank over L remains at most seven. We establish that all entries of G' are integral and that its reduction is block diagonal.
+
+**Low-low block.** The diagonal entry is delta_i², of valuation e/2−v(rho_i)>0, so its reduction is zero. For distinct low nodes write h=v(rho_i rho_j)<=0. The radicand has valuation e+h, because 35 has valuation e and 9rho_i rho_j has valuation h<e. The square-root term dominates the constant −7 in the numerator, so v(G_ij)=(h−e)/2. Scaling gives v(G'_ij)=0. More precisely, the square of the scaled entry is (7/(rho_i rho_j))G_ij². The ratio G_ij²/(D_ij/63²) is congruent to one modulo the maximal ideal, as the constant term in the numerator has strictly larger valuation than the radical. Consequently its reduction is the reduction of
+
+    7 D_ij/(63² rho_i rho_j) = (7*490)/(63² rho_i rho_j) − 7*126/63².
+
+The first term has valuation e−h>0, and the second equals −2/9, which reduces to 6 in characteristic seven. Thus the low reduction S has zero diagonal and S_ij²=6 for all distinct i,j. Equivalently
+
+    S ∘ S = 6(J−I),
+
+where the circle denotes entrywise multiplication.
+
+**High-high block.** The diagonal remains one. For distinct high nodes, v(rho_i rho_j)>=2e, so D_ij/49 = 10−(18/7)rho_i rho_j reduces to 10=3. In particular the radicand has valuation 2e, G_ij is integral, and its reduction in k is
+
+    C_ij=(-1 ± eta)/2,     eta²=3.
+
+Here (if there are distinct high nodes) eta is one fixed root in k; the two roots differ by sign. Write C for this high reduction, with diagonal entries one.
+
+**Low-high block.** For low i and high j put h=v(rho_i)+v(rho_j). If h<e, the same dominance calculation gives v(G_ij)=(h−e)/2, and
+
+    v(delta_i G_ij)=v(rho_j)/2−e/4 >= e/4>0.
+
+If h>=e, the radicand has valuation at least 2e (including a possible zero radicand), so G_ij is integral, while v(delta_i)=e/4−v(rho_i)/2>0. In either case the scaled cross entry reduces to zero; symmetry gives the other block as well.
+
+Therefore the reduction of G' is diag(S,C). Since matrix rank cannot increase on reduction of an integral matrix over a valuation ring (all minors above the original rank vanish), the ranks r_L=rank_k S and r_H=rank_k C satisfy
+
+    r_L+r_H <= 7.
+
+This argument does not rely on residue degree parity or require positivity after reduction.
+
+## 3. Two rank inequalities and exact count table
+
+For a matrix of rank r over a field, its entrywise square has rank at most r(r+1)/2: factor it as A B with r intermediate columns/rows and expand each squared entry in the r(r+1)/2 index pairs. The rank of J−I at size n_L is n_L−1 here, because n_L>=1 and n_L ≡1 (mod 7); its kernel is exactly the span of the all-ones vector. The low block therefore yields
+
+    n_L−1 <= r_L(r_L+1)/2.
+
+For the high block, every off-diagonal c satisfies (2c+1)^2=3, equivalently 2c²+2c−1=0. On the diagonal c=1 this polynomial equals 3. Hence the entrywise polynomial matrix is
+
+    2(C∘C)+2C−J = 3I.
+
+A symmetric rank-r_H matrix C can be factored as U^T B U with U of size r_H×n_H and B a nonsingular symmetric matrix. One obtains this by quotienting the coordinate space by the radical of the associated bilinear form and choosing a basis of the resulting nondegenerate space. Write u_i for the columns of U. Since C_ii=1, u_i^T B u_i=1. The polynomial 2c²+2c−1 can thus be represented as a bilinear pairing in the feature vectors
+
+    (u_i, V_2(u_i)),
+
+where V_2 lists all r_H(r_H+1)/2 homogeneous quadratic monomials. In fact 2c pairs the linear features, while 2c²−(u_i^T B u_i)(u_j^T B u_j) pairs only quadratic features. The pairing is block diagonal by degree. Therefore, since 3I has full rank in characteristic seven,
+
+    n_H <= r_H+r_H(r_H+1)/2 = r_H(r_H+3)/2.
+
+The following table gives the minimal integer ranks allowed by both inequalities:
+
+| n_H | n_L | min r_L | min r_H | sum |
+|---:|---:|---:|---:|---:|
+| 0 | 36 | 8 | 0 | 8 |
+| 7 | 29 | 7 | 3 | 10 |
+| 14 | 22 | 6 | 4 | 10 |
+| 21 | 15 | 5 | 6 | 11 |
+| 28 | 8 | 4 | 7 | 11 |
+| 35 | 1 | 0 | 7 | 7 |
+
+Only n_H=35 and n_L=1 can respect r_L+r_H<=7, with r_H=7. We eliminate this last case without enumerating possible high graphs.
+
+## 4. Tight high-block rank contradicts its row sums
+
+In the remaining case the feature dimension is 7+28=35, exactly the number of high nodes. Let Z be the square matrix whose 35 columns are (u_i,V_2(u_i)). From the preceding homogeneous representation,
+
+    Z^T M Z = 3 I_35,
+
+where M is block diagonal between linear and quadratic coordinates. Because the right side is nonsingular, both Z and M are nonsingular. Multiplication by inverses gives Z Z^T = 3 M^(-1), whose linear-quadratic off-diagonal block is zero. The contraction of the quadratic feature V_2(u_i) with the linear functional representing u_i^T B u_i equals one for every node. Contracting the vanishing cross-block by this functional proves sum_i u_i=0. Consequently C times the all-ones vector is zero.
+
+However every row of C has diagonal 1 and 34 off-diagonal entries of the two values (-1±eta)/2. Its sum must equal
+
+    1−34/2 + a eta/2 = −16+a eta/2,
+
+where a is the integer difference between the counts of the two signs. If this sum were zero in k, then a eta=32=4 in characteristic seven. In particular the residue of a in the prime field F_7 would be nonzero, forcing eta to belong to F_7. But eta²=3, and 3 is nonsquare in F_7. This is a contradiction, valid for any residue field extension in which eta exists. The last size case is impossible, completing the theorem.
+
+## 5. Scope and reproduction
+
+The proof is independent of the number of levels and sign balance, and uses only the one-zero reduced spherical Gram relations and mass equation. At any unramified place v(7)=1, valuations of nonzero F-elements are integers, so the low/high hypothesis is automatic. In a ramified field, the obstruction also applies at any place where all signed defects avoid the intervening positive valuations. A hypothetical solution with algebraic signed defects must therefore have every place above 7 ramified in the common field and at least one signed defect of intermediate valuation at each such place. This is a necessary arithmetic restriction, not a proof that a remaining field supports a solution.
+
+Below is an exact arithmetic verifier for the finite rank table, the low squared-entry residue, high polynomial identity and final prime-field square obstruction. The local matrix proof above is symbolic and does not depend on a computational search.
+
+```python
+from fractions import Fraction as F
+
+def mod7(x):
+    x=F(x)
+    return x.numerator*pow(x.denominator,-1,7)%7
+
+assert mod7(F(-7*126,63**2))==6
+# Pair arithmetic in F_7[eta]/(eta^2-3), an exact field.
+def add(x,y):return tuple((a+b)%7 for a,b in zip(x,y))
+def scale(a,x):return tuple(a*b%7 for b in x)
+def mul(x,y):
+    a,b=x;c,d=y
+    return ((a*c+3*b*d)%7,(a*d+b*c)%7)
+eta=(0,1);one=(1,0)
+assert {i*i%7 for i in range(7)}=={0,1,2,4}
+for sign in (-1,1):
+    c=scale(pow(2,-1,7),add((-1,0),scale(sign,eta)))
+    assert add(add(scale(2,mul(c,c)),scale(2,c)),(-1,0))==(0,0)
+assert add(add(scale(2,mul(one,one)),scale(2,one)),(-1,0))==(3,0)
+rows=[]
+for h in range(0,37,7):
+    l=36-h
+    rl=next(r for r in range(37) if r*(r+1)//2>=l-1)
+    rh=next(r for r in range(37) if r*(r+3)//2>=h)
+    rows.append((h,l,rl,rh,rl+rh))
+assert rows==[(0,36,8,0,8),(7,29,7,3,10),(14,22,6,4,10),
+              (21,15,5,6,11),(28,8,4,7,11),(35,1,0,7,7)]
+assert [row for row in rows if row[-1]<=7]==[(35,1,0,7,7)]
+# Every possible high row sign difference is an integer, hence in F_7.
+assert all(add((-16,0),scale(a*pow(2,-1,7),eta))!=(0,0)
+           for a in range(-34,35,2))
+for row in rows:print(row)
+print('Tight high row sums cannot vanish; all size cases excluded.')
+
+```
+
+Exact output:
+
+```text
+(0, 36, 8, 0, 8)
+(7, 29, 7, 3, 10)
+(14, 22, 6, 4, 10)
+(21, 15, 5, 6, 11)
+(28, 8, 4, 7, 11)
+(35, 1, 0, 7, 7)
+Tight high row sums cannot vanish; all size cases excluded.
 ```
