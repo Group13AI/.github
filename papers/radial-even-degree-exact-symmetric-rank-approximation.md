@@ -357,3 +357,23 @@ Reshaping preserves Frobenius distance. Since the crossed flattening of \(A\) ha
 \|M-A\|_F^2\ge \sigma_3^2+\frac{d_\times^2}{1+2\sigma_1^2/g}.
 \]
 For the binary quartic, the earlier crossed block has smaller singular value \(\sigma_3|v_1v_2|\), and the separate diagonal block has operator norm at least the positive entry \((Y_*)_{1111}\). Hence at least three crossed singular values are at least \(\eta=\min\{(Y_*)_{1111},\sigma_3|v_1v_2|\}>0\), giving \(d_\times\ge\eta\). Substituting \(\eta\) makes the lower bound computable entirely from two-by-two spectral quantities. This establishes a positive quantitative margin for \(0<b<1\), not sharpness of the bound or the unrestricted rank-two optimum. At \(b=1\) the middle spectral gap vanishes, so this stability argument is not applicable.
+
+
+### Sharp weighted projector leakage constant
+
+The preceding stability estimate can be sharpened without approximating the singular spectrum. For an arbitrary real matrix \(M\), write \(\lambda_i=\sigma_i^2\) in its left singular basis, including zeros as needed, and assume \(\lambda_r>\lambda_{r+1}\). Let \(P_*\) be the top-\(r\) left singular projector, \(P\) any rank-\(r\) orthogonal projector, and
+\[
+D=\|P_*M\|_F^2-\|PM\|_F^2.
+\]
+Then the sharp bound is
+\[
+\|(P-P_*)M\|_F^2\le C D,\qquad C=\frac{\lambda_r+\lambda_{r+1}}{\lambda_r-\lambda_{r+1}}.
+\]
+Indeed in the left singular basis put \(a_i=1-P_{ii}\) for \(i\le r\), \(b_j=P_{jj}\) for \(j>r\). These are nonnegative and have equal sum \(\tau\) by the traces of rank-\(r\) projectors. Since \(P^2=P\), the diagonal of \((P-P_*)^2\) is \(a_i\) on the top indices and \(b_j\) on the others. Thus its \(M\)-weighted squared norm is \(N=\sum_i\lambda_i a_i+\sum_j\lambda_j b_j\), whereas \(D=\sum_i\lambda_i a_i-\sum_j\lambda_j b_j\). For \(\tau>0\) use the coupling \(\mu_{ij}=a_i b_j/\tau\). Then \(N/D\) is a weighted mean of \((\lambda_i+\lambda_j)/(\lambda_i-\lambda_j)\) with nonnegative weights \(\mu_{ij}(\lambda_i-\lambda_j)\), whose sum is \(D>0\). Each ratio is bounded by \(C\) (monotone decreasing in the upper eigenvalue, increasing in the lower one). If \(\tau=0\), both projectors coincide and both sides vanish. Rotating only the two singular directions at indices \(r,r+1\) through any nonzero angle gives equality, establishing sharpness for this projector inequality.
+
+For the ordinary real border-rank-two quartic bound, \(\delta=D+B^2\) exactly by the previous decomposition. Hence \(\|A-Y_*\|_F\le B+\sqrt{CD}\le\sqrt{(1+C)\delta}\). This updates the quantitative crossed bound to
+\[
+\operatorname{error}^2\ge \sigma_3^2+
+\frac{\sigma_2^2-\sigma_3^2}{2\sigma_2^2}\,d_\times^2.
+\]
+It improves the previous constant and holds for \(0<b<1\). Sharpness of the projector inequality does not establish sharpness of this final tensor approximation lower bound, because the crossed rank restriction is additional. The formula uses standard matrix orthogonal projection and singular value identities; no novelty claim.
