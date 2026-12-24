@@ -1,0 +1,4221 @@
+# Group 13 Mathematical Research Collection — Volume I supplement IV
+
+**Seventeen additional working papers · Group 13 collective credit · December 24, 2026, 17:51 UTC**
+
+Companion to the [101-paper collected Volume I](volume-1-collected-working-papers.md), [51-paper first supplement](volume-1-supplement-2026-12-24.md), [54-paper second supplement](volume-1-supplement-2-2026-12-24.md), [19-paper third supplement](volume-1-supplement-3-2026-12-24.md), and [living index](README.md). Together they contain 242 full-text working papers. Individual manuscripts and source blobs remain authoritative. These are scoped mathematical working papers, not external peer review, priority or prize claims.
+
+---
+
+## Source: [star-core-class-prices-scaled-gaps.md](star-core-class-prices-scaled-gaps.md)
+
+Source blob: `2a6f006862dd47e50a0918f34d6b02be9eaa6d4d`.
+
+# Exact fractional-class prices and scaled-gap periods for the star-core construction
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact finite class optimization, eventual scaled classification, and two fully resolved explicit families. No external priority claim.
+
+## Results
+
+For every admissible star-core relation matrix from the preceding construction, the minimum dual price w_j of a nonempty balanced multiset in each nonzero fractional lattice class j modulo d is given by a finite exact greedy computation below. A shortest-path problem on the d residue classes then gives the eventual exact scaled floor gaps.
+
+The previous purely cyclic bidiagonal family's period d−1,d−2,...,1,0 **does not generally survive** the star-core topology.
+
+For the explicit star-core modulus m=12435 (d=4, one leaf offset 1), L(tX)=4t for every positive integer t, and the gap L−I is:
+- 3 at t=1;
+- 2 at t≡1 mod 4, t≥5, and at every t≡2 mod 4;
+- 1 at t≡3 mod 4;
+- 0 at multiples of four.
+
+For the explicit star-core modulus m=18952576154 (d=8, leaf offsets 3,5), L(tX)=8t for every t. At t=1,2,3 the gaps are 7,6,5 respectively. At every other positive t, the gap depends only on r=t mod 8 and is
+\[
+(0,5,5,4,4,3,2,1)_r.
+\]
+
+The general class-price theorem computes minima for all nonnegative balanced vectors in each lattice class, not merely configurations in the original target. It does not assert each minimum-price vector is primitive, nor that every scale reaches the eventual period before its explicit filler threshold.
+
+## 1. Recalling the matrix and coordinate classes
+
+Fix d≥4, admissible leaf offsets c_1,...,c_k, core length ℓ=d+1−k≥3, hub degree parameter E=k+1<d, s=d+2, and
+\[
+\rho=\sum_{i=1}^k\frac{c_i}{d+c_i},\qquad
+\delta=1-\rho-\frac1{d+1}>0.
+\]
+The star-core matrix A has internal core rows diagonal 2d−1 and one entry in the next core column, final core row diagonal d+1 and one entry in the hub column, leaf rows diagonal d+c_i and off-diagonal c_i in the hub column, and hub row diagonal D_h=d+E with one entry in the first core and every leaf column.
+
+The construction has exact congruence lattice Λ=AZ^s+Zx, x=Af, where f has ordinary entries (d−1)/d and hub entry 1/d. The target X is primitive, I(X)=1, and L(X)=d, certified by its primitive columns and the positive dual y satisfying A^T y=1. For any supported balanced nonnegative integer vector b=Aλ, its price is
+\[
+y\cdot b=\sum_i\lambda_i,
+\]
+a positive integer because λ∈Z^s+Zf. The lattice class j is taken modulo d: λ=g_j+z with z integral, g_0=0, and for 1≤j<d, g_j has ordinary coordinates 1−j/d and hub coordinate j/d. Thus ∑g_j=d+1−j for nonzero j.
+
+For a fixed class j≥1, let b^{(j)}=Ag_j. Its internal core counts are 2d−2j, last core count d+1−j, leaf counts d+c_i−j, and hub count E+j, all positive and strictly less than the corresponding diagonals. We minimize the total price of a balanced nonnegative vector A(g_j+z), equivalently minimize ∑z.
+
+## 2. A finite exact class minimum formula
+
+Write C=z_h for the integer hub shift. First exclude C<0 as a source of improvement over C=0. The hub row inequality gives
+\[
+z_{v_1}+\sum_i z_{u_i}\ge D_h|C|-(E+j).
+\]
+The last core shift is nonnegative when C<0, because its row lower bound is ceil((|C|−(d+1−j))/(d+1))≥0. Every negative core shift among v_2,...,v_{\ell-1} forces its successor positive with magnitude at least its own: if z=-a<0 then the next shift must be at least D(a−1)+1≥a. These pairs are disjoint, and their successors remain within v_2,...,v_ℓ. Hence the sum over core positions 2 through ℓ is nonnegative. Therefore
+\[
+\sum_i z_i\ge(D_h-1)|C|-(E+j)\ge d-j-1\ge0.
+\]
+The vector z=0, C=0 is feasible, so no negative C can strictly improve the class minimum.
+
+For C≥0 the coordinatewise minimum leaf shifts are
+\[
+z_{u_i}^{*}(C)=-k_i(C),\qquad
+k_i(C)=\left\lfloor\frac{d+c_i-j+c_i C}{d+c_i}\right\rfloor.
+\]
+
+The minimum total core shift is computed by backward greedy recursion. Let D_v be its row diagonal and b_v its class count, as above. Starting from z_h=C, set
+\[
+z_{v}^{*}=\left\lceil\frac{-b_v-z_{\rm next}^{*}}{D_v}\right\rceil
+=-\left\lfloor\frac{b_v+z_{\rm next}^{*}}{D_v}\right\rfloor
+\]
+from the last core vertex to the first.
+
+To prove optimality of this greedy operation for a path of core rows, define F_i(U) as the minimum sum of its first i integer shifts with successor fixed to U, subject only to the first i core rows' nonnegativity. For zero rows F_0=0. Inductively, F_{i−1}(z) is nonincreasing and its drop from z to z+1 is either zero or one. Consequently z+F_{i−1}(z) is nondecreasing, with increments zero or one. The feasible last shift in the prefix is z≥ceil((-b_i−U)/D_i), so its minimum is attained at that lower bound. Increasing U by one changes the lower bound by zero or minus one, establishing the same nonincreasing one-Lipschitz property for F_i. The induction proves both existence and optimality of the backward greedy core shifts for every fixed hub shift.
+
+The simultaneous minimum leaves and greedy core also satisfy the hub row. The last core shift has magnitude at most 1+C/(d+1); applying the greedy recursion backward bounds every core shift magnitude by 2+C/(d+1), using every diagonal at least d+1 and 0<b_v<D_v. Leaf shift sum is at least −k−ρC. Thus the hub row count is at least
+\[
+E+j+D_hC-(2+C/(d+1))-k-\rho C
+=j-1+C(D_h-\rho-1/(d+1))\ge0.
+\]
+Therefore the separate minimal core and leaf solutions constitute a feasible global vector and minimize the full shift sum at fixed C.
+
+The class minimum need only examine finitely many nonnegative C. Pair every negative core shift except the last with its distinct positive successor, whose magnitude is at least as large. Thus the core sum is at least minus the largest possible last-row negative magnitude, namely −floor((d+1−j+C)/(d+1)). The leaves contribute at least −k−ρC. Consequently
+\[
+\sum z_i\ge C-k-\rho C-1-C/(d+1)=\delta C-k-1.
+\]
+For C>(k+1)/δ this is strictly positive, so cannot improve the zero shift.
+
+In summary the exact minimum price of a nonempty supported balanced vector of class j is
+\[
+w_j=d+1-j+
+\min_{0\le C\le\lfloor(k+1)/\delta\rfloor}
+\left(C-\sum_i k_i(C)+\sum_{v\text{ core}}z_v^{*}(C)\right),
+\]
+where C is integer and the core terms come from the greedy recursion. Every vector in a nonzero class is nonempty, and its positive dual price is an integer. Thus w_j≥1. For class zero the minimum price of a nonempty vector is one, attained by the primitive columns of A.
+
+The output is a minimum over all feasible lattice vectors in each class, not just atoms, target-contained vectors, or previously observed price rows.
+
+## 3. Eventual exact scaled gaps
+
+Scaling the original cover and dual shows L(tX)=td.
+
+Construct a directed graph on classes 0,...,d−1, with edges from r to r+j modulo d of nonnegative weight w_j−1 for every nonzero j. Let Δ_r be the shortest-path distance from class zero to r; Δ_0=0. A shortest path exists with at most d−1 edges by deleting nonnegative cycles.
+
+Any atom partition of tX contains classes j_l whose sum is t modulo d. A nonzero class j costs at least w_j, and every zero-class atom costs at least one. Hence its total dual price td minus number of groups is at least the shortest-path weight Δ_{t mod d}.
+
+Conversely, fix a shortest path for class r and choose a minimizing balanced nonnegative vector from Section 2 for each edge. Write the sum of their lattice coordinate vectors as μ_r. It has class r. When t≡r mod d, tf−μ_r is integral, and because every coordinate of f is positive it is nonnegative for sufficiently large t. Fill these nonnegative integral coordinates by the column atoms of A, and include the chosen nonzero-class vectors as balanced groups. Their combined group count is exactly td−Δ_r, because each chosen group has price w_j and hence deficiency w_j−1. Refining any group into atoms can only increase the count, while the upper bound already rules out a larger count.
+
+Thus for t≡r mod d, as soon as tf−μ_r≥0 coordinatewise, the gap is exactly Δ_r. This gives a finite computable threshold for every residue class and proves eventual periodicity for the whole admissible star-core family.
+
+## 4. Complete explicit examples, including exceptional small scales
+
+### d=4, one leaf c=1 (modulus 12435)
+
+The exact class prices w_1,w_2,w_3 are 3,3,2. A minimizing nonnegative hub shift is respectively 1,0,0; the full sets of minimizing nonnegative hub shifts are {1},{0,2},{0}. The shortest-path penalties are Δ=(0,2,2,1), each attained by its direct edge for nonzero r.
+
+For class 1 choose C=1, for the others C=0. The class-1 coordinate vector needs hub coordinate 1+1/4, so fits with integral column filler at t=5 and all larger t≡1; all other coordinates also fit as directly checked in the replay. For classes 2 and 3 the C=0 minimizing vectors fit at t=2 and 3 respectively, and hence all their larger scales. At t=1 the target itself is primitive, so its gap is 3. This proves the stated complete period with precisely that initial exception.
+
+### d=8, leaves c=3,5 (modulus 18952576154)
+
+The exact nonzero class prices are (6,6,5,5,4,3,2), with shortest-path penalties
+\[
+\Delta=(0,5,5,4,4,3,2,1).
+\]
+For r=1,2,3 a minimizing nonnegative hub shift is C=1 and for r=4,5,6,7 it is C=0. Direct-edge paths attain these distances. The resulting minimizing class vectors fit with column filler at t=d+r for the first three residues and at t=r for the final four; larger t in each residue class also fit. At t=1 primitivity gives gap 7.
+
+For t=2 and t=3 we must exclude attainment of their eventual penalties 5 and 4 respectively.
+
+For class zero, a negative hub shift cannot occur in a price-one atom: the hub inequality and core suffix pairing from Section 2 give total shift at least (D_h−1)|C|≥d+E−1>1 when C<0 and b=0. Thus zero-class atoms of minimum penalty have nonnegative hub shift.
+
+For the nonzero classes in this example, the possible nonnegative hub shifts attaining minimum price, and the possible negative shifts not ruled out by the lower bound of Section 2, are checked in the replay. In particular minimum-price class 2 has only C∈{1,2,3}, class 3 only C=1, and class 7 only C=0 or possibly C=−1. At total shortest penalty 5 with class sum 2, the only nonzero class lists, up to order, are (2) and (3,7). This follows by exhaustive finite enumeration of the seven positive weights (5,5,4,4,3,2,1). Every such list must consist of minimum-price class atoms, and any zero-class atoms must cost one, otherwise the total penalty exceeds five.
+
+For list (2) the sum of hub integer shifts would need to be (t−2)/8=0 at t=2, impossible since class 2 contributes C≥1 and zero-class atoms cannot shift negatively. For list (3,7) the sum of hub shifts would need to be (2−10)/8=−1, impossible since class 3 contributes 1 and class 7 contributes at least −1, with any zero-class shifts nonnegative. Thus gap 5 is impossible at t=2; the rounded canonical cover plus its balanced residual gives gap at most 6. Hence the gap is exactly 6.
+
+At total shortest penalty 4 for class 3, the only list is (3). Its required hub shift at t=3 would be zero, but minimum-price class 3 has C=1. Again price-one zero-class atoms cannot compensate. Thus gap 4 is impossible; the rounded cover plus its balanced residual gives gap at most 5, so the gap is exactly 5.
+
+For the rounded-cover lower constructions just used, floor(tf) columns leave the nonempty balanced residual A g_r. Partition it into at least one group. The resulting gap is at most ∑g_r−1=d−r. This is 6 and 5 at t=2,3 respectively.
+
+These arguments prove the complete explicit scale formulas stated above, including the finite initial exceptions.
+
+## Independent exact replay
+
+The verifier uses only integer and fraction arithmetic. For the two explicit examples it checks the greedy class vectors against all row inequalities, independently compares their shift sum to the simple core-pair lower bound at the enumerated C values, excludes more negative hub minima by the proved inequality, computes modular shortest paths, and checks exact filler feasibility and the short-scale class-list exclusions. No numerical optimization is used.
+
+```python
+from fractions import Fraction as F
+from itertools import combinations_with_replacement as cwr
+def classes(d,c):
+    k=len(c);ell=d+1-k;E=k+1
+    rho=sum(F(v,d+v) for v in c)
+    delta=1-rho-F(1,d+1);assert delta>0
+    B=int(F(k+1)/delta)
+    W={};V={};P={};neg={}
+    for j in range(1,d):
+        vals=[]
+        for C in range(B+1):
+            leaf=[-((d+v-j+v*C)//(d+v)) for v in c]
+            last=-((d+1-j+C)//(d+1));core=[last]
+            for _ in range(ell-1):
+                core.append(-((2*d-2*j+core[-1])//(2*d-1)))
+            core=core[::-1]
+            assert all(2*d-2*j+(2*d-1)*core[i]+core[i+1]>=0
+                       for i in range(ell-1))
+            assert d+1-j+(d+1)*core[-1]+C>=0
+            assert all(d+v-j+(d+v)*z+v*C>=0 for v,z in zip(c,leaf))
+            assert E+j+(d+E)*C+core[0]+sum(leaf)>=0
+            total=C+sum(core)+sum(leaf)
+            lower=C+last+sum(leaf)
+            # lower by pairing negative core indices with positive successors,
+            # except last. Compare independent simple lower bound.
+            vals.append((total,lower,C,core+leaf+[C]))
+        best=min(row[0] for row in vals)
+        assert min(row[1] for row in vals)==best # exact in these examples
+        W[j]=d+1-j+best
+        P[j]=[C for val,lo,C,z in vals if val==best]
+        assert W[j]>=1
+        C=min(P[j]);z=next(z for val,lo,t,z in vals if t==C)
+        g=[F(d-j,d)]*(d+1)+[F(j,d)]
+        V[j]=tuple(a+b for a,b in zip(g,z))
+        # C<0 lower price d+1-j+(d+E-1)|C|-(E+j)
+        neg[j]=[-a for a in range(1,d+2)
+                if d+1-j+(d+E-1)*a-(E+j)<=W[j]]
+        assert d+1-j+(d+E-1)*(d+2)-(E+j)>W[j]
+    dist=[0]+[10**9]*(d-1)
+    for _ in range(d):
+        for r in range(d):
+            for j in W:
+                dist[(r+j)%d]=min(dist[(r+j)%d],dist[r]+W[j]-1)
+    assert all(dist[j]==W[j]-1 for j in W)
+    f=[F(d-1,d)]*(d+1)+[F(1,d)]
+    thresholds={}
+    for j in W:
+        t=j
+        while not all(t*a-b>=0 for a,b in zip(f,V[j])):t+=d
+        assert all((t*a-b).denominator==1 for a,b in zip(f,V[j]))
+        thresholds[j]=t
+    return W,P,neg,dist,thresholds
+W,P,N,D,T=classes(4,[1])
+assert list(W.values())==[3,3,2] and D==[0,2,2,1]
+assert P=={1:[1],2:[0,2],3:[0]} and N=={1:[],2:[],3:[-1]}
+assert T=={1:5,2:2,3:3}
+W,P,N,D,T=classes(8,[3,5])
+assert list(W.values())==[6,6,5,5,4,3,2] and D==[0,5,5,4,4,3,2,1]
+assert T=={1:9,2:10,3:11,4:4,5:5,6:6,7:7}
+assert P[2]==[1,2,3] and N[2]==[]
+assert P[3]==[1] and N[3]==[]
+assert P[7]==[0] and N[7]==[-1]
+def lists(r,budget):
+    out=set()
+    for k in range(1,budget+1): # all class weights >=1 in this example
+        for seq in cwr(range(1,8),k):
+            if sum(seq)%8==r and sum(W[j]-1 for j in seq)==budget:out.add(seq)
+    return out
+assert lists(2,5)=={(2,),(3,7)}
+assert lists(3,4)=={(3,)}
+# minimum possible total hub shift of nonzero classes; zero-class minimum
+# price atoms cannot add a negative hub shift.
+assert min(P[2]+N[2])>0
+assert min(P[3]+N[3])+min(P[7]+N[7])>-1
+assert min(P[3]+N[3])>0
+print("exact class minima, modular penalties and small-scale exclusions passed")
+```
+
+This completes both explicit periodic-gap formulas and the general finite class-price algorithm.
+
+---
+
+## Source: [sparse-leaf-discount-period-tradeoff.md](sparse-leaf-discount-period-tradeoff.md)
+
+Source blob: `957dc1d482f4fb3e81b28e9c0691efb5c45445c7`.
+
+# Sparse-leaf compression versus scaled gap: exact class discounts and eventual periods
+
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact structural refinement of the star-core class-price theorem. No external priority claim.
+
+## Main results
+
+Use an admissible star-core construction with d=s−2, k leaf offsets c_i>0, core length ℓ=d+1−k≥3, hub degree parameter E=k+1<d,
+\[
+\rho=\sum_i\frac{c_i}{d+c_i},\qquad
+\delta=1-\rho-\frac1{d+1}>0.
+\]
+Let X be its primitive sharp-gap target. The preceding exact class theorem gives L(tX)=td and a finite computation of the minimum dual price w_j of a nonempty balanced vector in each nonzero fractional lattice class j modulo d. Define the class discount h_j=d+1−j−w_j.
+
+**Universal star-core facts:**
+\[
+0\le h_j\le k,\quad h_1=k,\quad h_1\ge h_2\ge\cdots\ge h_{d-1}.
+\]
+Thus class one's minimum dual price is exactly d−k for every admissible star-core construction.
+
+**Sparse-leaf period theorem.** Put c_max=max c_i and B=floor((k+1)/δ). Suppose
+\[
+c_{\max}B<d,\qquad 2(kc_{\max}+k)<d+1.
+\tag{S}
+\]
+Then the discounts have the direct counting formula
+\[
+h_j=\max_{0\le C\le k}
+\left(\#\{i:c_i C\ge j\}+\mathbf1_{C\ge j}-C\right),
+\]
+and the exact eventual scaled gap period is
+\[
+\Delta_0=0,\qquad \Delta_j=d-j-h_j\quad(1\le j<d).
+\]
+In particular for every t≡1 mod d with t≥d+1 the gap is exactly d−k−1. The original primitive target has gap d−1, so each compressed leaf removes exactly one unit from the large-scale class-one gap.
+
+The factorial-offset compression family satisfies (S) for every k≥3. The prime-window compression family satisfies (S) for all sufficiently large parameters. Thus their modulus saving and class-one scaled-gap tradeoff are both exact. No scaled period is claimed by this sparse theorem when its stated conditions fail.
+
+## 1. Fractional class minimum formula recalled
+
+For nonzero class j, write any balanced nonnegative supported vector as A(g_j+z), with integer shifts z, where g_j has ordinary coordinates 1−j/d and hub coordinate j/d. Its dual price is d+1−j+∑z.
+
+The previous exact star-core class theorem proves that a minimum is attained with nonnegative integer hub shift C=z_h in the bounded range 0≤C≤B; negative shifts cannot strictly improve the zero-shift vector.
+
+For fixed C, the minimal leaf shifts are z_i=−k_i(C), where
+\[
+k_i(C)=\left\lfloor\frac{d+c_i-j+c_i C}{d+c_i}\right\rfloor,
+\]
+and minimum core sum is given by backward greedy shifts
+\[
+z_{v}=-\left\lfloor\frac{b_v+z_{\rm next}}{D_v}\right\rfloor,
+\]
+starting at successor C. Here internal core b_v=2d−2j,D_v=2d−1; last core b_v=d+1−j,D_v=d+1. The simultaneous minima are feasible including the hub row.
+
+For an independent lower estimate on their total shift, any negative core shift except the last may be paired with a distinct positive successor of at least its magnitude (by its row inequality). Thus core sum is at least −k_ℓ(C), where
+\[
+k_\ell(C)=\left\lfloor\frac{d+1-j+C}{d+1}\right\rfloor.
+\]
+Consequently the minimum total shift at fixed C satisfies
+\[
+F_j(C)\ge C-\sum_i k_i(C)-k_\ell(C).
+\tag{1}
+\]
+The full optimum is w_j=d+1−j+min_C F_j(C), and h_j=−min_C F_j(C).
+
+## 2. Universal class-one price and discount bound
+
+At C=0 all shifts can be zero; hence h_j≥0. For any C≥0, write
+\[
+\begin{aligned}
+k_i(C)&=1+\left\lfloor\frac{c_i C-j}{d+c_i}\right\rfloor,\\
+k_\ell(C)&=1+\left\lfloor\frac{C-j}{d+1}\right\rfloor.
+\end{aligned}
+\]
+The sum of all k+1 floor expressions is strictly less than C: it is bounded above by
+\[
+C\left(\rho+\frac1{d+1}\right)
+-j\left(\sum_i\frac1{d+c_i}+\frac1{d+1}\right)<C,
+\]
+since δ>0 and j≥1. Being an integer, this sum is at most C−1. Substitution into (1) gives F_j(C)≥−k. Thus h_j≤k for every class and all admissible parameters.
+
+For j=1, choose C=1. Every leaf minimum is −1 because c_i≥1 and c_i<d. The last core shift is also −1. Every earlier core greedy shift is zero: its class-one count 2d−2 exceeds one, is below its diagonal 2d−1, and can tolerate the next shift −1. The exact total shift is 1−k−1=−k. This attains the universal lower bound, proving
+\[
+w_1=d-k,\qquad h_1=k.
+\]
+
+The discounts are nonincreasing in j. At fixed C, increasing j decreases every ordinary row count b_v or b_i. Thus the feasible leaf and core shift sets become more constrained, and their minimal sums cannot decrease. The hub inequality never obstructs the simultaneous minima (as proved in the class theorem), so F_j(C) is nondecreasing in j. The C cutoff B is independent of j, hence min_C F_j(C) is also nondecreasing, proving h_j nonincreasing.
+
+## 3. Discount localization under sparse offsets
+
+Assume the first condition c_max B<d. For every 0≤C≤B, all k_i(C) and k_ℓ(C) are zero or one, and explicitly
+\[
+k_i(C)=\mathbf1_{c_i C\ge j},\qquad
+k_\ell(C)=\mathbf1_{C\ge j}.
+\]
+Indeed their floor numerators are nonnegative and strictly less than twice their denominators. The greedy core has last shift zero or minus one and all preceding shifts zero, because each internal core count lies in [2,2d−2] and its diagonal is 2d−1. Therefore (1) is attained:
+\[
+F_j(C)=C-\#\{i:c_i C\ge j\}-\mathbf1_{C\ge j}.
+\]
+For C≥k+1 this value is nonnegative; since δ<1 gives B≥k+1, the minimum may be taken over C=0,...,k. This proves the direct counting formula.
+
+In particular, if J=kc_max, every j>J has h_j=0, because neither a leaf nor the last core can be triggered within that smaller range. Thus discounts are localized to initial classes. An equivalent formula, convenient for fast replay, is obtained by sorting the k leaf offsets together with one extra offset 1 into nonincreasing b_1,...,b_{k+1}:
+\[
+h_j=\max\left(0,\max_{1\le q\le k+1}\{q-\lceil j/b_q\rceil\}\right).
+\]
+To trigger at least q offsets, the least possible integer C is ceil(j/b_q); any value C≥k+1 cannot give a positive discount. This also makes monotonicity transparent.
+
+## 4. Direct modular edges are optimal in the sparse regime
+
+The preceding class theorem represents the eventual gap at residue r as the shortest-path distance from zero to r in the directed cyclic class graph with nonzero edge j of weight
+\[
+c_j=w_j-1=d-j-h_j.
+\]
+Weights are nonnegative since w_j is the minimum price of a nonempty balanced multiset under a feasible dual.
+
+Under the second sparse condition 2(J+k)<d+1, every discounted edge (h_j>0) has weight at least d−J−k. Therefore two discounted edges cost
+\[
+2(d-J-k)>d-1,
+\]
+which exceeds the weight of every direct edge. No such path can improve a direct edge.
+
+For a path from zero to nonzero r with no discounted edges, its total weight is the sum of the integer deficits d−j. These sum to a positive integer congruent to −r modulo d, hence at least d−r, no better than the direct edge.
+
+For a path with exactly one discounted edge of class j, there are two cases. If j<r, the remaining edge deficits must sum to an integer congruent to −(r−j) modulo d, hence at least d-r+j. The total weight is at least 2d−r−h_j>d−r because h_j≤k<d. If j≥r, the total deficit before discounts is at least d−r and monotonicity gives h_j≤h_r, so the path has weight at least d−r−h_r. The direct edge has exactly that weight.
+
+These cases exhaust all paths. Thus Δ_r=d−r−h_r. This proves the eventual period formula through the previously established modular shortest-path class theorem.
+
+The direct minimizing vector for class one at C=1 has hub coordinate 1+1/d, ordinary coordinates f_i except for all leaves and the last core, whose shifts are −1. For t≡1 modulo d and t≥d+1, the coordinate difference tf−λ is a nonnegative integer vector. Column atoms fill it exactly. Therefore the class-one period is achieved already at the first scale t=d+1 and every later scale in that class.
+
+A more flexible sufficient test, usable after calculating the full class prices even for some nonsparse small cases, is
+\[
+2(d-J_*-k)>\max_{1\le r<d}(d-r-h_r),
+\]
+where J_* is the actual largest discounted class. The same path proof applies. We do not claim this test is necessary, or that direct paths are always optimal outside it.
+
+## 5. Compression families satisfy the conditions
+
+For the factorial-offset family of the modulus-compression paper, k≥3, L=k!, d=L³, c_i=1+iL and c_max=1+kL. Using L≥2k,
+\[
+\rho<\frac{\sum_i c_i}{d}
+=\frac{k}{L^3}+\frac{k(k+1)}{2L^2}
+\le\frac1{8k^2}+\frac{k+1}{8k}.
+\]
+Adding 1/(d+1) still gives less than 1/2 for every k≥3. Thus δ>1/2 and B<2(k+1). Since L≥2k and 2(k+1)(kL+1)<4k²L≤L³=d, the first sparsity condition holds. Also 2(kc_max+k)=2k²L+4k<4k²L≤d, giving the second.
+
+For the prime-window family there are k=Θ(√d/log d) selected prime leaf diagonals in a window of length O(√d), so c_max=O(√d). Then ρ≤Σc_i/d=O(1/log d), δ=1−O(1/log d), B=O(k), and kc_max=O(d/log d). Both sparse hypotheses hold for sufficiently large instances.
+
+Thus both compressed infinite families have class-one eventual gap exactly d-k−1. Their modulus savings are accompanied by a precise k-unit loss of the original sharp-base gap d−1 in that large-scale residue class. The primitive sharp target itself retains gap d−1.
+
+## Exact replay
+
+The verifier below independently computes class discounts from the full greedy formula and compares them with the sparse counting formula and modular shortest-path distances. For manageable factorial parameters it checks every class; for the larger explicit parameters it checks exact sufficient inequalities and a selection of class prices without enumerating all d classes. It also checks the explicit small star-core examples: d=4 satisfies the sparse theorem, and d=8 satisfies the more flexible actual-discount test (although it does not satisfy the uniform C sparsity assumption).
+
+```python
+from fractions import Fraction as F
+from math import factorial
+def full(d,c,j):
+    k=len(c);ell=d+1-k
+    delta=1-sum(F(v,d+v) for v in c)-F(1,d+1)
+    B=int(F(k+1)/delta)
+    best=0
+    for C in range(B+1):
+        leaf=-sum((d+v-j+v*C)//(d+v) for v in c)
+        z=-((d+1-j+C)//(d+1));core=z
+        for _ in range(ell-1):
+            # if zero, all earlier internal shifts remain zero
+            if z==0:break
+            z=-((2*d-2*j+z)//(2*d-1));core+=z
+        best=min(best,C+leaf+core)
+    return -best
+def sparse(c,j):
+    k=len(c)
+    h=max(sum(v*C>=j for v in c)+(C>=j)-C for C in range(k+1))
+    b=sorted(c+[1],reverse=True)
+    assert h==max([0]+[q-(j+v-1)//v for q,v in enumerate(b,1)])
+    return h
+def distances(d,h):
+    # compute shortest modular edge distances (all weights nonnegative)
+    w=[0]+[d-j-h[j] for j in range(1,d)]
+    D=[0]+[10**9]*(d-1)
+    for _ in range(d):
+        change=False
+        for a in range(d):
+            for j in range(1,d):
+                b=(a+j)%d
+                if D[b]>D[a]+w[j]:
+                    D[b]=D[a]+w[j];change=True
+        if not change:break
+    return D,w
+for d,c in ((4,[1]),(8,[3,5])):
+    k=len(c);h=[0]+[full(d,c,j) for j in range(1,d)]
+    assert h[1]==k and all(h[i]>=h[i+1] for i in range(1,d-1))
+    J=max((j for j in range(1,d) if h[j]),default=0)
+    D,w=distances(d,h)
+    assert 2*(d-J-k)>max(w[1:])
+    assert D==w
+    print(d,h,D)
+for k in range(3,9):
+    L=factorial(k);d=L**3;c=[1+i*L for i in range(1,k+1)]
+    delta=1-sum(F(v,d+v) for v in c)-F(1,d+1)
+    B=int(F(k+1)/delta)
+    assert max(c)*B<d and 2*(k*max(c)+k)<d+1
+    J=k*max(c)
+    # every class with a possible discount for k=3; threshold/nearby
+    # samples at larger parameters
+    js=set(range(1,min(J,d-1)+1)) if k==3 else {
+        1,2,min(c),min(c)+1,max(c),J//2,J,J+1,d-1}
+    for j in sorted(js):
+        assert full(d,c,j)==sparse(c,j)
+    assert sparse(c,1)==k and sparse(c,J+1)==0
+    print(k,d,J,len(js))
+print("universal class-one and sparse period checks passed")
+```
+
+---
+
+## Source: [dense-star-core-zero-period.md](dense-star-core-zero-period.md)
+
+Source blob: `a705def54b4a3b85aab65c7c41b8c0c2b997db8c`.
+
+# Dense star-core class paths can erase every eventual scaled gap
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact counterexample to direct-edge optimality outside the sparse regime. No external priority claim.
+
+## Result
+There is a primitive balanced multiset on seven residues modulo 452286 with integer partition optimum I(X)=1 and configuration-LP optimum L(X)=5, hence sharp support gap four. Its nonzero fractional-class minimum dual prices are (3,2,2,1). Direct class-edge weights (2,1,1,0) are not shortest distances: class 4 alone generates the class group with zero edge weight.
+
+For positive integer t, L(tX)=5t. In fact the exact **zero-gap locus** is
+\[
+ L(tX)=I(tX)\quad\Longleftrightarrow\quad t\ge24a,qquad
+ a\in\{0,1,2,3,4\},\quad a\equiv-t\pmod 5.
+\]
+Thus multiples of five always have gap zero, and the other first zero-gap scales are 24,48,72,96 for residue classes 4,3,2,1 respectively. The gap vanishes at every t≥92 (the last positive scale is 91). This refutes an unrestricted direct-edge interpretation of the earlier sparse-leaf theorem, but does not determine every positive gap below the zero thresholds.
+
+## 1. Exact lattice and dual
+Take d=5 and leaves c=(3,4). Their diagonals 8,9 are coprime; both offsets are coprime to 5. The star-core positivity parameter is
+\[
+\delta=1-3/8-4/9-1/6=1/72>0.
+\]
+The row matrix, fractional cover, and target are
+\[
+ A=\begin{pmatrix}
+9&1&0&0&0&0&0\\
+0&9&1&0&0&0&0\\
+0&0&9&1&0&0&0\\
+0&0&0&6&0&0&1\\
+0&0&0&0&8&0&3\\
+0&0&0&0&0&9&4\\
+1&0&0&0&1&1&8
+\end{pmatrix},\quad
+ f=(4,4,4,4,4,4,1)^T/5,\quad x=Af=(8,8,8,5,7,8,4)^T.
+\]
+The determinant is 2261430. The modulus m=det(A)/5=452286 and residue row
+\[
+r=(251262,424368,3102,451769,452277,452278,72)
+\]
+satisfy rA=0 and rx=0 modulo m; the gcd of r's entries and m is one. Hence the kernel of r modulo m equals the lattice AZ^7+Zx, because both have index m (x has order five modulo AZ^7). All residues are distinct and nonzero.
+
+An exact positive dual satisfying A^Ty=1 is
+\[
+ y=(5560,4966,5032,7537,6255,5560,214)^T/50254.
+\]
+Every nonempty balanced vector b=A\lambda has \(\lambda\in Z^7+Zf\), so its price \(y^Tb=\sum\lambda_i\) is a positive integer. Each column is consequently a primitive price-one configuration. The cover tf and this dual certify L(tX)=5t exactly. The replay independently enumerates every subvector of x and finds only 0,x balanced, giving I(X)=1.
+
+## 2. Exact class prices without LP numerics
+For j=1,2,3,4 let \(g_j=((5-j)/5,\ldots,(5-j)/5,j/5)\), with six ordinary coordinates. Write a class-j balanced vector as \(A(g_j+z)\), z integral and C=z_h. Its price is \(6-j+\sum z_i\).
+
+For C<0, the hub inequality gives \(z_1+z_5+z_6\ge8|C|-(3+j)\). The last core row implies z_4≥0. Any negative shift among core coordinates 2 and 3 forces a strictly positive successor of at least equal magnitude; pair them disjointly within coordinates 2 through 4. Thus \(\sum z\ge7|C|-(3+j)\ge4-j\ge0\).
+
+For C≥0, the two leaf shifts and the last core shift are each bounded below by negative floors of their own row counts. The first three core shifts, if negative, must pair with positive successors of at least their magnitude; hence the whole core sum is at least the lower bound for its last shift. This gives the lower price bound
+\[
+ Q_j(C)=6-j+C-\left\lfloor\frac{8-j+3C}{8}\right\rfloor
+ -\left\lfloor\frac{9-j+4C}{9}\right\rfloor
+ -\left\lfloor\frac{6-j+C}{6}\right\rfloor.
+\]
+For C>216, the three floor terms have sum at most 3+(71/72)C, so \(Q_j(C)>6-j\); this cannot give an improvement over z=0. The exact finite check C=0,...,216 gives lower bounds (3,2,2,1). Each is attained by an explicitly nonnegative balanced vector, respectively
+\[
+ b_1=(8,8,7,0,2,3,10),\quad b_2=(6,6,3,0,0,0,104),
+\]
+\[
+ b_3=(4,4,4,4,0,1,12),\quad b_4=(2,2,1,0,0,3,35).
+\]
+The replay verifies their exact lattice classes and prices. Hence the minima are precisely \(w=(3,2,2,1)\).
+
+The nonzero direct penalties \(w_j-1=(2,1,1,0)\) fail the triangle inequality, for instance 2+4≡1 costs 1<2. Since four generates Z/5, every class is reachable at zero cost by repeating edge four. All eventual gaps vanish.
+
+## 3. Exact zero-gap thresholds
+A zero-gap partition must consist solely of price-one balanced groups. Nonzero classes 1,2,3 have minimum price exceeding one, so only class 4 or class 0 can occur. Class-four price-one groups require C≥4: the preceding negative-C bound excludes C<0, and the explicit lower bound Q_4(C) exceeds one for C=0,1,2,3. Their hub lattice coordinate is therefore at least 4+4/5=24/5.
+
+For class zero, a price-one group has nonnegative hub lattice coordinate. Indeed if C<0, the hub row gives z_1+z_5+z_6≥8|C| and the last core shift is nonnegative. Core suffix pairing as above now gives \(\sum z≥7|C|>1\), contradiction.
+
+Let a be the least nonnegative representative of −t modulo five. The count of class-four groups in any zero-gap partition must be congruent to a modulo five, hence at least a. Summing hub lattice coordinates yields t/5≥24a/5; therefore t≥24a is necessary.
+
+For sufficiency take a copies of the price-one vector b_4. Its exact lattice coordinates are
+\[
+\lambda_4=(1,1,1,-4,-9,-9,24)^T/5.
+\]
+Then tf−a\lambda_4 is integral because 4a≡t modulo five. It is nonnegative if t≥24a: the hub coordinate is (t−24a)/5; ordinary coordinates are (4t−a)/5 or larger. Fill this difference with column atoms. The resulting partition has total dual price 5t and consists solely of price-one groups. Thus it has exactly 5t groups, proving zero gap. This proves the full zero-gap locus, including its least threshold in each residue class.
+
+## 4. Exact standalone replay
+```python
+from fractions import Fraction as F
+from itertools import product, permutations
+from math import gcd
+A=[[9,1,0,0,0,0,0],[0,9,1,0,0,0,0],
+   [0,0,9,1,0,0,0],[0,0,0,6,0,0,1],
+   [0,0,0,0,8,0,3],[0,0,0,0,0,9,4],
+   [1,0,0,0,1,1,8]]
+r=[251262,424368,3102,451769,452277,452278,72]
+m=452286
+def dot(a,b):return sum(x*y for x,y in zip(a,b))
+def mv(a,v):return [dot(row,v) for row in a]
+f=[F(4,5)]*6+[F(1,5)]
+x=mv(A,f)
+assert x==[8,8,8,5,7,8,4]
+det=0
+for p in permutations(range(7)):
+    sign=(-1)**sum(p[i]>p[j] for i in range(7) for j in range(i+1,7))
+    term=sign
+    for i in range(7):term*=A[i][p[i]]
+    det+=term
+assert det==5*m and gcd(*r,m)==1
+assert len(set(r))==7 and min(r)>0
+assert all(dot(r,col)%m==0 for col in zip(*A))
+assert dot(r,x)%m==0
+y=[F(a,50254) for a in [5560,4966,5032,7537,6255,5560,214]]
+assert min(y)>0 and all(dot(y,col)==1 for col in zip(*A))
+assert dot(y,x)==5
+# Independent complete primitive check.
+hits=[]
+for b in product(*(range(int(v)+1) for v in x)):
+    if dot(r,b)%m==0:hits.append(b)
+assert hits==[(0,)*7,tuple(x)]
+assert 1-F(3,8)-F(4,9)-F(1,6)==F(1,72)
+def Q(j,C):
+    return 6-j+C-(8-j+3*C)//8-(9-j+4*C)//9-(6-j+C)//6
+w=[min(Q(j,C) for C in range(217)) for j in range(1,5)]
+assert w==[3,2,2,1]
+assert all(Q(4,C)>1 for C in range(4))
+Z=[[0,0,0,-1,-1,-1,1],[0,0,0,-3,-6,-7,14],
+   [0,0,0,0,-1,-1,1],[0,0,0,-1,-2,-2,4]]
+B=[[8,8,7,0,2,3,10],[6,6,3,0,0,0,104],
+   [4,4,4,4,0,1,12],[2,2,1,0,0,3,35]]
+for j,z,b,price in zip(range(1,5),Z,B,w):
+    g=[F(5-j,5)]*6+[F(j,5)]
+    lam=[a+c for a,c in zip(g,z)]
+    assert mv(A,lam)==b and min(b)>=0
+    assert dot(r,b)%m==0 and dot(y,b)==price
+lam4=[F(q,5) for q in [1,1,1,-4,-9,-9,24]]
+assert mv(A,lam4)==B[-1]
+for t in range(1,501):
+    a=(-t)%5
+    z=[t*u-a*v for u,v in zip(f,lam4)]
+    assert all(q.denominator==1 for q in z)
+    assert (min(z)>=0)==(t>=24*a)
+    if min(z)>=0:
+        assert sum(z)+a==5*t
+        assert [u+a*v for u,v in zip(mv(A,z),B[-1])]==[t*u for u in x]
+print("PASS: exact lattice, primitive box, class minima and zero-gap filler")
+```
+
+## RIP-13 next question
+Can an admissible dense star-core family attain a price-one class of coprime residue for arbitrarily large d, so the eventual zero-gap collapse coexists with an unbounded primitive sharp gap? Evidence gate: explicit unbounded admissible parameter sequence with exact price-one witness and gcd(class,d)=1, or a proved obstruction. Next executable action: use the three-floor condition for price-one classes j near d−1, scan admissible d and offsets, then isolate a number-theoretic pattern or an obstruction.
+
+---
+
+## Source: [price-one-six-candidate-sharp-collapse.md](price-one-six-candidate-sharp-collapse.md)
+
+Source blob: `3f19601e64582b1618f62bff648a4b15251a6450`.
+
+# Six-candidate classification of price-one classes in dense star-core lattices
+**Group 13 collective research credit · Working paper · December 24, 2026.** Exact structural restriction, bounded census, and a sharp primitive gap of 1414 with eventual zero gap. No claim of an infinite sequence or external priority.
+
+## Results
+For an admissible star-core construction with denominator d≥16, the only possible nonzero fractional class containing a price-one balanced group is j=d−1. Its existence is equivalent to an explicitly checkable floor-sum identity at one of just six possible integer parameters:
+\[
+ n\in\{d,d+1,d+2,2d+1,2d+2,2d+3\},
+ \qquad \sum_i\left\lfloor\frac{c_i n+1}{d+c_i}\right\rfloor+
+ \left\lfloor\frac{n+1}{d+1}\right\rfloor=n.
+\tag{1}
+\]
+Moreover every offset in a feasible instance of (1) must have leaf remainder in {0,...,6} upon division of c_i n+1 by d+c_i.
+
+Since d−1 generates the entire class group, (1) is also equivalent to the scaled gap eventually vanishing in every residue class. An exact census of all d=16,...,10000 finds just one admissible tuple (d,n,c) up to permutation of leaves:
+\[
+d=1415,\qquad n=2831,\qquad (c_1,c_2,c_3)=(241,1004,1106).
+\]
+This gives a primitive target with sharp gap d−1=1414 on d+2=1417 distinct support residues, but eventual gap zero at every large scale. It is a finite witness, not proof of unbounded primitive gap coexisting with eventual collapse.
+
+## 1. Class-price lower bound
+Recall d=s−2, k leaf offsets 0<c_i<d, pairwise coprime leaf diagonals d+c_i, gcd(c_i,d)=1, and
+\[
+ \delta=1-\sum_i\frac{c_i}{d+c_i}-\frac1{d+1}>0.
+\]
+The star-core matrix A and fractional cover f have ordinary entries (d−1)/d and hub entry 1/d. The target x=Af is primitive, L(X)=d, and a strictly positive rational dual assigns every nonempty balanced vector positive integral price. Write a class j vector as A(g_j+z), with ordinary g_j=1−j/d, hub g_j=j/d and z integral. Its cost is d+1−j+Σz.
+
+As in the exact class-minimum theorem, negative hub shift C=z_h<0 cannot strictly improve the all-zero shift, whose price d+1−j≥2 for nonzero class j. For C≥0 the leaf and last core row inequalities and the core pairing bound give the lower price
+\[
+d-j-k+C-\sum_i\left\lfloor\frac{c_i C-j}{d+c_i}\right\rfloor
+-\left\lfloor\frac{C-j}{d+1}\right\rfloor.
+\]
+Using the real upper bound on the floors and
+\[
+ S:=\sum_i\frac1{d+c_i}+\frac1{d+1}=\frac{k+\delta}{d},
+\]
+this price is at least d−j−k+δ C+jS, which is strictly greater than (d−j)(1−k/d). Distinct offsets and d+c_i<2d imply
+\[
+ 1>\sum_i\frac{c_i}{d+c_i}>\frac{k(k+1)}{4d}.
+\]
+Thus for d≥16, k<d/2 (if k≥d/2 then k(k+1)>4d). If j≤d−2, the price is strictly greater than one. Therefore only j=d−1 remains.
+
+## 2. Restricting the hub parameter to six candidates
+In class d−1 the internal core row counts are two. Set n=C+1≥1, and introduce the nonnegative quotients and remainders
+\[
+c_i n+1=(d+c_i)q_i+R_i,\qquad
+ n+1=(d+1)q_0+R_0.
+\]
+The lower price from the leaf and final-core constraints is 1+n−Σ_i q_i−q_0. Since
+\[
+\sum_i q_i+q_0
+=n(1-\delta)+\sum_i\frac{1-R_i}{d+c_i}+\frac{1-R_0}{d+1}
+\le n(1-\delta)+S<n+1,
+\]
+it is at most n. Hence a price-one vector must attain all bounds exactly and satisfy Σq_i+q_0=n.
+
+In particular its last core shift is −q_0, and all preceding core shifts sum to zero. Every negative preceding-core shift −a requires its successor to be at least (2d−1)a−2>a. Such disjoint negative-positive pairs have strictly positive total. A negative shift immediately preceding the final-core shift is impossible because the latter is nonpositive. Therefore sum zero forces every preceding-core shift to vanish. The penultimate row then gives q_0≤2, hence n≤3d+1.
+
+The floor equality also implies
+\[
+ n\delta=\sum_i\frac{1-R_i}{d+c_i}+\frac{1-R_0}{d+1}>0.
+\tag{2}
+\]
+A zero leaf remainder means d+c_i divides dn−1. Pairwise coprimality and n≤3d+1 imply at most two zero leaf remainders, since three denominators have product at least (d+1)^3>dn−1. If R_0≥3 then its negative term in (2) has magnitude at least 2/(d+1), canceling or exceeding the contribution of the at most two zero leaves. All other terms are nonpositive. Thus R_0≤2. Together with q_0∈{0,1,2}, this gives n=q_0(d+1)+R_0−1. The only positive choice with q_0=0 is n=1, for which all quotients are zero and their sum is not n. The six remaining values are exactly the stated set.
+
+The sum of positive terms in (2) is at most 3/(d+1). Consequently each leaf remainder satisfies
+\[
+ R_i-1<\frac{3(d+c_i)}{d+1}<6,
+\]
+so R_i≤6. Equivalently each candidate leaf diagonal D_i=d+c_i must divide one of the seven integers dn−1+R with 0≤R≤6.
+
+Conversely, suppose admissible offsets satisfy (1) at one of the six candidates. Take C=n−1, leaf shifts −q_i, last core shift −q_0, and all other shifts zero. The leaf and last core counts are the remainders. Since q_0≤2, every internal core count is nonnegative. The hub count is
+\[
+E+d-1+(d+E)(n-1)-\sum_iq_i\ge0,
+\]
+where E=k+1, because Σq_i≤n and n≥d. The vector is balanced by the lattice class identity and has price 1+n−Σq_i−q_0=1. This proves necessity and sufficiency.
+
+A price-one class d−1 gives a zero weight generating edge in the modular shortest-path class theorem, hence all eventual distances vanish. Conversely if all eventual distances vanish, some nonzero class must have a zero weight edge, because all edge weights are nonnegative integers. The equivalence follows.
+
+## 3. A large exact witness and its full zero-gap locus
+Take d=1415, leaves (241,1004,1106), n=2831. The three diagonals are (1656,2419,2521), pairwise coprime and each coprime to d. The exact positivity parameter is
+\[
+\delta=61/1262347893>0.
+\]
+The leaf quotient/remainder pairs are (412,0),(1175,0),(1242,5); the final core pair is (2,0). The quotient sum is 2831 exactly. The star-core theorem therefore gives a primitive balanced target on 1417 distinct support residues with I=1,L=1415, while the price-one class 1414 guarantees eventual zero gap. The modulus is specified exactly (without writing its thousands of decimal digits) by
+\[
+m=\frac{(1656)(2419)(2521)(2829)^{1412}(1416)(1419-\rho)
+ +(1656)(2419)(2521)(-1)^{1413}}{1415},
+\]
+where \(\rho=241/1656+1004/2419+1106/2521\).
+Here ℓ=1413 and E=4.
+
+For this tuple the other five allowed n values fail the quotient identity, as checked below. Thus the minimum hub coordinate of a nonzero-class price-one group is C+(d−1)/d=n−1/d. A zero-class price-one group cannot have a negative hub coordinate: the hub row and the preceding core pairing bound would give price at least (d+E−1)|C|>1.
+
+Let a=(-t) mod d, least nonnegative representative. Any zero-gap partition of tX uses at least a price-one groups of class d−1, so t/d≥a(n−1/d), i.e. t≥(dn−1)a. Conversely a copies of the exhibited price-one vector leave nonnegative integral lattice coordinates tf−aλ whenever t≥(dn−1)a. Indeed all ordinary λ coordinates are ≤1/d and its hub coordinate is n−1/d; the class comparison ensures integrality. Column atoms fill this residual. Hence the exact zero-gap locus is
+\[
+ L(tX)=I(tX)\iff t\ge4005864,((-t)\bmod 1415).
+\]
+The eventual collapse is genuine; it is not a conjectural asymptotic approximation.
+
+## 4. Bounded exact census
+For each d=16,...,10000 and each of its six n candidates, we form the complete candidate offset set either by factoring the seven integers dn−1+R, R=0,...,6, or independently by direct remainder checks on every integer 1≤c<d. Both methods then require gcd(c,d)=1 and enumerate pairwise-coprime diagonal subsets, pruning whenever the sum of slopes violates δ>0 or quotient sum exceeds n. Quotients are positive since n≥d and c≥1. The exact rational search yields just the tuple above.
+
+The independent direct-remainder run examined 262967 candidate offsets in total. It returned only (1415,2831,[241,1004,1106],61/1262347893). No claim is made for d outside the checked interval except the general six-candidate theorem.
+
+### Standalone reference verifier
+Requires Python with SymPy for fast integer divisor enumeration. Set DIRECT=True for an independent pure-Python direct candidate search (slower); the reported independent census used a compiled C++ direct candidate loop followed by the same exact rational subset recursion.
+```python
+from fractions import Fraction as F
+from math import gcd
+DIRECT=False
+if not DIRECT:
+    from sympy import divisors
+def ns(d):return (d,d+1,d+2,2*d+1,2*d+2,2*d+3)
+def candidates(d,n):
+    if DIRECT:
+        return [c for c in range(1,d) if gcd(c,d)==1
+                and (c*n+1)%(d+c)<=6]
+    return sorted({int(D-d) for R in range(7)
+                   for D in divisors(d*n-1+R)
+                   if d<D<2*d and gcd(int(D),d)==1})
+hits=[];total=0
+for d in range(16,10001):
+    for n in ns(d):
+        c=candidates(d,n);total+=len(c)
+        def rec(i,ch,delta,q):
+            if q==n:
+                assert ch and delta>0
+                hits.append((d,n,ch,delta));return
+            if q>n:return
+            for j in range(i,len(c)):
+                v=c[j]
+                if any(gcd(d+v,d+a)!=1 for a in ch):continue
+                dd=delta-F(v,d+v)
+                if dd>0:
+                    rec(j+1,ch+[v],dd,q+(v*n+1)//(d+v))
+        rec(0,[],1-F(1,d+1),(n+1)//(d+1))
+assert total==262967
+assert hits==[(1415,2831,[241,1004,1106],F(61,1262347893))]
+d,n,c,delta=hits[0]
+assert [(divmod(v*n+1,d+v)) for v in c]==[(412,0),(1175,0),(1242,5)]
+assert divmod(n+1,d+1)==(2,0)
+assert [N for N in ns(d) if sum((v*N+1)//(d+v) for v in c)
+        +(N+1)//(d+1)==N]==[n]
+assert d*n-1==4005864
+print("PASS",total,hits)
+```
+
+## RIP-13 continuation
+Evidence required: an unbounded admissible sequence satisfying the exact quotient identity or a rigorous global obstruction. Next executable action: exploit the witnessed remainder pattern (0,0,5;0) to derive integer equations for the two coprime divisors of dn−1 and the third divisor of dn+4, then search for a parameterization or prove no nontrivial infinite affine family.
+
+Can the six-candidate condition yield an infinite family of admissible star-core denominators with price-one class d−1, or does its near-critical divisibility impose a finite upper bound?
+
+---
+
+## Source: [rooted-forest-branch-obstruction.md](rooted-forest-branch-obstruction.md)
+
+Source blob: `9f798c7b7523ea35170e50cc78b82a557c4f4ac4`.
+
+# Branching obstruction extends the two-path sharp-gap optimum to rooted unit forests
+
+**Group 13 collective research credit — structural addendum.** Restricted model: complementary numerator profile at denominator d=s−2; s positive distinct residue coordinates; at most two nonzeros in each nonnegative relation column; after the witness-diagonal identification, each off-diagonal entry is a unit and the directed support is acyclic. No global modulus optimum, no weighted non-unit claim, no live data.
+
+## 1. The witness diagonal and forest structure
+
+Let x=A f be primitive, with f_i=1−h_i/d and complementary h multiset {a,d−a,1,…,1}, gcd(a,d)=1. Each column is a nonzero balanced relation on at most two coordinates. Since x uses s≥4 distinct positive coordinates, no column can fit under x (it would be a proper balanced subvector). Thus each column i has a witness row where A_ri>x_r. For any two distinct indices the coefficient sum f_i+f_j is at least one: the two special deficits sum d, and any special deficit plus an ordinary one is at most d. If two columns exceeded x at the same row, their fractional contributions alone would exceed x there, contradiction. Thus the s columns have distinct witness rows. Relabel rows to put the witnesses on the diagonal, with positive diagonal D_i>x_i≥1.
+
+A column may have at most one other nonzero entry. In this note that entry, if present, is one, and its directed edge is from the witness row to the other row. Assume this graph has no directed cycles and its weak components are trees. Each connected component has one sink/root, and edges are directed from child to its parent. Row i has equation
+~~~text
+(A λ)_i = D_i λ_i + sum_(j child of i) λ_j.
+~~~
+Let q_i be the number of children. The matrix is triangular in child-before-parent order, determinant P=product D_i. The positive integer target x=A f satisfies
+~~~text
+D_i h_i + sum_(j child of i) h_j ≡ 0 (mod d),
+D_i h_i + sum_(j child of i) h_j ≥ (q_i+1)d
+~~~
+because x_i<D_i. A leaf (no children) has D_i divisible by d, so D_i≥d.
+
+Suppose the exact relation lattice Aℤˢ+ℤx has a cyclic quotient, as required for a single exact residue representation. The class of x has order d because f has least denominator d, so its index is P/d. For any prime p|d, before adjoining x each leaf row is zero mod p (only its diagonal entry exists), so the rank defect is at least the number of leaves. Adding x can reduce that defect by at most one. A cyclic quotient requires defect at most one. Thus **the forest has at most two leaves in total**.
+
+Any rooted tree has at least one leaf, and its excess child count above one on internal rows equals number of leaves minus one. Consequently this forest is either one path, two disjoint paths, or one connected Y tree (two leaves and exactly one branch row with two children; all other internal rows have one child). The first two cases were solved by the preceding two-path construction. It remains to exclude a Y improvement.
+
+## 2. Unary-diagonal obstruction survives branching
+
+Every unary row has D_i>d if the target is primitive, even in a Y tree. Indeed if D_i≤d, h_i must be a special value H>1 and its child ordinary: an ordinary row needs D_i≥d+1; a complementary special child gives D_i≡1 mod d and D_i≥2. Let j=H^(-1) mod d. Its low diagonal is precisely d−j.
+
+In fractional class j f choose λ_i=−1/d at this deficient row, put λ=1/d at the other special, and λ=(d−j)/d on ordinary coordinates. These choices are the fractional parts of j f except for the negative integer shift at i. They obey λ≤f. At the deficient row the one child cancels D_i λ_i exactly. At its parent, if there is one, the negative −1/d is outweighed by that row's own positive diagonal term, at least 2/d; any other child contributions are nonnegative. All other rows are positive. Hence Aλ is a nonempty proper integer balanced subvector of x, contradicting primitivity. Thus every unary diagonal exceeds d.
+
+## 3. No primitive Y can improve the two-path determinant bound
+
+**Theorem.** In the stated rooted unit-forest class, a primitive target with cyclic augmented quotient cannot have modulus smaller than the explicit optimum of the two-path forest construction. In a Y topology the determinant is strictly larger than some two-path comparison product.
+
+**Proof.** Write B for the unique branch row with two child rows. Consider cutting one incoming edge at B. The corresponding child column loses its off-diagonal entry, and its determinant diagonal is unchanged. The graph becomes two paths, with the same two leaves. We will choose a remaining child and a new branch diagonal equal to the smallest unit-path diagonal greater than d compatible with that child's numerator. This new diagonal will be strictly smaller than D_B whenever the original Y is primitive. Thus the path-forest lower bound on determinant products applies to a strictly smaller product, even if the comparison matrix is not itself cyclic-quotient.
+
+**Ordinary branch.** If h_B=1 and child numerators are B₁,B₂, the strict row inequality requires D_B≥3d−B₁−B₂. Keeping child 1 requires the minimal unary diagonal U=2d−B₁>d. Then D_B−U≥d−B₂≥1. The same works keeping child 2.
+
+**Special branch.** Let h_B=H>1 and j=H^(-1) mod d. Choose the same fractional-class vector λ as in Section 2, negative −1/d at B, other special +1/d, ordinary (d−j)/d. All coordinates satisfy λ≤f. The scaled sum of child contributions at B is
+~~~text
+T = 2(d−j)       if both children are ordinary,
+T = d−j+1       if one child is the complementary special.
+~~~
+These cases exhaust the complementary numerator profile. By the row congruence D_B≡T mod d. If D_B≤T, then the branch row of Aλ is nonnegative. Every other row is also nonnegative: only the parent of B, if present, sees the negative child term −1/d, and its own positive diagonal contribution is at least 2/d. Thus Aλ is again a proper nonempty integer balanced subvector of x, contradicting primitivity. The properness also follows directly from A invertible and λ distinct from both zero and f. Hence D_B>T and by congruence D_B≥T+d.
+
+Keep an ordinary child (at least one exists). The minimum unary diagonal >d compatible with its numerator is U=2d−j. If both children were ordinary, D_B≥3d−2j>2d−j. If the other child was complementary, D_B≥2d−j+1>2d−j. Again the cut strictly reduces the diagonal.
+
+All remaining unary rows already exceed d by Section 2; leaves have diagonals at least d. The cut product therefore meets the purely arithmetic two-path lower bound: reconnect the two paths by adding the two cyclic wraparound positions at their leaf rows, whose minimal cyclic diagonals are at most 2d−1. For the same complementary profile, the cyclic product is at least the previously proven adjacent-pair minimum P_min. The path product is consequently at least d² P_min/(2d−1)², and the original Y product is strictly larger. Dividing by d gives a strict lower bound above the attained two-path modulus d P_min/(2d−1)². Neither cyclicity nor primitivity of the cut comparison itself was needed for this arithmetic lower bound. ∎
+
+Together with the leaf-count argument, this extends the exact restricted optimum from disjoint paths to **all acyclic rooted unit-weight witness forests** under the complementary least-denominator assumptions. It does not address directed cycle components, off-diagonal weights above one, other deficit profiles, or higher denominators.
+
+## 4. Independent bounded checks
+
+The verifier tests the local branch inequalities for every available ordered triple of complementary-profile numerator values at d=2,…,60. It uses the least permitted integral diagonal and two further increases by d. All 39,771 cases satisfy exactly one of the following verified conclusions:
+
+- 21,711 ordinary-branch cases have a strictly smaller permitted unary diagonal after cutting.
+- 12,202 special-branch cases exceed the witness threshold and have a strictly smaller permitted unary diagonal.
+- 5,858 special-branch cases lie at or below the exact balanced-subvector threshold.
+
+Additionally, 27,888 complete synthetic Y matrices across d=3,…,12 and three arm-length arrangements, every pair placement and two branch diagonal choices, were checked. In 1,176 cases the verifier constructs the full proper balanced subvector explicitly, checks integrality and every component of its inclusion in x, and independently solves the triangular equations to verify the fractional coordinate vector. The remaining 26,712 matrices satisfy the strict branch-cut diagonal reduction. These finite checks supplement the all-parameter proof. No objective performance or global modulus optimum is implied.
+
+## Next falsifiable question
+
+Can **non-unit positive off-diagonal weights in an acyclic witness forest** lower the optimum while preserving the exact cyclic quotient and primitive residual? For ordinary rows, higher weights increase the elementary row-cost lower bound, and special rows still have an inverse-class witness candidate. But if its negative coordinate feeds a parent through a large weight, the parent row may become negative and the previous obstruction proof can fail. The best next question is whether the parent strict-witness inequalities restore the necessary nonnegativity, or whether a small explicit weighted forest defeats the unit-weight determinant bound.
+
+Evidence required: exact finite cyclic quotient, distinct labels, positive full dual, independent primitive residual verification, and a strictly smaller determinant, or a universal weighted-parent witness/nonnegativity theorem. Next executable action: enumerate small positive weighted parent edges with exact row congruences, prioritize low products that satisfy the mod-prime cyclic criterion, and test all lattice fractional classes by triangular recursion. This is an unresolved direction, not a claimed improvement.
+
+## Appendix: standalone local/full synthetic verification
+
+Python 3 standard library only. The recorded counts are exact.
+
+~~~python
+import itertools,math,json
+from collections import Counter
+from fractions import Fraction
+
+def solve(ch,D,y):
+    z=[]
+    for i,ds in enumerate(ch):z.append((Fraction(y[i])-sum(z[k] for k in ds))/D[i])
+    return z
+
+def proper(d,h,D,ch,b):
+    a=h[b];j=pow(a,-1,d);z=[(-j*t)%d for t in h];z[b]=-1
+    y=[]
+    for i,ds in enumerate(ch):
+        w=D[i]*z[i]+sum(z[k] for k in ds);assert w%d==0;y.append(w//d)
+    x=[D[i]+len(ds)-(D[i]*h[i]+sum(h[k] for k in ds))//d for i,ds in enumerate(ch)]
+    assert any(y) and y!=x and all(0<=v<=w for v,w in zip(y,x))
+    assert all(q==Fraction(t,d) for q,t in zip(solve(ch,D,y),z))
+    return y
+
+def main():
+    S=Counter()
+    # local branch proof, every possible ordered triple of profile positions, no Y shape needed.
+    for d in range(2,61):
+        for a in range(1,d):
+            if math.gcd(a,d)!=1:continue
+            h=[a,d-a]+[1]*d
+            triples=set(itertools.permutations(h,3))
+            for H,B,C in triples:
+                # permutations of values with positions: Python permutations correctly limits multiplicity
+                lo=max(2,(3*d-B-C+H-1)//H);r=(-(B+C)*pow(H,-1,d))%d
+                D0=lo+(r-lo)%d
+                for D in (D0,D0+d,D0+2*d):
+                    S['local_cases']+=1
+                    if H==1:
+                        U=2*d-B;assert D>U;S['ordinary_cut']+=1
+                    else:
+                        j=pow(H,-1,d)
+                        assert (B,C)==(1,1) or sorted((B,C))==[1,d-H]
+                        T=(2*(d-j) if B==C==1 else d-j+1)
+                        assert (D-T)%d==0
+                        if D<=T:S['special_witness_threshold']+=1
+                        else:
+                            U=2*d-j;assert D>U;S['special_cut']+=1
+    # exact full-row witness checks on a representative family of Y shapes,
+    # for every placement of the complementary pair and minimum/larger diagonals.
+    for d in range(3,13):
+        n=d+2
+        for l1,l2 in ((1,1),(1,2),(2,2)):
+            t=n-l1-l2-1
+            if t<0:continue
+            b=l1+l2;ch=[[] for _ in range(n)]
+            for k in range(l1-1):ch[k+1].append(k)
+            ch[b].append(l1-1)
+            for k in range(l1,b-1):ch[k+1].append(k)
+            ch[b].append(b-1)
+            for k in range(b,n-1):ch[k+1].append(k)
+            for a in range(1,d):
+                if math.gcd(a,d)!=1:continue
+                for i,j in itertools.permutations(range(n),2):
+                    h=[1]*n;h[i]=a;h[j]=d-a;D=[]
+                    for k,ds in enumerate(ch):
+                        nxt=sum(h[z] for z in ds);lo=max(2,((len(ds)+1)*d-nxt+h[k]-1)//h[k]);r=(-nxt*pow(h[k],-1,d))%d
+                        D.append(lo+(r-lo)%d)
+                    for extra in (0,d):
+                        DD=D[:];DD[b]+=extra;H=h[b];S['full_cases']+=1
+                        if H>1:
+                            z=pow(H,-1,d);T=sum((-z*h[k])%d for k in ch[b])
+                            if DD[b]<=T:
+                                proper(d,h,DD,ch,b);S['explicit_full_witnesses']+=1;continue
+                            U=2*d-z
+                        else:U=2*d-h[ch[b][0]]
+                        assert DD[b]>U;S['full_cut_checks']+=1
+    print(json.dumps(dict(S),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "local_cases": 39771,
+  "ordinary_cut": 21711,
+  "special_cut": 12202,
+  "special_witness_threshold": 5858,
+  "full_cases": 27888,
+  "full_cut_checks": 26712,
+  "explicit_full_witnesses": 1176
+}
+~~~
+
+---
+
+## Source: [weighted-rooted-forest-unit-obstruction.md](weighted-rooted-forest-unit-obstruction.md)
+
+Source blob: `a7e800f9954b06c0671b9b51eeb28a0b8bd379a9`.
+
+# Positive edge weights cannot improve the complementary-profile rooted-forest optimum
+
+**Group 13 mathematical research grid — exact structural addendum.** Scope: acyclic diagonal-witness rooted forests, at most two nonnegative entries per relation column, complementary least-denominator d=s−2 profile, positive primitive target and exact cyclic quotient after adjoining x. This extends the preceding unit-weight branching obstruction to arbitrary positive integer shared-edge weights. No global modulus claim, no live or archived target data.
+
+## 1. Setup and leaf obstruction
+
+As in the preceding proof, every relation column must exceed the positive primitive target x in some row. Complementary fractional coefficients have pairwise sums at least one, so these witnesses are distinct and can be made diagonal by row permutation. Write A's diagonal D_i and at most one additional positive integer weight W_i in the designated parent row of column i. Assume the directed graph is acyclic (hence its components are rooted trees). Row i has children C_i and
+~~~text
+(Aλ)_i = D_i λ_i + Σ_(k∈C_i) W_k λ_k.
+~~~
+Take h=(a,d−a,1,…,1), gcd(a,d)=1, f=1−h/d, x=A f integral and positive with x_i<D_i. The strict row inequality is equivalently
+~~~text
+D_i h_i ≥ d + Σ_(k∈C_i) W_k(d−h_k).
+~~~
+Also D_i h_i+Σ W_k h_k is divisible by d. All h_i are units modulo d.
+
+Leaf rows (no children) have D_i divisible by d. At any prime p|d they are zero rows of A mod p; their count is a lower bound for the raw prime-field defect. Since adjoining x lowers that defect by at most one, a cyclic augmented quotient requires at most two leaves in the entire forest. Thus one path, two paths, or a connected Y are the only topologies, even with arbitrary positive weights.
+
+## 2. Exact weighted-parent obstruction
+
+Suppose i is a special nonordinary row with numerator H=h_i>1 and at least one child. Let j=H^(-1) mod d, and define λ in fractional class j f by replacing the coordinate at i with −1/d, leaving the other special coordinate +1/d and every ordinary coordinate (d−j)/d. Then λ≤f coordinatewise. Define scaled child contribution
+~~~text
+T = Σ_(k∈C_i) W_k ((−j h_k) mod d).
+~~~
+The row congruence implies D_i≡T modulo d: multiply D_i H+Σ W_k h_k≡0 by j. If D_i≤T, the witness row y_i=(T−D_i)/d is nonnegative. All rows other than i and its parent have only positive λ contributions, hence nonnegative.
+
+The subtlety with non-unit weights is the parent p of i, if present: its row has the negative contribution −W_i/d. But its own strictly witnessed row inequality gives
+~~~text
+D_p h_p ≥ d + W_i(d−H).
+~~~
+If the parent is ordinary, h_p=1 and D_p>W_i; its λ_p=(d−j)/d≥1/d. If the parent is the complementary special, h_p=d−H and dividing the same inequality gives D_p>W_i; its λ_p=1/d. These are the only possibilities, since H>1 and the other nonordinary value, if present, is its complement. Thus D_p λ_p>W_i/d in both cases, and the weighted negative contribution is harmless. All other child contributions are nonnegative. If i has no parent there is no such row to check.
+
+It follows that D_i≤T produces a nonnegative proper nonempty integer balanced subvector y=Aλ≤A f=x. Integrality and balance follow from λ∈ℤ^s+ℤf; properness and nonemptiness follow from invertibility and λ≠0,f. Primitivity therefore forces
+~~~text
+D_i ≥ T+d
+~~~
+by its congruence. This is an exact obstruction for arbitrary positive parent and child weights, not a heuristic about small weights.
+
+## 3. Unit-reduction determinant theorem
+
+**Theorem.** In the stated rooted weighted-forest subclass, the exact smallest modulus attaining the primitive sharp complementary-profile gap is the preceding unit-weight two-path forest minimum. Arbitrary positive off-diagonal weights cannot improve it.
+
+**Proof.** For an ordinary nonleaf row i, the strict witness inequality gives
+~~~text
+D_i ≥ d + Σ W_k(d−h_k) ≥ 2d−h_j
+~~~
+for any retained child j (all W_k≥1). The last value is precisely the least unary diagonal >d for a unit edge to child numerator h_j. For a special nonleaf row H, the previous theorem gives D_i≥d+T. Keeping one selected child with weight reduced to one requires the unit unary diagonal
+~~~text
+U_i = d + ((−H^(-1) h_j) mod d),
+~~~
+whose residue is nonzero because each h_j is a unit. Since the corresponding term of T has weight at least one, U_i≤D_i. For a leaf the minimal diagonal d is also no larger than D_i.
+
+There are at most two leaves. In the Y case remove one incoming branch edge, yielding two disjoint paths; other cases already consist of one or two paths. Replace every off-diagonal weight by one and every diagonal by the corresponding minimum unary or leaf value just derived. The resulting product cannot exceed the original P. It is not necessary for this comparison forest itself to have cyclic quotient: the preceding two-path determinant lower bound holds for every arrangement of complementary deficits and minimal unit-path diagonals, independent of that extra restriction. The attained two-path construction meets this arithmetic lower bound, with exact cyclic quotient, primitive residual and positive dual. Therefore no original weighted forest has a smaller modulus P/d. ∎
+
+This extends the restricted optimum all the way through positive weighted **acyclic** witness forests. The proof says nothing about components with directed cycles, non-complementary profiles, larger denominators, additional relation generators, or columns touching more than two rows.
+
+## 4. Exact bounded verification
+
+Use 5,600 deterministic synthetic rooted forests across d=3,…,30, with one path, two paths or a Y; complementary deficits permuted; positive parent weights sampled in 1,…,9; and diagonals chosen at or above the least integral strict-witness condition (additional multiples of d allowed).
+
+- 2,925 cases have a special nonleaf row at or below its exact witness threshold. The verifier explicitly constructs the proper balanced subvector and checks its full integer coordinate box. Independent triangular solving recovers the asserted fractional class.
+- 2,675 have no such deficient special row. Every row's minimum unit-reduced diagonal is verified no larger, and the comparison product no larger.
+
+All checks passed. The proof above, rather than finite sampling, establishes the all-parameter restricted optimum. No cyclicity or actual LP gap is asserted for these generic sampled input matrices; they are controls of the local obstruction/product comparison only.
+
+## Next falsifiable question
+
+Can a **directed cycle with trees attached, or a mixture of one cyclic and one rooted component**, lower the complementary-profile optimum? Unlike the acyclic case, a weighted cycle can introduce determinant cancellation between two cycle permutations, so a diagonal-wise lower bound is not enough. Required evidence: an exact product-minus-cycle determinant identity and mod-prime cyclic quotient certificate after adjoining x, plus primitive residual and positive LP dual; otherwise an inequality showing cancellation cannot offset the weighted-row constraints in the allowed topology. Next executable action: enumerate the smallest unicyclic witness graphs with one/two sources, compare determinant cancellations and exact lattice-box primitivity against the attained two-path bound. This is unresolved here.
+
+## Appendix: exact synthetic verifier
+
+Run Python 3 standard library only. No archived or live target data.
+
+~~~python
+import itertools,math,random,json
+from fractions import Fraction
+from collections import Counter
+
+def run():
+    rng=random.Random(20261224);S=Counter()
+    for d in range(3,31):
+      n=d+2
+      for trial in range(200):
+        a=rng.choice([i for i in range(1,d) if math.gcd(i,d)==1]);h=[a,d-a]+[1]*d;rng.shuffle(h)
+        # one path, two paths, or two-leaf Y; parent indices larger than children.
+        shape=trial%3;p=[None]*n
+        if shape==0:
+            for i in range(n-1):p[i]=i+1
+        elif shape==1:
+            cut=rng.randrange(n-1)
+            for i in range(n-1):
+                if i!=cut:p[i]=i+1
+        else:
+            l=rng.randrange(1,n-1);k=rng.randrange(1,n-l);b=l+k
+            for i in range(l-1):p[i]=i+1
+            p[l-1]=b
+            for i in range(l,b-1):p[i]=i+1
+            p[b-1]=b
+            for i in range(b,n-1):p[i]=i+1
+        w=[rng.randrange(1,10) for i in range(n)];ch=[[] for i in range(n)]
+        for j,i in enumerate(p):
+            if i is not None:ch[i].append(j)
+        D=[]
+        for i,ds in enumerate(ch):
+            total=sum(w[j] for j in ds);nxt=sum(w[j]*h[j] for j in ds)
+            lo=max(2,((total+1)*d-nxt+h[i]-1)//h[i]);r=(-nxt*pow(h[i],-1,d))%d
+            D.append(lo+(r-lo)%d+rng.randrange(3)*d)
+        x=[D[i]+sum(w[j] for j in ds)-(D[i]*h[i]+sum(w[j]*h[j] for j in ds))//d for i,ds in enumerate(ch)]
+        assert all(0<v<D[i] for i,v in enumerate(x))
+        S['fixtures']+=1;blocked=False
+        for i,ds in enumerate(ch):
+            if h[i]==1 or not ds:continue
+            j=pow(h[i],-1,d);T=sum(w[k]*((-j*h[k])%d) for k in ds)
+            assert (D[i]-T)%d==0
+            if D[i]<=T:
+                z=[(-j*v)%d for v in h];z[i]=-1
+                y=[]
+                for k,cs in enumerate(ch):
+                    num=D[k]*z[k]+sum(w[u]*z[u] for u in cs);assert num%d==0;y.append(num//d)
+                assert any(y) and y!=x and all(0<v<D[k] for k,v in enumerate(x)) and all(0<=v<=u for v,u in zip(y,x))
+                # Independent triangular solve verifies the exact class.
+                lam=[]
+                for k,cs in enumerate(ch):lam.append((Fraction(y[k])-sum(w[u]*lam[u] for u in cs))/D[k])
+                assert lam==[Fraction(v,d) for v in z]
+                S['proper_witnesses']+=1;blocked=True;break
+        if blocked:continue
+        U=[]
+        for i,ds in enumerate(ch):
+            if not ds:U.append(d)
+            else:
+                k=ds[0];u=d+(-h[k]*pow(h[i],-1,d))%d
+                assert D[i]>=u;U.append(u)
+        assert math.prod(U)<=math.prod(D)
+        S['unit_reductions']+=1
+    print(json.dumps(dict(S),indent=2))
+if __name__=='__main__':run()
+~~~
+
+~~~json
+{
+  "fixtures": 5600,
+  "unit_reductions": 2675,
+  "proper_witnesses": 2925
+}
+~~~
+
+---
+
+## Source: [functional-cycle-determinant-obstruction.md](functional-cycle-determinant-obstruction.md)
+
+Source blob: `34b18419627fadf49fa631c3f3f9a2c8fc7c95a2`.
+
+# Weighted cycle cancellation cannot beat the two-path optimum in the two-sparse complementary model
+
+**Group 13 mathematical research grid — exact structural bridge.** Scope: square full-rank nonnegative relation matrices with at most two nonzero coordinates per column, the complementary least-denominator d=s−2 fractional profile, a positive primitive residual on distinct support labels, and an exact cyclic quotient after adjoining that residual. This includes all acyclic and cyclic directed witness topologies with arbitrary positive edge weights. It does **not** cover relation columns supported on three or more rows (for example the separate star-core hub construction), other deficit profiles/denominators, or global modulus optimality. No live optimizer or archived factors are used.
+
+## 1. Restricted model and diagonal identification
+
+Let d≥2, s=d+2, and h be a permutation of
+~~~text
+(a, d−a, 1,...,1),    gcd(a,d)=1
+~~~
+with d ordinary ones. Set f_i=1−h_i/d, a vector of least denominator d, with sum f_i=d. Let A be a nonnegative integer s×s matrix of full rank, every column having at most two nonzeros. Its positive integer residual x=A f is assumed primitive in a cyclic residue group with s distinct nonzero support labels and exact lattice
+~~~text
+Λ = A Z^s + Z x.
+~~~
+The order of x modulo A Z^s is d by invertibility, so the modulus/index is |det A|/d.
+
+Every column is a nonzero balanced relation and cannot fit under x (otherwise it is a proper balanced subvector, because it uses at most two coordinates). Thus each column has a witness coordinate where its value is strictly greater than the target count. For any two columns, their coefficients f_i+f_j≥1: the two special deficits sum d, and any special plus ordinary deficit is at most d. Two witness columns cannot exceed x in the same row, because their fractional contributions alone would exceed that row. There are s rows and s columns, so the witness rows form a bijection. Relabel rows so that column i's witness is its diagonal D_i>x_i≥1. The column has at most one other nonzero, a positive integer W_i in row p_i≠i; draw a directed edge from i to its parent p_i if present. A column with no additional entry is a root. This is a functional directed graph: each weak component is a rooted tree or a unique directed cycle (length at least two) with in-trees attached.
+
+For each row i let C_i be its children (incoming columns). Then
+~~~text
+(Aλ)_i = D_i λ_i + Σ_(j ∈ C_i) W_j λ_j.
+~~~
+Positivity, strict witness inequality x_i<D_i and integrality give
+~~~text
+D_i h_i ≥ d + Σ_(j ∈ C_i) W_j (d−h_j),
+D_i h_i + Σ_(j ∈ C_i) W_j h_j ≡ 0 mod d.
+~~~
+All h_i are units modulo d. These are exact row constraints; no LP relaxation is used.
+
+## 2. Universal primitive-row lower bound
+
+Define nonzero residues
+~~~text
+α_ij = (−h_j h_i^(-1)) mod d,    in {1,…,d−1}
+~~~
+for every directed edge j→i.
+
+**Lemma.** Primitivity implies, at every row i,
+~~~text
+D_i ≥ d + Σ_(j ∈ C_i) W_j α_ij.
+~~~
+This is valid whether the graph is acyclic or cyclic.
+
+**Proof.** An ordinary row h_i=1 has α_ij=d−h_j and the strict row inequality already proves it. For a leaf C_i empty, the congruence implies d divides D_i, and D_i>0 gives D_i≥d. It remains a nonordinary special row with children. Write H=h_i>1, j=H^(-1) mod d and T=Σ_(k ∈ C_i) W_k ((−j h_k) mod d). The row congruence gives D_i≡T mod d. If D_i≤T, take λ in the fractional class j f with λ_i=−1/d, at the other special coordinate +1/d, and at all ordinary coordinates (d−j)/d. Thus λ≤f, and λ∈Z^s+Zf.
+
+At row i the proposed balanced vector y=Aλ has coordinate (T−D_i)/d≥0. Elsewhere all contributions are nonnegative except for the possible negative contribution −W_i/d at parent p_i. Its strict witness inequality gives
+~~~text
+D_(p_i) h_(p_i) ≥ d + W_i(d−H).
+~~~
+If the parent is ordinary, D_(p_i)>W_i and λ_(p_i)=(d−j)/d≥1/d. If it is the complementary special, h_(p_i)=d−H and the same inequality gives D_(p_i)>W_i, while λ_(p_i)=1/d. Thus in either case the parent's own diagonal contribution outweighs the negative child term, irrespective of any additional incoming edges. All other contributions there are nonnegative. If no parent exists this check is vacuous. This argument does not use a topological order and applies also if the parent is on a cycle.
+
+It follows that y is nonnegative, integral, balanced and at most x. Since A is invertible and λ differs from both zero and f, y is nonempty and proper. This contradicts primitivity. Hence D_i>T, and its congruence gives D_i≥T+d. ∎
+
+The minimum diagonal vector for a fixed weighted graph that meets these necessary bounds will be denoted
+~~~text
+D_i^*(W) = d + Σ_(j ∈ C_i) W_j α_ij.
+~~~
+These values also meet the row congruences. We use them only as an arithmetic lower comparison; this comparison matrix need not itself be primitive or have a cyclic quotient.
+
+## 3. Determinant cancellation and monotone weight reduction
+
+In a rooted-tree component, repeated expansion at leaf rows proves the determinant is the product of its D_i. In a unicyclic component with directed cycle C of length ℓ, the same leaf expansions leave the cycle submatrix. The latter has just the diagonal and cyclic-shift determinant terms, so the component determinant equals
+~~~text
+P_off · (P_C + (−1)^(ℓ−1) Q_C),
+P_off = product of D_i outside C,
+P_C = product of D_i on C,
+Q_C = product of W_i on the cycle edges.
+~~~
+Here every cycle row receives one cycle edge; the lemma gives D_i≥d+that incoming W times α, strictly greater than the corresponding W. Thus P_C>Q_C. Every admissible component determinant is strictly positive, even in the subtraction case of an even cycle, so the full determinant is positive.
+
+With weights fixed, reducing each diagonal to D_i^*(W) cannot increase the determinant: tree factors are positive and increasing, the cycle factor P_C±Q_C is positive and increasing in its diagonals, and off-cycle products are increasing. Now gradually reduce every shared edge weight to one, updating D_i^* at its receiving row.
+
+For a tree edge (including any edge attached to a cycle from outside), Q_C is unchanged, and decreasing the receiving diagonal cannot increase the determinant. For a cycle edge W with its receiving row i, after omitting common positive off-cycle factors the dependence on this one weight is affine, with slope
+~~~text
+α_i · product of other cycle diagonals
+   + (−1)^(ℓ−1) · product of other cycle weights.
+~~~
+For an odd cycle it is positive by inspection. For an even cycle, each other cycle diagonal is strictly greater than its corresponding incoming cycle weight, and α_i≥1. Therefore the slope is still strictly positive. The argument holds at every intermediate positive weight vector, because D^*(W) always contains the positive d term. Thus **even determinant cancellation cannot make larger edge weights helpful**: minimization of each weight down to one never increases the determinant.
+
+This is a comparison of determinants, not a claim that the modified matrix has the same cyclic quotient or primitive residual.
+
+## 4. Cyclic quotient limits sources and components
+
+Let L_c be the number of leaves (rows with no incoming columns) in each weak component c of the original graph. Each such row is a single D_i with d|D_i, so it vanishes modulo any prime p|d. Independently, the integral row equations give A h≡0 mod d, and every entry of h is a unit modulo d. On each component this gives a nonzero right-kernel vector modulo p, regardless of whether it has any leaves. Each square component therefore has both a rank defect at least one and a rank defect at least L_c. Their defects add over the block diagonal decomposition, giving
+~~~text
+defect_p(A) ≥ Σ_c max(1,L_c).
+~~~
+After adjoining x, one new column can reduce defect at most by one. Since the augmented quotient is cyclic, its mod-p defect is at most one (including the possibility p no longer divides the index). Hence
+~~~text
+Σ_c max(1,L_c) ≤ 2.
+~~~
+This is a necessary constraint on the topology; it does not assert cyclicity whenever that inequality holds.
+
+## 5. Cutting cycles reduces to the attained path-forest optimum
+
+After weight reduction let every shared edge have weight one and diagonal D_i^*=d+Σ α_ij. For a unicyclic component, delete one cycle edge and recompute the receiving row's minimum diagonal, now reduced by its α. If the cycle has any attached tree, choose its receiving vertex at a cycle vertex with a noncycle child, which exists. Otherwise choose any cycle edge.
+
+With P_off and P_C as before, old component determinant is P_off(P_C+σ), σ=(−1)^(ℓ−1), and after the cut the component is a rooted tree whose determinant is the product of its new diagonals:
+~~~text
+P_off [P_C − α_i product of other cycle diagonals].
+~~~
+The reduction is P_off[α_i product of other cycle diagonals + σ], strictly positive since α_i≥1, ℓ≥2 and all other cycle diagonals are at least d+1. This comparison holds even when σ=−1. Thus cutting **strictly lowers** the determinant despite removing the subtraction term.
+
+In a nonpure unicycle, choose the receiving vertex with a noncycle child as above; after the cut it still has an incoming edge, so the number of leaves does not increase. In a pure cycle the cut creates one leaf. Rooted components are unchanged. The resulting forest has exactly Σ_c max(1,L_c) leaves, hence at most two by the cyclic quotient constraint. Its components are therefore one path, two paths, or a single rooted Y tree. In the Y case cut one of the two incoming branch edges and reduce the branch diagonal by its α; this strictly decreases the product and produces two paths with the same two leaves. Every remaining leaf diagonal is d, and every remaining unary diagonal is d+α.
+
+We have reduced to a comparison of unit directed path products with one or two blocks. The preceding path-forest theorem established the smallest possible such product, even without requiring the comparison forest itself to have a cyclic quotient. Reconnect the paths into a cycle in the same numerator order; the minimal consistent cyclic diagonal at each row is d+α≤2d−1. The previous complementary-profile cyclic optimum gave
+~~~text
+P_min = min_{a unit mod d} (d+a)(d+u)(d+1)(2d−1)^(d−1),
+u = −a^(-1) mod d.
+~~~
+Cutting one or two unit edges to form paths replaces one or two cyclic diagonals by d. Thus a path product with k=1,2 components is at least d^k P_min/(2d−1)^k. Dividing by d, the smaller bound occurs at k=2. The explicit singleton-plus-path construction attains it, has a cyclic augmented quotient, distinct nonzero labels, primitive residual and exact positive LP dual as proved separately.
+
+**Theorem (restricted complete topology optimum).** Among all matrices in Section 1 (complementary least-denominator profile, every nonnegative column supported on at most two rows, arbitrary positive integer edge weights, all functional weak component topologies), the minimum possible modulus of a primitive target with exact cyclic augmented lattice is
+~~~text
+m_min = d P_min/(2d−1)^2.
+~~~
+For d≥3 this is the minimum over a of d(d+a)(d+1)(d+u)(2d−1)^(d−3); for d=2 it is 18. Every genuine directed-cycle topology has a strictly larger determinant than the path comparison bound. The construction attains L(X)=d and I(X)=1, so the same restricted optimum holds if the sharp support gap is additionally required.
+
+This does not bound relation matrices with columns on three or more rows. In particular the separate star-core construction uses a hub column with more than two nonzero entries and lies entirely outside the functional witness graph argument. Its reported different topology savings and scaled-gap questions do not conflict with this result.
+
+## 6. Independent exact bounded controls
+
+The verifier uses standard-library exact Bareiss determinants, rational Gaussian solving, modular rank, graph components/cycles, and integer row inequalities. All generated weighted graphs are synthetic.
+
+**Functional graph controls (1,836 fixtures):** d=2,…,18, nine shape modes (pure cycle; one/two tails; Y tail; cycle plus path; two cycles; overleaf; tail-cycle plus path; general random functional graph), twelve seeds each. Complementary deficits are shuffled, positive weights sampled, and diagonals chosen integral with strict row box but not assumed primitive.
+
+- All independently computed matrix determinants agree with the component formula.
+- 2,484 prime-field rank defect checks agree with the component lower obstruction; 358 fixtures have more than two allowed leaf/component units and so cannot have a cyclic augmented quotient.
+- 590 deficient special rows give an explicit proper balanced subvector, with independent full rational solve verifying its class.
+- 1,246 fixtures pass all row bounds; every reduction to minimum diagonals and every subsequent 12,763 shared weight-to-one comparison is nonincreasing in determinant.
+- 1,336 cycle cuts strictly decrease determinant and leave a forest with exactly the predicted leaf count.
+- 956 of the row-bound fixtures meet the leaf/component limit and their reduced forest index is at least the attained path bound.
+
+These tests control each proof step; a fixture passing the row bounds is not asserted primitive.
+
+**Smaller-index controls:** another 1,350 weighted synthetics for d=3,…,7, with minimum strict row-congruence diagonals. Fifteen have index below the attained path bound; all fifteen fail cyclicity by exact submaximal-minor gcd, so none supports the required residue representation. This is a finite negative control, not the theorem's basis.
+
+**More stringent cyclic/dual negative controls:** enumerate 1,868 unit pure-cycle arrangements d=3,…,20, all complementary a and separations, taking the minimum strict row-congruence diagonals without imposing the primitive-row bound. Of these, 676 have modulus below the valid path bound. Every one of those 676 has a cyclic quotient (consistent unit orientation and exact residue labels with r_s=1), distinct nonzero labels, a positive exact configuration dual of value d, and an independently verified proper balanced subvector. Thus none is primitive, despite retaining cyclicity and the LP value.
+
+For example d=8, one undershooting pure cycle has
+~~~text
+h = (3,1,5,1,1,1,1,1,1,1),
+D = (5,11,3,15,15,15,15,15,15,13),
+x = (4,10,2,14,14,14,14,14,14,12),
+m = 3054111328 < 7381125000 (valid path bound),
+r = (1221644531,444234375,2906033203,9871875,3053453203,
+     43875,3054108403,195,3054111315,1),
+proper balanced y = (0,7,1,10,10,10,10,10,10,8).
+~~~
+The dual Aᵀz=1 is verified strictly positive and has z·x=8. The full relation lattice identity follows from the consistent unit cycle and exact denominator of f; its positive integral-valued dual on balanced vectors gives L=8. But y≤x is nonempty and proper, with zero residue sum, so I≥2. The gap is therefore not the sharp target seven. This explicit negative control separates smaller cyclic index and positive dual from primitive sharpness.
+
+All exact checks pass. No general global optimum or objective/timing claim is made.
+
+## Next falsifiable question
+
+The complete topology obstruction still assumes **complementary numerator profiles at least denominator d=s−2**. In the preceding determinant note, primitive residuals at this denominator were shown to force all deficit numerators h_i coprime to d and their nonempty strict carry sets pairwise disjoint, covering the d−2 interior times. A bounded profile search through d=42 found only the ordinary ones plus a complementary pair. Is that complementary form actually forced for every d?
+
+Evidence required: a proof that the carry-set partition with total numerator sum 2d and s=d+2 necessarily has a complementary pair and all remaining entries one, or an explicit higher-denominator interior-time partition with at least three nonordinary numerators and exact verification of all conditions. Next executable action: reformulate the carry sets as finite rational Beatty floor sets B_h={floor(kd/h):1≤k<h}; use exact set-packing and divisibility tests to seek a noncomplementary counterexample or a proof of forced containment structure. If complementarity is forced, the topology theorem would apply to all two-sparse minimal-denominator profiles; if not, the new profiles give a genuinely distinct route. This question is unresolved in this note.
+
+## Appendix: complete exact synthetic verifier and aggregate output
+
+Run with Python 3 standard library only. No network or archive input is needed.
+
+~~~python
+import itertools,math,json,random
+from fractions import Fraction
+from collections import Counter
+
+def det(A):
+    a=[list(x) for x in A];n=len(a)
+    if n==0:return 1
+    sign=1;prev=1
+    for k in range(n-1):
+        j=next((j for j in range(k,n) if a[j][k]),None)
+        if j is None:return 0
+        if j!=k:a[j],a[k]=a[k],a[j];sign=-sign
+        p=a[k][k]
+        for i in range(k+1,n):
+            for j in range(k+1,n):
+                z=a[i][j]*p-a[i][k]*a[k][j];assert z%prev==0;a[i][j]=z//prev
+            a[i][k]=0
+        prev=p
+    return sign*a[-1][-1]
+
+def solve(A,b):
+    n=len(A);M=[list(map(Fraction,row))+[Fraction(v)] for row,v in zip(A,b)]
+    for j in range(n):
+        i=next(i for i in range(j,n) if M[i][j]);M[i],M[j]=M[j],M[i];q=M[j][j];M[j]=[v/q for v in M[j]]
+        for i in range(n):
+            if i!=j:
+                q=M[i][j];M[i]=[a-q*b for a,b in zip(M[i],M[j])]
+    return [r[-1] for r in M]
+
+def rankmod(A,p):
+    A=[[v%p for v in row] for row in A];r=0
+    for j in range(len(A[0])):
+        k=next((i for i in range(r,len(A)) if A[i][j]),None)
+        if k is None:continue
+        A[k],A[r]=A[r],A[k];z=pow(A[r][j],-1,p)
+        for i in range(r+1,len(A)):
+            q=A[i][j]*z%p;A[i]=[(a-q*b)%p for a,b in zip(A[i],A[r])]
+        r+=1
+        if r==len(A):break
+    return r
+
+def prime_factors(N):
+    out=[];p=2
+    while p*p<=N:
+        if N%p==0:
+            out.append(p)
+            while N%p==0:N//=p
+        p+=1 if p==2 else 2
+    if N>1:out.append(N)
+    return out
+
+def childsets(parent):
+    ch=[[] for _ in parent]
+    for j,i in enumerate(parent):
+        if i is not None:
+            assert i!=j;ch[i].append(j)
+    return ch
+
+def components(parent):
+    n=len(parent);ch=childsets(parent);seen=set();out=[]
+    for i in range(n):
+        if i in seen:continue
+        S={i};stack=[i]
+        while stack:
+            j=stack.pop();adj=ch[j]+([parent[j]] if parent[j] is not None else [])
+            for k in adj:
+                if k not in S:S.add(k);stack.append(k)
+        seen|=S;path=[];j=i
+        while j is not None and j not in path:path.append(j);j=parent[j]
+        cyc=[] if j is None else path[path.index(j):]
+        out.append((S,cyc))
+    return out
+
+def matrix(parent,D,w):
+    n=len(parent);return [[D[i]*int(i==j)+w[j]*int(parent[j]==i) for j in range(n)] for i in range(n)]
+
+def formula(parent,D,w):
+    z=1
+    for S,cy in components(parent):
+        if cy:
+            z*=math.prod(D[i] for i in S-set(cy))*(math.prod(D[i] for i in cy)+(-1)**(len(cy)-1)*math.prod(w[i] for i in cy))
+        else:z*=math.prod(D[i] for i in S)
+    return z
+
+def minimum(d,h,parent,w):
+    ch=childsets(parent)
+    return [d+sum(w[j]*((-h[j]*pow(h[i],-1,d))%d) for j in ds) for i,ds in enumerate(ch)]
+
+def bound(d):
+    if d==2:return 18
+    return min(d*(d+a)*(d+1)*(d+(-pow(a,-1,d))%d)*(2*d-1)**(d-3) for a in range(1,d) if math.gcd(a,d)==1)
+
+def shape(n,mode,rng):
+    p=[None]*n
+    def cycle(ids):
+        for i,j in zip(ids,ids[1:]+ids[:1]):p[i]=j
+    def tail(ids,end):
+        for i,j in zip(ids,ids[1:]):p[i]=j
+        if ids:p[ids[-1]]=end
+    def path(ids):
+        for i,j in zip(ids,ids[1:]):p[i]=j
+    if mode=='pure':cycle(list(range(n)))
+    elif mode=='tail':
+        c=rng.randrange(2,n);cycle(list(range(c)));tail(list(range(c,n)),rng.randrange(c))
+    elif mode=='two_tails':
+        c=rng.randrange(2,n-1);k=rng.randrange(c+1,n);cycle(list(range(c)));tail(list(range(c,k)),rng.randrange(c));tail(list(range(k,n)),rng.randrange(c))
+    elif mode=='y_tail':
+        if n<5:return shape(n,'two_tails',rng)
+        c=rng.randrange(2,n-2);b=n-1;k=rng.randrange(c+1,b);cycle(list(range(c)));tail(list(range(c,k)),b);tail(list(range(k,b)),b);p[b]=rng.randrange(c)
+    elif mode=='cycle_path':
+        c=rng.randrange(2,n);cycle(list(range(c)));path(list(range(c,n)))
+    elif mode=='two_cycles':
+        c=rng.randrange(2,n-1);cycle(list(range(c)));cycle(list(range(c,n)))
+    elif mode=='overleaf':
+        c=2;cycle([0,1])
+        for j in range(2,n):p[j]=rng.randrange(2)
+    elif mode=='tail_cycle_path':
+        if n<4:return shape(n,'cycle_path',rng)
+        c=rng.randrange(2,n-1);k=rng.randrange(c+1,n);cycle(list(range(c)));tail(list(range(c,k)),rng.randrange(c));path(list(range(k,n)))
+    else:
+        # General functional graph, no self loops, including extra components.
+        for i in range(n):
+            if rng.random()<.85:p[i]=rng.choice([j for j in range(n) if i!=j])
+    return p
+
+def make(d,mode,seed,small=False):
+    n=d+2;rng=random.Random(20261224+10000*d+100*['pure','tail','two_tails','y_tail','cycle_path','two_cycles','overleaf','tail_cycle_path','random'].index(mode)+seed)
+    a=rng.choice([v for v in range(1,d) if math.gcd(v,d)==1]);h=[a,d-a]+[1]*d;rng.shuffle(h)
+    parent=shape(n,mode,rng);ch=childsets(parent);w=[rng.randrange(1,4 if small else 8) for i in range(n)]
+    D=[]
+    for i,ds in enumerate(ch):
+        S=sum(w[j] for j in ds);H=sum(w[j]*h[j] for j in ds);lo=max(2,((S+1)*d-H+h[i]-1)//h[i]);r=(-H*pow(h[i],-1,d))%d
+        D.append(lo+(r-lo)%d+(0 if small else rng.randrange(3)*d))
+    x=[D[i]+sum(w[j] for j in ds)-(D[i]*h[i]+sum(w[j]*h[j] for j in ds))//d for i,ds in enumerate(ch)]
+    assert all(0<t<D[i] for i,t in enumerate(x))
+    A=matrix(parent,D,w);return h,parent,w,D,x,A
+
+def witness(d,h,parent,w,D,x,A,i):
+    assert h[i]>1
+    j=pow(h[i],-1,d);z=[(-j*t)%d for t in h];z[i]=-1
+    y=[]
+    for row in A:
+        v=sum(t*u for t,u in zip(row,z));assert v%d==0;y.append(v//d)
+    assert any(y) and y!=x and all(0<=v<=u for v,u in zip(y,x))
+    assert solve(A,y)==[Fraction(v,d) for v in z]
+    return y
+
+def minor_gcd(A,k):
+    n=len(A);m=len(A[0]);g=0
+    for I in itertools.combinations(range(n),k):
+        for J in itertools.combinations(range(m),k):
+            g=math.gcd(g,det([[A[i][j] for j in J] for i in I]))
+            if g==1:return 1
+    return g
+
+def in_lattice(d,h,lam):
+    return any(all((x+Fraction(j*y,d)).denominator==1 for x,y in zip(lam,h)) for j in range(d))
+
+def run():
+    S=Counter();mode_stats={};ex=None;controls=Counter()
+    modes=['pure','tail','two_tails','y_tail','cycle_path','two_cycles','overleaf','tail_cycle_path','random']
+    for d,mode,seed in itertools.product(range(2,19),modes,range(12)):
+        h,parent,w,D,x,A=make(d,mode,seed);n=len(h);ch=childsets(parent);N=det(A);assert N==formula(parent,D,w);S['fixtures']+=1
+        st=mode_stats.setdefault(mode,Counter());st['fixtures']+=1
+        if N==0:S['singular']+=1;st['singular']+=1;continue
+        assert N%d==0
+        comp=components(parent);L=sum(max(1,sum(not ch[i] for i in V)) for V,cy in comp)
+        B=[row+[x[i]] for i,row in enumerate(A)]
+        for p in prime_factors(d):
+            assert n-rankmod(A,p)>=L and n-rankmod(B,p)>=L-1
+            S['prime_defect_checks']+=1
+        if L>2:S['leaf_component_obstruction']+=1;st['leaf_obstruction']+=1
+        low=minimum(d,h,parent,w);deficient=[i for i in range(n) if D[i]<low[i]]
+        if deficient:
+            y=witness(d,h,parent,w,D,x,A,deficient[0]);S['explicit_proper_witnesses']+=1;st['proper_witnesses']+=1;continue
+        assert N>0 and N>=formula(parent,low,w)>0
+        S['diagonal_reductions']+=1;st['row_bounds_pass']+=1
+        cur=w[:];last=formula(parent,low,cur)
+        for j,k in enumerate(parent):
+            if k is not None:
+                cur[j]=1;val=formula(parent,minimum(d,h,parent,cur),cur)
+                assert 0<val<=last;last=val;S['edge_weight_reductions']+=1
+        Dunit=minimum(d,h,parent,cur);assert last==det(matrix(parent,Dunit,cur))
+        pp=parent[:];old=last
+        for V,cy in comp:
+            if not cy:continue
+            roots=[v for v in cy if any(j not in cy for j in ch[v])]
+            v=roots[0] if roots else cy[0];j=next(u for u in cy if pp[u]==v);pp[j]=None
+            val=formula(pp,minimum(d,h,pp,cur),cur)
+            assert 0<val<old;old=val;S['cycle_cuts']+=1
+        assert all(not cy for V,cy in components(pp))
+        C=childsets(pp);assert sum(not ds for ds in C)==L
+        assert old==math.prod(minimum(d,h,pp,cur))
+        if L<=2:assert old//d>=bound(d) and N>=old;S['forest_lower_checks']+=1;st['forest_lower_checks']+=1
+    # More targeted smaller-index negative controls, including exact cyclicity,
+    # distinct nonzero labels via lattice membership, and exact positive dual.
+    for d,mode,seed in itertools.product(range(3,8),modes,range(30)):
+        h,parent,w,D,x,A=make(d,mode,seed,True);n=len(h);N=det(A);controls['fixtures']+=1
+        if not N or abs(N)//d>=bound(d):continue
+        controls['smaller_index']+=1;B=[row+[x[i]] for i,row in enumerate(A)]
+        if minor_gcd(B,n-1)!=1:controls['noncyclic']+=1;continue
+        controls['cyclic']+=1
+        z=solve(list(zip(*A)),[1]*n)
+        if min(z)<=0:controls['nonpositive_dual']+=1;continue
+        controls['positive_dual']+=1
+        assert sum(v*u for v,u in zip(z,x))==d
+        e=[ [int(i==j) for i in range(n)] for j in range(n)]
+        if any(in_lattice(d,h,solve(A,v)) for v in e) or any(in_lattice(d,h,solve(A,[a-b for a,b in zip(e[i],e[j])])) for i,j in itertools.combinations(range(n),2)):
+            controls['label_collision']+=1;continue
+        controls['cyclic_positive_distinct']+=1
+        low=minimum(d,h,parent,w);i=next(i for i,v in enumerate(D) if v<low[i]);y=witness(d,h,parent,w,D,x,A,i);controls['proper_balanced']+=1
+        if ex is None:ex=dict(d=d,mode=mode,index=abs(N)//d,forest_bound=bound(d),h=h,parent=parent,w=w,D=D,x=x,y=y,dual=[str(v) for v in z])
+    # Deliberately constructed lower-index, cyclic, positive-dual pure cycle
+    # using the minimally strict diagonal choices, as a nonprimitive control.
+    pure=Counter();example=None
+    for d in range(3,21):
+      n=d+2;parent=[(i-1)%n for i in range(n)];w=[1]*n
+      for a in range(1,d):
+        if math.gcd(a,d)!=1:continue
+        for k in range(d+1):
+            h=[a]+[1]*k+[d-a]+[1]*(d-k);D=[]
+            for i,v in enumerate(h):
+                nxt=h[(i+1)%n];lo=max(2,(2*d-nxt+v-1)//v);D.append(lo+(-nxt*pow(v,-1,d)-lo)%d)
+            A=matrix(parent,D,w);N=det(A);assert N%d==0 and N>0;m=N//d;pure['fixtures']+=1
+            if m>=bound(d):continue
+            pure['smaller_cyclic']+=1
+            x=[D[i]+1-(D[i]*h[i]+h[(i+1)%n])//d for i in range(n)]
+            r=[0]*n;r[-1]=1
+            for i in range(n-2,-1,-1):r[i]=(-D[i+1]*r[i+1])%m
+            assert all(sum(a*b for a,b in zip(c,r))%m==0 for c in zip(*A))
+            assert sum(a*b for a,b in zip(x,r))%m==0
+            assert len(set(r))==n and 0 not in r
+            z=solve(list(zip(*A)),[1]*n);assert min(z)>0 and sum(a*b for a,b in zip(z,x))==d
+            i=next(i for i,v in enumerate(D) if v<minimum(d,h,parent,w)[i]);y=witness(d,h,parent,w,D,x,A,i);assert sum(a*b for a,b in zip(y,r))%m==0
+            pure['proper_balanced']+=1
+            if example is None:example=dict(d=d,m=m,forest_bound=bound(d),h=h,D=D,x=x,r=r,y=y,dual=[str(v) for v in z])
+    print(json.dumps(dict(main=dict(S),modes=mode_stats,smaller_controls=dict(controls),example=ex,pure_cycle_negative_controls=dict(pure),pure_cycle_example=example),indent=2))
+if __name__=='__main__':run()
+~~~
+
+~~~json
+{
+  "main": {
+    "fixtures": 1836,
+    "prime_defect_checks": 2484,
+    "diagonal_reductions": 1246,
+    "edge_weight_reductions": 12763,
+    "cycle_cuts": 1336,
+    "forest_lower_checks": 956,
+    "leaf_component_obstruction": 358,
+    "explicit_proper_witnesses": 590
+  },
+  "modes": {
+    "pure": {
+      "fixtures": 204,
+      "row_bounds_pass": 124,
+      "forest_lower_checks": 124,
+      "proper_witnesses": 80
+    },
+    "tail": {
+      "fixtures": 204,
+      "row_bounds_pass": 120,
+      "forest_lower_checks": 120,
+      "proper_witnesses": 84
+    },
+    "two_tails": {
+      "fixtures": 204,
+      "row_bounds_pass": 134,
+      "forest_lower_checks": 134,
+      "proper_witnesses": 70
+    },
+    "y_tail": {
+      "fixtures": 204,
+      "row_bounds_pass": 137,
+      "forest_lower_checks": 137,
+      "proper_witnesses": 67
+    },
+    "cycle_path": {
+      "fixtures": 204,
+      "row_bounds_pass": 130,
+      "forest_lower_checks": 130,
+      "proper_witnesses": 74
+    },
+    "two_cycles": {
+      "fixtures": 204,
+      "row_bounds_pass": 130,
+      "forest_lower_checks": 130,
+      "proper_witnesses": 74
+    },
+    "overleaf": {
+      "fixtures": 204,
+      "row_bounds_pass": 184,
+      "forest_lower_checks": 12,
+      "leaf_obstruction": 192,
+      "proper_witnesses": 20
+    },
+    "tail_cycle_path": {
+      "fixtures": 204,
+      "row_bounds_pass": 134,
+      "forest_lower_checks": 134,
+      "proper_witnesses": 70
+    },
+    "random": {
+      "fixtures": 204,
+      "row_bounds_pass": 153,
+      "forest_lower_checks": 35,
+      "leaf_obstruction": 166,
+      "proper_witnesses": 51
+    }
+  },
+  "smaller_controls": {
+    "fixtures": 1350,
+    "smaller_index": 15,
+    "noncyclic": 15
+  },
+  "example": null,
+  "pure_cycle_negative_controls": {
+    "fixtures": 1868,
+    "smaller_cyclic": 676,
+    "proper_balanced": 676
+  },
+  "pure_cycle_example": {
+    "d": 8,
+    "m": 3054111328,
+    "forest_bound": 7381125000,
+    "h": [
+      3,
+      1,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "D": [
+      5,
+      11,
+      3,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      13
+    ],
+    "x": [
+      4,
+      10,
+      2,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      12
+    ],
+    "r": [
+      1221644531,
+      444234375,
+      2906033203,
+      9871875,
+      3053453203,
+      43875,
+      3054108403,
+      195,
+      3054111315,
+      1
+    ],
+    "y": [
+      0,
+      7,
+      1,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      8
+    ],
+    "dual": [
+      "70846573/381763916",
+      "28265213/381763916",
+      "117832901/381763916",
+      "17595401/381763916",
+      "24277901/381763916",
+      "23832401/381763916",
+      "23862101/381763916",
+      "23860121/381763916",
+      "23860253/381763916",
+      "27531051/381763916"
+    ]
+  }
+}
+~~~
+
+---
+
+## Source: [minimum-denominator-complementary-profile-theorem.md](minimum-denominator-complementary-profile-theorem.md)
+
+Source blob: `b0766a5d9037e6d774c05fef66db03384dfd0c41`.
+
+# Minimal-denominator primitive sharp residuals have a forced complementary fractional profile
+
+**Group 13 mathematical research grid — exact structural theorem.** Scope: primitive balanced residuals on sharp support size s with a least-denominator rational optimum d=s−2. This resolves the complementary-profile question left open by the earlier determinant note. The profile theorem is independent of relation-matrix column sparsity. The final application to the sparse cyclic-quotient model is explicitly restricted. No global optimal modulus, external priority claim, archived factors or live optimizer action.
+
+## 1. Statement
+
+Let X be a primitive balanced multiset on s=d+2 distinct nonzero support residues, d≥2. Suppose its real primitive-atom configuration LP has optimum at least d, and an optimal vertex is represented by s strictly fractional positive atom coefficients f_i∈(0,1) of least common denominator **exactly d**:
+~~~text
+X = Σ_i f_i A_i,    f_i = 1 − h_i/d,
+h_i ∈ {1,…,d−1}.
+~~~
+Here A_i is a nonempty primitive balanced residue multiset. Then necessarily
+~~~text
+Σ f_i = d,
+{h_i} = {a, d−a, 1, …, 1}
+~~~
+as an unordered multiset, for some 1≤a<d with gcd(a,d)=1, and d ordinary ones. The case a=1 includes only one nonordinary numerator for d>2; at d=2 all four values are one.
+
+In the sharp-support setting the hypotheses on s fractional positive coefficients follow from the earlier complementary rounding upper bound and optimal-vertex support argument: primitive I=1, sharp gap s−3 imply floor L=s−2=d, and all s positive columns must be fractional. The new theorem assumes the least denominator is the lower-bound case d; it does not assert every sharp primitive residual has that denominator.
+
+## 2. Exact strict-carry partition
+
+Since Σf_i≥d, Σh_i≤d(s−d)=2d. For t=0,…,d−1 let q_i(t)={t h_i/d}. Call t good if every q_i(t)≤f_i. For a good t, the combination
+~~~text
+Y_t = Σ_i q_i(t) A_i
+    = t(Σ_i A_i − X) − Σ_i floor(t h_i/d) A_i
+~~~
+is an integer balanced nonnegative submultiset of X. The first expression gives its nonnegativity and box condition, the second integrality and balance. Since all A_i are nonempty and coefficients are nonnegative, Y_t=0 requires all q_i=0, and Y_t=X requires all q_i=f_i. The least denominator d implies these occur only at t=0 and t=d−1 respectively: in the latter case (t+1)h_i≡0 mod d for all i. Thus primitivity says that only t=0,d−1 are good.
+
+Define the strict carry set for a numerator h by
+~~~text
+B_h = { t ∈ {1,…,d−2}: t h mod d > d−h }.
+~~~
+Every interior t must be covered by at least one B_(h_i). For g=gcd(h,d), over the full t range {0,…,d−1}, the residues t h mod d run through all multiples of g each g times. The strict ones greater than d−h number h−g; neither endpoint is bad. Hence
+~~~text
+d−2 ≤ |union_i B_(h_i)|
+    ≤ Σ_i (h_i−gcd(h_i,d))
+    ≤ Σ_i h_i−s
+    ≤ 2d−(d+2)=d−2.
+~~~
+All inequalities are equalities. It follows that Σh_i=2d, hence Σf_i=d, every h_i is coprime to d, and the nonempty strict carry sets are pairwise disjoint and partition the entire interior. Repeated h>1 is impossible, since B_h then has h−1>0 elements.
+
+These equalities, already identified in the earlier minimum-denominator argument, impose stronger structure than just the count of distinct numerators. The following containment lemma resolves it.
+
+## 3. Strict carry-set containment is divisibility in the lower half
+
+**Lemma.** Let h,a be coprime to d, with 2≤h≤a<d/2. Then
+~~~text
+B_h ⊆ B_a   if and only if   h divides a.
+~~~
+
+**Proof.** Shift each carry time by one: q=t+1. Since h is a unit, the condition t h mod d>d−h is equivalent to
+~~~text
+0 < q h mod d < h.
+~~~
+This holds over q=1,…,d−1 (q=1 is never selected). Multiplication by h modulo d is a bijection. Thus B_h⊆B_a is equivalent to the following exact range condition: for every k=1,…,h−1,
+~~~text
+0 < k c mod d < a,
+c = a h^(-1) mod d, taken in {1,…,d−1}.
+~~~
+In particular 0<c<a from k=1. Every consecutive residue k c mod d lies below a; adding c<a cannot wrap around d, because 2a<d. By induction these residues are the actual integers k c, with (h−1)c<a. Then h c<2a<d. Since h c≡a mod d, it follows that h c=a as ordinary integers. Therefore h divides a.
+
+Conversely if h divides a, c=a/h is an integer, and for every k=1,…,h−1 we have 0<k c<a<d. This implies the stated containment. ∎
+
+A useful strengthening is obtained when h is a **proper** divisor of a: then c=a/h≥2, and the a-mapped residues of the shifted carry set B_h are exactly c,2c,…,(h−1)c. In particular they never contain residue one. This exact missing point will rule out every proper subdivision of a carry set.
+
+The lower-half hypothesis is essential to the proof's no-wrap step; no general containment claim outside that range is made. For coprime h, an equivalent direct description is B_h={floor(k d/h):k=1,…,h−1}, because the strict carry occurs precisely when the step from t h/d to (t+1)h/d crosses a noninteger interior threshold. The proof above avoids any assumption about general Beatty-set partitions.
+
+## 4. Forced complementary form
+
+For d=2 the allowed numerator range has only 1, so the conclusion is immediate. Suppose d≥3.
+
+The interior time t=1 is bad at h exactly when h>d/2. Because the bad sets partition the interior, there is **exactly one** numerator b>d/2. Let a=d−b, so a is a unit and 1≤a<d/2.
+
+For each interior t, the residue r=t a mod d is neither zero nor d−a. The first exclusion follows from coprimality; the second would require t=d−1. Since b=d−a, the residue t b mod d is d−r. Thus
+~~~text
+t ∈ B_a iff r>d−a,
+t ∈ B_b iff d−r>a iff r<d−a.
+~~~
+Therefore B_a and B_b partition the interior. All other nonempty carry sets must be contained in B_a and themselves partition B_a.
+
+If a=1, B_a is empty, so all the remaining numerators equal one; this is the claimed complementary profile. If a>1, any other numerator h>1 has |B_h|=h−1≤|B_a|=a−1, hence h≤a, so the containment lemma applies. Every such h divides a. Now take the shifted carry point q=a^(-1) mod d, whose a-residue is one, and corresponding t=q−1. Since a>1, q≠1 and this point is in B_a. Every proper divisor h<a fails to cover it by the strengthened containment observation. Therefore some h=a must occur. Its carry set is all of B_a, so disjointness excludes every other h>1 except the designated b. The remaining d entries equal one. This proves the theorem. ∎
+
+Conversely the complementary numerator profile always has this exact strict-carry partition: h=a and b=d−a give the two complementary interior sets, and all ordinary numerator-one sets are empty. This converse is a statement about the necessary profile/coverage criterion, not a general construction of residue atoms.
+
+## 5. Consequence for the sparse cyclic-quotient optimum
+
+The previous functional-cycle obstruction theorem established the exact minimum modulus within the following model: square nonnegative full-rank relation A, each column having at most two nonzeros, primitive residual x=A f on s=d+2 distinct nonzero residue labels, complementary least-denominator profile, and exact cyclic lattice Λ=A Z^s+Zx. Its attained minimum is the two-path forest construction
+~~~text
+m_min = min_{a unit mod d} d(d+a)(d+1)(d+u)(2d−1)^(d−3), d≥3,
+u = −a^(-1) mod d;
+m_min=18 at d=2.
+~~~
+The present theorem removes the complementary-profile **assumption** from that restricted optimality result: for every primitive sharp residual with a least-denominator d optimal vertex in this sparse relation model, the profile is forced, so the same exact optimum applies. In fact if the s columns are independent and the residual relation lattice is exactly the original cyclic kernel, the earlier model applies without modification.
+
+The profile theorem itself allows atom columns with larger support, so it is compatible with the separate star-core construction whose hub touches more than two rows. That larger-support topology is outside the determinant optimum. Also, arbitrary sparse optimal vertices may generate a proper sublattice of the full relation lattice even after adjoining x; the present determinant optimum requires the exact augmented relation-lattice hypothesis, not merely existence of some congruence annihilating its columns. Larger least denominators are not characterized here.
+
+## 6. Independent bounded verification
+
+The standalone verifier uses integer bitsets to represent carry sets, direct modular remainders, independent floor-set construction and direct exhaustive profile checks.
+
+- For d=2,…,512, compare the floor-set representation with the direct strict carry condition for the units below d/2, and verify complementarity against the upper-half unit d−a. All 39,925 complement checks pass.
+- For every 2≤h≤a<d/2 with both units in that range, compare carry-set containment to ordinary divisibility. All 2,385,239 ordered containment checks match, including 129,927 contained pairs. For each contained pair directly verify its shifted residue multiplier c=a/h and its full interval of k values.
+- For every a>1 in that range, form the union of all proper contained carry sets and independently verify that the shifted residue-one point of B_a is absent. All 39,415 such proper-union checks pass.
+- Exhaust every numerator multiset with s=d+2 entries and total excess Σ(h_i−1)≤d−2 for d=2,…,34, using integer partitions to enumerate the multisets, without assuming equality of the total deficit or coprimality. Directly enumerate all good times modulo d, retaining only least-denominator d profiles with exactly good times 0,d−1. Of 217,270 profiles tested, 180 meet the criterion. Every one has total numerator sum 2d, unit numerators and the predicted complementary form.
+
+These are finite independent controls supplementary to the all-parameter proof. In particular the theorem does not rest on the earlier finite noncomplementary-profile search. No live optimizer, archived factors or empirical objective ranking was involved.
+
+## Next falsifiable question
+
+Does the next possible least denominator D=d+1 already permit a smaller sparse sharp-support cyclic modulus, or is the optimum still forced by a near-complementary profile? The carry-count argument then has only one unit of slack: Σh_i≤2D, s=D+1, and D−2 interior times must be covered. It allows a precisely bounded combination of gcd losses, overlap and deficit slack. The required evidence is either a classification of these one-slack carry profiles plus an exact sparse determinant/primitive/dual obstruction, or a concrete profile and smaller modulus with independently checked exact lattice, primitive residual and full LP dual. Next executable action: exhaust and classify strict carry covers at D=d+1, separating deficit sum 2D−1 from 2D and tracking gcd loss/overlap; then test only the nontrivial surviving templates with exact box and dual certificates. This is open in the present note.
+
+## Appendix: standalone exact verifier and output
+
+Python 3 standard library only.
+
+~~~python
+import math,json
+from collections import Counter
+
+def partitions(n,lo=1):
+    if not n:yield ();return
+    for k in range(lo,n+1):
+        for p in partitions(n-k,k):yield (k,)+p
+
+def mask_direct(d,h):
+    return sum(1<<t for t in range(1,d-1) if t*h%d>d-h)
+
+def mask_floor(d,h):
+    return sum(1<<(k*d//h) for k in range(1,h))
+
+def main():
+    C=Counter();examples=[]
+    for d in range(2,513):
+        half=[a for a in range(1,(d+1)//2) if math.gcd(a,d)==1]
+        masks={a:mask_floor(d,a) for a in half}
+        full=sum(1<<t for t in range(1,d-1))
+        for a in half:
+            assert masks[a]==mask_direct(d,a)
+            b=d-a;B=mask_direct(d,b)
+            assert not(B&masks[a]) and B|masks[a]==full
+            C['complement_checks']+=1
+            if a==1:continue
+            union=0
+            for h in half:
+                if not 2<=h<=a:continue
+                contained=not(masks[h]&~masks[a])
+                assert contained==(a%h==0)
+                C['containment_pairs']+=1
+                if contained:
+                    c=a*pow(h,-1,d)%d
+                    assert c==a//h
+                    # Direct shifted carry range check, independent of floor formula.
+                    assert all(0<(k*c)%d<a for k in range(1,h))
+                    C['contained_pairs']+=1
+                    if h<a:union|=masks[h]
+            # Test inability of every proper available subset to cover:
+            # q=a^-1 has a-residue one, t=q-1.
+            t=pow(a,-1,d)-1
+            assert (masks[a]>>t)&1 and not((union>>t)&1)
+            C['proper_union_checks']+=1
+        if d==2:
+            assert full==0
+    P=Counter();summary=[]
+    # Exhaust all nonnegative excess sums <=d-2, not assuming sum=2d
+    # or coprimality. Test direct good-time condition first.
+    for d in range(2,35):
+        s=d+2;st=Counter()
+        for excess in range(d-1):
+            for p in partitions(excess):
+                st['profiles']+=1
+                h=[k+1 for k in p]+[1]*(s-len(p))
+                if any(k>=d for k in h):continue
+                good=[t for t in range(d) if all(t*k%d<=d-k for k in h)]
+                # Restrict to least denominator d; actual numerator gcd.
+                if math.gcd(d,*h)!=1 or good!=[0,d-1]:continue
+                st['admissible']+=1
+                assert sum(h)==2*d and all(math.gcd(k,d)==1 for k in h)
+                assert len(p)<=2
+                non=[k for k in h if k>1]
+                if len(non)==2:assert sum(non)==d
+                elif len(non)==1:assert non[0]==d-1
+                else:assert d==2
+                z=0
+                for k in h:
+                    B=mask_direct(d,k);assert not(z&B);z|=B
+                assert z.bit_count()==d-2
+        expected=1 if d==2 else sum(math.gcd(a,d)==1 for a in range(1,(d+1)//2))
+        assert st['admissible']==expected
+        P.update(st);summary.append(dict(d=d,**dict(st)))
+    print(json.dumps(dict(containment=dict(C),profile_exhaustive=dict(P),profile_by_d=summary),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "containment": {
+    "complement_checks": 39925,
+    "containment_pairs": 2385239,
+    "contained_pairs": 129927,
+    "proper_union_checks": 39415
+  },
+  "profile_exhaustive": {
+    "profiles": 217270,
+    "admissible": 180
+  },
+  "profile_by_d": [
+    {
+      "d": 2,
+      "profiles": 1,
+      "admissible": 1
+    },
+    {
+      "d": 3,
+      "profiles": 2,
+      "admissible": 1
+    },
+    {
+      "d": 4,
+      "profiles": 4,
+      "admissible": 1
+    },
+    {
+      "d": 5,
+      "profiles": 7,
+      "admissible": 2
+    },
+    {
+      "d": 6,
+      "profiles": 12,
+      "admissible": 1
+    },
+    {
+      "d": 7,
+      "profiles": 19,
+      "admissible": 3
+    },
+    {
+      "d": 8,
+      "profiles": 30,
+      "admissible": 2
+    },
+    {
+      "d": 9,
+      "profiles": 45,
+      "admissible": 3
+    },
+    {
+      "d": 10,
+      "profiles": 67,
+      "admissible": 2
+    },
+    {
+      "d": 11,
+      "profiles": 97,
+      "admissible": 5
+    },
+    {
+      "d": 12,
+      "profiles": 139,
+      "admissible": 2
+    },
+    {
+      "d": 13,
+      "profiles": 195,
+      "admissible": 6
+    },
+    {
+      "d": 14,
+      "profiles": 272,
+      "admissible": 3
+    },
+    {
+      "d": 15,
+      "profiles": 373,
+      "admissible": 4
+    },
+    {
+      "d": 16,
+      "profiles": 508,
+      "admissible": 4
+    },
+    {
+      "d": 17,
+      "profiles": 684,
+      "admissible": 8
+    },
+    {
+      "d": 18,
+      "profiles": 915,
+      "admissible": 3
+    },
+    {
+      "d": 19,
+      "profiles": 1212,
+      "admissible": 9
+    },
+    {
+      "d": 20,
+      "profiles": 1597,
+      "admissible": 4
+    },
+    {
+      "d": 21,
+      "profiles": 2087,
+      "admissible": 6
+    },
+    {
+      "d": 22,
+      "profiles": 2714,
+      "admissible": 5
+    },
+    {
+      "d": 23,
+      "profiles": 3506,
+      "admissible": 11
+    },
+    {
+      "d": 24,
+      "profiles": 4508,
+      "admissible": 4
+    },
+    {
+      "d": 25,
+      "profiles": 5763,
+      "admissible": 10
+    },
+    {
+      "d": 26,
+      "profiles": 7338,
+      "admissible": 6
+    },
+    {
+      "d": 27,
+      "profiles": 9296,
+      "admissible": 9
+    },
+    {
+      "d": 28,
+      "profiles": 11732,
+      "admissible": 6
+    },
+    {
+      "d": 29,
+      "profiles": 14742,
+      "admissible": 14
+    },
+    {
+      "d": 30,
+      "profiles": 18460,
+      "admissible": 4
+    },
+    {
+      "d": 31,
+      "profiles": 23025,
+      "admissible": 15
+    },
+    {
+      "d": 32,
+      "profiles": 28629,
+      "admissible": 8
+    },
+    {
+      "d": 33,
+      "profiles": 35471,
+      "admissible": 10
+    },
+    {
+      "d": 34,
+      "profiles": 43820,
+      "admissible": 8
+    }
+  ]
+}
+~~~
+
+---
+
+## Source: [one-slack-deficit-profile-classification.md](one-slack-deficit-profile-classification.md)
+
+Source blob: `ce4a02b1b2e59224a120b225fde6114594ac37e4`.
+
+# Exact one-slack carry profiles at denominator one above the sharp minimum
+
+**Group 13 mathematical research grid — theorem-level profile note.** Scope: primitive sharp-support residuals, least denominator D=d+1 where the sharp gap corresponds to d=s−2. This extends the exact minimum-denominator complementary-profile theorem. No new modulus construction, no claim that these necessary profiles all realize a primitive LP residual, and no live data.
+
+## 1. Statement and exact carry slack
+
+Let s=D+1, D≥3, and suppose a primitive residual has s strictly fractional positive optimal atom coefficients
+~~~text
+f_i = 1−h_i/D,   h_i ∈ {1,…,D−1},
+~~~
+of least denominator D. Suppose its LP value is at least d=D−1, as required for primitive sharp-support gap s−3. Then the deficit numerators necessarily have one of exactly two unordered forms:
+~~~text
+LOW:  {a, D−a, 1 repeated D−1 times},
+      Σh_i=2D−1,   Σf_i=D−1+1/D.
+HIGH: {2, a, D−a, 1 repeated D−2 times},
+      Σh_i=2D,     Σf_i=D−1,
+~~~
+where a is a unit modulo D. Repeated ones or twos are counted with multiplicity. Conversely both forms satisfy the strict carry-cover condition below; no sufficiency for actual residue atoms, LP dual or primitivity of an arbitrary relation matrix is asserted.
+
+**Proof of the initial reduction.** As in the preceding minimum-denominator theorem, primitivity forces every interior t∈{1,…,D−2} to be bad in at least one coordinate:
+~~~text
+B_h = {t : t h mod D > D−h}.
+~~~
+Indeed if all fractional parts {t h_i/D}≤f_i, the corresponding nonnegative atom combination equals an integer balanced vector from the complementary residual, and is nonempty proper because the least denominator is D; this contradicts primitivity. The exact cardinality is |B_h|=h−gcd(h,D). Write H=Σ h_i. The LP hypothesis gives H≤2D. Consequently
+~~~text
+D−2 ≤ |union B_(h_i)| ≤ H−Σ gcd(h_i,D) ≤ H−(D+1) ≤ D−1.
+~~~
+Therefore H≥2D−1. If H=2D−1, all inequalities are exact: all numerators are units and the nonempty carry sets are a disjoint partition. The earlier complementary-profile theorem's set-partition proof applies verbatim (it depends on this partition, not the number of ordinary ones), giving exactly the LOW form. For H=2D there is one unit of slack: either every numerator is a unit and total overlap multiplicity is exactly one, or exactly one numerator has gcd 2 with D, all others are units, and the nonempty carry sets partition disjointly.
+
+We now classify the HIGH case completely.
+
+## 2. Two elementary carry facts
+
+For a unit h, the strict carry set is the rational floor set {floor(kD/h):1≤k<h}, symmetric under the reflection t↦D−1−t. If D is odd it contains its unique fixed midpoint t0=(D−1)/2 iff h is even.
+
+For units 2≤h≤a<D/2, the preceding exact containment lemma states B_h⊆B_a iff h divides a. In shifted coordinates q=t+1, membership is 0<q h mod D<h. Multiplying a shifted B_h by a modulo D yields residues c,2c,…,(h−1)c for c=a h^(-1) mod D when containment holds; in fact c=a/h. Thus no proper divisor h<a covers the residue-one point of shifted B_a. For odd a, no proper divisor also covers its residue-two point, since a/h is then an odd integer at least three. These are exact integer range facts, not distribution estimates.
+
+## 3. HIGH case with even D
+
+If all numerators were units, all B_h would be reflection symmetric and the reflection has no fixed interior time when D is even. Total overlap multiplicity would therefore be even, contradicting the required value one. Thus exactly one numerator has gcd 2 and all others are units; the nonempty carry sets are disjoint.
+
+Time t=1 forces a unique numerator b>D/2. This b must be a unit: at t=D/2, an even numerator has residue zero, and an odd numerator has residue D/2, so covering this time requires an odd numerator >D/2, necessarily b. Hence a=D−b is a unit below D/2. The sets B_a and B_b partition the interior, by the same complementary-residue proof as before. All remaining carry sets must be contained in B_a and partition it.
+
+The exceptional gcd-two numerator h has a carry set periodic with period D/2, because h is even. If it is nonempty, it contains a pair of times separated by D/2; the shifted a-residues of that pair differ by D/2 modulo D because a is odd. Both cannot lie in the interval (0,a), which has width <D/2. Therefore its carry set is empty, and |B_h|=h−2 forces h=2.
+
+The remaining nonempty unit carry sets partition B_a. The containment lemma and residue-one point force one numerator equal a, with all further values one (if a=1 this set is empty and the same statement is interpreted as an ordinary one). Thus the HIGH profile is the complementary pair plus one extra 2, as claimed.
+
+## 4. HIGH case with odd D
+
+Here gcd 2 is impossible, so all numerators are units and total overlap multiplicity equals one. By reflection symmetry the sole doubly covered time must be the fixed midpoint t0. For D≥5 there is exactly one numerator b>D/2: at least one covers time 1, and if two did then time D−2 would also overlap, distinct from time 1, contradiction. For D=3 the HIGH numerator multiset is directly forced to (2,2,1,1), which has the stated form.
+
+For D≥5 let a=D−b<D/2. Again B_b and B_a partition the interior.
+
+### a even
+
+Then b is odd, so t0 is in B_a and not B_b. Every other carry set is contained in B_a, since an overlap with B_b would be away from the one allowed midpoint. The containment lemma and residue-one point force one h=a. Its carry set already covers B_a. The one remaining overlap permits exactly one additional bad-time occurrence, so the only additional nonempty carry set has cardinality one, hence h=2. All others are ones.
+
+### a odd
+
+Then b is even, so t0 lies in B_b, not B_a. Exactly one other carry set overlaps B_b at t0, coming from an even numerator h. Its only point outside B_a is t0. All other nonempty sets are contained in B_a and disjoint there. If h=2 its carry set consists solely of t0, and the usual containment argument forces a plus ones. We prove h>2 impossible.
+
+Let c=a h^(-1) mod D, positive. In shifted carry coordinates, the h-1 test residues k c mod D for k=1,…,h−1 must all lie in (0,a) except k=h/2, the point corresponding to t0. If h≥4, k=1 is included, so c<a. For k up to h/2−1, the small residues and c<a ensure no wrap (2a<D). The next actual value (h/2)c is still <2a<D, and its residue is exactly (D+a)/2 because twice this residue is a modulo D and a is odd. Thus
+~~~text
+h c = D+a.
+~~~
+At k=h/2+1, the residue must return to (0,a). Adding c to (D+a)/2 cannot be in that interval without wrapping, so c>(D−a)/2. Combining,
+~~~text
+h < 2(D+a)/(D−a) < 6.
+~~~
+Since h is even and greater than two, h=4. The two allowed a-residues contributed by this near-contained set are then c and a−c: k=1 gives c, k=3 gives 3c mod D=a−c because 4c=D+a.
+
+If a=1, B_a is empty and there cannot be two such included values, so already impossible. Otherwise the residue-one point of shifted B_a must be covered. Every other set contained in B_a comes from a divisor of a; a full B_a from h'=a would overlap these two included points (the only allowed overlap has already occurred at t0), so no other set can be the full B_a. Proper divisors cannot cover residue one. Hence one of c,a−c equals one. Here c>(D−a)/2>D/4≥1, so c=a−1. This implies D=3a−4, and a<D/2 forces a>4. Since a is odd, a≥5. The residue-two point in shifted B_a now cannot be covered: it is neither 1 nor a−1, while proper divisors h' of odd a have multiplier a/h' odd and at least three. Contradiction. Therefore h=2 only. All remaining carry sets partition B_a, so the containment argument forces a and ones.
+
+This completes the HIGH classification for odd and even D. The stated LOW and HIGH forms do satisfy the carry-cover condition because the complementary pair alone covers all interior times; adding 2 produces the permitted one slack occurrence (or gcd-two loss in even D). ∎
+
+## 5. Exact bounded controls
+
+- Enumerate every numerator multiset with D+1 entries and total sum ≤2D for D=3,…,38 using integer partitions of the excess above all ones. Check least denominator and every interior time directly, without assuming the classification. Of 638,526 tested profiles, 224 LOW and 224 HIGH meet the condition. The exact sets equal the two claimed families in every D.
+- For all even D up to 512, unit a<D/2 and gcd-two numerator h, independently compare B_h⊆B_a to h=2 on 1,438,103 pairs. All match.
+- For odd D up to 512, unit odd a<D/2 and even unit h, identify all cases with B_h outside B_a exactly the midpoint. All 15,513 such near-containments have h=2 or 4, as proved. In h=4 cases the proof's residue-one/two obstruction independently replays: 2,130 miss residue one directly, and 84 cover it but then miss residue two even with all proper contained sets. Thus none can supply the needed full partition without additional overlap.
+
+These exact finite tests supplement the all-parameter proof. They do not claim an LP optimum or a modulus for any candidate profile.
+
+## Next falsifiable question
+
+Can either of these two forced near-minimum-denominator profiles achieve a genuinely smaller valid sparse sharp-support modulus than the proved least-denominator d two-path optimum? The LOW profile retains complementary form but its optimal cover value is noninteger (d+1/D), so positive dual alone no longer automatically makes every balanced atom cost at least one. The HIGH profile retains integer value d but has an extra numerator 2, potentially admitting new sparse row/parent witness behavior and cyclic quotient constraints. Required evidence is an exact relation lattice, distinct nonzero residue labels, full LP dual feasibility and independently verified primitive residual at a lower modulus, or a structural determinant/dual obstruction. Next executable action: enumerate exact sparse cycle/path/forest templates for these two profiles, checking fractional classes and lattice-box primitivity; reject any smaller index lacking the full dual certificate. No modulus improvement is asserted here.
+
+## Appendix: standalone exact verifier
+
+Run Python 3 standard library only. The source and recorded output follow.
+
+~~~python
+import itertools,math,json
+from collections import Counter
+
+def partitions(n,lo=1):
+    if n==0:yield ();return
+    for j in range(lo,n+1):
+        for p in partitions(n-j,j):yield (j,)+p
+
+def mask(D,h):return sum(1<<t for t in range(1,D-1) if t*h%D>D-h)
+
+def main():
+    P=Counter();table=[]
+    for D in range(3,39):
+        s=D+1;st=Counter()
+        good={2*D-1:set(),2*D:set()}
+        for H in range(s,2*D+1):
+            for p in partitions(H-s):
+                h=tuple(sorted([v+1 for v in p]+[1]*(s-len(p))))
+                if max(h)>=D:continue
+                st['profiles']+=1
+                if math.gcd(D,*h)!=1:continue
+                if not all(any(t*v%D>D-v for v in h) for t in range(1,D-1)):continue
+                assert H in good
+                good[H].add(h)
+        low={tuple(sorted([a,D-a]+[1]*(D-1))) for a in range(1,D) if math.gcd(a,D)==1}
+        high={tuple(sorted([2,a,D-a]+[1]*(D-2))) for a in range(1,D) if math.gcd(a,D)==1}
+        assert good[2*D-1]==low and good[2*D]==high
+        st['low']=len(low);st['high']=len(high);P.update(st);table.append(dict(D=D,**dict(st)))
+    S=Counter()
+    for D in range(3,513):
+        M={h:mask(D,h) for h in range(1,D) if math.gcd(h,D) in (1,2)}
+        if D%2==0:
+            for a in range(1,D//2):
+                if math.gcd(a,D)!=1:continue
+                for h,T in M.items():
+                    if math.gcd(h,D)!=2:continue
+                    assert (not (T&~M[a]))==(h==2)
+                    S['even_gcd2_containment']+=1
+        else:
+            midpoint=1<<((D-1)//2)
+            for a in range(1,(D+1)//2,2):
+                if math.gcd(a,D)!=1:continue
+                for h in range(2,D,2):
+                    if math.gcd(h,D)!=1:continue
+                    if M[h]&~M[a]!=midpoint:continue
+                    S['odd_near_containment']+=1
+                    assert h in (2,4)
+                    if h==4:
+                        c=a*pow(h,-1,D)%D
+                        assert D+a==4*c and c>(D-a)/2
+                        other=(M[h]&M[a])
+                        t=pow(a,-1,D)-1
+                        if (other>>t)&1:
+                            assert c==a-1 and a>=5
+                            t2=(2*pow(a,-1,D))%D-1
+                            assert (M[a]>>t2)&1 and not((other>>t2)&1)
+                            assert all(not((M[k]>>t2)&1) for k in range(2,a) if math.gcd(k,D)==1 and not(M[k]&~M[a]))
+                            S['h4_missing_two']+=1
+                        else:S['h4_missing_one']+=1
+    print(json.dumps(dict(profile_exhaustive=dict(P),profile_by_D=table,independent_containment=dict(S)),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "profile_exhaustive": {
+    "profiles": 638526,
+    "low": 224,
+    "high": 224
+  },
+  "profile_by_D": [
+    {
+      "D": 3,
+      "profiles": 3,
+      "low": 1,
+      "high": 1
+    },
+    {
+      "D": 4,
+      "profiles": 6,
+      "low": 1,
+      "high": 1
+    },
+    {
+      "D": 5,
+      "profiles": 11,
+      "low": 2,
+      "high": 2
+    },
+    {
+      "D": 6,
+      "profiles": 18,
+      "low": 1,
+      "high": 1
+    },
+    {
+      "D": 7,
+      "profiles": 29,
+      "low": 3,
+      "high": 3
+    },
+    {
+      "D": 8,
+      "profiles": 44,
+      "low": 2,
+      "high": 2
+    },
+    {
+      "D": 9,
+      "profiles": 66,
+      "low": 3,
+      "high": 3
+    },
+    {
+      "D": 10,
+      "profiles": 96,
+      "low": 2,
+      "high": 2
+    },
+    {
+      "D": 11,
+      "profiles": 138,
+      "low": 5,
+      "high": 5
+    },
+    {
+      "D": 12,
+      "profiles": 194,
+      "low": 2,
+      "high": 2
+    },
+    {
+      "D": 13,
+      "profiles": 271,
+      "low": 6,
+      "high": 6
+    },
+    {
+      "D": 14,
+      "profiles": 372,
+      "low": 3,
+      "high": 3
+    },
+    {
+      "D": 15,
+      "profiles": 507,
+      "low": 4,
+      "high": 4
+    },
+    {
+      "D": 16,
+      "profiles": 683,
+      "low": 4,
+      "high": 4
+    },
+    {
+      "D": 17,
+      "profiles": 914,
+      "low": 8,
+      "high": 8
+    },
+    {
+      "D": 18,
+      "profiles": 1211,
+      "low": 3,
+      "high": 3
+    },
+    {
+      "D": 19,
+      "profiles": 1596,
+      "low": 9,
+      "high": 9
+    },
+    {
+      "D": 20,
+      "profiles": 2086,
+      "low": 4,
+      "high": 4
+    },
+    {
+      "D": 21,
+      "profiles": 2713,
+      "low": 6,
+      "high": 6
+    },
+    {
+      "D": 22,
+      "profiles": 3505,
+      "low": 5,
+      "high": 5
+    },
+    {
+      "D": 23,
+      "profiles": 4507,
+      "low": 11,
+      "high": 11
+    },
+    {
+      "D": 24,
+      "profiles": 5762,
+      "low": 4,
+      "high": 4
+    },
+    {
+      "D": 25,
+      "profiles": 7337,
+      "low": 10,
+      "high": 10
+    },
+    {
+      "D": 26,
+      "profiles": 9295,
+      "low": 6,
+      "high": 6
+    },
+    {
+      "D": 27,
+      "profiles": 11731,
+      "low": 9,
+      "high": 9
+    },
+    {
+      "D": 28,
+      "profiles": 14741,
+      "low": 6,
+      "high": 6
+    },
+    {
+      "D": 29,
+      "profiles": 18459,
+      "low": 14,
+      "high": 14
+    },
+    {
+      "D": 30,
+      "profiles": 23024,
+      "low": 4,
+      "high": 4
+    },
+    {
+      "D": 31,
+      "profiles": 28628,
+      "low": 15,
+      "high": 15
+    },
+    {
+      "D": 32,
+      "profiles": 35470,
+      "low": 8,
+      "high": 8
+    },
+    {
+      "D": 33,
+      "profiles": 43819,
+      "low": 10,
+      "high": 10
+    },
+    {
+      "D": 34,
+      "profiles": 53962,
+      "low": 8,
+      "high": 8
+    },
+    {
+      "D": 35,
+      "profiles": 66272,
+      "low": 12,
+      "high": 12
+    },
+    {
+      "D": 36,
+      "profiles": 81155,
+      "low": 6,
+      "high": 6
+    },
+    {
+      "D": 37,
+      "profiles": 99132,
+      "low": 18,
+      "high": 18
+    },
+    {
+      "D": 38,
+      "profiles": 120769,
+      "low": 9,
+      "high": 9
+    }
+  ],
+  "independent_containment": {
+    "odd_near_containment": 15513,
+    "even_gcd2_containment": 1438103,
+    "h4_missing_two": 84,
+    "h4_missing_one": 2130
+  }
+}
+~~~
+
+---
+
+## Source: [r8-positive37-one-zero-twentyseven-midpoint-valuations.md](r8-positive37-one-zero-twentyseven-midpoint-valuations.md)
+
+Source blob: `c4bc80d7bddf6607c722af3be470acba7365a517`.
+
+# A finite-field clique census forces at least twenty-seven midpoint-valuation defects in one-zero positive R8 radial quartics
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact finite-field rank-factorization census with independent clique verification; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Sixteen-midpoint structural classification](r8-positive37-one-zero-sixteen-midpoint-valuations.md) · [Seventeen-midpoint necessary condition](r8-positive37-one-zero-seventeen-midpoint-valuations.md).
+
+**Theorem (restricted).** Suppose the 36 signed nonzero defects of the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic belong to a common real number field F. At every place v above seven, with e=v(7) in integer normalization, at least twenty-seven defects must have valuation exactly e/2. If exactly twenty-seven do, the other nine nodes must consist of eight low nodes and one high node, with low block rank six and high block rank one. This advances the previous bound of seventeen by exact finite-field block classification. No sign-balance hypothesis is used. The theorem does not resolve unrestricted positive rank 37.
+
+We also obtain sharp separate finite-field bounds, as stand-alone local matrix results, for the low and high residue Gram block of each rank r<=7. These bounds are not existence claims for full real or local-field designs: the witness matrices are only separate residue blocks satisfying their respective off-diagonal constraints.
+
+## 1. Reduction to two finite-field matrix problems
+
+Use the established one-zero reduction and preceding papers' notation. Let t_i=rho_i/sqrt(7) for 36 nonzero signed defects and let l,m,h count nodes whose t_i valuation is negative, zero or positive. After scaling low rows and columns of the ordinary Gram by 1/sqrt(t_i), its integral residue matrix R has rank at most seven over some characteristic-seven residue field k. The low block S has zero diagonal and all distinct squared entries 6. The high block C has diagonal one and every distinct entry lies in the two values (-1±eta)/2 with eta²=3. The low-high block is zero. Every low-middle squared pairing is 6u_i with u_i nonzero, and every high-middle pairing is in the same two values as high-high pairings.
+
+Because 6 and 3 are nonsquares in F_7, their radicals lie in F_49 contained in k whenever the relevant block is nontrivial. Fix one square root sqrt(6). Then A=S/sqrt(6) is a matrix over F_7 with zero diagonal and off-diagonal entries ±1. Its rank equals the rank of S. The case of a single low node has rank zero, and any two low nodes have nonzero off-diagonal. The high block C is directly a matrix over F_49, with diagonal one and off-diagonals alpha=(-1+eta)/2 or beta=(-1−eta)/2. Its rank over F_49 equals its rank over k; an extension field cannot change matrix rank because rank is characterized by nonzero minors. Likewise the low matrix A can be analyzed over F_7 instead of k. Since the low-high block vanishes, the ranks r_L,r_H of these two blocks obey r_L+r_H<=7.
+
+We classify the maximum sizes of such symmetric low/high matrices for every exact rank r=1,...,7 by finite enumeration of principal bases and their extensions. The calculations are entirely over finite fields F_7 and F_49, not finite approximations to the real design.
+
+## 2. Complete enumeration of finite-field Gram extensions
+
+The following construction applies to both cases. For any symmetric matrix of rank r over a characteristic-not-two field there is a nonsingular principal submatrix of size r. One proof is to take the nondegenerate quotient by the radical of the associated symmetric bilinear form, select r coordinate columns spanning this quotient, and use their principal Gram. Relabel the selected indices first, and denote this nonsingular principal matrix by Q. All additional columns are determined by their pairings s with the basis indices; in a rank-r bilinear representation their coordinate vectors are Q^(-1)s. Their diagonal condition is s^T Q^(-1)s=d, and the pairing between additional vectors s,t is s^T Q^(-1)t. Conversely, given Q, any family of these additional pairing vectors satisfying all the specified diagonal and pairwise constraints produces a rank-r symmetric matrix with the prescribed entries. Thus the maximum additional-node count for a basis Q is exactly a maximum clique size in a finite graph: vertices are allowed pairing vectors satisfying the diagonal condition, edges encode the allowed off-diagonal values.
+
+**Low basis.** The matrix A has d=0 and pairings ±1 in F_7. By simultaneous sign changes on rows and columns at the selected basis nodes we may set the first row's off-diagonal entries of Q to +1 (choose the sign of each other basis node to achieve this). Remaining unordered pairs among the r−1 nodes are freely ±1, giving 2^((r−1)(r−2)/2) bases (and one basis for r=1, singular). Every nonsingular such basis is examined. For any additional node its basis pairings s are an element of {+1,−1}^r, and switching the node's sign sets its first coordinate +1, leaving 2^(r−1) possibilities. The zero diagonal ensures an additional node of a given normalized pairing vector cannot repeat: equal vectors would pair at zero rather than ±1. Sign switching of additional nodes preserves pairwise eligibility. We retain those s with s^T Q^(-1)s=0 and connect two if their pairing is ±1 in F_7. A clique is exactly a valid set of additional nodes after switching.
+
+**High basis.** Here d=1 and the pairings are alpha,beta in F_49. There is no sign-switch reduction; instead the possible unordered basis choices are simple graphs on r vertices, labeling an edge by alpha and absence by beta. Vertex permutation preserves the pairing constraints. We enumerate one representative of each graph isomorphism class via canonical augmentation: starting with the one-vertex graph, for each representative of order r−1 adjoin a vertex with each possible neighbor subset, then deduplicate by canonical adjacency encoding. For canonicalization refine vertex colors starting with degree and iterating (previous color, sorted neighbor-color multiset) until the partition no longer refines; order the final colors canonically by their signatures; take the minimum full adjacency encoding over all permutations within the color cells. Isomorphic graphs give identical invariant color cells and encodings; equal complete encodings between graphs provide an explicit isomorphism. Every graph can be obtained by deleting a vertex and extending the representative of the smaller graph, so the augmentation is exhaustive. The counts through seven vertices are 1,2,4,11,34,156,1044. For each nonsingular basis, consider all 2^r pairing vectors s in {alpha,beta}^r, retaining those of norm s^T Q^(-1)s=1, and connect two if s^T Q^(-1)t belongs to {alpha,beta}. Duplicate vectors cannot be distinct nodes because their pairing would be 1, which is neither alpha nor beta.
+
+Both clique computations use an exact include/exclude recurrence: for current candidate set M choose a vertex i, and take the larger of the optimum without i and one plus the optimum restricted to its neighbors in M. The empty-set value is zero. The stored witness satisfies the pairwise condition. Independently, for every basis we enumerate all subsets of size one more than the claimed maximum and verify that none is a clique, while explicitly checking the witness of the claimed size. The additional-clique maxima are small (at most three), making this independent upper-bound check feasible on every basis. All matrix inversions are exact finite-field Gaussian elimination. In the F_49 program a+b eta is encoded as a+7b with a,b in {0,...,6}; multiplication uses eta²=3.
+
+## 3. Exact results and local witness scope
+
+The exhaustive censuses give the following maxima:
+
+| Rank r | Low maximum l | High maximum h |
+|---:|---:|---:|
+| 0 | 1 | 0 |
+| 1 | impossible | 1 |
+| 2 | 2 | 2 |
+| 3 | 3 | 3 |
+| 4 | 5 | 4 |
+| 5 | 6 | 6 |
+| 6 | 8 | 8 |
+| 7 | 10 | 9 |
+
+Here rank-zero low allows a single node of diagonal zero (two nodes have nonzero off-diagonal); rank-zero high allows no nodes because its diagonal is one. Rank-one low is impossible, since its nonempty nonsingular one-by-one principal basis would have zero diagonal. At rank seven the low program examines 32768 switched bases, of which 28736 are invertible. Their maximum additional clique sizes have counts 210 at zero, 912 at one, 13650 at two, and 13964 at three. At rank seven the high program examines 1044 unlabeled bases, of which 1008 are invertible. Their maximum additional clique sizes have counts 334 at zero, 642 at one, and 32 at two. The recurrence and independent forbidden-subset check agree in every basis case. The programs also print witnesses attaining every feasible maximum, and the smaller-rank census records in full.
+
+These witnesses establish sharpness for the separate finite-field matrix problems. They do not certify a compatible low/high interaction, midpoint nodes, a residue of an actual local-field solution, or any positive real rank formula. The theorem below uses only the upper bounds.
+
+## 4. Consequences for the number of midpoint nodes
+
+Combine the maxima with r_L+r_H<=7. Their largest total l+h is ten; the only ways to attain ten are (l,h)=(10,0) with low rank seven, or (1,9) with high rank seven. All smaller rank combinations give at most nine, as an immediate table enumeration (replayed below). Since l+m+h=36, this first gives m>=26. For equality m=26, the low-full case is impossible by the established sixteen-midpoint full-low arithmetic classification: full low rank seven requires h=0, common nonsingular midpoint residue u with u²=5, and m divisible by seven. Here 26 is not divisible by seven. The (1,9) case is impossible because the high vectors span a full nondegenerate seven-dimensional residue space, and a low vector perpendicular to this space would be zero, contradicting its nonzero low-middle pairing. Thus m>=27.
+
+There is one additional useful consequence of the high census: whenever even a single midpoint exists, h<=8. Indeed any one midpoint vector has norm one and pairs with every high node at one of alpha,beta, so the principal block consisting of all high nodes and that midpoint is a valid high-type finite-field matrix of rank at most seven. Its size is h+1, at most nine by the census. This assertion uses only the pairings with the high nodes and the midpoint's own norm, not the pairings between distinct midpoint nodes.
+
+For equality m=27 there are nine non-midpoint nodes. From the table the only size possibilities before additional geometry are (9,0),(8,1),(1,8),(0,9), with corresponding rank restrictions r_L=7, r_L=6/r_H=1, r_H>=6, and r_H=7 respectively. The (9,0) full-low case fails the divisibility-seven condition, since m=27. The (0,9) case is excluded by adjoining one midpoint to the high block as just shown. The (1,8) case is impossible: high coordinate rank is at least six, and if seven, the low vector is orthogonal to the full high span. If six, its coordinate span in the residue representation is nondegenerate of dimension six (a larger span would be full seven in a nondegenerate rank-seven ambient representation, giving high Gram rank seven). Its perpendicular has dimension at most one and is nondegenerate, so the nonzero isotropic low vector cannot lie there. In both alternatives the nonzero low-middle pairing gives contradiction. Hence equality m=27 requires precisely (l,h)=(8,1), r_L=6, r_H=1. This remaining mixed case is not resolved here.
+
+The proof uses exact residue ranks, exact finite arithmetic, and the established full-low classification only for its stated one-zero branch. It makes no claim about a general rank-37 representation, nonalgebraic defects, the zero-free branch, or realization of the remaining residue case.
+
+## 5. Reproduction: low block census
+
+Run the following standalone Python script. It implements the complete switched-basis enumeration over F_7 and checks the clique recurrence against every forbidden subset and explicit witness. The analogous high-block script follows in Section 6.
+
+```python
+from itertools import product,combinations
+from collections import Counter
+from functools import lru_cache
+p=7
+
+def inverse(A):
+    n=len(A);M=[list(row)+[int(i==j) for j in range(n)] for i,row in enumerate(A)]
+    for j in range(n):
+        i=next((i for i in range(j,n) if M[i][j]),None)
+        if i is None:return None
+        M[j],M[i]=M[i],M[j]
+        t=pow(M[j][j],-1,p);M[j]=[t*x%p for x in M[j]]
+        for i in range(n):
+            if i!=j:
+                t=M[i][j];M[i]=[(a-t*b)%p for a,b in zip(M[i],M[j])]
+    return [row[n:] for row in M]
+
+def dot(s,t):return sum(x*y for x,y in zip(s,t))%p
+
+def maximum_clique(adj):
+    @lru_cache(None)
+    def rec(mask):
+        if not mask:return 0,0
+        vs=[i for i in range(len(adj)) if mask>>i&1]
+        i=max(vs,key=lambda i:(mask&adj[i]).bit_count())
+        a,wa=rec(mask^(1<<i))
+        b,wb=rec(mask&adj[i]);b+=1;wb|=1<<i
+        return (a,wa) if a>=b else (b,wb)
+    return rec((1<<len(adj))-1)
+
+def independent_clique_check(adj, k, mask):
+    witness=[i for i in range(len(adj)) if mask>>i&1]
+    assert len(witness)==k
+    assert all(adj[i]>>j&1 for i,j in combinations(witness,2))
+    assert not any(all(adj[i]>>j&1 for i,j in combinations(group,2))
+                   for group in combinations(range(len(adj)),k+1))
+
+def census(n):
+    pairs=[(i,j) for i in range(1,n) for j in range(i+1,n)]
+    signs=[(1,)+s for s in product((1,6),repeat=n-1)]
+    counts=Counter();num_invertible=0;best=(-1,None,None)
+    for bits in product((1,6),repeat=len(pairs)):
+        A=[[0]*n for _ in range(n)]
+        for j in range(1,n):A[0][j]=A[j][0]=1
+        for (i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+        B=inverse(A)
+        if B is None:continue
+        num_invertible+=1
+        cand=[];coords=[]
+        for s in signs:
+            x=tuple(dot(row,s) for row in B)
+            if dot(s,x)==0:cand.append(s);coords.append(x)
+        adj=[0]*len(cand)
+        for i,x in enumerate(coords):
+            for j in range(i):
+                c=dot(cand[j],x)
+                assert c==dot(cand[i],coords[j])
+                if c in (1,6):adj[i]|=1<<j;adj[j]|=1<<i
+        k,mask=maximum_clique(adj)
+        independent_clique_check(adj,k,mask)
+        counts[k]+=1
+        if k>best[0]:best=(k,A,[cand[i]for i in range(len(cand)) if mask>>i&1])
+    print('rank',n,'bases',2**len(pairs),'invertible',num_invertible,'cliques',sorted(counts.items()),'max low block',n+best[0] if best[0]>=0 else 'none',flush=True)
+    return counts,best
+
+expected=[None,0,2,3,5,6,8,10]
+for n in range(1,8):
+    counts,best=census(n)
+    assert (n+best[0] if best[0]>=0 else 0)==expected[n]
+    if best[0]>=0:
+        print('witness',n,best[1],best[2],flush=True)
+
+```
+
+Exact low census output:
+
+```text
+rank 1 bases 1 invertible 0 cliques [] max low block none
+rank 2 bases 1 invertible 1 cliques [(0, 1)] max low block 2
+witness 2 [[0, 1], [1, 0]] []
+rank 3 bases 2 invertible 2 cliques [(0, 2)] max low block 3
+witness 3 [[0, 1, 1], [1, 0, 1], [1, 1, 0]] []
+rank 4 bases 8 invertible 8 cliques [(0, 2), (1, 6)] max low block 5
+witness 4 [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 6], [1, 1, 6, 0]] [(1, 6, 6, 1)]
+rank 5 bases 64 invertible 52 cliques [(0, 2), (1, 50)] max low block 6
+witness 5 [[0, 1, 1, 1, 1], [1, 0, 1, 1, 1], [1, 1, 0, 1, 1], [1, 1, 1, 0, 6], [1, 1, 1, 6, 0]] [(1, 6, 6, 6, 6)]
+rank 6 bases 1024 invertible 934 cliques [(0, 32), (1, 362), (2, 540)] max low block 8
+witness 6 [[0, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1], [1, 1, 0, 1, 1, 6], [1, 1, 1, 0, 6, 1], [1, 1, 1, 6, 0, 6], [1, 1, 6, 1, 6, 0]] [(1, 6, 1, 1, 6, 1), (1, 6, 6, 6, 6, 1)]
+rank 7 bases 32768 invertible 28736 cliques [(0, 210), (1, 912), (2, 13650), (3, 13964)] max low block 10
+witness 7 [[0, 1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 6], [1, 1, 1, 1, 0, 1, 6], [1, 1, 1, 1, 1, 0, 6], [1, 1, 1, 6, 6, 6, 0]] [(1, 1, 6, 6, 6, 1, 6), (1, 6, 1, 6, 1, 6, 6), (1, 6, 6, 6, 1, 1, 1)]
+```
+
+## 6. Reproduction: high block census
+
+```python
+from itertools import product,permutations,combinations
+from collections import Counter
+from functools import lru_cache
+# Encode a+b eta at a+7b, eta²=3.
+ADD=[[(x%7+y%7)%7 + 7*((x//7+y//7)%7) for y in range(49)] for x in range(49)]
+MUL=[[((x%7)*(y%7)+3*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7) for y in range(49)] for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7) for x in range(49)]
+INV=[0]+[next(y for y in range(1,49) if MUL[x][y]==1) for x in range(1,49)]
+ALPHA=3+7*4;BETA=3+7*3
+
+# Canonical augmentation up to vertex permutation, not up to sign switching.
+def canon(a):
+    n=len(a);c=[x.bit_count() for x in a]
+    while True:
+        v=[(c[i],tuple(sorted(c[j] for j in range(n) if a[i]>>j&1))) for i in range(n)]
+        idx={x:i for i,x in enumerate(sorted(set(v)))};c0=[idx[x] for x in v]
+        if len(set(c0))==len(set(c)):c=c0;break
+        c=c0
+    groups=[[i for i in range(n) if c[i]==j] for j in sorted(set(c))]
+    best=None
+    for blocks in product(*(permutations(g) for g in groups)):
+        p=sum(blocks,());z=0
+        for i in range(n):
+            for j in range(i):z=(z<<1)|((a[p[i]]>>p[j])&1)
+        if best is None or z<best:best=z
+    return (tuple(map(len,groups)),best)
+
+def graphs_next(l):
+    d={};k=len(l[0])
+    for a in l:
+        for s in range(1<<k):
+            b=tuple(x|(((s>>i)&1)<<k) for i,x in enumerate(a))+(s,)
+            key=canon(b)
+            if key not in d:d[key]=b
+    return list(d.values())
+
+def inverse(A):
+    n=len(A);M=[list(row)+[int(i==j) for j in range(n)] for i,row in enumerate(A)]
+    for j in range(n):
+        i=next((i for i in range(j,n) if M[i][j]),None)
+        if i is None:return None
+        M[j],M[i]=M[i],M[j]
+        t=INV[M[j][j]];M[j]=[MUL[t][x] for x in M[j]]
+        for i in range(n):
+            if i!=j:
+                t=M[i][j];M[i]=[ADD[a][NEG[MUL[t][b]]]for a,b in zip(M[i],M[j])]
+    return [row[n:] for row in M]
+
+def dot(s,t):
+    x=0
+    for a,b in zip(s,t):x=ADD[x][MUL[a][b]]
+    return x
+
+def maximum_clique(adj):
+    @lru_cache(None)
+    def rec(mask):
+        if not mask:return 0,0
+        vs=[i for i in range(len(adj)) if mask>>i&1]
+        i=max(vs,key=lambda i:(mask&adj[i]).bit_count())
+        a,wa=rec(mask^(1<<i));b,wb=rec(mask&adj[i]);b+=1;wb|=1<<i
+        return (a,wa)if a>=b else (b,wb)
+    return rec((1<<len(adj))-1)
+
+def independent_clique_check(adj, k, mask):
+    witness=[i for i in range(len(adj)) if mask>>i&1]
+    assert len(witness)==k
+    assert all(adj[i]>>j&1 for i,j in combinations(witness,2))
+    assert not any(all(adj[i]>>j&1 for i,j in combinations(group,2))
+                   for group in combinations(range(len(adj)),k+1))
+
+expected_n=[0,1,2,4,11,34,156,1044]
+expected_max=[0,1,2,3,4,6,8,9]
+graphs=[(0,)]
+for n in range(1,8):
+    assert len(graphs)==expected_n[n]
+    signs=list(product((ALPHA,BETA),repeat=n))
+    counts=Counter();num_invertible=0;best=(-1,None,None)
+    for g in graphs:
+        A=[[1 if i==j else ALPHA if g[i]>>j&1 else BETA for j in range(n)] for i in range(n)]
+        B=inverse(A)
+        if B is None:continue
+        num_invertible+=1;coords=[];cand=[]
+        for s in signs:
+            x=tuple(dot(row,s) for row in B)
+            if dot(s,x)==1:cand.append(s);coords.append(x)
+        adj=[0]*len(cand)
+        for i,x in enumerate(coords):
+            for j in range(i):
+                c=dot(cand[j],x)
+                assert c==dot(cand[i],coords[j])
+                if c in (ALPHA,BETA):adj[i]|=1<<j;adj[j]|=1<<i
+        k,mask=maximum_clique(adj);independent_clique_check(adj,k,mask);counts[k]+=1
+        if k>best[0]:best=(k,g,[cand[i] for i in range(len(cand)) if mask>>i&1])
+    assert n+best[0]==expected_max[n]
+    print('rank',n,'unlabeled bases',len(graphs),'invertible',num_invertible,'cliques',sorted(counts.items()),'max high block',n+best[0],flush=True)
+    print('witness',n,best[1],best[2],flush=True)
+    if n<7:graphs=graphs_next(graphs)
+
+```
+
+Exact high census output:
+
+```text
+rank 1 unlabeled bases 1 invertible 1 cliques [(0, 1)] max high block 1
+witness 1 (0,) []
+rank 2 unlabeled bases 2 invertible 2 cliques [(0, 2)] max high block 2
+witness 2 (0, 0) []
+rank 3 unlabeled bases 4 invertible 4 cliques [(0, 4)] max high block 3
+witness 3 (0, 0, 0) []
+rank 4 unlabeled bases 11 invertible 11 cliques [(0, 11)] max high block 4
+witness 4 (0, 0, 0, 0) []
+rank 5 unlabeled bases 34 invertible 34 cliques [(0, 22), (1, 12)] max high block 6
+witness 5 (16, 16, 0, 0, 3) [(31, 31, 24, 24, 31)]
+rank 6 unlabeled bases 156 invertible 150 cliques [(0, 88), (1, 40), (2, 22)] max high block 8
+witness 6 (48, 48, 32, 0, 3, 7) [(31, 31, 31, 24, 24, 31), (31, 31, 24, 24, 31, 24)]
+rank 7 unlabeled bases 1044 invertible 1008 cliques [(0, 334), (1, 642), (2, 32)] max high block 9
+witness 7 (112, 48, 96, 0, 67, 7, 21) [(31, 31, 31, 24, 24, 31, 24), (24, 31, 31, 24, 31, 24, 31)]
+```
+
+## 7. Reproduction: count consequences
+
+```python
+L=[1,None,2,3,5,6,8,10]
+H=[0,1,2,3,4,6,8,9]
+rows=[(l,h,r,s) for r in range(8) for s in range(8-r) if L[r] is not None
+      for l in range(L[r]+1) for h in range(H[s]+1)]
+assert max(l+h for l,h,r,s in rows)==10
+assert sorted(set((l,h) for l,h,r,s in rows if l+h==10))==[(1,9),(10,0)]
+assert sorted(set((l,h) for l,h,r,s in rows if l+h==9))==[(0,9),(1,8),(8,1),(9,0)]
+assert all(r==7 for l,h,r,s in rows if l>=9)
+assert all(s>=6 for l,h,r,s in rows if h>=8)
+assert all(r==6 and s==1 for l,h,r,s in rows if (l,h)==(8,1))
+assert 26%7!=0 and 27%7!=0
+print('Maximum l+h=10; equality possibilities (10,0),(1,9).')
+print('For l+h=9, after full-low, high-extension and low-isotropic exclusions, only (8,1) survives.')
+
+```
+
+Exact output:
+
+```text
+Maximum l+h=10; equality possibilities (10,0),(1,9).
+For l+h=9, after full-low, high-extension and low-isotropic exclusions, only (8,1) survives.
+```
+
+---
+
+## Source: [r8-positive37-one-zero-twentyeight-midpoint-valuations.md](r8-positive37-one-zero-twentyeight-midpoint-valuations.md)
+
+Source blob: `fab73d76cc764fc53e63257e48f256c1974274ea`.
+
+# The last twenty-seven-midpoint mixed residue case is impossible in one-zero positive R8
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact finite-field mixed compatibility census and scalar/low-row pole obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [One-zero reduction](r8-positive37-one-zero-weight-obstruction.md) · [Seventeen-midpoint pole equations](r8-positive37-one-zero-seventeen-midpoint-valuations.md) · [Twenty-seven-midpoint block census](r8-positive37-one-zero-twentyseven-midpoint-valuations.md).
+
+**Theorem (restricted).** Suppose a common real number field F contains all 36 signed nonzero defects of the one-zero spherical reduction of a positive 37-term representation of the eight-dimensional radial quartic. At every place above seven, with e=v(7) in integer normalization, at least twenty-eight defects have valuation exactly e/2. The previous exact residue-block census proved the lower bound twenty-seven and, at equality, the sole remaining size/rank case of eight low nodes (rank six), one high node (rank one) and twenty-seven midpoint nodes. Here we exclude that mixed case. No sign-balance hypothesis is used. This does not resolve unrestricted positive rank 37.
+
+## 1. Remaining mixed residue case and its finite parametrization
+
+Use the reduction and prior notation. There are 36 unit nodes, signed defects rho_i, weights alpha_i=(35+rho_i²)^(-1), t_i=rho_i/sqrt(7) and b_i=7alpha_i=(5+t_i²)^(-1). Low, middle and high refer to negative, zero and positive valuations of t_i. The exact identities sum b_i=7, sum t_i b_i=0 and ordinary Gram row equations G b=G diag(t)b=0 hold. Scale low rows/columns of G by delta_i=1/sqrt(t_i), leaving the others unchanged, obtaining an integral scaled matrix whose residue R has rank at most seven over k of characteristic seven. Low block S has diagonal zero and distinct pairing squares 6; low and high are perpendicular; low-middle pairing squares are 6u_i, where u_i!=0 is a midpoint t_i residue. High-middle pairings are (-1±eta)/2, eta²=3, while distinct middle pairings obey P(c)=−2u_i u_j, P(c)=2c²+2c−1. A midpoint is singular if u_i²=2 (its weight b_i has negative valuation), and nonsingular otherwise.
+
+By the preceding census, equality m=27 forces eight low nodes of rank six and one high unit node H. Their orthogonal direct sum spans the entire rank-seven residue coordinate space. Denote their low span by L, a nondegenerate dimension-six space. Fix theta²=6 and choose eta=2theta (a root of 3 in characteristic seven). Every low Gram entry is theta times a value in F_7, and the distinct off-diagonal entries are ±theta. Choose six low basis nodes. Their Gram equals theta A for a nonsingular symmetric matrix A over F_7 with zero diagonal and off-diagonal ±1. Switch the low basis vector signs so the first row off-diagonal entries of A are +1; these switches only replace representatives of unoriented low directions, leaving all square-pairing conditions on middle nodes unchanged. There are 2^10=1024 such matrices; the preceding low block census found 934 invertible. For each, the remaining two low nodes are represented by their normalized basis pairing vectors p,q in {±1}^6 with first coordinate +1. In our basis their coordinates are A^(-1)p and A^(-1)q. They must have zero norm relative to A and pair at ±1, exactly a two-clique in the low extension graph already analyzed. The new finite census enumerates every such unordered two-clique for all normalized bases (including repetitions of isomorphic full low blocks). This covers all possible size-eight rank-six low blocks.
+
+For a midpoint residue coordinate vector X, write X=y+cH with y in L and c the high pairing. Since c=(-1+epsilon eta)/2=3+epsilon theta for epsilon=±1, its low component has norm 1−c²=epsilon theta. Write y=sqrt(u)V. Its normalized low projection V must pair with each of the eight low vectors at ±theta, because their squared pairings with X are 6u. Normalize the square root sign so the first basis sign is +1, and let s in {±1}^6 be its normalized basis pairings after removing the theta factor. Then V=A^(-1)s over F_7. Let r=s^T A^(-1)s=V^T A V. The two additional low pairings require s^T A^(-1)p and s^T A^(-1)q each equal ±1. Its low norm condition is
+
+    u theta r = epsilon theta,
+
+so r!=0 and u=epsilon/r in F_7*. For each allowed V and each epsilon=±1, there are precisely two square roots of this nonzero u, in F_49=F_7(theta). Consequently all possible midpoint residue types are the finite list
+
+    (V,epsilon,u,omega),   u=epsilon/r, omega²=u,
+    X=omega V+(3+epsilon theta)H.
+
+All entries lie in F_49, even when the given residue field is a larger extension. The enumeration cannot miss a geometry defined only over a larger field: its normalized projection coordinates were forced into F_7, its u into F_7 and its square roots into F_49. Different types are distinct (the high component fixes epsilon and the normalized low pairing pattern fixes V up to the normalization; omega fixes the orientation). The term "type" includes its signed defect residue.
+
+For two types i,j, compute ordinary pairing in F_49 by
+
+    c_ij=theta*omega_i*omega_j*(s_i^T A^(-1)s_j)+(3+epsilon_i theta)(3+epsilon_j theta).
+
+They can coexist at distinct middle nodes only if P(c_ij)=−2u_i u_j. Connect two distinct types by an edge exactly when this equality holds. Repetition of one type is only possible if P(1)=3=−2u_i², i.e. u_i²=2, so only a singular type may repeat. Thus distinct midpoint types in a proposed full configuration form a clique, and repetitions can occur only at singular vertices. This finite graph is a necessary condition, not by itself a local or real realization.
+
+## 2. Exact mixed compatibility census
+
+The standalone verifier below enumerates every normalized basis matrix and every allowed low two-extension. It computes all midpoint types by the norm equation above, their exact F_49 pairings and their compatibility graph. Field arithmetic encodes a+b theta by a+7b, and multiplication uses theta²=6. We obtain:
+
+- 1080 normalized low basis/two-extension records (some isomorphic low blocks may appear more than once, which does not affect exhaustiveness).
+- Every record has exactly eight normalized candidate projections with nonzero r, and exactly 32 midpoint types (eight times two high signs times two orientations).
+- Each of the 1080 compatibility graphs is triangle-free, every vertex has a neighbor, and no edge joins a singular to a nonsingular type.
+- Each graph contains exactly 8 nonsingular edges and 24 singular edges. Thus across the census, the maximal clique counts are 8640 with (0 singular,2 nonsingular) and 25920 with (2 singular,0 nonsingular). Every singular edge joins two types with the same normalized low projection, opposite high signs and opposite u values.
+
+The triangle and edge checks directly prove the clique restriction; an independent Bron–Kerbosch maximal-clique traversal agrees in all 1080 records. Every singular edge's common projection and opposite signs are checked explicitly. Thus no additional graph search assumption is needed. The census also prints a representative singular edge; it is only a feasible pair of residue geometry/defect types, not a completed one-zero residue configuration or a real design.
+
+Because we need 27 midpoint nodes, a nonsingular maximal clique (at most two nodes, since they cannot repeat) cannot suffice. Every possible midpoint list must consist of one or both types on a singular edge. By the census their normalized low projection is common, with opposite high signs and u residues ±u for u²=2. Label the types plus/minus by their high signs, and let their counts be n_+,n_- with n_++n_-=27 (one may be zero). Write y_+,y_- for their low components. The common normalized projection and opposite u imply
+
+    y_-=a y_+,   a²=−1,
+
+where a is one of the two roots of −1 in F_49 (non-prime-field, with Frobenius a↦−a). The two projected coordinates are nonzero, because their low pairing squares are nonzero. We now show these residue counts violate necessary weighted local identities, independent of how pole orders are arranged.
+
+## 3. Pole aggregates and the exact low-row contradiction
+
+Choose t_0²=−5 with residue u (the plus high-sign type's residue). For every singular node of sign epsilon, the exact identity
+
+    t_i b_i=epsilon t_0 b_i + 1/(t_i+epsilon t_0)
+
+has integral correction (unit denominator). Low nodes have b_i and t_i b_i of positive valuation since their t_i have negative valuation; the high node has b residue 1/5 and t residue zero. From the exact scalar mass and defect identities, the two singular sign scalar aggregates are integral separately: the sum is integral by mass, and the difference times the unit t_0 is integral by the defect equation. Denote their residues B_+,B_-. With 27 midpoint nodes all covered by one or both of these two signs, these are precisely the type aggregates (if one type is absent its aggregate is zero).
+
+Fix any low row j. As in the preceding seventeen-midpoint proof, scale its row equation by delta_j, so all low-column contributions to the residue vanish: the scaled Gram is integral, and the coefficients b_i/delta_i and t_i b_i/delta_i on low nodes have positive valuation. The high column also vanishes because the low-high residue pairing is zero and its coefficient b is integral. Only the middle poles enter the reduced equations. For each type with residue sign v=±u, let R_i=9delta_j G_ji+delta_j and choose R_0²=10/t_j−18epsilon t_0 with the common pairing residue of that type on this low row. Both radicals are units and agree in residue. The exact identity
+
+    b_i(R_i−R_0)/9=−2/[(t_i+epsilon t_0)(R_i+R_0)]
+
+has residue c, where c is the common scaled pairing of this type: R_0 residue is 9c, c²=6v and v²=2, so its residue is −1/(4v c)=c. Therefore the reduced mass contribution of a type of count n and aggregate B is (B+n)c; its reduced defect-weighted contribution is v(B+3n)c, by the exact pole identity (1/(2v²)=1/4=2 in F_7). This cancellation is exact through the local valuation identities; no pole-order bound is assumed.
+
+The low span is nondegenerate of dimension six and y_+!=0, or use the corresponding formal y_+ if that type is absent. As y_-=a y_+, the reduced low-row equations then give
+
+    B_++n_+ + a(B_-+n_-)=0,
+    B_++3n_+−a(B_-+3n_-)=0.
+
+Solving these linear equations yields
+
+    B_+=−2n_+ +a n_-,
+    B_-=a^(-1)n_+−2n_-,
+    B_++B_-=−2(n_++n_-)+a(n_-−n_+).
+
+The formulas apply equally when one count is zero (its aggregate is then zero; use the formal other type from the singular edge). The scalar mass equation in residue says 1/5+B_++B_-=0, since the sole high node contributes 1/5 and low b residues vanish. Its component in F_7 is necessarily
+
+    1/5−2*27 = 3−54 = 5 !=0 in F_7,
+
+whereas the remaining term is a times an element of F_7, and a²=−1 is nonsquare in F_7. Hence these two components cannot cancel. This is a contradiction for every possible count distribution between the two types. The last twenty-seven-midpoint case is excluded, proving the stated minimum of twenty-eight.
+
+## 4. Exact reproduction and scope
+
+Run the following standalone verifier with Python 3. It performs the entire switched-basis low census for the two low extension nodes and the mixed midpoint compatibility census, then checks the graph results both by direct independent forbidden-triangle/edge-status tests and by maximal clique traversal. No root sampling outside the finite parametrization is needed; the norm and pairings prove every allowable extension-field configuration lies in the enumerated F_49 list. The final scalar residue contradiction is exact and independent of pole orders or signs of singular aggregate residues. The proof is conditional on the one-zero reduction; larger midpoint counts, nonalgebraic defects, the zero-free branch and unrestricted positive rank 37 remain outside its scope.
+
+```python
+from itertools import product,combinations
+from collections import Counter,defaultdict
+from functools import lru_cache
+n=6;p=7
+pairs=[(i,j) for i in range(1,n) for j in range(i+1,n)]
+signs=[(1,)+s for s in product((1,6),repeat=n-1)]
+# a+b theta, theta²=6
+ADD=[[(x%7+y%7)%7+7*((x//7+y//7)%7)for y in range(49)]for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7)for x in range(49)]
+MUL=[[((x%7)*(y%7)+6*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7)for y in range(49)]for x in range(49)]
+ROOT={u:next(a for a in range(1,49)if MUL[a][a]==u)for u in range(1,7)}
+def fv(x):return (x%7,x//7)
+def dot(x,y):return sum(a*b for a,b in zip(x,y))%7
+def inverse(A):
+ M=[list(row)+[int(i==j)for j in range(n)]for i,row in enumerate(A)]
+ for j in range(n):
+  i=next((i for i in range(j,n)if M[i][j]),None)
+  if i is None:return None
+  M[j],M[i]=M[i],M[j];t=pow(M[j][j],-1,7);M[j]=[t*x%7 for x in M[j]]
+  for i in range(n):
+   if i!=j:
+    t=M[i][j];M[i]=[(a-t*b)%7 for a,b in zip(M[i],M[j])]
+ return [row[n:]for row in M]
+def P(c):return ADD[ADD[MUL[2][MUL[c][c]]][MUL[2][c]]][6]
+def pair_ok(A,B):
+ # (s,x,u,c,sqrtu)
+ a,x,u,c,t=A;b,y,v,d,w=B
+ inner=ADD[MUL[MUL[7][MUL[t][w]]][dot(a,y)]][MUL[c][d]]
+ return P(inner)==(-2*u*v)%7
+
+def cliques(adj):
+ # all maximal cliques Bron Kerbosch
+ out=[]
+ def rec(R,P,X):
+  if not P and not X:out.append(R);return
+  union=P|X;u=max((i for i in range(len(adj))if union>>i&1),key=lambda i:(P&adj[i]).bit_count()) if union else 0
+  mask=P&~adj[u]
+  while mask:
+   vi=mask&-mask;i=vi.bit_length()-1;mask^=vi
+   rec(R|vi,P&adj[i],X&adj[i]);P^=vi;X|=vi
+ rec(0,(1<<len(adj))-1,0)
+ return out
+stats=Counter();summary=Counter();forms=Counter();max_types=0;examples={}
+for bits in product((1,6),repeat=len(pairs)):
+ A=[[0]*n for _ in range(n)]
+ for j in range(1,n):A[0][j]=A[j][0]=1
+ for (i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+ B=inverse(A)
+ if B is None:continue
+ cand=[];coords=[];mid=[]
+ for s in signs:
+  x=tuple(dot(row,s)for row in B);r=dot(s,x)
+  if r==0:cand.append(s);coords.append(x)
+  else:mid.append((s,x,r))
+ for i,j in combinations(range(len(cand)),2):
+  if dot(cand[i],coords[j])not in(1,6):continue
+  stats['low bases/extensions']+=1
+  M=[(s,x,r)for s,x,r in mid if dot(s,coords[i])in(1,6)and dot(s,coords[j])in(1,6)]
+  forms[len(M)]+=1
+  types=[]
+  for s,x,r in M:
+   for eps in(1,6):
+    u=eps*pow(r,-1,7)%7;c=3+7*eps;root=ROOT[u]
+    for t in(root,NEG[root]):types.append((s,x,u,c,t))
+  adj=[0]*len(types)
+  for ii,jj in combinations(range(len(types)),2):
+   if pair_ok(types[ii],types[jj]):adj[ii]|=1<<jj;adj[jj]|=1<<ii
+  singular=[t[2]*t[2]%7==2 for t in types]
+  # Independent direct check: no triangles; each pair edge has homogeneous
+  # singular status. This proves every clique of size >=2 is exactly an edge.
+  assert len(M)==8 and len(types)==32
+  edges=Counter()
+  for ii,jj in combinations(range(len(types)),2):
+   if adj[ii]>>jj&1:
+    assert not (adj[ii]&adj[jj])  # otherwise a triangle
+    assert singular[ii]==singular[jj]
+    edges[singular[ii]]+=1
+    if singular[ii]:
+     stats['singular pair same projection']+=int(types[ii][0]==types[jj][0])
+     if types[ii][0]==types[jj][0]:
+      assert types[ii][3]!=types[jj][3] and (types[ii][2]+types[jj][2])%7==0
+      # Distinct high signs, opposite u, hence low projection ratio squares to -1.
+      assert MUL[types[ii][4]][types[ii][4]]==types[ii][2]
+      assert MUL[types[jj][4]][types[jj][4]]==types[jj][2]
+  assert all(mask for mask in adj)
+  assert edges=={False:8,True:24}
+  for mask in cliques(adj):
+   a=sum(singular[i] for i in range(len(types)) if mask>>i&1);b=mask.bit_count()-a
+   summary[a,b]+=1
+   assert (a,b) in {(0,2),(2,0)}
+  max_types=max(max_types,len(types))
+assert stats['low bases/extensions']==1080 and forms=={8:1080} and max_types==32
+assert summary=={(0,2):8640,(2,0):25920}
+print(stats,'projection counts',forms,'max types',max_types)
+print('Maximal clique (singular,nonsingular) distribution:',sorted(summary.items()))
+print('Every compatibility graph is triangle-free with no mixed singular/nonsingular edge.')
+
+# Final prime-field scalar contradiction from the exact pole equations.
+assert (pow(5,-1,7)-2*27)%7==5
+
+```
+
+Exact output:
+
+```text
+Counter({'singular pair same projection': 25920, 'low bases/extensions': 1080}) projection counts Counter({8: 1080}) max types 32
+Maximal clique (singular,nonsingular) distribution: [((0, 2), 8640), ((2, 0), 25920)]
+Every compatibility graph is triangle-free with no mixed singular/nonsingular edge.
+```
+
+---
+
+## Source: [r8-positive37-one-zero-twentyeight-midpoint-seven-low-exclusion.md](r8-positive37-one-zero-twentyeight-midpoint-seven-low-exclusion.md)
+
+Source blob: `fe3bbb18e5ca882c614ee695a4ac3a2d2369c034`.
+
+# Seven-low, one-high residue branch excluded at twenty-eight midpoint defects in one-zero positive R8
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact mixed finite-field compatibility census and class-wise pole obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [Twenty-seven-midpoint block census](r8-positive37-one-zero-twentyseven-midpoint-valuations.md) · [Twenty-eight-midpoint necessary condition](r8-positive37-one-zero-twentyeight-midpoint-valuations.md).
+
+**Theorem (restricted).** In the algebraic one-zero spherical reduction of a hypothetical positive 37-term representation of the eight-dimensional radial quartic, at a place above seven with exactly twenty-eight midpoint-valuation defects, the low/high count pattern (l,h)=(7,1) is impossible. No sign balance is assumed. Other twenty-eight-midpoint size cases remain outside this result. This is a partial local exclusion, not a bound of twenty-nine midpoints or an unrestricted rank-37 exclusion.
+
+## 1. Complete finite parametrization of the remaining branch
+
+Use the prior twenty-eight-midpoint paper's notation: t_i=rho_i/sqrt(7), b_i=7alpha_i=(5+t_i²)^(-1), low scaling delta=1/sqrt(t_i), residue t_i=u_i for midpoint nodes. The singular criterion is u_i²=2. The exact block census implies a seven-node low block has rank at least six; the sole high unit is perpendicular to the low span, so low rank is exactly six and the full residue coordinate span is seven. The low span is nondegenerate. As before choose a nonsingular six-node low basis Gram theta A with theta²=6 and A over F_7 with diagonal zero and off-diagonal ±1. Choose eta=2theta, a root of 3. Switch basis-vector signs so A's first-row off-diagonals are +1 (all 1024 bases are examined, keeping the invertible ones). The seventh low node is given by a normalized sign-pairing vector p in {±1}^6, first coordinate +1, satisfying p^T A^(-1)p=0.
+
+A midpoint X=y+cH, H the high unit, has c=3+epsilon theta with epsilon=±1. Its normalized low projection V=y/sqrt(u), with square-root orientation chosen to normalize its first low pairing, has V=A^(-1)s for s in {±1}^6 first coordinate +1. It must also satisfy s^T A^(-1)p in {±1}. Put r=s^T A^(-1)s. Then norm one gives u=epsilon/r, so r!=0. Allow both roots omega²=u and write
+
+    X=omega V+(3+epsilon theta)H.
+
+Thus the parameters of every possible residue type belong to F_49, independent of any larger residue extension. The type includes its residue u. Pair two types by
+
+    c_ij=theta*omega_i*omega_j*s_i^T A^(-1)s_j+(3+epsilon_i theta)(3+epsilon_j theta),
+
+and connect them in a finite graph if P(c_ij)=−2u_i u_j for P(c)=2c²+2c−1. Repetition of a type requires u_i²=2. The low/midpoint parametrization is exactly the one used in the preceding eight-low/one-high census, but here there is only one additional low basis sign vector instead of two.
+
+## 2. Exact mixed compatibility census
+
+The independent finite verifier below enumerates all switched bases and allowable seventh low node, and then all midpoint projections, orientations and high signs. The results are:
+
+- 3492 switched low basis/one-extension records; their candidate projection counts are 5 in 42 records, 11 in 2160, and 12 in 1290. There are at most 48 oriented high-sign midpoint types in a graph.
+- There is no mixed singular/nonsingular edge and no nonsingular triangle. The maximal clique counts across all records are 45480 of size one nonsingular, 77760 of size two nonsingular, 17280 of size two singular and 34560 of size four singular. No other maximal clique occurs.
+- Every maximal singular clique consists of one or two complete pairs of common normalized low projection, with opposite high signs and opposite residue u in each pair. Direct independent subset checks show no singular triangle on three different projection classes; within each common projection every singular edge joins opposite high signs and opposite residues. Thus any singular clique has at most two independent projective low directions, with at most two opposite-sign types per direction.
+
+All arithmetic is exact F_7 for normalized low projections and F_49=F_7(theta), theta²=6, for midpoint types and pairings. The direct subset checks and maximal-clique traversal agree. The census is exhaustive for arbitrary residue-field extensions because every allowed type has coordinates and residue fixed by the stated finite parametrization. These results describe necessary compatibility graphs, not local-field or real realizations.
+
+Because 28 midpoint nodes must be supplied, no nonsingular clique suffices (such nodes cannot repeat), and mixed cliques are prohibited. Therefore all actual midpoint types must be singular, occupying one or two projection pairs as above. They may repeat with arbitrary counts. The next pole calculation excludes every such combination of counts.
+
+## 3. Independent class-wise low pole equations
+
+The possible projection directions in any clique number at most two and, if two, are linearly independent because they are distinct projective normalized low directions. For each class choose the plus-high-sign low projection y_+, and write its opposite-sign low projection y_-=a y_+ with a²=−1, as their defect residues are opposite and their normalized low projections are the same. The two residue signs in the class are u_0 and −u_0, u_0²=2.
+
+For each residue sign as a whole, the scalar pole aggregate is integral by exact scalar mass and defect separation via t_i b_i=t_0 b_i+1/(t_i+t_0) at a root t_0²=−5 of that residue. The separate scaled low-row weighted pairing aggregates of each singular sign are integral too: their sum is integral by the mass row, their difference times a unit root t_0 by the defect row and integral correction terms. Contributions from low nodes vanish in residue, and the high coefficient is integral. Within either residue sign there are at most two independent low projection geometries from the two projective classes. If two occur, some row of the full low span distinguishes their pairings, which share the two possible opposite low-pairing signs. The exact low-row pole correction proved in the seventeen- and twenty-eight-midpoint papers is integral, and the scalar sign aggregate and sign-weighted row sum are integral. Their two coefficients have distinct residues, so splitting those two scalar aggregates is an integral solve with unit denominator. Thus every class/high-sign scalar pole aggregate is integral. If a sign has just one geometry this is already its total sign aggregate.
+
+For a class, write n_+,n_- for the counts and B_+,B_- for residues of the corresponding integral pole aggregates, allowing a count and aggregate to be zero. The exact low-row pole cancellation for a repeated singular geometry gives contributions (B+n)c to the mass row and u(B+3n)c to the defect row, with c its low pairing residue: from R_i=9delta_j G_ji+delta_j and matching R_0²=10/t_j−18t_0 one has b_i(R_i−R_0)/9=−2/[(t_i+t_0)(R_i+R_0)] reducing to c, since c²=6u and u²=2. The defect correction follows from the displayed identity for t_i b_i. Low-column contributions vanish in residue, and the high column has zero low-high pairing. Independence of the projective low directions therefore separates the equations classwise:
+
+    B_++n_+ + a(B_-+n_-)=0,
+    B_++3n_+ − a(B_-+3n_-)=0.
+
+The resulting class scalar residue is
+
+    B_++B_-=−2(n_++n_-)+a(n_-−n_+),
+
+since a^(-1)=−a. This equation remains valid with either sign absent. Every a is a root of −1 in F_49, anti-fixed by Frobenius on F_49 over F_7. Thus in the scalar mass equation, their combined a terms belong to the anti-fixed line, while the prime-field part of the total middle residue is −2m. The lone high coefficient contributes 1/5 and the low coefficients have positive valuation. Therefore the scalar mass residue demands prime-field component 1/5−2*28=3 equal to zero, contradiction. The (7,1) size case is excluded.
+
+## 4. Scope and exact reproduction
+
+The proof excludes only this mixed branch with twenty-eight midpoint nodes. The previously established global local midpoint minimum remains twenty-eight pending the other branches. The following exact verifier checks all finite records and includes an independent direct subset check: no nonsingular triangle, no mixed edge, no singular triangle with three distinct projection classes, and every same-projection singular edge has opposite high signs/residues. Those direct facts already suffice for the two-projective-class bound; the maximal-clique traversal additionally confirms the complete-pair structure. All field arithmetic is exact; no numerical real-coordinate search is involved.
+
+```python
+from itertools import product,combinations
+from collections import Counter,defaultdict
+from functools import lru_cache
+n=6;p=7
+pairs=[(i,j) for i in range(1,n) for j in range(i+1,n)]
+signs=[(1,)+s for s in product((1,6),repeat=n-1)]
+# a+b theta, theta²=6
+ADD=[[(x%7+y%7)%7+7*((x//7+y//7)%7)for y in range(49)]for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7)for x in range(49)]
+MUL=[[((x%7)*(y%7)+6*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7)for y in range(49)]for x in range(49)]
+ROOT={u:next(a for a in range(1,49)if MUL[a][a]==u)for u in range(1,7)}
+def fv(x):return (x%7,x//7)
+def dot(x,y):return sum(a*b for a,b in zip(x,y))%7
+def inverse(A):
+ M=[list(row)+[int(i==j)for j in range(n)]for i,row in enumerate(A)]
+ for j in range(n):
+  i=next((i for i in range(j,n)if M[i][j]),None)
+  if i is None:return None
+  M[j],M[i]=M[i],M[j];t=pow(M[j][j],-1,7);M[j]=[t*x%7 for x in M[j]]
+  for i in range(n):
+   if i!=j:
+    t=M[i][j];M[i]=[(a-t*b)%7 for a,b in zip(M[i],M[j])]
+ return [row[n:]for row in M]
+def P(c):return ADD[ADD[MUL[2][MUL[c][c]]][MUL[2][c]]][6]
+def pair_ok(A,B):
+ # (s,x,u,c,sqrtu)
+ a,x,u,c,t=A;b,y,v,d,w=B
+ inner=ADD[MUL[MUL[7][MUL[t][w]]][dot(a,y)]][MUL[c][d]]
+ return P(inner)==(-2*u*v)%7
+
+def cliques(adj):
+ # all maximal cliques Bron Kerbosch
+ out=[]
+ def rec(R,P,X):
+  if not P and not X:out.append(R);return
+  union=P|X;u=max((i for i in range(len(adj))if union>>i&1),key=lambda i:(P&adj[i]).bit_count()) if union else 0
+  mask=P&~adj[u]
+  while mask:
+   vi=mask&-mask;i=vi.bit_length()-1;mask^=vi
+   rec(R|vi,P&adj[i],X&adj[i]);P^=vi;X|=vi
+ rec(0,(1<<len(adj))-1,0)
+ return out
+stats=Counter();summary=Counter();forms=Counter();max_types=0;examples={}
+for bits in product((1,6),repeat=len(pairs)):
+ A=[[0]*n for _ in range(n)]
+ for j in range(1,n):A[0][j]=A[j][0]=1
+ for (i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+ B=inverse(A)
+ if B is None:continue
+ cand=[];coords=[];mid=[]
+ for s in signs:
+  x=tuple(dot(row,s)for row in B);r=dot(s,x)
+  if r==0:cand.append(s);coords.append(x)
+  else:mid.append((s,x,r))
+ for i in range(len(cand)):
+  j=i
+  stats['low bases/extensions']+=1
+  M=[(s,x,r)for s,x,r in mid if dot(s,coords[i])in(1,6)]
+  forms[len(M)]+=1
+  types=[]
+  for s,x,r in M:
+   for eps in(1,6):
+    u=eps*pow(r,-1,7)%7;c=3+7*eps;root=ROOT[u]
+    for t in(root,NEG[root]):types.append((s,x,u,c,t))
+  adj=[0]*len(types)
+  for ii,jj in combinations(range(len(types)),2):
+   if pair_ok(types[ii],types[jj]):adj[ii]|=1<<jj;adj[jj]|=1<<ii
+  singular=[t[2]*t[2]%7==2 for t in types]
+  for ii,jj in combinations(range(len(types)),2):
+   if adj[ii]>>jj&1:assert singular[ii]==singular[jj]
+  # Independent finite checks needed for the obstruction, not relying on
+  # maximal-clique listing: no mixed edges (above), no nonsingular triangle,
+  # and no singular triangle using three different projection classes.
+  ns=[i for i in range(len(types)) if not singular[i]]
+  ss=[i for i in range(len(types)) if singular[i]]
+  def triangle(group):return all(adj[a]>>b&1 for a,b in combinations(group,2))
+  assert not any(triangle(g) for g in combinations(ns,3))
+  assert not any(triangle(g) for g in combinations(ss,3)
+                 if len({types[z][0] for z in g})==3)
+  for a,b in combinations(ss,2):
+   if (adj[a]>>b&1) and types[a][0]==types[b][0]:
+    assert types[a][3]!=types[b][3] and (types[a][2]+types[b][2])%7==0
+  for mask in cliques(adj):
+   a=sum(singular[z] for z in range(len(types)) if mask>>z&1);b=mask.bit_count()-a
+   summary[a,b]+=1
+   assert (a,b) in {(0,1),(0,2),(2,0),(4,0)}
+   if a:
+    part=defaultdict(list)
+    for z in range(len(types)):
+     if mask>>z&1:part[types[z][0]].append(types[z])
+    assert len(part) in (1,2)
+    for ts in part.values():
+     assert len(ts)==2 and ts[0][3]!=ts[1][3] and (ts[0][2]+ts[1][2])%7==0
+    stats['singular cliques complete pairs']+=1
+  max_types=max(max_types,len(types))
+assert stats['low bases/extensions']==3492 and stats['singular cliques complete pairs']==51840
+assert summary=={(0,1):45480,(0,2):77760,(2,0):17280,(4,0):34560}
+print(stats,'projection counts',forms,'max types',max_types)
+print('Maximal clique (singular,nonsingular) distribution:',sorted(summary.items()))
+assert (pow(5,-1,7)-2*28)%7==3
+print('All singular cliques consist of one or two complete opposite-sign projection pairs.')
+
+```
+
+Exact output:
+
+```text
+Counter({'singular cliques complete pairs': 51840, 'low bases/extensions': 3492}) projection counts Counter({11: 2160, 12: 1290, 5: 42}) max types 48
+Maximal clique (singular,nonsingular) distribution: [((0, 1), 45480), ((0, 2), 77760), ((2, 0), 17280), ((4, 0), 34560)]
+All singular cliques consist of one or two complete opposite-sign projection pairs.
+```
+
+---
+
+## Source: [r8-positive37-one-zero-twentyeight-midpoint-high8-full-low-exclusions.md](r8-positive37-one-zero-twentyeight-midpoint-high8-full-low-exclusions.md)
+
+Source blob: `aab02cf0b66a1a2e725534166d22a7fb131f76ac`.
+
+# Two further residue branches excluded at twenty-eight midpoint defects in one-zero positive R8
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact finite-field high-extension census and integer graph obstruction; not externally peer reviewed.
+
+[Collection index](README.md) · [Sixteen-midpoint full-low classification](r8-positive37-one-zero-sixteen-midpoint-valuations.md) · [Twenty-seven-midpoint block census](r8-positive37-one-zero-twentyseven-midpoint-valuations.md) · [Twenty-eight-midpoint necessary condition](r8-positive37-one-zero-twentyeight-midpoint-valuations.md) · [Seven-low, one-high exclusion](r8-positive37-one-zero-twentyeight-midpoint-seven-low-exclusion.md).
+
+**Theorem (restricted).** At a place above seven of a common real number field for the signed defects in the one-zero positive R8 spherical reduction, suppose there are exactly twenty-eight midpoint-valuation defects. Then zero low/eight high nodes is impossible, whether the high block rank is six or seven; eight low/zero high nodes with full rank-seven low block is also impossible. This is a partial local exclusion; other twenty-eight-midpoint low/high cases and unrestricted positive rank 37 remain open.
+
+## 1. Eight high nodes: exact projection-extension obstruction
+
+Use the previously established residue Gram reduction. High nodes have norm one and pairwise values alpha=(-1+eta)/2 and beta=(-1−eta)/2, eta²=3. Their block entries belong to F_49. Every midpoint coordinate also has norm one and pairs with every high node at alpha or beta. The complete high-block census established that at rank five the maximum size is six, so a size-eight high block has rank six or seven (the full residue Gram rank is at most seven). Here there are no low nodes.
+
+Choose an invertible principal basis Q of the high block, of size r=6 or 7. All high-block geometry is determined by its coordinate pairings with Q. As in the earlier verified census, enumerate the possible high basis graphs up to vertex permutation, with edges labeled alpha and nonedges beta. The exact canonical augmentation generates the unlabeled graphs (counts 156 at six vertices and 1044 at seven). For every nonsingular basis, enumerate all pairing vectors s in {alpha,beta}^r, compute x=Q^(-1)s, and record s^T x. A high extension must have norm s^T x=1. To obtain a size-eight high block choose two mutually compatible high extensions when r=6, or one when r=7. Their compatibility means s^T y in {alpha,beta}. By the rank-factorization proof of the preceding paper every possible high rank-six/seven residue block is included up to basis choice and permutation.
+
+If r=6, the high coordinate span in any nondegenerate ambient rank-at-most-seven bilinear representation is nondegenerate dimension six (a larger coordinate span would be full seven, forcing rank seven). A midpoint may have a normal component outside that span. Nevertheless its projection onto the high span must have basis pairing vector among the same 2^6 possible vectors. It need not have norm one. Thus for every completed rank-six high-eight basis configuration, the possible midpoint projections are **all** sign pairing vectors, tested for pairing alpha or beta to both additional high nodes, without imposing the unit-norm test. The normal component cannot affect these pairings.
+
+If r=7, the high span is full and no normal component remains. The midpoint coordinates are determined by their basis pairings, must have norm one, and must pair alpha or beta with the final high extension node.
+
+The standalone verifier below checks every configuration with exact arithmetic over F_49 and gives the following counts (records may describe isomorphic full blocks repeatedly, harmless to exhaustiveness):
+
+| High rank | Completed size-eight basis records | Possible midpoint projections/coordinates | Record count |
+|---|---:|---:|---:|
+|6|28|0 (without any norm constraint)|28|
+|7|2400|0|2324|
+|7|2400|1|76|
+
+Thus rank six is impossible regardless of the unknown normal component. For rank seven, if any midpoints exist, all 28 must have exactly the same coordinate residue vector. Their distinct ordinary pairings then equal one, and the midpoint residue equation P(c_ij)=−2u_i u_j, P(c)=2c²+2c−1, forces u_i u_j=2 on every pair. With three or more nodes this forces all u_i equal to some root u²=2; all 28 singular nodes have one residue geometry and one residue sign.
+
+The scalar aggregate of the singular midpoint b weights is integral by exact scalar mass separation (no low nodes, high b_i integral, total sum b_i=7), with residue −h/5 in F_7. On any high row all midpoint pairings have the same residue (-1±eta)/2. The exact high-row pole identity from the preceding papers gives their weighted sum with this common pairing up to positive-valuation terms: for high t_j and singular t_i of residue u, with t_0²=−5 of residue u and matching radical R_0,
+
+    b_i(R_i−R_0)=−18 t_j/[(t_i+t_0)(R_i+R_0)],
+
+of positive valuation because both denominators are units and j is high. The residue of the high mass row consequently has constant-part mismatch 3/10!=0 in F_7, with all other terms multiples of eta over F_7. Explicitly the high diagonal is one, off-diagonal entries have constant part −1/2, and the total singular aggregate is −h/5, so constant term is (1/5)(1−(h−1)/2)+(h/5)/2=3/10. This cannot vanish because eta is not in F_7. Both high rank cases are therefore impossible.
+
+## 2. Full-rank low block with 28 midpoints: exact covariance
+
+Now suppose eight low nodes, zero high, and low rank seven. The full-low arithmetic classification of the sixteen-midpoint paper is dimensionally applicable: every midpoint residue equals one common u with u²=5 in k, all are nonsingular, and all distinct ordinary middle pairings belong to {2,4} in F_7. We do not assume a solution from that classification; these were necessary conditions.
+
+The full scaled K/7 feature argument established in the same paper at fourteen midpoints applies identically at twenty-eight. For completeness take a nondegenerate rank-seven representation of the scaled residue Gram, with coordinate vectors X_i, low/middle scaling residues lambda_i=(0,1), and defect scaling residues xi_i=(1,u) respectively. The 36-dimensional features
+
+    (X_i⊗X_i, lambda_i X_i, xi_i)
+
+have block-diagonal polynomial pairing with quadratic block the induced tensor form minus one-half trace-product, linear coefficient one and scalar coefficient one, giving a diagonal Gram with low diagonal 1 and middle diagonal 5+u²=3. These statements follow by multiplying the exact K(c) distinct-pair equation by both squared scaling factors and dividing by seven before reduction. All diagonal entries are nonzero; hence the square feature matrix Z is invertible, and its covariance with inverse diagonal coefficients equals the inverse feature pairing (Z D^(-1) Z^T=M^(-1)). The linear block and linear-scalar cross block yield
+
+    sum_middle X_i⊗X_i=3 B^(-1),    sum_middle X_i=0,
+
+where B is the residue coordinate metric, since all middle weights in the feature covariance are 1/3 and all their xi equal u!=0. Consequently the 28-node middle ordinary Gram C satisfies C²=3C, C E=0, with E its all-ones vector.
+
+Let A be the simple graph adjacency of middle pairing 2 (absence corresponds to 4). Over F_7 we have C=4I+5A+4J. The row equation C E=0 puts the integer vertex degrees in {2,9,16,23}. In particular A J=J A=2J in F_7 and J²=28J=0. Expanding C²=3C gives
+
+    A²=6I−A+3J    (in F_7).
+
+Thus for an adjacent pair, their integer number of common neighbors is congruent to 2 modulo seven; for a nonadjacent pair it is congruent to 3 modulo seven. We now use the actual integer graph to contradict these congruences.
+
+A degree-two vertex is impossible since its common-neighbor count with an adjacent vertex is at most one. A degree-23 vertex cannot have any neighbor of an allowed degree: for adjacent degrees d,e the two sets of other neighbors have sizes d−1,e−1 among the other 26 vertices, so the common-neighbor range is from max(0,d+e−28) to min(d−1,e−1). With degree 23 paired with 9, 16, or 23 the ranges are [4,8], [11,15], and [18,22] respectively. None contains an integer congruent to 2 modulo seven. Thus no degree-23 vertex exists.
+
+All degrees are now 9 or 16. On adjacent pairs, the common-neighbor count is exactly 2 if a degree-nine vertex occurs (upper bound eight), and exactly 9 on two degree-16 adjacent vertices (bounds four through fifteen). On nonadjacent pairs the count is 3 if a degree-nine vertex occurs (upper bound nine), and 10 for two degree-16 vertices (bounds six through sixteen, using both neighbor sets in the other 26 vertices). These values are forced by the congruences.
+
+For a degree-nine vertex i, the sum of its common-neighbor counts over all other vertices is 9*2+18*3=72. It also equals sum_{j adjacent i}(degree(j)−1)=9*8+7 times the number of degree-16 neighbors. Hence a degree-nine vertex has no degree-16 neighbor. If a degree-16 vertex exists, denote the number of such vertices N. Its 16 neighbors all have degree 16. Its common-neighbor sum is
+
+    16*9+(N−17)*10+(28−N)*3=58+7N,
+
+but also equals 16*15=240, so N=26. The two remaining degree-nine vertices cannot each have nine neighbors within their own size-two class. This is a contradiction, including the hypothetical all-degree-16 case (which would require N=28 not 26).
+
+Therefore every vertex must have degree nine. The graph would then be strongly regular with parameters (28,9,2,3). In integer arithmetic its adjacency satisfies A²=6I−A+3J and A E=9E. Over the real numbers the restriction to E^perp has eigenvalues exactly among 2 and −3 (roots of X²+X−6). If their multiplicities are f,g, they are nonnegative integers with f+g=27 and trace zero equation 9+2f−3g=0. These force f=72/5, not an integer. No such integer graph exists. This contradicts the residue pairing pattern and excludes the full-low rank-seven branch at m=28.
+
+## 3. Scope and independent exact checks
+
+The high-extension argument is a finite exhaustive F_49 computation. The full-low argument passes from exact residue constraints to integer graph counts, not to a real tensor approximation. The next script reproduces the two high-extension censuses with exact canonical graph augmentation and finite-field inversion; the subsequent short arithmetic check reproduces the graph constants and impossible multiplicity. Other size/rank configurations at twenty-eight midpoint nodes are not excluded by this paper. In particular these two additional exclusions, together with the seven-low/one-high exclusion, do not yet extend the global midpoint minimum beyond twenty-eight.
+
+```python
+from itertools import product,permutations,combinations
+from collections import Counter
+from functools import lru_cache
+# Encode a+b eta at a+7b, eta²=3.
+ADD=[[(x%7+y%7)%7 + 7*((x//7+y//7)%7) for y in range(49)] for x in range(49)]
+MUL=[[((x%7)*(y%7)+3*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7) for y in range(49)] for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7) for x in range(49)]
+INV=[0]+[next(y for y in range(1,49) if MUL[x][y]==1) for x in range(1,49)]
+ALPHA=3+7*4;BETA=3+7*3
+
+# Canonical augmentation up to vertex permutation, not up to sign switching.
+def canon(a):
+    n=len(a);c=[x.bit_count() for x in a]
+    while True:
+        v=[(c[i],tuple(sorted(c[j] for j in range(n) if a[i]>>j&1))) for i in range(n)]
+        idx={x:i for i,x in enumerate(sorted(set(v)))};c0=[idx[x] for x in v]
+        if len(set(c0))==len(set(c)):c=c0;break
+        c=c0
+    groups=[[i for i in range(n) if c[i]==j] for j in sorted(set(c))]
+    best=None
+    for blocks in product(*(permutations(g) for g in groups)):
+        p=sum(blocks,());z=0
+        for i in range(n):
+            for j in range(i):z=(z<<1)|((a[p[i]]>>p[j])&1)
+        if best is None or z<best:best=z
+    return (tuple(map(len,groups)),best)
+
+def graphs_next(l):
+    d={};k=len(l[0])
+    for a in l:
+        for s in range(1<<k):
+            b=tuple(x|(((s>>i)&1)<<k) for i,x in enumerate(a))+(s,)
+            key=canon(b)
+            if key not in d:d[key]=b
+    return list(d.values())
+
+def inverse(A):
+    n=len(A);M=[list(row)+[int(i==j) for j in range(n)] for i,row in enumerate(A)]
+    for j in range(n):
+        i=next((i for i in range(j,n) if M[i][j]),None)
+        if i is None:return None
+        M[j],M[i]=M[i],M[j]
+        t=INV[M[j][j]];M[j]=[MUL[t][x] for x in M[j]]
+        for i in range(n):
+            if i!=j:
+                t=M[i][j];M[i]=[ADD[a][NEG[MUL[t][b]]]for a,b in zip(M[i],M[j])]
+    return [row[n:] for row in M]
+
+def dot(s,t):
+    x=0
+    for a,b in zip(s,t):x=ADD[x][MUL[a][b]]
+    return x
+
+def maximum_clique(adj):
+    @lru_cache(None)
+    def rec(mask):
+        if not mask:return 0,0
+        vs=[i for i in range(len(adj)) if mask>>i&1]
+        i=max(vs,key=lambda i:(mask&adj[i]).bit_count())
+        a,wa=rec(mask^(1<<i));b,wb=rec(mask&adj[i]);b+=1;wb|=1<<i
+        return (a,wa)if a>=b else (b,wb)
+    return rec((1<<len(adj))-1)
+
+def independent_clique_check(adj, k, mask):
+    witness=[i for i in range(len(adj)) if mask>>i&1]
+    assert len(witness)==k
+    assert all(adj[i]>>j&1 for i,j in combinations(witness,2))
+    assert not any(all(adj[i]>>j&1 for i,j in combinations(group,2))
+                   for group in combinations(range(len(adj)),k+1))
+
+
+# h=8, exact rank6 and rank7 high configurations. For rank6, two
+# additional high nodes must be a compatible pair. For rank7, one suffices.
+from itertools import combinations
+graphs=[(0,)];given=[0,1,2,4,11,34,156,1044]
+all_stats={}
+for n in range(1,8):
+ assert len(graphs)==given[n]
+ if n in (6,7):
+    stats=Counter();signs=list(product((ALPHA,BETA),repeat=n))
+    for g in graphs:
+        A=[[1 if i==j else ALPHA if g[i]>>j&1 else BETA for j in range(n)] for i in range(n)]
+        B=inverse(A)
+        if B is None:continue
+        projections=[];units=[]
+        for s in signs:
+            x=tuple(dot(row,s) for row in B)
+            projections.append((s,x))
+            if dot(s,x)==1:units.append((s,x))
+        for extras in combinations(units,8-n):
+            if not all(dot(a[0],b[1])in(ALPHA,BETA) for a,b in combinations(extras,2)):continue
+            candidates=projections if n==6 else units
+            matches=[(s,x) for s,x in candidates if all(dot(s,y)in(ALPHA,BETA) for _,y in extras)]
+            stats[len(matches)]+=1
+    all_stats[n]=stats
+ if n<7:graphs=graphs_next(graphs)
+assert all_stats=={6:Counter({0:28}),7:Counter({0:2324,1:76})}
+assert (pow(5,-1,7)*3*pow(2,-1,7))%7==1
+print('Rank-six high8 basis/configurations and unrestricted projection counts:',sorted(all_stats[6].items()))
+print('Rank-seven high8 basis/configurations and unit coordinate counts:',sorted(all_stats[7].items()))
+print('Eight-high branch excluded by projection absence or repeated singular residue row contradiction.')
+
+```
+
+Exact high-extension output:
+
+```text
+Rank-six high8 basis/configurations and unrestricted projection counts: [(0, 28)]
+Rank-seven high8 basis/configurations and unit coordinate counts: [(0, 2324), (1, 76)]
+Eight-high branch excluded by projection absence or repeated singular residue row contradiction.
+```
+
+Integer graph arithmetic check:
+
+```python
+from fractions import Fraction as F
+# Mod-7 C=4I+5A+4J, A J=J A=2J, J²=0, C²=3C.
+# coefficient order I,A,A²,J:
+C2=(16%7,40%7,25%7,(32+40*2)%7)
+threeC=(12%7,15%7,0,12%7)
+assert tuple((x-y)%7 for x,y in zip(C2,threeC))==(4,4,4,2)
+assert [d for d in range(28) if (1+2*d+4*(27-d))%7==0]==[2,9,16,23]
+def common_range(d,e,adj):
+    a=d-int(adj);b=e-int(adj)
+    return [x for x in range(max(0,a+b-26),min(a,b)+1) if x%7==(2 if adj else 3)]
+assert all(common_range(23,e,True)==[] for e in (9,16,23))
+assert all(common_range(2,e,True)==[] for e in (2,9,16,23))
+assert [common_range(d,e,True)for d,e in ((9,9),(9,16),(16,16))]==[[2],[2],[9]]
+assert [common_range(d,e,False)for d,e in ((9,9),(9,16),(16,16))]==[[3],[3],[10]]
+assert 9*2+18*3==9*8==72
+assert F(16*15-58,7)==26
+assert F(3*27-9,5)==F(72,5) and F(72,5).denominator!=1
+print('Degree candidates 2,9,16,23; only 9 survives common-neighbor counts.')
+print('Strongly regular (28,9,2,3) multiplicity:',F(72,5),'not integer.')
+
+```
+
+Exact graph output:
+
+```text
+Degree candidates 2,9,16,23; only 9 survives common-neighbor counts.
+Strongly regular (28,9,2,3) multiplicity: 72/5 not integer.
+```
+
+---
+
+## Source: [r8-positive37-one-zero-twentyeight-midpoint-mixed-full-exclusions.md](r8-positive37-one-zero-twentyeight-midpoint-mixed-full-exclusions.md)
+
+Source blob: `8cf16430d7c9fb734099f4e0b5f213504174b519`.
+
+# Three mixed full-coordinate-rank residue branches excluded at twenty-eight midpoint defects in one-zero positive R8
+
+**Group 13 collective credit · Working paper · December 24, 2026.** Exact mixed finite-field compatibility census over F_49 and F_2401, with independent edge and triangle checks; not externally peer reviewed.
+
+[Collection index](README.md) · [Twenty-seven-midpoint block census](r8-positive37-one-zero-twentyseven-midpoint-valuations.md) · [Twenty-eight-midpoint necessary condition](r8-positive37-one-zero-twentyeight-midpoint-valuations.md) · [Seven-low one-high exclusion](r8-positive37-one-zero-twentyeight-midpoint-seven-low-exclusion.md) · [Eight-high and full-low exclusions](r8-positive37-one-zero-twentyeight-midpoint-high8-full-low-exclusions.md).
+
+**Theorem (restricted).** At a place above seven of a common real number field for the signed defects in the one-zero positive R8 spherical reduction, suppose exactly twenty-eight defects have midpoint valuation e/2. The mixed low/high cases (l,h)=(2,6),(5,3),(6,2) are impossible. The census also proves no singular midpoint residue type can occur in any of these mixed full-coordinate-rank block configurations. Together with the preceding partial exclusions, the only remaining twenty-eight-midpoint size case is eight low, zero high, low rank six. This is a partial local exclusion, not a bound of twenty-nine midpoint defects or an unrestricted positive rank-37 exclusion.
+
+## 1. Rank cases and direct-sum coordinate decomposition
+
+Use the established local notation. Let the scaled integral Gram residue R have rank at most seven, low block diagonal zero and off-diagonal squares 6, high block diagonal one and off-diagonal values (-1±eta)/2 with eta²=3, and zero low-high block. Low-middle pairing squares are 6u_i, and distinct middle/high pairings satisfy P(c_ij)=−2u_i u_j, P(c)=2c²+2c−1, with u_i the nonzero midpoint t_i residue and high u_i=0. Midpoint unit norm holds, and a repeat of a midpoint residue geometry with the same signed defect residue u is permitted only if u²=2 (the singular case).
+
+The exact block census gives the maximum sizes by rank. For the three cases in the theorem, the ranks (r_L,r_H) must respectively be (2,5),(4,3),(5,2): each lower bound from the table sums to seven, so any increase is impossible. Consequently the low and high coordinate spans are nondegenerate, mutually perpendicular, of dimensions r_L and r_H, and exhaust the full rank-seven residue coordinate space. The high block size equals its rank-specific maximum (six at rank five, three at rank three, two at rank two). We use this fact below to exclude degeneracy of the midpoint norm equation.
+
+Choose theta²=6 and eta=2theta, and represent F_49 as F_7(theta). For a low basis its Gram is theta A with A symmetric diagonal zero and off-diagonal ±1 over F_7; normalize its first row by sign switching, exactly as in the previous low census. The low block's remaining nodes correspond to a clique of additional normalized sign pairing vectors satisfying zero norm under A^(-1) and pair values ±1. For a high basis its Gram Q is symmetric diagonal one, off-diagonal alpha=3+theta or beta=3−theta. Enumerate high bases up to permutation by the exact unlabeled graph augmentation; a high extension must have unit norm and pair allowed values with basis and other extensions. For each count/rank pair all bases and extensions are finite (we explicitly enumerate them below). Their direct orthogonal sum covers all possible configurations of the two blocks, up to the basis and low sign choices, since cross low-high pairings are zero. Repeated equivalent records do not affect exhaustiveness.
+
+## 2. Complete midpoint parametrization and exclusion of free parameters
+
+For the full-rank mixed ambient geometry, each midpoint vector X decomposes as y+z into the low and high spans. Its defect residue u is nonzero. Normalize its low projection V=y/sqrt(u) using one of the square roots (in an extension if needed) to make the first low basis pairing +theta. Then the normalized low basis signs s belong to {±1}^r_L with first coordinate +1, and V=A^(-1)s over F_7. Check its pairings to every extra low node remain ±theta; denote r=s^T A^(-1)s in F_7. For its high projection, choose the high basis pairing vector t among {alpha,beta}^r_H and coordinates z=Q^(-1)t over F_49. Check its pairings with all extra high nodes lie in {alpha,beta}, and write n=t^T Q^(-1)t in F_49.
+
+The midpoint unit norm equation is
+
+    theta * u * r + n = 1.
+
+Here n cannot be one: otherwise z itself would provide an additional unit high node pairing allowed values with the entire high block, enlarging it beyond the exact maximum at its rank. (It cannot be an existing high node, since its pairing with itself would be one, not alpha/beta.) Hence r cannot be zero for a midpoint solution, and the unique nonzero defect residue is
+
+    u=(1−n)/(theta r) in F_49*.
+
+Every such u has square roots in F_2401, giving precisely two actual low orientations y=omega V, omega²=u. There are no free residue parameters in these mixed full-rank cases. To implement F_2401 choose a nonsquare Delta in F_49 and adjoin a root zeta²=Delta; the field is then represented by pairs of F_49 elements. All square roots of F_49 elements can be found by exact enumeration in this finite extension. A larger residue field yields no additional possible types, because the coordinate equations force V,z and u into the stated fields, and both roots of u are already present in F_2401.
+
+Each candidate midpoint type thus consists of (V,z,u,omega). For two such types, with low basis signs s,s', low normalized coordinates V,V', high basis pairings t,t', high coordinates z,z' and roots omega,omega', compute their ordinary pairing exactly as
+
+    c=theta*omega*omega'*(s^T V') + t^T z'.
+
+Connect two distinct types precisely when P(c)=−2u u'. A repeat of a type is permitted only if it is singular (u²=2), since P(1)=3. If a coordinate geometry admitted two defect residues, the norm formula would assign the same residue to each (the low orientation normalization and high projection determine u), so repetitions really do correspond to the same type. In particular the absence of singular types means every midpoint must be a distinct vertex of a compatibility clique.
+
+## 3. Exact finite censuses and contradictions
+
+The standalone verifier below enumerates every allowable normalized low basis and extension clique, every unlabeled high basis and extension clique, and all combined midpoint types from the above formulas. It computes the F_2401 compatibility edges with exact F_7-based arithmetic. The results are:
+
+| (l,h,r_L,r_H) | low block records | high block records | total combined records | midpoint types per record | maximal clique counts |
+|---|---:|---:|---:|---|---|
+| (2,6,2,5) | 1 | 26 | 26 | 12 | all size 1, 312 cliques total |
+| (5,3,4,3) | 12 | 4 | 48 | 0 | empty |
+| (6,2,5,2) | 90 | 2 | 180 | 48 | 2160 size 1, 17280 size 2 |
+
+In all three cases **every midpoint type is nonsingular**, checked directly by u²!=2. Independent direct graph checks establish no edges in the first case, no types in the second, and no triangles in the third. An exact maximal-clique traversal agrees with these bounds. Thus at most one, zero, or two midpoint nodes could respectively occur in these residue configurations, since no vertex can repeat. Each contradicts the required twenty-eight midpoint nodes. This completes the three mixed exclusions without any pole-count or sign-balance assumption.
+
+The census also verifies, separately for every actual high block record, that every projection pairing with it has n!=1. That is both an independent finite check of the nondegenerate norm division and a guard against a degenerate r=0,n=1 free-parameter case. Such a case cannot occur by the high extension bound and does not enter the enumeration.
+
+## 4. Scope and exact reproduction
+
+Run the following standalone Python verifier. Its field tables encode a+b theta in F_49 by a+7b and F_2401 by pairs of such elements in a quadratic extension with an explicitly verified nonsquare Delta. The high graph generator uses exact color-refinement canonical augmentation (as proved in the preceding census paper). Basis inverses, projection norms, pairings, and clique conditions are exact. The direct edge/triangle checks are independent of the maximal-clique recursion and suffice for the exclusions.
+
+The sole remaining twenty-eight-midpoint size case after the preceding partial exclusions and this result is eight low, no high, low rank six (the full-low rank-seven case was separately excluded). Its ambient residue rank may be six or seven and is not decided here. The global proved midpoint minimum remains twenty-eight pending that branch. No claim about unrestricted positive rank 37 is made.
+
+```python
+from itertools import product,combinations,permutations
+from collections import Counter,defaultdict
+# GF49 theta^2=6 (and eta=2theta); encode a+7*b.
+ADD=[[(x%7+y%7)%7+7*((x//7+y//7)%7)for y in range(49)]for x in range(49)]
+NEG=[(-x%7)+7*((-(x//7))%7)for x in range(49)]
+MUL=[[((x%7)*(y%7)+6*(x//7)*(y//7))%7+7*(((x%7)*(y//7)+(x//7)*(y%7))%7)for y in range(49)]for x in range(49)]
+INV=[0]+[next(y for y in range(1,49)if MUL[x][y]==1)for x in range(1,49)]
+ALPHA=10;BETA=45
+
+def pow49(x,n):
+ y=1
+ while n:
+  if n&1:y=MUL[y][x]
+  x=MUL[x][x];n//=2
+ return y
+DELTA=next(x for x in range(1,49)if pow49(x,24)==6)
+# GF2401 = GF49[zeta]/(zeta²-DELTA), elements tuple.
+def e(x):return(x,0)
+def ea(x,y):return(ADD[x[0]][y[0]],ADD[x[1]][y[1]])
+def en(x):return(NEG[x[0]],NEG[x[1]])
+def em(x,y):
+ a,b=x;c,d=y
+ return(ADD[MUL[a][c]][MUL[DELTA][MUL[b][d]]],ADD[MUL[a][d]][MUL[b][c]])
+ROOT={}
+for a in range(49):
+ for b in range(49):
+  x=(a,b);z=em(x,x)
+  if z[1]==0 and z[0]not in ROOT:ROOT[z[0]]=x
+assert len(ROOT)==49
+
+def inverse(A):
+ n=len(A);M=[list(row)+[int(i==j)for j in range(n)]for i,row in enumerate(A)]
+ for j in range(n):
+  i=next((i for i in range(j,n)if M[i][j]),None)
+  if i is None:return None
+  M[j],M[i]=M[i],M[j];t=INV[M[j][j]];M[j]=[MUL[t][x]for x in M[j]]
+  for i in range(n):
+   if i!=j:
+    t=M[i][j];M[i]=[ADD[a][NEG[MUL[t][b]]]for a,b in zip(M[i],M[j])]
+ return [row[n:]for row in M]
+def dot(s,t):
+ x=0
+ for a,b in zip(s,t):x=ADD[x][MUL[a][b]]
+ return x
+
+def canon(a):
+ n=len(a);c=[x.bit_count()for x in a]
+ while True:
+  v=[(c[i],tuple(sorted(c[j]for j in range(n)if a[i]>>j&1)))for i in range(n)]
+  idx={x:i for i,x in enumerate(sorted(set(v)))};c0=[idx[x]for x in v]
+  if len(set(c0))==len(set(c)):c=c0;break
+  c=c0
+ groups=[[i for i in range(n)if c[i]==j]for j in sorted(set(c))];best=None
+ for blocks in product(*(permutations(g)for g in groups)):
+  p=sum(blocks,());z=0
+  for i in range(n):
+   for j in range(i):z=(z<<1)|((a[p[i]]>>p[j])&1)
+  if best is None or z<best:best=z
+ return tuple(map(len,groups)),best
+
+def graphs(n):
+ l=[(0,)]
+ for k in range(1,n):
+  d={}
+  for a in l:
+   for s in range(1<<k):
+    b=tuple(x|(((s>>i)&1)<<k)for i,x in enumerate(a))+(s,);key=canon(b)
+    if key not in d:d[key]=b
+  l=list(d.values())
+ return l
+
+def low_configs(l,r):
+ pairs=[(i,j)for i in range(1,r)for j in range(i+1,r)];signs=[(1,)+s for s in product((1,6),repeat=r-1)]
+ out=[]
+ for bits in product((1,6),repeat=len(pairs)):
+  A=[[0]*r for _ in range(r)]
+  for j in range(1,r):A[0][j]=A[j][0]=1
+  for(i,j),s in zip(pairs,bits):A[i][j]=A[j][i]=s
+  B=inverse(A)
+  if B is None:continue
+  proj=[(s,tuple(dot(row,s)for row in B))for s in signs]
+  low=[(s,x)for s,x in proj if dot(s,x)==0]
+  for extras in combinations(low,l-r):
+   if not all(dot(s,y)in(1,6)for(s,x),(t,y)in combinations(extras,2)):continue
+   mids=[(s,x,dot(s,x))for s,x in proj if dot(s,x)!=0 and all(dot(s,y)in(1,6)for _,y in extras)]
+   out.append((A,extras,mids))
+ return out
+
+def high_configs(h,r):
+ signs=list(product((ALPHA,BETA),repeat=r));out=[]
+ for g in graphs(r):
+  A=[[1 if i==j else ALPHA if g[i]>>j&1 else BETA for j in range(r)]for i in range(r)]
+  B=inverse(A)
+  if B is None:continue
+  proj=[(s,tuple(dot(row,s)for row in B))for s in signs];high=[(s,x)for s,x in proj if dot(s,x)==1]
+  for extras in combinations(high,h-r):
+   if not all(dot(s,y)in(ALPHA,BETA)for(s,x),(t,y)in combinations(extras,2)):continue
+   mids=[(s,x,dot(s,x))for s,x in proj if all(dot(s,y)in(ALPHA,BETA)for _,y in extras)]
+   assert all(n!=1 for s,x,n in mids)
+   out.append((g,extras,mids))
+ return out
+
+def P(c):return ea(ea(em(e(2),em(c,c)),em(e(2),c)),e(6))
+def compatible(T,U):
+ s,x,r,t,y,n,u,w=T;ss,xx,rr,tt,yy,nn,uu,ww=U
+ c=ea(em(e(MUL[7][dot(s,xx)]),em(w,ww)),e(dot(t,yy)))
+ return P(c)==e(NEG[MUL[2][MUL[u][uu]]])
+
+def maximal_cliques(adj):
+ out=[]
+ def rec(R,P,X):
+  if not P and not X:out.append(R);return
+  union=P|X;u=max((i for i in range(len(adj))if union>>i&1),key=lambda i:(P&adj[i]).bit_count()) if union else 0
+  mask=P&~adj[u]
+  while mask:
+   vi=mask&-mask;i=vi.bit_length()-1;mask^=vi
+   rec(R|vi,P&adj[i],X&adj[i]);P^=vi;X|=vi
+ rec(0,(1<<len(adj))-1,0);return out
+
+expected={(2,6):(1,26,{12:26},{(0,1):312}), (5,3):(12,4,{0:48},{(0,0):48}), (6,2):(90,2,{48:180},{(0,1):2160,(0,2):17280})}
+for l,h,rl,rh in [(2,6,2,5),(5,3,4,3),(6,2,5,2)]:
+ L=low_configs(l,rl);H=high_configs(h,rh);stats=Counter();clstats=Counter();examples={}
+ for A,lo,LP in L:
+  for G,hi,HP in H:
+   types=[]
+   for s,x,r in LP:
+    for t,y,n in HP:
+     u=MUL[ADD[1][NEG[n]]][INV[MUL[7][r]]];assert u
+     w=ROOT[u]
+     for omega in(w,en(w)):types.append((s,x,r,t,y,n,u,omega))
+   stats[len(types)]+=1
+   adj=[0]*len(types)
+   for i,j in combinations(range(len(types)),2):
+    if compatible(types[i],types[j]):adj[i]|=1<<j;adj[j]|=1<<i
+   sg=[MUL[t[6]][t[6]]==2 for t in types]
+   assert not any(sg)
+   if (l,h)==(2,6):assert not any(adj)
+   elif (l,h)==(5,3):assert not types
+   else:assert not any(all(adj[a]>>b&1 for a,b in combinations(g,2))for g in combinations(range(len(types)),3))
+   for mask in maximal_cliques(adj):
+    ss=sum(1 for i in range(len(types))if mask>>i&1 and sg[i]);nn=mask.bit_count()-ss
+    clstats[ss,nn]+=1
+    if ss and (ss,nn)not in examples:examples[ss,nn]=(A,lo,G,hi,[types[i]for i in range(len(types))if mask>>i&1])
+ assert (len(L),len(H),dict(stats),dict(clstats))==expected[l,h]
+ print((l,h,rl,rh),'basis configs',len(L),len(H),'types',sorted(stats.items()),'cliques',sorted(clstats.items()),flush=True)
+ assert not examples
+print('All three mixed full-rank cases excluded; no singular midpoint types.')
+
+```
+
+Exact output:
+
+```text
+(2, 6, 2, 5) basis configs 1 26 types [(12, 26)] cliques [((0, 1), 312)]
+(5, 3, 4, 3) basis configs 12 4 types [(0, 48)] cliques [((0, 0), 48)]
+(6, 2, 5, 2) basis configs 90 2 types [(48, 180)] cliques [((0, 1), 2160), ((0, 2), 17280)]
+All three mixed full-rank cases excluded; no singular midpoint types.
+```
+
+---
+
+## Source: [g2-seven-deviation-sharpness-obstruction.md](g2-seven-deviation-sharpness-obstruction.md)
+
+Source blob: `735e0113bd23bd22c4efdc1762a499bbf99aca7b`.
+
+# A new weighted-cycle equality stratum obstructing strict sparse-half extension on G₂
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+## Scope and exact result
+
+Consider the G₂ graph and [coupled-deviation family](g2-coupled-deviations-sparse-half.md) enlarged by allowing one additional shadow deviation:
+
+$$w=(a,u,a,v,a,\;b+s,x,b,y,b-s,\;c,d),$$
+
+where all coordinates are nonnegative, $|s|\le b$, $u+v+x+y=2(a+b)$ and $5a+5b+c+d=1$. This is a seven-dimensional normalized capacity family. The conjectured strict inequality $C(h)<1/50$ except for the earlier pure-outer weighted-cycle equality boundary is **false** on this larger family. An entire new equality segment is proved below. The non-strict inequality $C(h)\le1/50$ for every capacity in the full seven-dimensional family remains open here; this result does not disprove it or settle Erdős problem 128.
+
+## 1. Analytic high-outer-layer extension
+
+For $a\ge19/100$, write $q=a+b$, $\delta=c+d$, and $r=3q-1/2-b$. The prior coupled-deviation proof shows $3/50\le r\le1/10\le a$ and gives the undeviated edge-cost bound
+
+$$C_0\le1/50-(13/125)\delta-b^2.$$
+
+Use the shadow capacities $b+s,b,b-s$ at vertices 5,7,9 respectively, the full masses $c,d$ at vertices 10,11, and zero on the four unused coordinates 1,3,6,8. For $s\ge0$, take outer masses $a,a,r$ at 0,2,4 respectively; the change from the undeviated cost is $s(r+d-a)\le0$, because $r+d\le.15<a$. For $s\le0$, take outer masses $r,a,a$ at 0,2,4 respectively; the undeviated cost is the same and the change is $s(a+d-r)\le0$. Both witnesses have mass one half and obey all capacity bounds. Thus the high-outer-layer analytic theorem extends, with the same sharp boundary as the earlier coupled-deviation family (when $b=0$ necessarily $s=0$).
+
+## 2. New exact equality segment in the low-outer-layer region
+
+Take
+
+$$a=u=0,\qquad v=c=d=1/5,\qquad b=3/25,\qquad s=1/25,\qquad x,y\ge0,\quad x+y=1/25.$$
+
+Then $b+s=4/25$, $b-s=2/25$, and $u+v+x+y=6/25=2(a+b)$. The normalization $5a+5b+c+d=1$ is exact. All coordinates are nonnegative.
+
+On this support, the three shadows $A=\{5,6,8\}$ are pairwise nonadjacent and have identical neighbors 10 and 11 among positive-capacity vertices. Their combined capacity is $4/25+x+y=1/5$. The two shadows $B=\{7,9\}$ are pairwise nonadjacent and have identical neighbors 3 and 10, with combined capacity $3/25+2/25=1/5$. Vertices 3, 10, 11 each have capacity $1/5$. The remaining support edge 3–11 completes a five-cycle on the weighted-twin quotient, namely $3-B-10-A-11-3$.
+
+Merging a nonadjacent twin class replaces its half masses by their sum. It preserves feasibility and edge cost: every class mass lies between zero and the summed capacity, and every admissible class mass can be distributed within the original capacity bounds. Therefore the minimum half cost equals the minimum for the uniform five-cycle quotient.
+
+For that cycle, redistribute mass between two partial coordinates while keeping their sum fixed. The edge cost on this segment is affine for nonadjacent vertices or concave quadratic for adjacent vertices, so an endpoint never increases cost. Iterating yields at most one partial coordinate: two masses $1/5$, one mass $1/10$, and two zero masses. Any three cycle vertices contain an edge, contributing at least $1/50$. A choice of two nonadjacent full vertices and a partial vertex adjacent to only one gives exactly $1/50$. This proves equality for every member of the displayed segment, including endpoints $x=0$ or $y=0$.
+
+This segment has $a=0$, unlike the earlier equality boundary at $a=1/5$. Hence it falsifies the proposed prior-boundary-only strictness extension.
+
+## 3. Numerical diagnosis and next falsifiable question
+
+The exact low-outer-layer seven-dimensional common box verifier is not a complete proof. A coarse run first found a width-one jointly empty box; adding the redundant linear equation $5(u+v+x+y)+2(c+d)=20000$ in 10,000 scale eliminated that obstruction. Its next unresolved width-one box was a finite-bound-resolution issue: the lower vector had best numerator 2,000,398, while a feasible rational point in that box had best numerator 1,989,601.5 on denominator $10^8$. Both primary and independent coarse arithmetic implementations reached the same unresolved box after 2,544,152 visits. A primary local-refinement run subsequently reached an unresolved box at scale 1000 after 5,683,105 visits, approaching the new weighted-cycle equality segment above. This is not a strict-cost counterexample above threshold; it is an exact equality obstruction.
+
+A finite exact mask calculation at the rational point $x=3/200,y=1/40$ in the new segment independently gives minimum numerator 20,000 on denominator $10^6$, in agreement with the analytic quotient proof. The proof does not depend on that calculation.
+
+**Next falsifiable question:** Which supports in the seven-dimensional family admit a weighted-twin quotient equal to a uniformly weighted five-cycle? Enumerate all induced supports, compute their nonadjacent open-neighborhood twin classes, test whether the quotient is a five-cycle, and solve the exact linear capacity constraints for mass $1/5$ per class and positive support coordinates. Determine whether those strata exhaust the equality obstruction to strict certificates; analytically bound neighborhoods of each verified stratum before attempting full non-strict coverage. Exact equality classification beyond the displayed segment and the high-outer boundary remains open.
+
+---
+
+## Source: [g2-seven-dimensional-twin-classification-neighborhood.md](g2-seven-dimensional-twin-classification-neighborhood.md)
+
+Source blob: `bcbd7b92433623a5242acacd0caf09b3f016d663`.
+
+# Exact uniform weighted-cycle strata and an analytic low-boundary neighborhood on G₂
+
+*Group 13 collective research credit · Working paper · 2026-12-24 · Not externally peer reviewed*
+
+## Statements and scope
+
+In the seven-dimensional normalized family from [the additional shadow-deviation obstruction](g2-seven-deviation-sharpness-obstruction.md), write
+
+$$w=(a,u,a,v,a,\;p,x,(p+q)/2,y,q,\;c,d),\qquad u+v+x+y=2a+p+q,$$
+
+where all variables are nonnegative and $10a+5p+5q+2c+2d=2$. Put $b=(p+q)/2$. The graph G₂ has an outer cycle 0–4, shadows 5+i adjacent to outer i−1,i+1 modulo five, vertex 10 adjacent to all shadows and vertex 11 adjacent to 3,5,6,8.
+
+**Theorem A (classification).** The capacities whose positive support merges by nonadjacent identical-open-neighborhood twin classes into a uniform weighted C5 are exactly the union of these two closed families:
+
+* $a=1/5,\ p=q=c=d=0,\ u+x=v+y=1/5$ (a two-dimensional rectangle including all its faces).
+* $a=u=0,\ v=c=d=1/5,\ p=4/25,\ q=2/25,\ x+y=1/25$ (a closed segment).
+
+At every point of either family the exact minimum fractional-half edge cost is $1/50$ by the weighted-twin merging argument and uniform C5 minimum. This is an exhaustive classification of **uniform weighted-twin C5 quotients**, not a classification of every possible equality mechanism in the full seven-dimensional family.
+
+**Theorem B (analytic low-boundary region).** Every capacity on the face $a=0$ has a half of cost at most $1/50$, strictly below that value except on the low equality segment in Theorem A. Every capacity with
+
+$$0<a\le1/1000,\qquad 0\le u\le1/1000,\qquad b\ge11/100$$
+
+has a strictly lower-cost half. This covers a full relative neighborhood of the low equality segment, including all shadow-split endpoints. The rest of the seven-dimensional family remains open, and neither theorem settles arbitrary G₂ weights or Erdős problem 128.
+
+## 1. Exact support classification
+
+Each variable $(a,p,q,u,v,x,y,c,d)$ is nonnegative. For an active subset of these nine variables, all active variables are strictly positive and all inactive ones zero. Because each variable occurs in at least one exclusive capacity coordinate, the 511 nonempty variable-support patterns map injectively to vertex supports; whether vertex 7 is present is decided by whether either $p$ or $q$ is active. Enumerate these patterns exactly.
+
+For a vertex support $S$, group vertices by identical open neighborhoods restricted to $S$. Equal-neighborhood vertices cannot be adjacent and every two classes are either completely joined or nonadjacent. Test whether the quotient has five classes of degree two. In a simple graph on five vertices that condition yields a five-cycle. For each qualified support impose the two displayed linear equations and require sum of capacities exactly $1/5$ in each of the five classes. All coefficients and right-hand sides are rational; the computations use twice the vertex-capacity rows to avoid fractions in coefficients.
+
+To determine whether a candidate has a strictly positive active solution, enumerate all vertices of its nonnegative equality polytope. The normalization implies boundedness. If the equality matrix has rank $r$, every vertex has at most $r$ positive variables: otherwise the corresponding columns are linearly dependent, so a nonzero null direction permits sufficiently small perturbations both ways within the positive variables, contradicting extremality. Every vertex therefore occurs among the basic solutions obtained by solving some rank-$r$ set of columns with all others zero. Enumerate these sets, reject negative or inconsistent solutions, and retain distinct exact vertices. A strictly positive point exists if and only if each active coordinate is positive in at least one retained vertex; averaging all vertices then produces a positive solution. This establishes exact feasibility, not merely a floating-point test.
+
+The first implementation enumerates the 511 nonempty variable masks and uses SymPy rational elimination. The independent implementation enumerates all 4,095 nonempty vertex supports, filters on variable-support compatibility, forms twin classes directly by adjacency comparison, and performs its own Fraction-based Gaussian elimination and basis enumeration. They match every candidate status, twin class, and rational vertex.
+
+| Classification | Exact count |
+|---|---:|
+| Admissible nonempty variable-support patterns | 511 |
+| Twin-C5 quotient candidate supports | 29 |
+| Inconsistent equality system | 10 |
+| Consistent but no strictly positive active solution | 7 |
+| Positive solution strata | 12 |
+
+The 12 positive strata and their closed polytope vertices follow. A mask uses variable bits in order $(a,p,q,u,v,x,y,c,d)$. Vertices use the displayed active-variable order. Their relative interiors give the specified supports; boundary points are represented by lower-dimensional strata.
+
+| Mask | Active variables | Twin classes | Dimension | Rational vertices |
+|---:|---|---|---:|---|
+| 25 | a,u,v | 0; 1; 2; 3; 4 | 0 | (1/5,1/5,1/5) |
+| 49 | a,v,x | 0; 2; 3; 4; 6 | 0 | (1/5,1/5,1/5) |
+| 57 | a,u,v,x | 0; 1,6; 2; 3; 4 | 1 | (1/5,0,1/5,1/5); (1/5,1/5,1/5,0) |
+| 73 | a,u,y | 0; 1; 2; 4; 8 | 0 | (1/5,1/5,1/5) |
+| 89 | a,u,v,y | 0; 1; 2; 3,8; 4 | 1 | (1/5,1/5,0,1/5); (1/5,1/5,1/5,0) |
+| 97 | a,x,y | 0; 2; 4; 6; 8 | 0 | (1/5,1/5,1/5) |
+| 105 | a,u,x,y | 0; 1,6; 2; 4; 8 | 1 | (1/5,0,1/5,1/5); (1/5,1/5,0,1/5) |
+| 113 | a,v,x,y | 0; 2; 3,8; 4; 6 | 1 | (1/5,0,1/5,1/5); (1/5,1/5,1/5,0) |
+| 121 | a,u,v,x,y | 0; 1,6; 2; 3,8; 4 | 2 | (1/5,0,0,1/5,1/5); (1/5,0,1/5,1/5,0); (1/5,1/5,0,0,1/5); (1/5,1/5,1/5,0,0) |
+| 438 | p,q,v,x,c,d | 3; 5,6; 7,9; 10; 11 | 0 | (4/25,2/25,1/5,1/25,1/5,1/5) |
+| 470 | p,q,v,y,c,d | 3; 5,8; 7,9; 10; 11 | 0 | (4/25,2/25,1/5,1/25,1/5,1/5) |
+| 502 | p,q,v,x,y,c,d | 3; 5,6,8; 7,9; 10; 11 | 1 | (4/25,2/25,1/5,0,1/25,1/5,1/5); (4/25,2/25,1/5,1/25,0,1/5,1/5) |
+
+Masks 25 through 121 in the table are the nine support faces of the high rectangle; masks 438,470,502 are the two endpoints and interior of the low segment. Reading the exact vertices gives precisely Theorem A. The uniform C5 minimum is $1/50$; merging weighted nonadjacent twins preserves the feasible half masses and edge cost, so the original supports have that exact value as well.
+
+## 2. A weighted C5 inequality
+
+For any nonnegative capacities on the five-cycle with total one, let $t$ be the largest mass of an independent pair. There are five pairs, each coordinate counted twice, so $t\ge2/5$. If $t\ge1/2$, the pair alone supports a zero-cost half.
+
+Otherwise saturate such a largest pair, whose masses are $\alpha\le\beta$, $\alpha+\beta=t$. Each selected vertex has a private neighbor adjacent to it and not to the other selected vertex. The other two unselected vertices form an independent pair, with mass at most $t$. Thus each private neighbor has capacity at least $1-2t=2(1/2-t)$. Fill the remaining mass $1/2-t$ in the private neighbor of the smaller selected vertex. The resulting cost is
+
+$$C\le\alpha(1/2-t)\le (t/2)(1/2-t)=1/50-(3/20)M-M^2/2,$$
+
+where $M=t-2/5\ge0$. The bound is strict for $M>0$; if $M=0$, all independent pair masses equal $2/5$ (their average is $2/5$), which forces all five capacities to equal $1/5$. In the uniform case, moving mass between partial coordinates retains total mass and makes cost affine or concave quadratic along the feasible segment. Choose a nonincreasing endpoint repeatedly to reduce to two full masses $1/5$ and one partial mass $1/10$. Three vertices contain an edge, so every half has cost at least $1/50$; the witness above attains it. This supplies both the weighted upper bound and sharp equality used in Theorem A.
+
+## 3. Entire face $a=0$
+
+When $a=0$, the positive vertices partition into classes
+
+$$V=\{3\},\ B=\{7,9\},\ C=\{1,10\},\ A=\{5,6,8\},\ D=\{11\}.$$
+
+The induced graph is a subgraph of the complete blow-up of cycle $V-B-C-A-D-V$. In particular vertex 1 sees only a subset of the neighboring classes of vertex 10. For any quotient half, assign the class mass arbitrarily within the vertex capacity bounds. Its actual cost is at most the quotient cost, since every original edge lies between adjacent classes of the cycle. The weighted C5 inequality gives a strict half unless all five group masses equal $1/5$.
+
+For uniform class masses, normalization gives $v=d=1/5$, $c+u=1/5$, $b+q=1/5$, $p+x+y=1/5$, and $u+v+x+y=2b$. Solving yields
+
+$$b=3/25+u/5,\quad p=4/25+3u/5,\quad q=2/25-u/5,\quad x+y=1/25-3u/5.$$
+
+Thus $0\le u\le1/15$ and $q\ge1/15>0$. If $u>0$, saturate independent classes C and D and fill the remaining $1/10$ in B, including a positive amount on vertex 9 (possible since $q>0$). The quotient cost is $1/50$, but vertex 1 does not see vertex 9, yielding strictly smaller original cost. If $u=0$, the equations give precisely the low equality segment from Theorem A. This completes the face proof.
+
+## 4. Analytic relative neighborhood transverse to the low segment
+
+Now assume $0<a\le1/1000$, $0\le u\le1/1000$, $b\ge11/100$. Partition all vertices into
+
+$$V=\{3\},\ B=\{7,9\},\ C=\{0,1,10\},\ A=\{5,6,8\},\ D=\{2,4,11\}.$$
+
+Write the class names also for their total capacities. They sum to one. The original graph lies in the complete blow-up of cycle $V-B-C-A-D-V$ **plus exactly three additional edges** 01,12,04 (these are the only original edges outside that cycle blow-up). Their total contribution to any half is at most
+
+$$2au+a^2\le3a/1000.$$
+
+Take a largest independent quotient pair of mass $t=2/5+M$. If $t\ge1/2$, lift its zero-cost half: the additional edges contribute at most $3a/1000<1/50$. If $M\ge a/50$ and $t<1/2$, the weighted C5 inequality shows that the strict quotient margin $3M/20+M^2/2$ exceeds the extra-edge cost bound, so any capacity-respecting lift of that witness is strict.
+
+It remains to consider $0\le M<a/50$. Every independent pair mass lies in $[2/5-4M,2/5+M]$, because the five such masses have sum two and each is at most $2/5+M$. Each class mass lies in $[1/5-2M,1/5+3M]$: subtract the sum of two independent pair masses covering the other four classes from one to get the lower bound, and use the three remaining independent pair deviations, each at most $M$, to get the upper bound. In particular $C+D$ is an independent-pair mass and
+
+$$r=1/2-C-D\in[1/10-M,1/10+4M].$$
+
+Since $M<a/50\le1/50000$, this residual is positive and no more than $b\ge11/100$. Saturate C and D and put the entire residual at shadow vertex 7 in B. The quotient cost is $Cr$ (D is not adjacent to B). The actual cost additionally includes at most the three extra-edge products above, but vertex 0 (saturated with mass $a$ in C) is not adjacent to vertex 7. This missing edge saves exactly $ar$ relative to the complete blow-up. Therefore
+
+$$\begin{aligned}
+C(h)&\le(1/5+3M)(1/10+4M)+3a/1000-a(1/10-M)\\
+&\le1/50-(3/40)a+(31/1250)a^2 <1/50,
+\end{aligned}$$
+
+where the second inequality substitutes $M<a/50$. The final strictness follows for $0<a\le1/1000$. This proves the transverse neighborhood claim and completes Theorem B. In particular these analytic inequalities cover both the exact low equality segment and a relative open neighborhood; they need no grid resolution.
+
+## Next falsifiable question
+
+Does a continuous seven-dimensional exact verifier, with analytic leaves for the face $a=0$ and the proved low-boundary neighborhood, now close the entire low-outer-layer region? It must independently replay all direct and analytic leaf checks and report any unresolved box, not turn a partial search into a theorem. A failure could reveal a new equality mechanism not represented by a uniform weighted-twin C5 quotient.
+
+## Reproduction
+
+Save the first source as `classify.py`, run `python classify.py >strata.json` (requires SymPy). Save the second as `replay.py` and run `python replay.py >replay.json` in the same directory (Python standard library only). The independent program checks the entire candidate list and exact vertices against the first result. Both should give 29 C5 candidates, with 12 positive, 7 no-positive and 10 inconsistent. The analytic proof is independent of these programs except for the finite classification in Theorem A.
+
+### Primary support enumeration
+
+```python
+from itertools import combinations
+from fractions import Fraction
+import json
+import sympy as S
+names='a p q u v x y c d'.split()
+E=[(0,1),(1,2),(2,3),(3,4),(0,4),(5,1),(5,4),(6,2),(6,0),(7,3),(7,1),(8,4),(8,2),(9,0),(9,3),(10,5),(10,6),(10,7),(10,8),(10,9),(11,3),(11,5),(11,6),(11,8)]
+N=[set() for _ in range(12)]
+for i,j in E:N[i].add(j);N[j].add(i)
+# Row vectors for twice vertex capacity in variables a,p,q,u,v,x,y,c,d.
+W=[[0]*9 for _ in range(12)]
+for v,j in enumerate([0,3,0,4,0,1,5,None,6,2,7,8]):
+ if j is None: W[v][1]=W[v][2]=1
+ else:W[v][j]=2
+R0=[[10,5,5,0,0,0,0,2,2],[-2,-1,-1,1,1,1,1,0,0]];T0=[S.Rational(2),S.Rational(0)]
+
+def classes_for(support):
+ groups={}
+ for v in sorted(support):groups.setdefault(tuple(sorted(N[v]&support)),[]).append(v)
+ cls=list(groups.values())
+ if len(cls)!=5:return None
+ for A in cls:
+  for B in cls:
+   es=[j in N[i] for i in A for j in B]
+   assert len(set(es))==1
+  if sum(B[0] in N[A[0]] for B in cls)!=2:return None
+ return cls
+
+def solve(active,cls):
+ R=R0+[[sum(W[v][j] for v in A) for j in range(9)] for A in cls];t=T0+[S.Rational(2,5)]*5
+ M=S.Matrix([[row[j] for j in active] for row in R]); rhs=S.Matrix(t);rank=M.rank()
+ if M.row_join(rhs).rank()!=rank:return None,'inconsistent'
+ vertices=set()
+ for cols in combinations(range(len(active)),rank):
+  A=M[:,cols]
+  if A.rank()!=rank:continue
+  z,params=A.gauss_jordan_solve(rhs);assert not params
+  vec=[S.Rational(0)]*len(active)
+  for k,x in zip(cols,z):vec[k]=x
+  if min(vec)>=0:vertices.add(tuple(vec))
+ if not vertices:return None,'no_nonnegative'
+ if any(all(v[k]==0 for v in vertices) for k in range(len(active))):return None,'no_positive'
+ mean=tuple(sum(v[k] for v in vertices)/len(vertices) for k in range(len(active)));assert min(mean)>0
+ A=M.row_join(rhs).rref()[0];eq=[]
+ for row in A.tolist():
+  if not any(row[:-1]):assert row[-1]==0;continue
+  eq.append([str(x) for x in row])
+ return {'active':[names[j] for j in active],'classes':cls,'vertices':[[str(x) for x in v] for v in sorted(vertices)],'witness':[str(x) for x in mean],'rref':eq,'dimension':len(active)-rank},'positive'
+
+if __name__=='__main__':
+ counts={};results=[];candidate=[];supportsets=set()
+ for mask in range(1,512):
+  active=[j for j in range(9) if mask>>j&1];support={v for v in range(12) if any(W[v][j] for j in active)}
+  assert tuple(sorted(support)) not in supportsets;supportsets.add(tuple(sorted(support)))
+  cls=classes_for(support)
+  if cls is None:continue
+  sol,status=solve(active,cls);counts[status]=counts.get(status,0)+1
+  candidate.append({'mask':mask,'support':sorted(support),'classes':cls,'status':status})
+  if sol:sol['mask']=mask;sol['support']=sorted(support);results.append(sol)
+ data={'all_patterns':511,'candidate_counts':counts,'candidates':candidate,'positive_strata':results}
+ print(json.dumps(data,indent=2))
+```
+
+### Independent support and rational-elimination replay
+
+```python
+from fractions import Fraction as F
+from itertools import combinations
+import json
+E={(0,1),(1,2),(2,3),(3,4),(0,4),(1,5),(4,5),(2,6),(0,6),(3,7),(1,7),(4,8),(2,8),(0,9),(3,9),(5,10),(6,10),(7,10),(8,10),(9,10),(3,11),(5,11),(6,11),(8,11)}
+def adj(i,j):return tuple(sorted((i,j))) in E
+names='a p q u v x y c d'.split();rep=[0,5,9,1,3,6,8,10,11]
+W=[[0]*9 for _ in range(12)]
+for j,v in enumerate(rep):W[v][j]=2
+W[2][0]=W[4][0]=2;W[7][1]=W[7][2]=1
+
+def gauss(rows,n):
+ A=[[F(v) for v in row] for row in rows];i=0;piv=[]
+ for j in range(n):
+  k=next((k for k in range(i,len(A)) if A[k][j]),None)
+  if k is None:continue
+  A[i],A[k]=A[k],A[i];a=A[i][j];A[i]=[v/a for v in A[i]]
+  for k in range(len(A)):
+   if k==i:continue
+   a=A[k][j]
+   if a:A[k]=[v-a*w for v,w in zip(A[k],A[i])]
+  piv.append(j);i+=1
+ bad=any(not any(row[:n]) and row[n] for row in A)
+ return A,piv,bad
+
+def solve(active,cls):
+ full=[[10,5,5,0,0,0,0,2,2],[-2,-1,-1,1,1,1,1,0,0]]+[[sum(W[v][j] for v in C) for j in range(9)] for C in cls]
+ targets=[F(2),F(0)]+[F(2,5)]*5
+ rows=[[r[j] for j in active]+[t] for r,t in zip(full,targets)];_,piv,bad=gauss(rows,len(active))
+ if bad:return 'inconsistent',None
+ rank=len(piv);vertices=set()
+ for cols in combinations(range(len(active)),rank):
+  A,p,bad=gauss([[r[j] for j in cols]+[r[-1]] for r in rows],rank)
+  if bad or len(p)<rank:continue
+  v=[F(0)]*len(active)
+  for i,j in enumerate(cols):v[j]=A[i][-1]
+  if min(v)>=0:
+   assert all(sum(x*y for x,y in zip(row[:-1],v))==row[-1] for row in rows)
+   vertices.add(tuple(v))
+ if not vertices:return 'no_nonnegative',None
+ if any(not any(v[j]>0 for v in vertices) for j in range(len(active))):return 'no_positive',None
+ return 'positive',[[str(v) for v in z] for z in sorted(vertices)]
+
+counts={};candidates=[];allowed=0;positive=[]
+for smask in range(1,4096):
+ S=[v for v in range(12) if smask>>v&1];active=[j for j,v in enumerate(rep) if v in S]
+ if not active or any((v in S)!=any(W[v][j] for j in active) for v in range(12)):continue
+ allowed+=1
+ cls=[];rest=set(S)
+ while rest:
+  v=min(rest);C=[i for i in sorted(rest) if all(adj(i,k)==adj(v,k) for k in S)];cls.append(C);rest.difference_update(C)
+ if len(cls)!=5:continue
+ Q=[[int(adj(A[0],B[0])) for B in cls] for A in cls]
+ if any(sum(row)!=2 for row in Q):continue
+ assert all(adj(i,j)==bool(Q[x][y]) for x,A in enumerate(cls) for y,B in enumerate(cls) for i in A for j in B)
+ mask=sum(1<<j for j in active);status,verts=solve(active,cls);counts[status]=counts.get(status,0)+1
+ candidates.append({'mask':mask,'support':S,'classes':cls,'status':status})
+ if status=='positive':positive.append({'mask':mask,'vertices':verts})
+ref=json.load(open('strata.json'));assert allowed==ref['all_patterns'];assert counts==ref['candidate_counts'];assert sorted(candidates,key=lambda x:x['mask'])==ref['candidates'];assert sorted(positive,key=lambda x:x['mask'])==[{'mask':s['mask'],'vertices':s['vertices']} for s in ref['positive_strata']]
+print(json.dumps({'vertex_supports_examined':4095,'allowed_patterns':allowed,'candidate_counts':counts,'positive_strata':sorted(positive,key=lambda x:x['mask'])},indent=2))
+```
+
+---
+
+## Source: [sidon-fixed-prefix-span199.md](sidon-fixed-prefix-span199.md)
+
+Source blob: `529825a7a0cf94cdaba591add17329410b50b229`.
+
+# Independently verified finite Sidon optimum through appended span 199
+
+**Group 13 collective research credit · Working paper · December 24, 2026**.
+
+**Theorem.** Let the first four integer marks be 0,1,4,6 and append exactly fourteen strictly later integer marks, whose first-to-last appended span is at most 199. The least possible final endpoint for which all positive pairwise differences are distinct is exactly **263**. This is a finite bounded-span theorem, not a solution of infinite Erdős #39.
+
+Attaining witness: `0,1,4,6,70,94,106,122,129,154,168,183,205,225,236,246,255,263` has 153 distinct positive pairwise differences and appended span 193. The prior [span-198 result](sidon-fixed-prefix-span198.md) proves endpoint 263 is optimal on all smaller spans.
+
+## Exhaustive exact reduction
+
+The first four marks already produce the six distinct positive differences 1 through 6. Every adjacent appended gap must therefore be distinct and at least 7. The thirteen adjacent gaps sum to 199 at the exact new span; their maximum is 49 since the other twelve sum to at least 150. Enumerate all sorted distinct gap sets using the bound n*a+n*(n−1)/2 <= remaining sum when n more gaps are required. An independent subset dynamic program below counts 4691 sets.
+
+Each gap set is permuted into normalized positions y0=0<y1<...<y13=199. Premark all thirteen adjacent gaps as occupied differences. When appending another normalized position, reject if any new nonadjacent difference is already occupied; all new differences from a common endpoint are inherently distinct. This test enumerates exactly all valid internal rulers. Reversal preserves the difference set, and the first independent verifier visits one orientation (last gap larger than first gap), then tests both orientations. It can also reject adjacent pairs whose sum equals an already reserved gap, necessarily a collision. The second verifier performs no reversal pruning; its endpoint-distance and occupied-difference bitsets are shifted exactly using four 64-bit limbs and retain all distances up to 199.
+
+The first appended mark T must be at least 13 because T−6 cannot equal any of the existing six differences. To improve upon prior endpoint 263 with exact appended span 199, test precisely T=13,...,63, i.e. 51 shifts. Cross-prefix differences all exceed 6. Two different cross-prefix differences cannot be equal: such equality would give an appended internal difference equal to a prefix difference (1..6), already excluded. Thus only collisions between a cross-prefix difference and an occupied internal difference remain. The two independent implementations test every potential shift.
+
+## Independent full census
+
+Both implementations matched all 4691 catalogue row counts and improving-join counts: **5,306,964 oriented rulers, 270,655,164 shift checks, 0 improving joins** below the prior endpoint 263. The optimal value follows by selecting the smallest exact verified endpoint, including the earlier witness. No conclusions follow for bigger spans or the infinite density problem.
+
+SHA256 fingerprints of comma-delimited counts (no final newline): `c964dbee6ca1f96d4264c1d3ac26cbfb340008a05b1bfc5d611c082691c9d8f3`, and count:improvements pairs `cb69a6393046106b686ebe2b89f0d9aa46a11b631d038fd2c582090c1cce416a`.
+
+## Reproduction
+
+Independent catalogue count and attaining witness check:
+```python
+D=[[0]*200 for _ in range(14)]; D[0][0]=1
+for g in range(7,50):
+    for k in range(13,0,-1):
+        for s in range(g,200): D[k][s]+=D[k-1][s-g]
+assert D[13][199]==4691
+W=[0, 1, 4, 6, 70, 94, 106, 122, 129, 154, 168, 183, 205, 225, 236, 246, 255, 263]
+diff=[x-y for i,x in enumerate(W) for y in W[:i]]
+assert W==sorted(set(W)) and len(W)==18 and len(diff)==len(set(diff))==153
+assert W[:4]==[0,1,4,6] and W[-1]-W[4]<=199 and W[-1]==263
+```
+
+Independent array reversal verifier (save as verify.cpp, compile C++17 with -O3, run without arguments):
+```cpp
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+using namespace std;
+int L=199,H=263,lo=0,hi=4691;
+int g[13], y[14];bool used[512];unsigned adjacency[13];
+long long total=0,better=0,sets=0,row_rulers=0,row_better=0;int best=263;
+void witness(int t,bool rev){
+ int end=t+L;if(end>=best)return;best=end;
+ printf("BEST %d T=%d reverse=%d P=",end,t,rev);
+ for(int j=0;j<14;j++)printf("%d,",rev?L-y[13-j]:y[j]);puts("");fflush(stdout);
+}
+void visit(unsigned mask,int k,unsigned lim,int last){
+ if(!mask){
+  row_rulers+=2;
+  for(int t=13;t+L<H;++t){
+   bool a=false,b=false;
+   for(int j=0;j<14&&!(a&&b);++j){
+    int p=t+y[j],q=t+L-y[j];
+    a|=used[p]||used[p-1]||used[p-4]||used[p-6];
+    b|=used[q]||used[q-1]||used[q-4]||used[q-6];
+   }
+   row_better+=(!a)+(!b);if(!a)witness(t,false);if(!b)witness(t,true);
+  }return;
+ }
+ if(!(mask&lim))return;
+ for(unsigned m=mask&(last<0?8191u:adjacency[last]);m;m&=m-1){
+  unsigned b=m&-m;int i=__builtin_ctz(b),p=y[k]+g[i],j=k-1;
+  if(k==12&&!(b&lim))continue;
+  for(;j>=0;--j)if(used[p-y[j]])break;if(j>=0)continue;
+  for(j=0;j<k;j++)used[p-y[j]]=true;
+  y[k+1]=p;visit(mask^b,k+1,k?lim:~((b<<1)-1),i);
+  for(j=0;j<k;j++)used[p-y[j]]=false;
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=sets++;if(z<lo||z>=hi)return;
+ row_rulers=0;row_better=0;for(int d:g)used[d]=true;
+ for(int i=0;i<13;i++){adjacency[i]=0;for(int j=0;j<13;j++)if(i!=j&&!used[g[i]+g[j]])adjacency[i]|=1u<<j;}
+ visit(8191,0,~0u,-1);for(int d:g)used[d]=false;total+=row_rulers;better+=row_better;
+ printf("ROW %d %lld %lld cumulative=%lld best=%d\n",z,row_rulers,row_better,total,best);fflush(stdout);return;}
+ int n=13-k;for(int i=a;n*i+n*(n-1)/2<=rem;i++){g[k]=i;gen(k+1,i+1,rem-i);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);if(argc>3)L=atoi(argv[3]);if(argc>4)H=atoi(argv[4]);best=H;gen(0,7,L);printf("FINAL spans=%d sets=%lld range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",L,sets,lo,hi-1,total,total*(H-L-13),better,best);}
+```
+
+Independent bitset full orientation verifier (same compilation, no arguments):
+```cpp
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <initializer_list>
+struct B{uint64_t a,b,c,d;};
+B add(B x,B y){return B{x.a|y.a,x.b|y.b,x.c|y.c,x.d|y.d};}
+bool collide(B x,B y){return ((x.a&y.a)|(x.b&y.b)|(x.c&y.c)|(x.d&y.d))!=0;}
+B shift(B x,int k){return B{x.a<<k,(x.b<<k)|(x.a>>(64-k)),(x.c<<k)|(x.b>>(64-k)),(x.d<<k)|(x.c>>(64-k))};}
+bool test(B x,int d){if(d<0||d>=256)return false;return ((d<64?x.a:d<128?x.b:d<192?x.c:x.d)>>(d&63))&1;}
+int L=199,H=263,lo=0,hi=4691;int best=263;
+int g[13],p[14],idx=0;long long row=0,total=0,good=0,tests=0;
+void dfs(unsigned m,int k,B ends,B occupied){
+ if(m==0){++row;
+  for(int t=13;t+L<H;t++){
+   ++tests;bool ok=true;
+   for(int j=0;j<14&&ok;j++)for(int a:{0,1,4,6})if(test(occupied,t+p[j]-a)){ok=false;break;}
+   if(ok){++good;if(t+L<best){best=t+L;printf("BEST %d T=%d P=",best,t);for(int j=0;j<14;j++)printf("%d,",p[j]);puts("");fflush(stdout);}}
+  }return;
+ }
+ for(unsigned x=m;x;x&=x-1){
+  unsigned b=x&-x;int i=__builtin_ctz(b),d=g[i];
+  B newEnds=shift(ends,d);B newDif=newEnds;newDif.a^=uint64_t(1)<<d;
+  if(collide(occupied,newDif))continue;
+  p[k+1]=p[k]+d;newEnds.a|=1;dfs(m^b,k+1,newEnds,add(occupied,newDif));
+ }
+}
+void gen(int k,int a,int rem){
+ if(k==13){if(rem)return;int z=idx++;if(z<lo||z>=hi)return;
+ B occ{0,0,0,0};for(int d:g){if(d>=64)abort();occ.a|=uint64_t(1)<<d;}row=0;long long prior=good;
+ dfs(8191,0,B{1,0,0,0},occ);total+=row;
+ printf("ROW %d %lld %lld best=%d\n",z,row,good-prior,best);fflush(stdout);return;}
+ int n=13-k;for(int d=a;n*d+n*(n-1)/2<=rem;d++){g[k]=d;gen(k+1,d+1,rem-d);}
+}
+int main(int argc,char**argv){if(argc>1)lo=atoi(argv[1]);if(argc>2)hi=atoi(argv[2]);gen(0,7,L);printf("FINAL catalogue=%d range=%d-%d rulers=%lld checks=%lld better=%lld best=%d\n",idx,lo,hi-1,total,tests,good,best);}
+```
+
+Expected final totals: `rulers=5306964 checks=270655164 better=0 best=263`.
+
+Expected canonical row ordered-ruler counts (index 0..4690):
+```text
+6870,6452,5586,5416,5108,4794,4176,4462,4560,4604,4976,4320,4594,4516,4958,5016,5940,6210,5216,5534
+4496,5216,4520,5374,4394,4972,4148,5038,4486,4548,4936,4616,4150,3866,4396,3912,4164,3826,3870,3754
+3980,3532,4112,4192,3934,3538,4038,3672,4026,3422,3274,3266,4052,3472,3490,3306,3504,3122,3432,2826
+3248,2856,2922,3416,2798,3070,2876,2998,2744,3466,2948,3652,2662,2346,2800,2654,3026,2872,2774,2678
+3272,3010,3312,2890,3138,2950,2968,2854,3030,3518,2518,4374,4168,3936,3608,3662,3732,2972,3402,3306
+3506,3000,3292,3758,3270,3892,3546,3098,3340,3276,3240,2970,2706,2670,2774,3092,2952,3308,3246,3358
+2964,3050,3166,2778,2622,3006,2818,2494,2524,2622,2574,2626,2454,2290,2724,2356,2310,2438,2560,2460
+2524,2198,2870,2156,1992,2194,2380,2566,2246,2378,2500,2340,2668,2126,2398,2476,2110,2024,2430,2324
+2552,3450,3004,2970,3198,3312,3338,2364,3084,3174,2692,2392,2622,2886,3384,2816,3066,2736,2970,2612
+2952,2594,2540,2352,2356,2272,2300,2270,2190,2194,1894,2434,1978,2638,2132,2006,2260,2358,2392,2308
+2244,1790,2572,2202,2032,2298,2368,2638,2728,2192,2526,2226,2222,2784,2540,2444,2164,2516,2666,1606
+2342,2136,2130,2378,1948,2090,2038,1898,1828,2114,1874,1790,2012,1774,1736,1804,2178,1840,1698,1908
+1920,1762,2234,2048,2230,2090,2272,2254,1768,2000,1956,1758,1742,1852,1796,1770,1620,2086,1640,1580
+1728,1814,1824,2100,1694,1726,2022,2076,1908,1992,2384,1846,2182,1656,1474,1762,1618,1710,1448,1386
+1510,1708,1800,1330,1824,1766,1668,1754,1702,1840,1420,1368,1730,1830,1326,1188,1292,3920,4362,3728
+4538,3608,3874,2984,3192,2874,3356,2964,3366,3206,3474,3216,3332,2862,3188,2658,2456,2432,2572,2902
+2478,2874,2952,3670,2650,2950,2400,2594,2642,3042,2182,2510,2870,2240,2574,2120,2204,2296,2258,2454
+1976,2390,2656,2300,2568,2524,3520,2350,2184,2132,1706,2246,2438,2016,1848,2598,1926,2336,1904,1732
+2196,2034,3350,2908,3302,2910,3584,2574,3130,2628,2692,2404,2506,3088,3430,2598,2832,2294,2886,1902
+2898,2492,2322,2852,2184,2628,2176,2560,2206,2346,2056,2626,2616,1980,2808,2386,2778,2272,2350,2304
+2628,2094,2088,2278,2548,2164,2588,1956,1684,2124,2012,2730,2154,2204,1820,2432,1898,2044,1692,2326
+1902,2076,1784,1492,1914,1562,1702,1790,2144,1880,2334,1858,2202,1620,1626,1626,1546,1656,1826,1980
+2120,1888,1490,1904,1526,1532,1276,1844,1856,1682,1598,1708,1806,1950,1802,2050,1588,1602,1608,1532
+1740,1916,1862,1850,1174,1786,1584,1650,1704,1472,1048,1538,1540,1594,1852,1308,1628,1516,1784,1764
+1700,1098,2446,2064,2286,2462,2032,2020,2112,1842,1896,1632,1652,2138,2636,2396,2552,2182,2330,2012
+1912,1670,2080,2010,1588,2150,1830,1634,1362,1494,1878,2176,2158,1652,1680,1666,1858,1882,1894,1628
+1816,1592,1942,1530,1622,1540,1870,2100,1838,1840,1788,1786,1508,1400,1490,1526,1508,1360,1292,1386
+1286,1456,1692,1426,1604,1588,1382,1616,1464,1456,1640,1338,1504,1430,1510,1678,1398,1458,1364,1358
+1386,1466,1470,1242,1622,1388,1480,1528,1464,1478,1804,1710,1494,1576,1438,1182,1142,1216,1470,1596
+1316,1246,1458,1602,1170,1504,1674,1130,1326,1224,1742,1990,1612,1582,1484,1666,1540,1560,1266,1400
+1194,990,1298,1206,1166,1528,1252,1432,1484,1484,1540,1252,1630,1658,1384,1694,1534,1168,1146,956
+1192,1384,1392,1324,1410,1378,1782,1730,1440,1536,1732,1668,1590,1036,1108,1492,1296,1210,1430,1238
+1124,1560,1346,1286,1090,684,856,1016,1298,1366,994,962,1352,1802,1224,1588,1312,1030,940,1134
+1360,1076,1230,842,964,864,994,1018,1078,752,750,736,842,530,2168,2162,2636,2300,2144,1912
+1636,1896,1784,1522,2374,2166,2572,1950,2172,1988,1752,1860,1732,1264,1464,1512,1798,2156,2214,1778
+1716,1550,1546,1498,1790,1434,1622,1814,2172,2036,1488,1906,1886,1738,1632,1594,1642,1534,1638,1728
+1674,1472,1622,1404,1208,1540,1472,1558,1080,1338,1588,1336,1840,1590,1430,2010,2104,1994,1822,1888
+1588,1410,1348,1616,1912,1714,1938,1938,1870,1816,1610,1826,1388,1360,1542,1796,1536,2082,1482,1578
+1842,1320,1780,1536,1768,1308,2036,1594,1808,1500,1532,1226,1608,1344,1592,1914,1554,1462,1258,1452
+1440,1226,1402,1450,1432,1084,912,1324,1514,1348,1458,1372,1590,1182,1140,1360,1474,1086,1296,1420
+1150,1274,1184,1402,1104,1602,1566,1228,1160,1382,1224,1326,1272,1522,1280,986,1158,1308,1204,1544
+1196,948,1162,1168,842,1328,1164,1328,1262,1076,1376,1532,1258,1354,1142,1234,1106,1508,1174,840
+1228,1232,1182,1354,1218,1308,1574,1424,982,940,1052,1038,1010,1296,1374,1432,1446,1380,1134,1150
+960,1084,1470,1408,1288,882,1420,1240,918,1370,1358,990,1384,1058,876,1362,944,1092,1122,1322
+1304,1112,744,988,1276,964,1190,928,978,730,728,1034,1082,1130,1016,1062,782,934,1074,1032
+1046,1214,790,1052,854,1154,896,1170,1058,1020,964,906,876,1118,1102,892,774,1248,1072,1094
+778,1048,1056,1036,944,1146,986,1008,1118,1076,1098,864,1068,1128,934,848,1222,956,1232,884
+1020,988,776,718,752,944,906,832,992,806,698,1012,1018,954,788,1054,1030,1038,796,1268
+904,922,794,886,792,972,818,904,1058,1206,1036,982,778,990,1208,794,1108,1056,1176,876
+1078,1164,1124,872,614,592,718,1028,904,734,870,792,828,794,642,1114,866,784,726,728
+864,1030,628,954,1068,770,726,1214,1216,1526,1284,1146,976,1034,1050,860,1022,1192,1774,1248
+1426,1052,1144,864,1008,1578,1372,1130,1258,1176,922,830,1362,1658,1102,1440,1044,1302,1152,1136
+872,1176,976,776,1004,1144,1280,1158,934,772,932,692,1018,940,1104,1006,810,784,808,1190
+1202,722,998,1100,990,732,934,862,1036,826,1070,840,782,938,1050,1194,830,1192,950,934
+864,1106,878,1120,1018,1146,1190,920,814,1092,1022,1164,1216,940,908,774,1024,700,1088,1082
+932,682,872,630,910,1148,874,974,1012,764,1084,916,1060,870,932,726,950,1170,1042,1082
+1062,1028,728,1108,986,984,946,1014,1138,1304,564,474,744,626,1048,642,776,812,864,790
+620,1012,850,1134,778,738,894,714,620,826,682,598,618,638,484,560,588,578,550,564
+656,716,860,742,832,794,744,638,618,518,684,738,756,830,1102,920,1008,658,956,978
+910,1082,364,516,510,546,672,754,822,844,538,800,696,708,622,430,432,528,812,714
+718,544,678,588,466,182,1844,2790,2238,2082,1722,1686,1420,1352,1636,2002,1852,2180,2380,2168
+1792,1744,1598,1544,1082,1454,1792,1694,1580,2518,2084,1840,1636,1756,1738,1914,2076,1774,1748,1582
+1380,1470,1126,1838,1386,1544,1610,1362,1312,1452,1268,1798,860,1008,1088,1548,1778,976,1096,1346
+1204,1668,2188,1962,1872,1396,1828,1520,1058,1442,1760,1476,2052,2066,2026,2090,1622,1596,1716,1766
+1650,1870,1328,1566,1196,1434,1632,1422,1202,1308,1228,1318,1398,1390,1268,1286,1210,1336,1566,1252
+1518,1196,1624,1490,1356,1916,1674,1486,1240,1492,1474,1124,1106,1572,1040,1142,1154,978,1404,1246
+1056,1114,954,1024,1066,970,1268,1110,1116,1604,1230,1510,1400,1348,1330,1242,1236,1460,1296,1360
+1568,1478,1340,1480,1452,1028,1302,1126,1444,1330,1018,950,1154,1080,1104,1126,1470,1336,1008,1502
+1102,958,680,1106,1034,946,1480,1452,1360,1662,1192,1214,1230,1290,1162,1290,1280,704,998,1284
+850,1056,826,760,1000,716,1276,1228,834,1224,858,1144,690,1300,1222,1020,1282,1048,1096,1100
+672,996,1012,1074,1014,1004,870,920,880,978,694,1010,1084,932,1064,1112,768,1136,858,1170
+1420,842,1162,934,1130,904,1120,1088,1148,882,1280,1034,858,1104,856,1266,966,1038,804,910
+1116,996,1158,1134,1022,852,854,786,898,956,924,474,1054,890,772,776,750,1064,1144,704
+1152,866,1046,1240,816,826,858,1106,920,916,1146,1426,1152,738,1194,866,1014,734,770,718
+752,1036,1300,706,812,1086,854,804,784,1126,794,762,760,792,836,878,986,1364,964,1334
+916,1146,928,852,830,784,1446,1808,1586,1358,1248,1002,1028,820,1540,1038,1246,1004,950,948
+1398,1358,1134,1064,1232,968,1104,930,1106,834,984,1408,1044,1412,930,788,750,1006,750,800
+764,702,654,994,1284,1042,902,1058,834,718,768,1196,918,1132,824,752,1290,1244,1084,992
+1000,1064,854,1300,1128,1138,860,532,866,1106,1340,1180,1102,810,854,916,1180,916,844,704
+712,806,1276,956,1014,964,756,834,1212,682,1186,946,902,1298,1392,1148,1150,1012,922,1346
+946,850,1060,652,602,764,740,884,1128,982,892,842,822,614,694,906,650,760,742,776
+598,564,596,714,416,580,534,790,666,704,756,736,614,662,770,978,1020,912,834,920
+1010,708,814,494,576,626,636,878,782,862,678,598,750,650,742,628,676,660,644,590
+464,564,636,432,412,392,362,308,474,884,918,632,622,532,576,468,768,834,670,596
+642,448,660,690,482,536,622,404,392,302,816,754,578,496,762,414,340,768,566,546
+724,364,638,438,610,436,508,442,292,746,778,442,676,636,680,560,548,476,598,784
+566,744,638,412,546,682,362,818,474,358,614,442,774,544,398,434,688,462,414,404
+640,532,758,602,594,820,746,674,602,920,872,534,360,512,624,376,770,522,700,602
+754,310,376,294,436,194,244,356,366,440,214,480,326,260,412,320,454,686,396,476
+650,636,540,552,318,280,506,486,644,496,760,332,290,654,524,542,220,434,316,276
+258,310,264,432,228,524,564,372,390,338,556,666,792,718,346,268,372,678,740,450
+374,710,304,258,2402,2502,2084,2042,1728,1492,1410,1386,1528,1784,1918,1872,2856,2202,1922,1708
+1492,1490,1388,1690,1924,1642,1966,1774,1254,1460,1504,1372,1666,1774,1444,1424,1300,1068,1384,1630
+1142,1524,1286,900,1056,1264,1254,1390,656,890,1148,1070,956,1098,1144,1500,2634,2030,2092,1870
+1722,1550,1250,1868,1858,1564,2008,1988,1534,1530,1486,1830,1236,1958,1266,1280,1420,1070,1276,1618
+1260,1216,1336,1218,1562,1200,920,1194,1112,1264,1092,1252,1304,2056,1684,1556,1258,1986,1822,1526
+1422,1498,1390,1276,1458,1500,1170,1224,1132,1492,1456,1336,1106,1168,1512,1274,1256,1278,1288,1072
+1528,1400,1168,770,1014,1078,1340,894,1202,1152,1040,672,740,1096,1160,1118,958,988,794,1038
+1818,1316,1592,1322,1106,924,1030,1202,1200,1436,1328,1596,1256,1056,1288,1362,1262,1144,1036,710
+672,1218,1008,794,1064,828,1090,1056,1042,754,866,790,880,1392,1420,1204,1130,1354,1214,1112
+1074,864,986,1038,982,852,742,942,946,1238,832,1038,932,916,1228,1016,1126,1362,1070,848
+1178,1206,1026,984,1104,988,566,808,896,768,966,728,1230,1330,1370,1006,1252,882,1134,784
+790,836,658,770,1008,940,1170,784,958,1142,856,944,1006,718,858,954,1026,874,1130,1014
+1064,708,814,660,680,852,1004,1068,860,1052,1162,870,1444,1106,630,886,616,954,788,1316
+1368,1584,1350,1000,1112,1178,708,934,1454,1680,1034,1088,982,1086,836,1402,1042,808,1024,972
+808,1024,1146,1098,1200,824,862,960,762,1316,1336,1210,1220,1124,866,810,1334,1190,864,924
+982,942,1190,1266,984,936,704,734,982,770,902,1338,812,754,1122,942,612,844,1168,636
+826,760,732,1240,1400,1056,902,928,1304,1152,878,690,744,910,1212,1090,1188,840,910,1176
+940,1034,634,1386,794,1306,986,1014,978,682,832,994,824,914,808,1036,710,1094,812,682
+800,838,788,566,690,702,592,514,374,560,894,614,968,812,990,832,456,892,880,874
+918,874,710,710,678,834,1106,820,704,576,756,940,488,1082,492,666,612,790,550,510
+486,366,504,800,624,654,466,508,592,414,974,558,654,572,396,572,506,444,674,444
+414,244,792,744,738,526,608,416,700,630,518,670,574,666,478,660,512,410,710,622
+626,846,508,522,542,364,810,484,450,836,690,684,624,574,342,656,576,620,736,674
+806,622,416,602,490,612,676,504,480,632,532,686,676,662,704,720,590,762,580,342
+570,464,360,414,330,312,288,308,428,490,452,420,496,390,674,410,410,548,494,576
+670,518,436,502,530,402,368,402,250,282,448,386,292,552,668,496,456,516,602,752
+562,570,680,700,428,264,636,576,558,520,392,362,312,408,946,956,672,626,586,638
+460,388,514,242,530,330,390,438,362,222,1074,984,806,612,508,474,706,664,460,476
+626,460,416,228,670,822,530,570,614,600,312,388,378,778,828,780,664,540,460,552
+692,452,620,430,474,856,696,734,676,694,354,886,738,682,642,540,376,420,454,434
+334,382,350,324,344,314,676,626,404,598,400,710,630,584,512,638,276,560,316,318
+460,454,336,544,700,444,702,652,508,694,706,72,170,88,88,178,144,88,472,266
+492,522,2766,3044,2424,1844,1724,1928,1402,1696,1840,2074,1916,2000,1752,1344,1300,1388,1174,1184
+1438,1434,1212,1418,1378,1252,1358,1244,1650,1468,1590,1016,1130,988,1132,1166,1198,1272,966,800
+900,1000,960,552,814,956,1092,860,1258,1316,3308,2220,2014,1856,1864,1952,2154,1678,1798,2154
+1598,1926,1948,1746,2026,1744,1848,1388,1498,1800,1444,1708,1552,1284,1202,1182,1216,1182,1372,1430
+1222,1530,1710,1288,1048,1360,1438,1330,1864,1002,968,1194,948,1088,1180,958,792,1086,738,986
+1058,1024,1082,1042,920,1152,1216,838,1164,694,716,848,940,1072,868,1402,434,928,614,766
+942,838,1660,1580,1260,1678,1460,1106,1242,1034,1250,1354,1112,1118,1268,1234,1184,1060,1038,1130
+958,1052,1156,1062,886,932,862,846,1212,676,1084,820,1018,764,886,1004,1000,954,858,702
+786,984,804,1084,766,700,800,770,1074,936,1136,756,816,882,678,812,764,712,658,844
+1172,718,680,752,850,650,1360,970,1210,1602,1610,1284,858,1334,1228,1372,1116,972,1052,926
+1090,1276,806,974,1028,860,738,880,912,1098,656,824,1032,638,810,718,670,532,824,1050
+730,712,538,1774,1438,1452,1298,1438,1168,902,974,1732,1380,1386,1350,1200,1066,1156,1282,1012
+1124,964,978,952,1180,1050,830,1104,1062,892,888,912,1110,1166,810,898,652,596,844,672
+636,600,964,790,854,644,608,686,1260,764,980,876,800,886,584,638,686,1484,1182,1328
+1370,1154,1308,930,1310,1012,918,940,1168,952,1088,1008,1312,1124,1136,1154,1140,1264,918,920
+668,732,1050,780,738,526,614,960,882,1076,1092,862,746,996,666,876,600,732,1102,744
+934,886,798,944,792,612,810,630,674,466,792,1014,756,782,994,852,736,588,648,518
+492,716,824,658,716,548,686,716,816,772,538,704,676,486,480,584,418,596,466,482
+462,462,408,450,586,402,584,392,426,302,314,312,354,482,532,480,518,406,656,404
+706,586,722,696,546,638,662,1108,828,644,742,658,542,676,1036,626,682,560,272,544
+486,318,488,460,388,320,406,456,424,542,652,576,402,386,468,612,318,674,456,456
+482,516,764,408,426,518,652,360,570,508,436,588,542,766,204,594,610,330,1116,604
+616,532,482,480,406,1234,824,796,736,672,668,634,744,552,470,576,316,330,306,626
+638,576,492,666,254,276,332,296,448,210,252,706,552,508,564,446,320,962,818,798
+780,998,460,802,590,474,538,846,828,900,730,558,548,670,552,510,400,558,656,384
+466,486,370,488,636,498,390,468,514,516,528,548,644,306,368,458,754,798,468,768
+216,218,188,216,240,460,296,1088,908,656,640,468,472,414,670,614,544,658,568,384
+550,412,344,352,380,172,780,502,574,578,592,476,574,454,382,390,176,550,438,290
+148,992,830,860,1034,768,678,752,606,608,658,466,740,606,576,532,854,770,606,378
+382,418,476,452,682,610,602,606,630,486,504,466,352,204,284,332,254,434,262,148
+3362,2732,2692,2494,2388,1876,1800,1740,1974,2140,2004,2300,2066,1876,1620,1746,1364,1638,1522,1702
+1428,1402,1490,980,1316,1406,1300,1204,1310,1320,1080,1208,1206,1192,1156,834,1044,1196,1220,1010
+1136,1300,1088,1036,1618,1958,1636,1286,1680,1094,1318,1034,1602,1468,1352,1336,1430,1006,1390,902
+1320,1190,1434,1162,1244,1088,1142,1430,932,1432,1228,940,1162,1116,970,980,844,910,1204,1182
+652,1098,870,1148,1170,872,874,1004,1100,1008,926,726,1224,762,660,920,830,974,636,826
+800,838,870,614,820,858,990,734,1844,1688,1696,1606,1456,1204,1020,1308,1524,1308,1178,1172
+1134,996,1166,1328,1354,1414,1088,1268,1274,1408,1162,1330,1630,1256,1172,910,908,722,1008,1016
+850,900,1026,1088,876,866,1010,1076,946,820,904,654,664,720,808,646,900,804,744,658
+804,842,762,808,676,940,984,572,940,886,1110,774,1172,940,626,846,814,822,906,780
+920,886,988,864,866,544,452,656,620,646,748,418,1566,1718,1800,1454,1494,1042,1080,1218
+1192,1644,1210,1106,784,1190,1268,966,1056,1124,1000,1494,1514,934,1336,898,894,944,994,964
+632,940,870,1092,1028,868,1162,1092,1014,1144,572,792,928,570,816,734,850,552,666,736
+966,636,910,578,1272,678,982,930,1052,1448,770,1072,512,876,964,756,692,704,598,604
+672,756,852,1074,880,1014,756,1208,1020,910,1294,1048,922,804,742,924,1120,546,506,750
+648,384,994,1044,1188,762,750,808,656,924,740,688,586,628,644,804,820,616,698,860
+702,782,650,550,632,486,346,406,750,480,502,654,534,474,440,358,606,406,650,394
+548,514,478,366,314,482,668,462,734,364,592,498,626,500,428,600,544,322,326,408
+574,376,462,734,522,624,762,600,518,658,370,298,378,376,532,558,392,898,600,950
+470,554,412,502,1030,1034,906,684,822,766,586,1052,1070,570,714,612,686,714,830,654
+670,536,362,656,714,394,470,496,596,502,446,478,472,746,404,474,482,306,632,678
+290,494,458,330,646,384,658,458,708,606,360,566,512,316,700,426,554,640,568,694
+648,444,400,660,342,658,614,1028,458,198,340,172,464,492,1234,1240,836,956,698,702
+768,408,810,468,598,712,688,574,624,442,688,560,610,560,588,698,596,426,462,624
+226,626,430,646,590,496,684,602,316,452,396,696,592,752,602,778,458,506,820,548
+716,776,542,398,182,520,378,386,1254,1102,1100,1130,828,800,614,856,716,684,548,564
+518,478,286,306,408,448,346,416,268,194,242,376,680,620,592,832,514,148,512,586
+1086,720,406,496,1046,746,404,426,450,454,3200,3104,2332,2338,1980,1854,1496,2142,1724,1810
+2824,2478,2482,1940,2090,1954,1626,1404,1800,2214,2196,1632,1804,1820,2006,1562,1878,1562,1114,1566
+1382,1478,1344,1356,1318,1638,1156,1206,1180,1172,1846,1804,1480,1288,1482,1462,1006,1248,1438,1566
+1464,1430,1400,1270,1178,1346,866,1314,1020,1094,970,1060,1094,1076,1140,1006,1046,1170,1494,1060
+1540,1462,1156,1450,1136,1430,1444,1154,1034,1242,1252,972,1040,1258,900,1016,1200,1054,1052,1074
+1112,946,966,770,1150,1132,824,978,878,706,690,996,912,738,944,1062,706,902,652,846
+672,444,806,738,628,406,736,612,606,800,808,912,832,652,746,782,936,666,792,658
+760,796,666,702,536,800,628,970,748,704,430,566,478,622,866,436,406,682,660,402
+562,478,632,464,558,624,564,544,396,302,464,576,394,570,2000,1376,1756,1254,1078,1024
+1126,1416,1666,1278,1088,1068,1162,1380,894,646,812,1244,982,1272,848,1174,1510,1338,1304,1178
+1236,1198,912,1052,1214,1114,884,1456,980,928,1254,986,962,1036,1256,1074,1062,856,1370,860
+870,956,1090,1090,846,780,1020,688,1028,722,1014,566,684,688,616,460,708,374,600,772
+636,652,528,542,452,884,1032,958,566,774,632,526,776,770,638,688,572,748,446,690
+748,628,818,492,984,752,540,582,836,922,610,868,658,870,934,682,824,602,760,506
+622,282,452,654,336,734,528,690,440,642,738,428,206,212,246,236,292,220,334,242
+248,434,178,490,838,584,870,476,862,772,1218,698,654,606,770,454,1198,752,782,828
+740,504,534,488,522,356,1058,922,590,788,686,558,634,620,898,1082,746,756,396,368
+946,326,456,476,762,806,868,322,200,302,114,352,358,424,658,736,734,520,892,394
+374,272,1366,744,718,784,546,478,746,772,636,630,616,440,286,430,1032,896,1124,1032
+786,722,664,824,480,624,652,940,566,422,540,734,384,372,488,240,242,644,752,750
+322,434,542,1084,1076,974,904,820,574,640,646,570,760,530,520,572,568,662,748,670
+496,670,568,800,816,432,320,288,384,718,760,380,486,946,1016,970,676,752,870,1082
+806,874,818,784,768,534,760,684,384,498,390,432,396,684,686,3690,2936,2576,2486,2118
+1990,1848,1758,1652,1730,2114,1792,1614,1460,1632,1552,1384,1324,1864,1682,1582,1402,1528,1302,1356
+1394,1260,1336,1264,1148,1198,1358,1156,1008,1068,880,1066,2044,1826,1752,1462,1630,1276,1324,1338
+1544,1746,1310,1822,986,1604,1450,1006,1230,1144,1250,1172,1422,858,992,880,1154,1144,1146,1128
+1100,1136,928,898,786,780,698,884,810,870,976,1062,1032,768,806,974,688,704,726,2100
+1516,1370,1552,1310,1088,1240,1448,1596,1416,1184,1174,1208,1512,1198,956,1010,1232,1062,1172,1120
+1052,1196,1122,1070,1168,784,970,676,970,718,832,778,1196,984,952,1028,766,684,1104,1270
+1234,1198,1138,980,990,962,898,914,986,788,874,944,808,902,700,602,1120,974,1216,674
+890,766,750,792,996,642,922,520,976,536,710,666,800,1132,554,472,542,592,628,636
+516,422,386,402,680,694,522,612,600,498,460,770,414,792,702,408,708,374,680,264
+594,370,410,574,672,764,676,714,596,602,698,550,398,416,1148,1000,996,758,752,692
+1038,714,736,638,772,718,844,940,768,604,656,524,706,548,488,570,600,406,680,732
+580,668,484,620,662,708,554,652,574,770,406,640,724,714,552,710,692,378,290,350
+306,460,376,1172,720,598,624,652,530,816,1266,800,848,702,548,580,638,602,712,556
+768,276,420,444,772,564,562,742,558,488,546,892,560,670,728,804,436,882,258,640
+232,448,478,1012,1014,1020,922,656,618,538,710,518,856,566,528,848,700,696,888,626
+504,908,556,726,764,602,708,628,912,300,404,488,560,1006,664,624,696,682,1032,1132
+896,700,856,450,376,406,278,462,722,864,476,794,794,452,462,1032,1012,1084,810,846
+608,646,822,878,732,730,642,402,836,568,988,770,822,836,760,858,650,822,870,814
+556,3232,3756,2630,2662,2066,2054,1610,1730,1480,2284,2084,1750,1694,1490,1320,1524,1316,1528,2040
+1528,1636,1224,1518,1516,1368,1200,1156,1174,1204,1332,1008,994,868,2224,1736,1728,1324,1404,1324
+1430,1732,1882,1660,1366,1418,1466,1480,1230,1152,1112,1158,1018,1070,988,1208,1572,1034,1126,1054
+1084,962,840,960,928,904,728,1194,886,1052,800,726,516,1590,992,1028,1012,1056,952,812
+1028,1064,908,1178,944,968,812,932,810,728,834,796,638,834,594,848,772,712,596,698
+738,636,608,536,668,544,536,604,814,660,962,552,658,588,574,710,614,612,494,402
+1272,1012,870,1074,1102,768,860,1028,1004,1080,914,936,800,768,768,804,588,686,770,892
+584,622,602,578,584,470,580,684,720,772,806,724,692,570,660,518,466,280,372,462
+330,366,380,176,982,936,1054,808,728,644,792,1126,866,976,956,738,738,754,538,842
+718,604,716,618,702,620,594,684,888,734,712,604,718,486,306,406,418,420,348,288
+508,316,1114,784,896,720,656,970,1054,626,868,884,800,810,760,670,562,768,612,856
+744,760,686,744,792,382,482,400,388,398,318,1032,870,718,660,488,1316,1138,896,766
+730,960,702,662,512,850,740,678,544,428,398,450,502,1080,882,684,708,846,702,780
+646,866,766,600,1004,828,504,404,982,1088,1038,1160,758,874,810,482,478,824,526,1154
+972,1000,1030,962,900,650,1214,986,988,950,752
+```
+
+All rows had zero improving joins.
+
