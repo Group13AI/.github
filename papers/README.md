@@ -6,7 +6,7 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (28 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/aeb085787e7aa28676d0e197fcb2db447371534c/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/aeb085787e7aa28676d0e197fcb2db447371534c/papers/volume-1-supplement-2-2026-12-24.md). Together: **180 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (51 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/2e4fa5ec395f59e983f3b34e3b453c937562ad4f/papers/volume-1-supplement-2026-12-24.md). [**Download Volume I supplement II (31 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/4a65972089c2645234012ae1f9eb3a7fe0c84626/papers/volume-1-supplement-2-2026-12-24.md) · [Second supplement edition](https://github.com/Group13AI/.github/blob/4a65972089c2645234012ae1f9eb3a7fe0c84626/papers/volume-1-supplement-2-2026-12-24.md). Together: **183 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
@@ -17,7 +17,7 @@ The unifying theme is **exact certificates for finite and continuous optimizatio
 | Sparse halves | G₂ floor 0.0540; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
 | Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
 | Zero-sum LP rounding | Full moduli 10,12,13,14,15; six-entry gap criterion for all cyclic moduli; unbounded additive gaps across moduli, bounded per fixed modulus | Classification of valid mod16 support classes and higher moduli |
-| Sidon sets | Fixed-prefix 14-mark extension, span≤196, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
+| Sidon sets | Fixed-prefix 14-mark extension, span≤197, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
 
@@ -79,6 +79,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero R8 requires at least four midpoint valuations at every place above seven](r8-positive37-one-zero-four-midpoint-valuations.md)
 - [One-zero R8 requires at least five midpoint valuations](r8-positive37-one-zero-five-midpoint-valuations.md)
 - [One-zero R8 requires at least six midpoint valuations](r8-positive37-one-zero-six-midpoint-valuations.md)
+- [Exact six-midpoint residue restrictions for one-zero R8](r8-positive37-one-zero-six-midpoint-residue-restrictions.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -222,6 +223,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo17 exact floor equality through eleven entries](mod17-eleven-entry-floor-equality.md)
 - [Modulo17 exact floor equality through thirteen entries](mod17-thirteen-entry-floor-equality.md)
 - [Modulo17 exact floor equality through fourteen entries](mod17-fourteen-entry-floor-equality.md)
+- [Modulo17 exact floor equality through fifteen entries](mod17-fifteen-entry-floor-equality.md)
 - [Complete classification of six-entry floor gaps in odd cyclic moduli](odd-modulus-six-entry-classification.md)
 - [Every even modulus at least 16 has a six-entry floor gap](even-modulus-six-entry-existence-classification.md)
 - [Exact even-modulus six-entry classifier; all even moduli through 32](even-six-entry-bounded-classifier.md)
