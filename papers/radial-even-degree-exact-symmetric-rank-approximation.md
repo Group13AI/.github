@@ -399,3 +399,19 @@ The first block is positive definite: the original retained middle diagonal bloc
 The singular values of \(O\) are \(2h+\beta,\beta\). Consequently \(d_\times^2\) is exactly the sum of the two smallest members of \(\{\mu_+^2,\mu_-^2,(2h+\beta)^2,\beta^2\}\), equivalently the minimum over six pairwise sums. This evaluates the improved lower bound \(\ell^2+(4h^2-\ell^2)d_\times^2/(8h^2)\) without deciding the spectral ordering by cases.
 
 For illustration, the resulting bare/sharpened/reflected upper squared-error values, rounded (not certified decimal intervals), are: at \(b=1/4\), \(0.003041546/0.003052220/0.003071772\); at \(b=1/2\), \(0.046066434/0.046698500/0.048365812\); at \(b=3/4\), \(0.201653036/0.205648350/0.236284427\). The algebraic expressions above, not the rounded table, are the rigorous bounds. They remain separate lower and upper bounds rather than an exact unrestricted optimum.
+
+
+### Asymptotic optimality of the reflected construction near rank one
+
+Let \(b\to0^+\). Denote the bare middle-flattening squared lower bound by \(L_0\), the improved crossed lower bound by \(L_1\), and the reflected squared upper by \(U\). Exact binomial series of the radical and reflected energy give
+\[
+\lambda_-=\tfrac89 b^2-\tfrac8{81}b^4-\tfrac{56}{729}b^6+O(b^8),\quad
+L_0=\tfrac{64}{81}b^4-\tfrac{128}{729}b^6+O(b^8),
+\quad U=\tfrac{64}{81}b^4-\tfrac{128}{2187}b^6+O(b^8).
+\]
+For the crossed correction, \(\beta=\lambda_-h/\Delta=(8/27)b^3+O(b^5)\), and the determinant of its diagonal block is \(2h\beta+\beta^2=(16/81)b^4+O(b^6)\). Since its largest eigenvalue tends to one, \(\mu_-=(16/81)b^4+O(b^6)\). For sufficiently small positive \(b\), the two smallest crossed singular values are \(\mu_-\) and \(\beta\) by their orders, while the remaining two have orders \(1,b\). Therefore \(d_\times^2=(64/729)b^6+O(b^8)\). The improved gap multiplier \((4h^2-\lambda_-^2)/(8h^2)=1/2+O(b^2)\) now yields
+\[
+L_1=\tfrac{64}{81}b^4-\tfrac{32}{243}b^6+O(b^8),
+\qquad U-L_1=\tfrac{160}{2187}b^6+O(b^8).
+\]
+All displayed series are expansions of analytic algebraic functions near zero, with positive radicands and denominators there after removing the explicit powers of \(b\). The identified singular ordering is for sufficiently small \(b>0\). By squeezing, the true optimal squared error for ordinary real border rank two (also for symmetric border rank two, since the reflected upper is symmetric) is asymptotic to \((64/81)b^4\). In particular the reflected upper witness is asymptotically optimal in relative squared error as \(b\to0^+\); the exact coefficient of \(b^6\) in the unrestricted optimum and exact optimum at nonzero \(b\) remain undetermined. This is an analytic asymptotic theorem, not a numerical fit.
