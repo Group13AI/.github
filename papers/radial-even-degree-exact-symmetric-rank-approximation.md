@@ -217,3 +217,23 @@ The vertical direction is its limit as \(t\to\infty\). The logarithmic derivativ
 p_b(t)=b+(2b-3)t+b(3b-2)t^2-bt^3,
 \]
 obtained by clearing the positive factors \(1+bt,1+bt^2,1+t^2\). For \(0<b\le2/3\), \(p_b'\) is strictly negative on \(t\ge0\) by its coefficients. For \(2/3<b\le1\), the quadratic derivative has maximum \(2b-3+b(3b-2)^2/3\le-2/3\). Also \(p_b(0)=b>0\) and \(p_b(1)=3b^2-3\le0\). Consequently there is a unique root \(t_*\in(0,1]\) and the exact capture in this fixed rotated basis is \(F_b(t_*)\), with \(t_*=1\) when \(b=1\). This includes the vertical endpoint because the objective decreases strictly after the root. It is an algebraic scalar optimization for a fixed first basis, not the optimum over all rotations or all mutually orthogonal product pairs.
+
+
+### Arbitrary orthonormal first-factor basis: two-slope reduction
+
+For a binary quartic \(T=(x^2+b y^2)^2,\ 0<b\le1\), allow the first-factor basis to rotate yet require only that this one mode be orthonormal. Sign reflection and permutation of the two first factors permit \(\theta\in[0,\pi/2]\), with basis \(u=(\cos\theta,\sin\theta)\), \(w=(-\sin\theta,\cos\theta)\). By Banach symmetry on each slice, repeated remaining factors attain each independent contraction maximum. Matching gives the magnitude at slope \(t\ge0\) as
+\[
+f(t)=\frac{(a+d t)(1+b t^2)}{(1+t^2)^{3/2}},
+\]
+where \(a=\cos\theta,d=b\sin\theta\) for the first slice, and \(a=\sin\theta,d=b\cos\theta\) for the second, choosing the signs of the repeated direction to align the two linear terms. Include \(t=0,\infty\). For interior angles the stationary cubic, after clearing positive factors, is
+\[
+d+a(2b-3)t+d(3b-2)t^2-abt^3.
+\]
+When \(b\le2/3\), its coefficients have one sign change and its signs at zero and positive infinity differ, giving exactly one positive root and the global scalar maximum. In the remaining range one can simply enumerate all real positive roots and the endpoints, without assuming uniqueness. At endpoint angles use the previously solved eigenbasis cases.
+
+We can also eliminate the rotation angle analytically. For independent nonnegative slopes \(s,t\) of the two repeated directions set
+\[
+A=\frac{1+bs^2}{(1+s^2)^{3/2}},\quad B=\frac{1+bt^2}{(1+t^2)^{3/2}},\quad
+r=A(1,bs)^\top,\quad q=B(bt,1)^\top .
+\]
+The capture for fixed slopes and \(h=(\cos\theta,\sin\theta)^\top\) is \(h^\top (rr^\top+qq^\top)h\). The matrix is entrywise nonnegative, so the top Rayleigh quotient has a nonnegative maximizing unit vector (replace any vector by its componentwise absolute value). Maximizing over \(\theta\) therefore gives the largest eigenvalue of this two-by-two matrix. Its value is \((\operatorname{tr}M+\sqrt{(M_{11}-M_{22})^2+4M_{12}^2})/2\) for \(M=rr^\top+qq^\top\). The exact optimum of the class is its maximum over the two slopes, with vertical directions included by limits. This is an exact reduction, not a solved global two-slope maximum or a claim that the 45-degree angle always maximizes it. The class fixes orthogonality in a specified mode and does not impose modewise orthogonality or infer an unrestricted rank-two optimum.
