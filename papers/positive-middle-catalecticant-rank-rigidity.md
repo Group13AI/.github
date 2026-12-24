@@ -319,3 +319,14 @@ Both second Hankel determinant inequalities must be equalities, since their two 
 The equal-xy branch's positive-ratio orbit has four projective sign powers, and the zero-xy branch's positive-ratio orbit has four reflected xz/yz powers. The branch with remaining weight at Z=0 gives two more powers (an xy reflected pair or the two x/y axes). Therefore there is a positive ten-term representation, and the PD catalecticant rank lower bound forces ordinary and symmetric real rank and both border ranks to equal ten.
 
 In summary, within the positive-definite family: outside the positive cone the rank is exactly eleven; on its boundary \(C=C_{\min}\) the rank is exactly ten. The positive-cone interior is not fully classified here. This result is a direct consequence of the endpoint moment structure and established rigidity theorem, not a literature novelty claim.
+
+
+### Restricted exclusion of two full-support sign orbits at rank ten
+
+Consider positive weighted projective decompositions invariant as a weighted set under the three coordinate sign flips and interchange of x and y, with distinct projective lines counted after merging duplicates. Normalize directions to unit length when discussing invariant weights. A full-support sign orbit has four projective lines. Suppose there are two such orbits among at most ten lines.
+
+If both full-support orbits are individually invariant under the swap, then each has \(x^2=y^2\), hence contributes equally to moments D and F. To obtain \(D>F\), required by PD, a nonzero xz or yz reflected pair is necessary. Swap invariance requires both such pairs, totaling four more lines, impossible with only two remaining.
+
+Otherwise the two orbits are interchanged by the swap. Their squared coordinates are \((X,Y,Z),(Y,X,Z)\) with common weight w. Their contributions are \(C=8wZ^3,\ E=4w(X+Y)Z^2,\ D+F=4w(X+Y)^2Z\), so \(C(D+F)=2E^2\). With at most two remaining lines, any additional complete swap/sign orbit that is not the pure z axis has no effect on these z-containing moments (the x/y axes or xy reflected pair). Thus the strict PD inequality cannot hold. If the pure z axis is included, at most nine lines are present, since no other size-one orbit is invariant under the swap. This violates the flattening rank ten lower bound. The orbit identity was independently checked on 648 integer choices of X,Y,Z,w.
+
+Hence no PD tensor in the family has an invariant at-most-ten-line positive decomposition with two full-support sign orbits. This does not rule out rank-ten decompositions that break the weighted-set symmetry, and does not exclude the positive-cone interior generally.
