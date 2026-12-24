@@ -342,3 +342,16 @@ Put \(t=Z/X>0\) for the full orbit and \(u=E-Ft\). Its contribution and the two 
 * If the last orbit is the two axes, the absence of the xy reflected pair forces \(B-F/t=0\), hence \(t=F/B\).
 
 In either case the absence of the z axis forces \(C=Ft^2+2(E-Ft)^2/(D-F)\). Conversely these were already constructed as ten positive powers under the PD conditions, so the two resulting parameter loci are necessary and sufficient **for a positive rank-ten decomposition invariant as a weighted projective set** under the stated symmetries. They are not equivalent to the positivity boundary: for \(A=7,B=2,D=3,E=2,F=1\), the two values \(C=52/25,5/2\) both exceed \(C_{\min}=2\). Both tensors are in the positive-cone interior and have rank ten. No classification is claimed for symmetry-breaking decompositions.
+
+
+## Adjacent parity-even ternary quartics
+
+For a ternary order-four tensor whose odd-exponent moments vanish and whose middle catalecticant is positive definite, all four real rank notions lie in \([6,7]\). To prove this bound, write its diagonal-square moment block as
+\[
+M=\begin{pmatrix}A&u&v\\u&B&w\\v&w&C\end{pmatrix}.
+\]
+The three mixed parity singleton blocks ensure \(u,v,w>0\). The matrix M is positive definite. There exists a coordinate pivot whose residual off-diagonal entry in the Schur complement is nonnegative: if all three pivots failed, then \(Aw<uv,\ Bv<uw,\ Cu<vw\), giving \(ABC<uvw\), contradicting multiplication of the strict two-by-two minor inequalities \(AB>u^2, AC>v^2, BC>w^2\).
+
+Pivot at such a coordinate. The first Cholesky column is nonnegative, and the residual two-by-two Schur complement is positive definite with nonnegative off-diagonal entry. A second nonnegative Cholesky step gives a two-coordinate column and a pure axis column. Thus M is a sum of three nonnegative rank-one matrices with column support sizes at most three, two and one. For any such column s, choose direction with coordinate squares s and average the fourth power over coordinate signs. The resulting even diagonal moment contribution is \(ss^T\), odd moments vanish, and a column of support size k needs \(2^{k-1}\) projective sign powers. This gives a positive decomposition with at most \(4+2+1=7\) powers. Middle flattening rank six gives the lower bound including border ranks.
+
+If the first residual off-diagonal entry is zero, its two-coordinate contribution is replaced by two pure axes, costing two rather than three powers in total. This yields exact ordinary and symmetric real rank and border rank six. For example \(A=B=C=1,u=1/2,v=1/3,w=1/6\) has positive leading minors \(1,3/4,2/3\) and zero off-diagonal Schur residual at the first pivot. This is an elementary application of the classical completely-positive factorization of small doubly nonnegative matrices (and of the known theory of positive ternary quartic representations cited earlier), not a novelty claim or a general six-versus-seven characterization.
