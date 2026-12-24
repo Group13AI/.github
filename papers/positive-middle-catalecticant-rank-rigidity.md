@@ -420,3 +420,22 @@ For instance nonnegative factors \((1,1,1,0),(1,2,0,1),(0,0,1,1),(1,0,0,0)\) giv
 M=\begin{pmatrix}3&3&1&1\\3&5&1&2\\1&1&2&1\\1&2&1&2\end{pmatrix}.
 \]
 The factor columns are independent (expanding along the pure axis gives a \(3\times3\) minor of determinant \(-3\) up to sign). All off-diagonal entries are positive, so the parity tensor has PD middle catalecticant. The two triple orbits and pair/axis give eleven positive powers. Applying the ten-line criterion to each omitted coordinate: r=1 has \(e_4=0\); r=2 has \(e=(2,1,1)\) and central residual \(-9/2\); r=3 has \(e_2=-1\); r=4 has \(e_1=0\). Every choice fails. This proves invariant positive minimum eleven for this explicit matrix. Ordinary/symmetric real rank and border rank remain in [10,11]; no symmetry-breaking rank-ten exclusion follows. No novelty claim.
+
+
+### Eliminate the two-triple pattern to one scalar
+
+For the two-triple/pair/axis pattern, make the substitutions \(a=1/u,\ b=1/z\). The shared-edge equation gives
+\[
+b=\frac{M_{12}-M_{13}M_{23}a}{M_{14}M_{24}},\qquad
+0<a<\frac{M_{12}}{M_{13}M_{23}}.
+\]
+All denominators involving matrix entries are positive by assumption. Define \(L_1=M_{11}-M_{13}^2a-M_{14}^2b,\ L_2=M_{22}-M_{23}^2a-M_{24}^2b,\ U=M_{33}-1/a,\ V=M_{44}-1/b\). The four possible axis locations then reduce as follows.
+
+* Axis at 1 or 2: the other shared-coordinate L is zero, the selected L is positive, \(U,V>0\) and \(UV=M_{34}^2\). Take \(h=U\). The last equality becomes the quadratic
+\[
+(M_{33}a-1)(M_{44}b-1)-M_{34}^2ab=0.
+\]
+* Axis at 3: \(L_1=L_2=0,\ V>0,\ UV>M_{34}^2\). Take \(h=M_{34}^2/V\).
+* Axis at 4: \(L_1=L_2=0,\ U>0,\ UV>M_{34}^2\). Take \(h=U\).
+
+These equations and inequalities are equivalent to the original positive variables and residual tests. Substitute affine b into each expression and clear only the positive denominators ab. One variable remains with affine equalities and polynomial sign conditions of degree at most two. In particular, even when the affine equalities are redundant, exact feasibility is determined by their real quadratic roots and the open sign intervals between them. This avoids divisions by potentially zero coefficients of the affine constraint equations. The earlier eleven-line witness has \(a=b=1,L_1=1,L_2=0,U=V=1\), checked exactly. For the radial diagonal-one/off-diagonal-one-third matrix the shared-edge relation is \(a+b=3\) and \(L_1=L_2=2/3>0\), hence this specific support pattern cannot apply. This does not exclude other sign-invariant patterns or establish unrestricted rank.
