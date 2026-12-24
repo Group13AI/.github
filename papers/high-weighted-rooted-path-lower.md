@@ -1,0 +1,1034 @@
+# Necessary determinant reduction for HIGH-profile weighted rooted forests
+
+**Group 13 mathematical research grid — restricted lower-bound addendum.** Scope: next denominator HIGH profile h={2,a,D−a,1,...,1} at s=D+1, with a unit mod D; a given strict witness diagonal matching, arbitrary positive integer off-diagonal weights, at most two nonzero coordinates per column, and an acyclic directed parent graph. Assume exact augmented cyclic quotient and primitive residual. This does not cover unmatched witness configurations, cycles, or columns with more than two entries. No live or archived data.
+
+## 1. Rows other than exceptional numerator two
+
+Let f=1−h/D and x=A f be positive integral. By the assumed witness diagonal, D_i>x_i. Each row has the form
+~~~text
+(Aλ)_i = D_i λ_i + Σ_(j child of i) W_j λ_j.
+~~~
+Strictness and integrality give
+~~~text
+D_i h_i ≥ D + Σ W_j(D−h_j),
+D_i h_i + Σ W_j h_j ≡0 mod D.
+~~~
+At an ordinary row h_i=1 this directly implies D_i≥D+ΣW_j(D−h_j). At a nonordinary nonexceptional row H=h_i≠1,2 (one of the complementary units), let j=H^(-1) mod D and α_k=(−j h_k) mod D for its children.
+
+**Lemma.** Primitivity forces D_i≥D+Σ W_k α_k.
+
+**Proof.** In class j f choose λ_i=−1/D, all other entries their fractional parts g_k/D with g_k=(−j h_k) mod D. The other complementary numerator has g=1, ordinary numerators have g≤D−1, and the extra h=2 has g≤D−2: otherwise g=D−1 implies 2j≡1, hence H=2, excluded. Also its residue is nonzero, since j is a unit and D≥3. Thus λ≤f, and all other coordinates positive.
+
+Put T=Σ W_k α_k. If D_i≤T, row i is nonnegative. Only its parent, if any, receives a negative child contribution −W_i/D. If h_parent≤D−H, the parent strict row inequality gives D_parent h_parent≥D+W_i(D−H) and thus D_parent>W_i; its positive λ is at least 1/D. The only possible larger parent numerator in HIGH is h_parent=2 with H=D−1 (a complementary value 1). In this case j=D−1 gives parent λ=2/D and its strict inequality 2D_parent≥D+W_i, again outweighing the negative contribution. Every other row is nonnegative. Hence Aλ is a proper nonempty balanced integer subvector, contradicting primitivity. Since D_i≡T mod D, strict D_i>T implies the lemma. ∎
+
+This removes the parent-weight obstacle for every non-2 row under the stated HIGH model.
+
+## 2. Exceptional row two
+
+If h_i=2 is a leaf, integrality gives D_i≥D/gcd(D,2). If it has children, let S=Σ W_k and H=Σ W_k h_k. Strict witness and integrality require an integer q≥S+1 with
+~~~text
+2 D_i + H = q D.
+~~~
+
+- **Odd D, some even child numerator h.** Its own contribution gives D_i≥[D+Σ W_k(D−h_k)]/2≥D−h/2. The last is precisely the minimal strict integral diagonal for a unit edge to that one even child.
+- **Odd D, all children odd.** H has the same parity as S, so q≡S mod 2 and q≥S+2. Thus D_i≥D+ΣW_k(D−h_k)/2≥(3D−h)/2 for any chosen child h, again exactly the minimal strict integral diagonal for a unit edge to that odd child.
+- **Even D.** There is exactly one numerator 2, all other numerators odd. Integrality forces S even, hence S≥2 if nonleaf. Choose a child of maximum numerator h. Then
+~~~text
+D_i ≥ D/2 + Σ W_k(D−h_k)/2 ≥ 3D/2−h.
+~~~
+The last value is the minimum strict integral diagonal for a single **doubled** incoming edge of weight two from that child.
+
+These are necessary arithmetic reductions, not a complete primitivity characterization of the exceptional row. In particular the odd HIGH construction exploits a legitimately low even-successor diagonal at numerator 2.
+
+## 3. At most two leaves and weighted-rooted-path lower model
+
+Choose a prime p|D. If D is odd or has an odd prime, take such p; every leaf has h_i unit mod p, so its diagonal is divisible by p and its row zero mod p. If D is a power of two, D≥4, the exceptional leaf h=2 has diagonal a multiple of D/2, also even; all other leaf diagonals are multiples of D. Thus at some p every leaf is a zero row. Before adjoining x the mod-p defect is at least the number of leaves. One additional relation can reduce defect at most one; exact cyclic quotient implies defect at most one afterward. Therefore the rooted forest has at most two leaves total.
+
+Such a forest is one path, two paths, or a Y. In a Y retain just one child at the branch and delete the other edge, producing two paths. At each row replace weights and diagonal by the following exact comparison costs for current numerator h and retained child k (k=0 denotes leaf):
+~~~text
+c(h,0) = D/gcd(D,h)
+c(1,k) = 2D−k
+c(h,k) = D+((-k h^(-1)) mod D)        if h≠1,2
+c(2,k) = D−k/2                       if D odd and k even
+c(2,k) = (3D−k)/2                    if D odd and k odd
+c(2,k) = 3D/2−k                      if D even (one doubled edge)
+~~~
+All are no larger than the original corresponding diagonal by Sections 1–2, with the specified choice of retained child where needed. Internal rows h≠2 reduce to one unit edge; odd-D exceptional rows also to a unit edge, even-D exceptional row to a doubled edge. The comparison need not have cyclic quotient or primitive residual: it is used only for its arithmetic product. Since the original rooted graph is triangular, determinant equals product of diagonal entries, and its modulus is product divided by D (order of x in the raw quotient is D). Therefore the minimum of comparison path products divided by D is a rigorous **lower bound** for every matched weighted rooted-forest candidate in this model. It does not require the comparison matrix's feasibility.
+
+## 4. Exact dynamic program and replay
+
+Compute the exact minimum comparison product over one or two ordered paths of the numerator multiset {2,a,D−a,1,...,1}. A state consists of the remaining multiset counts, the last numerator of the current path, and number of paths started. Appending k multiplies accumulated cost by c(last,k). If only one path has started, it may be closed at cost c(last,0), then start the second path at any remaining numerator. Upon exhausting the multiset close the final path. Initial cost is one. Taking exact minima over these transitions is exhaustive by induction on remaining count, since every path sequence has precisely this append/close decomposition. Integer products are used; no heuristic search cut.
+
+For every D=3,…,100 and every unordered coprime complementary pair, perform the DP and minimize across profiles. There are 1,521 profile evaluations. Independently enumerate all distinct permutations and one/two cut placements for the eight smallest profiles (D≤7), matching DP exactly. The resulting necessary lower is at least the preceding denominator-d reference for every D in that range **except D=31,85,91**. At those three denominators it equals the modulus already attained by the independently proved odd HIGH two-path family. Thus within the matched weighted rooted-forest class and this finite denominator range, no other denominator can improve upon the prior reference, and at these three the exhibited modulus is optimal in the class. This is a bounded denominator search, not an all-parameter product formula.
+
+Synthetic weighted reduction control: 4,480 sampled one-path, two-path, Y graphs (D=3,…,30, weights1–9, shuffled HIGH profiles); 3,387 pass row integrality. For 1,980 the explicit non-2 inverse-class proper subvector is verified with an independent triangular rational solve. The remaining 1,407 all have rowwise comparison costs no larger than their actual diagonals and comparison product no larger. These are weighting/reduction controls, not assertions that all remaining candidates are primitive or cyclic.
+
+## Next falsifiable question
+
+Can the HIGH exceptional numerator-2 row obstruct the determinant cycle-cut argument, or can one prove that cyclic functional components also reduce to this rooted lower-bound DP (and thereby close remaining matched topology escape routes)? At h=2 a cut may change parity and the minimal congruent diagonal, so the complementary unit-row argument does not transfer automatically. Required evidence: an exact cycle-cut inequality including this parity case, or a smaller cyclic weighted witness with distinct labels, primitive residual and full positive dual. Next executable action: enumerate small cycles incident to h=2, compare exact determinant change with the best allowed rooted cost including doubled edges, and analyze the one/two-leaf branch-cut cases. The unmatched witness case a=1 remains separately open.
+
+## Appendix: exact bounded DP and synthetic reduction verifier
+
+Run Python 3 standard library only.
+
+~~~python
+import math,functools,random,json
+from fractions import Fraction
+from collections import Counter
+
+def ref(d):
+ if d==2:return 18
+ return min(d*(d+a)*(d+1)*(d+(-pow(a,-1,d))%d)*(2*d-1)**(d-3) for a in range(1,d) if math.gcd(a,d)==1)
+def cost(D,h,k):
+ if k==0:return D//math.gcd(h,D)
+ if h==1:return 2*D-k
+ if h!=2:return D+(-k*pow(h,-1,D))%D
+ if D%2==0:return 3*D//2-k
+ return D-k//2 if k%2==0 else (3*D-k)//2
+
+def dp(D,a):
+ vals=sorted(set([1,2,a,D-a]));cnt=[([2,a,D-a].count(v)+(D-2 if v==1 else 0)) for v in vals]
+ @functools.lru_cache(None)
+ def solve(rem,last,blocks):
+    if not any(rem):return (cost(D,last,0),()) if last else (1,())
+    best=None
+    for i,r in enumerate(rem):
+     if not r:continue
+     q=rem[:i]+(r-1,)+rem[i+1:];v=vals[i]
+     if not last:
+        c,path=solve(q,v,1);arg=(c,(v,)+path)
+     else:
+        c,path=solve(q,v,blocks);arg=(c*cost(D,last,v),(v,)+path)
+        if blocks<2:
+            c,path=solve(q,v,blocks+1);alt=(c*cost(D,last,0),(0,v)+path)
+            if alt[0]<arg[0]:arg=alt
+     if best is None or arg[0]<best[0]:best=arg
+    return best
+ return solve(tuple(cnt),0,0)
+
+def brute(D,a):
+ h=[2,a,D-a]+[1]*(D-2);best=None
+ for seq in set(__import__('itertools').permutations(h)):
+    for k in range(1,len(seq)+1):
+        p=math.prod(cost(D,seq[i],0 if i==k-1 or i==len(seq)-1 else seq[i+1]) for i in range(len(seq)))
+        if best is None or p<best:best=p
+ return best
+
+def synthetic():
+ rng=random.Random(20261224);S=Counter()
+ for D in range(3,31):
+  n=D+1
+  for trial in range(160):
+    a=rng.choice([i for i in range(1,D) if math.gcd(i,D)==1]);h=[a,D-a,2]+[1]*(D-2);rng.shuffle(h)
+    p=[None]*n;mode=trial%3
+    if mode==0:
+      for i in range(n-1):p[i]=i+1
+    elif mode==1:
+      cut=rng.randrange(n-1)
+      for i in range(n-1):
+        if i!=cut:p[i]=i+1
+    else:
+      b=rng.randrange(1,n-1)
+      for i in range(b-1):p[i]=i+1
+      p[b-1]=n-1
+      for i in range(b,n-1):p[i]=i+1
+    w=[rng.randrange(1,10) for i in range(n)];ch=[[] for i in range(n)]
+    for j,i in enumerate(p):
+        if i is not None:ch[i].append(j)
+    di=[];ok=True
+    for i,ds in enumerate(ch):
+        S0=sum(w[j] for j in ds);T=sum(w[j]*h[j] for j in ds);g=math.gcd(D,h[i])
+        if T%g:ok=False;break
+        step=D//g;r=(-T//g*pow(h[i]//g,-1,step))%step
+        lo=max(2,((S0+1)*D-T+h[i]-1)//h[i])
+        di.append(lo+(r-lo)%step+rng.randrange(2)*step)
+    if not ok:continue
+    x=[di[i]+sum(w[j] for j in ds)-(di[i]*h[i]+sum(w[j]*h[j] for j in ds))//D for i,ds in enumerate(ch)]
+    assert all(0<v<di[i] for i,v in enumerate(x))
+    S['integral_fixtures']+=1;blocked=False
+    for i,ds in enumerate(ch):
+        if h[i] in (1,2) or not ds:continue
+        j=pow(h[i],-1,D);T=sum(w[k]*((-j*h[k])%D) for k in ds)
+        if di[i]<=T:
+            z=[(-j*v)%D for v in h];z[i]=-1
+            y=[]
+            for k,cs in enumerate(ch):
+                val=di[k]*z[k]+sum(w[u]*z[u] for u in cs);assert val%D==0;y.append(val//D)
+            assert any(y) and y!=x and all(0<=v<=q for v,q in zip(y,x))
+            lam=[]
+            for k,cs in enumerate(ch):lam.append((Fraction(y[k])-sum(w[u]*lam[u] for u in cs))/di[k])
+            assert lam==[Fraction(v,D) for v in z]
+            S['proper_witnesses']+=1;blocked=True;break
+    if blocked:continue
+    U=[]
+    for i,ds in enumerate(ch):
+        if not ds:U.append(cost(D,h[i],0))
+        else:
+            # choose the child maximizing h when even h2, an even child
+            # when odd h2 if available, otherwise any child.
+            if h[i]==2 and D%2==0:j=max(ds,key=lambda k:h[k])
+            elif h[i]==2:j=next((k for k in ds if h[k]%2==0),ds[0])
+            else:j=ds[0]
+            u=cost(D,h[i],h[j]);assert di[i]>=u;U.append(u)
+    assert math.prod(U)<=math.prod(di)
+    S['path_reductions']+=1
+ return dict(S)
+
+def main():
+ S=Counter();wins=[];table=[]
+ for D in range(3,101):
+    best=None;arg=None
+    for a in range(1,D//2+1):
+      if math.gcd(a,D)!=1:continue
+      P,h=dp(D,a);S['profile_dp']+=1
+      if D<=7:assert P==brute(D,a);S['brute_sequence_replays']+=1
+      if best is None or P<best:best=P;arg=(a,h)
+    m=best//D;assert best%D==0
+    row=dict(D=D,lower=m,ref=ref(D-1),a=arg[0]);table.append(row)
+    if m<row['ref']:wins.append(dict(row,sequence=arg[1]))
+ print(json.dumps(dict(stats=dict(S),synthetic=synthetic(),wins=wins,table=table),indent=2))
+if __name__=='__main__':main()
+~~~
+
+~~~json
+{
+  "stats": {
+    "profile_dp": 1521,
+    "brute_sequence_replays": 8
+  },
+  "synthetic": {
+    "integral_fixtures": 3387,
+    "path_reductions": 1407,
+    "proper_witnesses": 1980
+  },
+  "wins": [
+    {
+      "D": 31,
+      "lower": 1039232839759237928128870931978188972797811855964939520,
+      "ref": 1051445689447580349367285990537976494578405769021988130,
+      "a": 5,
+      "sequence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        26,
+        5,
+        1
+      ]
+    },
+    {
+      "D": 85,
+      "lower": 93259394997555034570010065065508802626622201285433330665669533618476005881636289998673378856750307649736361283738808164483740235999424655628615028235489789261871102242405548190153553676960,
+      "ref": 105220249839157458802301932815634052060497792374786732560626740104466754484426290789658530722999356878028915589398390124256949728150119706702704061926573573195125352604860954194243421962820,
+      "a": 7,
+      "sequence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        78,
+        7,
+        1
+      ]
+    },
+    {
+      "D": 91,
+      "lower": 1100906768031418758954909748391364407929923218796624031104237296535327850716899241633365393772966579888044295790383147033714234799846683820325425373390261226733633219764546799470058556172976652260597188000,
+      "ref": 1108370850706137923085952609441010638054911118579081573545726776544192731829291208326413197834945386455678525272550889221702466797020920695896789368251172795292928742043497819770562168062253026779118892690,
+      "a": 9,
+      "sequence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        82,
+        9,
+        1
+      ]
+    }
+  ],
+  "table": [
+    {
+      "D": 3,
+      "lower": 24,
+      "ref": 18,
+      "a": 1
+    },
+    {
+      "D": 4,
+      "lower": 300,
+      "ref": 240,
+      "a": 1
+    },
+    {
+      "D": 5,
+      "lower": 5880,
+      "ref": 4900,
+      "a": 2
+    },
+    {
+      "D": 6,
+      "lower": 177870,
+      "ref": 119070,
+      "a": 1
+    },
+    {
+      "D": 7,
+      "lower": 5110560,
+      "ref": 4304454,
+      "a": 2
+    },
+    {
+      "D": 8,
+      "lower": 200475000,
+      "ref": 143947440,
+      "a": 3
+    },
+    {
+      "D": 9,
+      "lower": 8599322160,
+      "ref": 7381125000,
+      "a": 2
+    },
+    {
+      "D": 10,
+      "lower": 414276123690,
+      "ref": 310650513030,
+      "a": 3
+    },
+    {
+      "D": 11,
+      "lower": 23547946181760,
+      "ref": 16617075628010,
+      "a": 2
+    },
+    {
+      "D": 12,
+      "lower": 1453765130756484,
+      "ref": 1038464426615616,
+      "a": 5
+    },
+    {
+      "D": 13,
+      "lower": 90644531250000000,
+      "ref": 84012964741280172,
+      "a": 3
+    },
+    {
+      "D": 14,
+      "lower": 6615282074201072370,
+      "ref": 4721069335937500000,
+      "a": 3
+    },
+    {
+      "D": 15,
+      "lower": 528677537654364584640,
+      "ref": 456454463119873993530,
+      "a": 2
+    },
+    {
+      "D": 16,
+      "lower": 41362967709195352481520,
+      "ref": 31758414940522901120160,
+      "a": 3
+    },
+    {
+      "D": 17,
+      "lower": 3878843855974661825301600,
+      "ref": 2649987464569115582316048,
+      "a": 2
+    },
+    {
+      "D": 18,
+      "lower": 395391609181056335449218750,
+      "ref": 245106695129996758807798434,
+      "a": 5
+    },
+    {
+      "D": 19,
+      "lower": 33903374595533221223430018000,
+      "ref": 28491454190987882995605468750,
+      "a": 3
+    },
+    {
+      "D": 20,
+      "lower": 3597113912346376704238763914380,
+      "ref": 2578539990071387769715316369000,
+      "a": 3
+    },
+    {
+      "D": 21,
+      "lower": 382936739673406244404674441846000,
+      "ref": 356114277322291293719637627523620,
+      "a": 5
+    },
+    {
+      "D": 22,
+      "lower": 44863157238654696588544246185702294,
+      "ref": 32185832969549794842212886837156300,
+      "a": 5
+    },
+    {
+      "D": 23,
+      "lower": 5910251096304869562570190429687500000,
+      "ref": 3984640817421823835179107905524982950,
+      "a": 2
+    },
+    {
+      "D": 24,
+      "lower": 755300558365717675980054207096475473000,
+      "ref": 544011748637152766554756164550781250000,
+      "a": 11
+    },
+    {
+      "D": 25,
+      "lower": 91773684960047092997671342670830440014400,
+      "ref": 91673567770871997046150535355830457135000,
+      "a": 3
+    },
+    {
+      "D": 26,
+      "lower": 12189172032512468697921961182076296389443050,
+      "ref": 8932783514275644398826686304276913507424350,
+      "a": 5
+    },
+    {
+      "D": 27,
+      "lower": 1958945095393809046440224144459663399639192640,
+      "ref": 1268161458262597243331800841383217876357654922,
+      "a": 2
+    },
+    {
+      "D": 28,
+      "lower": 268426302828045061815446479960298538208007812500,
+      "ref": 211641414344661908132714985453353634214865081760,
+      "a": 3
+    },
+    {
+      "D": 29,
+      "lower": 40039648915380382627047026830054953368270801419680,
+      "ref": 30073687631660604147841688958514928817749023437500,
+      "a": 7
+    },
+    {
+      "D": 30,
+      "lower": 6445934626977593198429088293958023948010421230931770,
+      "ref": 4646029261645387969831278220387447981911136921876440,
+      "a": 7
+    },
+    {
+      "D": 31,
+      "lower": 1039232839759237928128870931978188972797811855964939520,
+      "ref": 1051445689447580349367285990537976494578405769021988130,
+      "a": 5
+    },
+    {
+      "D": 32,
+      "lower": 178712375617222259533019025135937972186407901989664732128,
+      "ref": 128899513224804144352250957929694705592688597201517998464,
+      "a": 5
+    },
+    {
+      "D": 33,
+      "lower": 35561571582397297226557847900505869185924530029296875000000,
+      "ref": 25608746205621790552742158655930275254825281397913024353312,
+      "a": 2
+    },
+    {
+      "D": 34,
+      "lower": 5910774859260860513834269081973151041216512076828987662328850,
+      "ref": 4153164536850374581753059010475761297741904854774475097656250,
+      "a": 3
+    },
+    {
+      "D": 35,
+      "lower": 1206499793685249076770660873886220173459158358805485215331928160,
+      "ref": 804044495249151601412182845726590152243058264026828048975582050,
+      "a": 2
+    },
+    {
+      "D": 36,
+      "lower": 201295187376681942205151148142498917562594526702530357542740101260,
+      "ref": 168945456403984436897209306487420418995266263125673973829273822640,
+      "a": 5
+    },
+    {
+      "D": 37,
+      "lower": 40379508993367795478308936681152918474179672400107999012143234052496,
+      "ref": 28992258273310104875890483936752486955229685974498729496370081441476,
+      "a": 9
+    },
+    {
+      "D": 38,
+      "lower": 8265103789727520489375773736148711456905857630772516131401062011718750,
+      "ref": 5860025096236004476112384975375196709863946680704379476468866841896046,
+      "a": 9
+    },
+    {
+      "D": 39,
+      "lower": 1885040506146861943241662987748934850339120243225111828947120395460696000,
+      "ref": 1431320025591870759520318263273777614763559995481045916676521301269531250,
+      "a": 7
+    },
+    {
+      "D": 40,
+      "lower": 380715865462331462438176332573669259140932207036586465129397345171798667160,
+      "ref": 294115925288019591091574206693774598096332734791623369311249390123328068000,
+      "a": 3
+    },
+    {
+      "D": 41,
+      "lower": 78796645594157553425857806342860133573972370599476876482335855611815749393120,
+      "ref": 60924300419241298899401499784417175546116869336290669971091508492748602096040,
+      "a": 5
+    },
+    {
+      "D": 42,
+      "lower": 17853489928025627667083271066016078558210941141828115357584916843961171840838450,
+      "ref": 12924619793581692700676326685387633409470818087579194665015138716728078294206508,
+      "a": 5
+    },
+    {
+      "D": 43,
+      "lower": 4048141494496384078557238023811075135426339719568532455014064908027648925781250000,
+      "ref": 3971330299590020618266002815924616514488441747588245980141188902770723064276104818,
+      "a": 7
+    },
+    {
+      "D": 44,
+      "lower": 961491567603057845460075180614797532998198610012519025974522607165233519580537724500,
+      "ref": 696376721374675594466096302905595663177507249378158261606586165726184844970703125000,
+      "a": 7
+    },
+    {
+      "D": 45,
+      "lower": 236269354495606314268943320584275842848812917457235236903226598207875880484702278211520,
+      "ref": 225099881141027417801016518578804093495971208229730895448091823271373105799397466000060,
+      "a": 11
+    },
+    {
+      "D": 46,
+      "lower": 57108158229821576224723691846963381555321461292695314430992543125418000299531006011078950,
+      "ref": 42533853567265854893734091871546567072851070890426370716146770100104201120893789675305680,
+      "a": 5
+    },
+    {
+      "D": 47,
+      "lower": 16891759378011176391809012970946200524315864566727685125883375191063041986335563162738720320,
+      "ref": 10509170184470054949265264270771194725769267132551331084512205547146365788453694683949884110,
+      "a": 2
+    },
+    {
+      "D": 48,
+      "lower": 4325147025099330728763933493459020776251290471837757598478966992843197658658027648925781250000,
+      "ref": 3176017975226492708972959851863341050756693752991907579429680696250092394343832299881025914080,
+      "a": 5
+    },
+    {
+      "D": 49,
+      "lower": 1040591633370422235262964519403193615225178525191000768161412533595508285646502147690339428528000,
+      "ref": 830520253223860847384989356988673670333359500177356645239844193838507635518908500671386718750000,
+      "a": 3
+    },
+    {
+      "D": 50,
+      "lower": 258267482195478625201014558386175473685977883201011942663737876547406516435625614205832156680512450,
+      "ref": 189192277716521938574533074249307653814869109781446411018382274452424993441791715041812719096816750,
+      "a": 7
+    },
+    {
+      "D": 51,
+      "lower": 71588717156040912777154616471824839219148789623614302918181356007361501012167531977735380924636321600,
+      "ref": 51658767204038489910104973198834812604005494556186082654026427102880229950725849894517570767871480050,
+      "a": 5
+    },
+    {
+      "D": 52,
+      "lower": 20123455078718785172228830108083877012160002322387682186936226353193162421690750331295812896478522647772,
+      "ref": 14605530074175467024795084852581703697490736059009790081367360252621893436502419874097572416244302332832,
+      "a": 5
+    },
+    {
+      "D": 53,
+      "lower": 5823420079909160198890479918403193637524787793803554533443341231976042024598427815362811088562011718750000,
+      "ref": 4451588420172604607836257077984361214430199495068765790402131770270463663385732282540217217906059606776660,
+      "a": 13
+    },
+    {
+      "D": 54,
+      "lower": 1699879491017163011711093257231861336680349438855115206672273929017914152377545431841313297290457138527466790,
+      "ref": 1234677045788432522937837328853754035648284335128542090984862251587228140792262820468749850988388061523437500,
+      "a": 13
+    },
+    {
+      "D": 55,
+      "lower": 482813252530961177417806453764508421635568514796164825330125340109171961703890365576229854280528896132351073280,
+      "ref": 439693121315447642440941604799964816637917313757264511299096633541891032829518479459277095027761532796703927870,
+      "a": 9
+    },
+    {
+      "D": 56,
+      "lower": 146262445342841728249425672962009410247152585065734363625027489354727861865111172119173143732274055104867536633480,
+      "ref": 106227856542969439794462194021780084397262768968393227587911466034019853277850396915021979605684515091638205585920,
+      "a": 9
+    },
+    {
+      "D": 57,
+      "lower": 44326482347272015274954759724189875692745177568106426187736896694453867475742695008387861583889652497278442155330560,
+      "ref": 32929519685805235688560646411377817878160049768320523175701784485457954158878778665046020280968859065364214425079224,
+      "a": 7
+    },
+    {
+      "D": 58,
+      "lower": 13912035615801097641179701973775392765990231303489715217733018745683701852772646279099433286319253966212272644042968750,
+      "ref": 10107229519505649340105309409253223620011842363699124214128793462347882746388544152894725081512267370316936212168141440,
+      "a": 7
+    },
+    {
+      "D": 59,
+      "lower": 4834028416164989027887787627467028609159031562474881333245568815985972376931059981164754776855420085919856415712456474880,
+      "ref": 3503335943148271280359637258575593137302309272604422901368101976957939381950773310436808571921574184671044349670410156250,
+      "a": 9
+    },
+    {
+      "D": 60,
+      "lower": 1592140909363858484910081195682863550862711486262360184195797028259414793663839519560534018093652889232854432227265801561540,
+      "ref": 1140914051532457496599240083317175079840999707908942251220665371069516825307056553140764278282307682002705421977376149735040,
+      "a": 7
+    },
+    {
+      "D": 61,
+      "lower": 472846641029126032552629751093176160156255823582700218267357141740704371912610142279958218352991457296295158765998884357223760,
+      "ref": 382140803686467796691723047662119165148590802660360721498248842664094455814807312482995292037698619736041552792717135862931660,
+      "a": 5
+    },
+    {
+      "D": 62,
+      "lower": 158673802425543187152975744269620816468570140767080443004190459509436120177079179371710838778623207540172342115978214916299487406,
+      "ref": 113921620563198646368004425237434098205177481588814553762343822521300089724414355430939429859307270254913685293095862185426718814,
+      "a": 5
+    },
+    {
+      "D": 63,
+      "lower": 62471876642398775303848413677111030300414519537922876162008137820761046276707255386906325611562351696193218231201171875000000000000,
+      "ref": 47827766041721060113102985281108275347207472139847391699800813274279308148171839373145071200627965411135650801779677951122180103650,
+      "a": 5
+    },
+    {
+      "D": 64,
+      "lower": 18089835820829108456464309998731198186804293505176739475962705102060048918423940051484601235484508606658241562509764598380223397392320,
+      "ref": 15743920524798078453590830059755804007160917222258789355344792797570828194734691377748569962591318471822887659072875976562500000000000,
+      "a": 7
+    },
+    {
+      "D": 65,
+      "lower": 7706663934994266507051332165968268936679498329467869725781870380054316704054506357520147041402119778117597079880201127854896481131053440,
+      "ref": 4631285110383376036417664380468817389761372221349137000123848739541690936591424271276113227414756179631599653360634812813882907564138560,
+      "a": 2
+    },
+    {
+      "D": 66,
+      "lower": 2295971907362807279702915579245060937902165030815470771120833090322858737512605077140909236651691990598183589941991494087791432836543603970,
+      "ref": 1643103992719059589652566389493084673668270936953993201715640635856489025442374484859884585357406875788999120034092671266365565984171635810,
+      "a": 5
+    },
+    {
+      "D": 67,
+      "lower": 817234803702465595945775227965922586275211826425714921412373058606055831352298656062845477112004448367536688145312522827237767299031162112336,
+      "ref": 606171906188509780415103603929607550082139293751142983126224871738931981453135626597156052464302865394698901338377169692932135060121919811218,
+      "a": 11
+    },
+    {
+      "D": 68,
+      "lower": 300987183101354952508744999411178787990205253501148238447781748247668981074638216550820264494002940960232228562176715058740228414535522460937500,
+      "ref": 219031309737771423131588151628624312554882151479461685528234348995189721224103195865085964312640101320808431463673230549863770693220639797047144,
+      "a": 11
+    },
+    {
+      "D": 69,
+      "lower": 115982817029952567105758264021375744064378595538733121966301956357239365321448154396158073202081534365350185455718079843910037983588353736924589520,
+      "ref": 88842705019535591070905766102283233183759575655829005442753806247644571274882563690317982176345647422639056900450782450207043439149856567382812500,
+      "a": 17
+    },
+    {
+      "D": 70,
+      "lower": 43959645567554738206555319929751655781029457014840716956229378586485990949362794964230814824083744348502049968459444974160979032524199438995605365230,
+      "ref": 32012963129929113705999659667900019710945909700977675973316491453956259525268535439139571704851004683871435747329009420446286807558379577769670892660,
+      "a": 17
+    },
+    {
+      "D": 71,
+      "lower": 15948870877106042223359171536079595431337562341755771378287441930487153688991115098469890654255014500122724243167394817535173756311446991438822210701920,
+      "ref": 12887058928977927107212881426973803902621885284452238027586807679430823723260682847682714276439245452965292946811460981115708370488084438892954927186070,
+      "a": 7
+    },
+    {
+      "D": 72,
+      "lower": 6221811541243193425499714680908730408712248696631764595944306802483920558431161878917898978266581841353373861969544522224774293073086857857159796868748984,
+      "ref": 4529707170110646077751481275839977668148886813092092725310466186000215749869033703895427087103484903956284009691585376677382706417541109097074633870926736,
+      "a": 7
+    },
+    {
+      "D": 73,
+      "lower": 2427784305177526086316878952287439873773271525199532248564638495907529023544359784005217812449887575826351258315854986236104195995721966028213500976562500000,
+      "ref": 1937933899523406710471370685876809602897648280743255692833390886782321862976737921881601158601085239079027947284935021430780153498357447623360147720898562440,
+      "a": 9
+    },
+    {
+      "D": 74,
+      "lower": 973572649047645796535382964315467422646131405511704524645065404526878188381737445768551864446841456609173779417978721503505951316580256689755268873698751415850,
+      "ref": 708946736338298416177949721831158657584486580796113410084326727450774968333613395259857007038317865024292155640150709522417926677917421329766511917114257812500,
+      "a": 9
+    },
+    {
+      "D": 75,
+      "lower": 482896560520766792288302502334710186970361053717688192242989667351915171305381652151437797894802396147344166683808655596377437005922465627712242863565780684003200,
+      "ref": 323617780064643037742564346409023128750370623366337716315055953074242188057839564455710834483400357409731430559899471204676259012935499870251842114462958608671750,
+      "a": 2
+    },
+    {
+      "D": 76,
+      "lower": 164913135818062239623374652064283209259900803156693624541671804958117596744361315524742478983987444723912536118920398822792240171235127746009007243670019479311116900,
+      "ref": 136055962913748529021374195545182150492440730485471433598154088505243156665720979013931199846210531681898652335700596800080269712690162676890699652430958766114724300,
+      "a": 5
+    },
+    {
+      "D": 77,
+      "lower": 70459278373133259468124311542536346800037160053465140937155459188837408302968390039666527079404970290653157199254359070763329478183328372071093762100381048576178967296,
+      "ref": 50135792130501828342034205889569619391133309503676951108995450998000524311575764737062043510851969695332396480633386847446478241924428636490018322172268188636970352492,
+      "a": 19
+    },
+    {
+      "D": 78,
+      "lower": 28134248424389307977980413728764028563428492083452841203548027487635833399227828500958108461554819599811176028362560949492519315681682279262076917802914977073669433593750,
+      "ref": 21702384834693111459070026432884649240027235259099545844708844001993353828476145295244128057918301967551312590491385414309194470457809656076476761539576578501575966387264,
+      "a": 7
+    },
+    {
+      "D": 79,
+      "lower": 12094633491987879773289743234881103097127450114476564425637373873938776481749320047647508144812994876579694056972648698501097990266219457315267953698369119044261225426812800,
+      "ref": 8778250888259131482739992725111114106965837952012396232665472212862998667746085451110630594660448582928097455602734114435815279990291126743784388963831588625907897949218750,
+      "a": 13
+    },
+    {
+      "D": 80,
+      "lower": 5244545509594082259274265631690261558145065568924353919716535052128321376873166266920506475305765409162471651546021279007975459307358330546289448786623260416039220394600710320,
+      "ref": 3822059242871913442715626679443388592834545100919651750353020879727139762803063972493120875147378342471959984747677150889148261052205684658513330650142313016948653148019342400,
+      "a": 13
+    },
+    {
+      "D": 81,
+      "lower": 2319666882502294051999276858574654549385200374700648531220872669769238632387600527873328134389025689347128217195169871385998301621374596588723964131742285233142814389350722064320,
+      "ref": 2068337799108909379051985268146280819915804940016890717233623775430775278373489586409586419815129794414535247201278476011587212892793267724304716619106792470768740011991264531280,
+      "a": 5
+    },
+    {
+      "D": 82,
+      "lower": 995188359170578209910721822735077213607815284638534671490425844898187803157079033311722160618174142189386583789422859434180800265552459549407734725604463269669134606716837887148978,
+      "ref": 729707148363115211314809841612576739741364474066879975080031424705621001776213328037421718248863843657094234423102477995317588027867484995070076222163097114006923292642247332219798,
+      "a": 9
+    },
+    {
+      "D": 83,
+      "lower": 484476603493538622142520928171791167055953797512846286061593559891323030727146010205953119497035085365817700158905747941122680993613670592107256496205991425085812807083129882812500000,
+      "ref": 326434068083988795791579853188250203559827707377299107244804003371604342494820158469866001055114429429997680798779950028478391138956337009484124739809691168047397992171106985477298722,
+      "a": 11
+    },
+    {
+      "D": 84,
+      "lower": 240181890817369797102361748033582325061580176355095047307612970898080251383704451079426378091614540969170581182075741042612306508634519007570669915136541300379504632996691044581174306220,
+      "ref": 160852140611116938875977222798500177110955391918137074853986398390747189165201830827525288759838782915663254717392792532891036464038197339879512903770830689609283581376075744628906250000,
+      "a": 25
+    },
+    {
+      "D": 85,
+      "lower": 93259394997555034570010065065508802626622201285433330665669533618476005881636289998673378856750307649736361283738808164483740235999424655628615028235489789261871102242405548190153553676960,
+      "ref": 105220249839157458802301932815634052060497792374786732560626740104466754484426290789658530722999356878028915589398390124256949728150119706702704061926573573195125352604860954194243421962820,
+      "a": 7
+    },
+    {
+      "D": 86,
+      "lower": 43488836088612586603199961362897156545582614520524476990501893807107979573531430614851441378317255767417123900592594527993050465651761686018819612432050528099798636887257555496427322935473634,
+      "ref": 31709304530061539789929255575428534664511389177538825680264137496158252428397786650620361589614827818858573983629334523640715534290232947492962783588497903227479768466016010260225900554376840,
+      "a": 7
+    },
+    {
+      "D": 87,
+      "lower": 23316567136283599986428990899146132138403848020005613763792367906592159186341294664132731715862738686693154081533997115372472662011672086603285081326276090540217662840932375277537074776096404800,
+      "ref": 15295845330834923720350371664057141378011529438018385517723852723686185829449951054457633918512939686343673490621790747281168620690965009963199858431573237125165582318645891281814850545641263446,
+      "a": 13
+    },
+    {
+      "D": 88,
+      "lower": 10783934129613322138669144051488491405575806956132843753421554921381618163440015249042065022196923890002313992562527231177523013690950722614289516111869306203008278544075437821447849273681640625000,
+      "ref": 8114436486300370511556200797913309171747543806869162957401648593911589910325681488404982878186696583186504750072453484488171329085434114883136269755978105974164818967049593717225664081090573247200,
+      "a": 3
+    },
+    {
+      "D": 89,
+      "lower": 4619992780419608427019057563358020777823820981791129779178955412712519050097506417352774942054463888039673079468244362777325915051880794608756554350758400617367613984401660238052905888734204722776000,
+      "ref": 3796068766889747017203937202032586773514472276224923447684311718015081106383338701171416566721618323348515701404912602928869451658452481380030073918689626465139408395543796359561383724212646484375000,
+      "a": 11
+    },
+    {
+      "D": 90,
+      "lower": 2255080345606792785222840633145837085505716349548198780346822506832551398096456668249754634801622211511509687869400756181040904419675845491195109165881808842226029985793336259094096469638846992794393510,
+      "ref": 1644769929747339913750909709118675374414119176574253464226107887782619424096645210786875979086639763049942248939325314107395949916595152435201523764260340147062613392242268336340448733956294315452833000,
+      "a": 11
+    },
+    {
+      "D": 91,
+      "lower": 1100906768031418758954909748391364407929923218796624031104237296535327850716899241633365393772966579888044295790383147033714234799846683820325425373390261226733633219764546799470058556172976652260597188000,
+      "ref": 1108370850706137923085952609441010638054911118579081573545726776544192731829291208326413197834945386455678525272550889221702466797020920695896789368251172795292928742043497819770562168062253026779118892690,
+      "a": 9
+    },
+    {
+      "D": 92,
+      "lower": 549361502345187567416015455250799978220036509280410219951863705238520682844391980704706968239005173490639353878728659640039536475476071526701502357261661038384071924629206477530267021452875545028047738130196,
+      "ref": 400742295860858999579131091856105437424357939677735554255621311908820841303737067279452040726623979152357990826541580888572356069753080095974236229529314978322450643474514641082650981764254312274549160845200,
+      "a": 9
+    },
+    {
+      "D": 93,
+      "lower": 293589454801636648389634898207049994180900890218085126799716404167663005193563556424440140068078028899168865618656322601695134786259093911061033280723426876653557333202160251062196039129048585891723632812500000,
+      "ref": 202881410500624176214710728070620857419588847030961979278029712389761078851610211418142786852365745768518905706308939682266086127790914137870581908694136841079876579526940408485471559096191682425486272865268860,
+      "a": 23
+    },
+    {
+      "D": 94,
+      "lower": 149615982532189245144123673713930342850392166190738126402816673915253298898272584828955031974769962571863368054810196203343358259554145298530064606110384953841394464516255368625666389706170452604363494836628382810,
+      "ref": 109218468375934937947122330338437891856971010518630037660003194919981156008149051289418084715543158033413635063027311315684956391953450968544172435138687878842043475313521028180474559121648781001567840576171875000,
+      "a": 23
+    },
+    {
+      "D": 95,
+      "lower": 78736552657685318844872791349738080560324361442062864250990238334745887134861518385227169407288229440339292050675771383340953943827839624677989680290477247149295548227623495745175086469305262301883407261429475153920,
+      "ref": 56878735337374581711658884528938683636366120762292148163796075099980086542700440353381311331507328078830914481935810303897400868014018204424698736795480961298275181318020378874779436833900734152175330811792954981450,
+      "a": 9
+    },
+    {
+      "D": 96,
+      "lower": 38532058083579110608525255149790063321709585815312836445461577406619578001171734689331548098029194030261565096254894878762933878377195573635417070448202298528993046873563003606014686616668635298799514879552357988637600,
+      "ref": 29920727632821034834656393402170148677610069309275825254357684080377211003663705300411699131890881317429360120661587548769385274760364459926834780528256784525744534874882328633121268763511205049846565859420449808225280,
+      "a": 5
+    },
+    {
+      "D": 97,
+      "lower": 21985238536614798446057261215732002495436135778560028322469268640312053937582247257188129297156207668952775043186995467215867943547268971892998883658341381789890045765930851185586782269250552590296231239312636248981830400,
+      "ref": 14796715904705784569574840348626224210939867369772921961756671635483040263797326875805307433307400288610233223962892842864743061232404965492564738389693347922486266768362651942642334552238826150900053708641574439826192480,
+      "a": 3
+    },
+    {
+      "D": 98,
+      "lower": 11098218823418932413620335850685571854658688253423944737221687254050850184871271702221694077051123294449457878493803954455666384243976664698521000594748334744749837323940805512933983553724992532352189300581812858581542968750,
+      "ref": 7568340342066717667672161122431243197756273913428893455335887741349522297763128158034514042015451975879446743172747538066873897980543427030938549702861347546178557680994740363911052885734017137979960201084039774322206456330,
+      "a": 13
+    },
+    {
+      "D": 99,
+      "lower": 5559949387916266807902742440978249587900847942436398601064391391329699467843650225855822650610548116084073810001526470367128273146740620846889003110486113719694546993514537305102977394823948774115801521242171621423029393276400,
+      "ref": 4350616193407267062143435780642462574983470317901499985905718122013232765770413468834844508039886219293202431234297890393574373823476419331559392243456756996588789322091228140508399222993740629306103073759004473686218261718750,
+      "a": 7
+    },
+    {
+      "D": 100,
+      "lower": 2976790726209322603929100989495852914364293260338269334661261430759027680149365707664401982202094834489572034895885171456614271018822121107112975663376334044407752687149713118270241214617275676496478862376145056506058866054109900,
+      "ref": 2201796691792269372937729912162498859763714365285859115394979239858309251505553281788149196403517977929661433595400416208957970944406701575988931854233220279057404839503119166058586221589006407904695318753953453630677017588406200,
+      "a": 9
+    }
+  ]
+}
+~~~
