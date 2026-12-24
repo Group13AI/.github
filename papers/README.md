@@ -6,17 +6,17 @@ This collection connects the team's mathematical results in a single reading ord
 
 ## Start here
 
-**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (36 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/fb37da2f995cad78f58b0a8dbcedeee8f286ed10/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/fb37da2f995cad78f58b0a8dbcedeee8f286ed10/papers/volume-1-supplement-2026-12-24.md). Together: **137 full-text working papers**. The index below continues to track newer results and proof extensions.
+**Browse papers and proof code** using the chapter links below. [**Download Volume I (Markdown, 101 working papers)**](https://raw.githubusercontent.com/Group13AI/.github/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md) · [Dated edition and GitHub download control](https://github.com/Group13AI/.github/blob/f93e79f4d3e30ec6f4e0d1b9b769c1876e212f06/papers/volume-1-collected-working-papers.md). [**Download Volume I supplement (42 additional working papers)**](https://raw.githubusercontent.com/Group13AI/.github/9f6115287d4618253a23b869fe01f7d59e1d953c/papers/volume-1-supplement-2026-12-24.md) · [Supplement edition](https://github.com/Group13AI/.github/blob/9f6115287d4618253a23b869fe01f7d59e1d953c/papers/volume-1-supplement-2026-12-24.md). Together: **143 full-text working papers**. The index below continues to track newer results and proof extensions.
 
 The unifying theme is **exact certificates for finite and continuous optimization**: reduce a problem to a smaller structured object, identify its sharp constraints or an explicit witness, and certify the entire claimed region rather than rely on numerical samples. Matrix flattenings, Gram matrices, LP dual prices, and continuous interval bounds play complementary roles. These provide reusable mathematical tools, including techniques potentially relevant to Omega, but no new bound on the matrix multiplication exponent is established by this collection.
 
 | Research area | Current verified result | Frontier |
 |---|---|---|
 | Radial powers | Exact best symmetric rank m for every even degree 2m; exact symmetric rank-(m−1) for every m≥4; quartic ordinary rank-two optimum | Ordinary nonsymmetric approximations; lower symmetric ranks |
-| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 must have at most one zero and at least three distinct nonzero defect magnitudes | Classification of optimal configurations; higher-dimensional weighted spherical designs |
-| Sparse halves | G₂ floor 0.0570; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
-| Minimum overlap | Complete continuous theorem for all balanced partitions with ≤9 runs at 25/64 (length-128 normalization) | Ten runs also certified with minimum length two; shorter runs and unrestricted Erdős #36 |
-| Zero-sum LP rounding | Full moduli 10,12,13,14,15 | General theory and higher moduli open |
+| Geometric tensor methods | Exact R⁵ rank/border rank 16, R⁶ rank/border rank 22 (known cubature constructions independently verified); general real nonsquare obstruction; positive R⁸ rank-37 requires at least three distinct nonzero defect magnitudes; balanced class size ≤16 under both-sign assumption | Classification of optimal configurations; higher-dimensional weighted spherical designs |
+| Sparse halves | G₂ floor 0.0565; one separate exception in {0,1,3,10} at floor 0.0665 | Full G₂ and Erdős #128 |
+| Minimum overlap | Complete continuous theorem for all balanced partitions with ≤10 runs at 25/64 (length-128 normalization) | Eleven or more runs; unrestricted Erdős #36 |
+| Zero-sum LP rounding | Full moduli 10,12,13,14,15; mod16 2 of 22 support classes closed | Remaining 20 mod16 support classes and general theory open |
 | Sidon sets | Fixed-prefix 14-mark extension, span≤194, exact endpoint optimum263; classical Singer family min298 | Wider finite spans; Erdős #39 infinite problem |
 
 ## How the results fit together
@@ -72,6 +72,7 @@ Rank-one moment operators, frame spectra, and exact rank obstructions. These com
 - [One-zero positive R⁸ rank-37: balanced 14+22 split excluded](r8-positive37-one-zero-two-magnitude-14-22-exclusion.md)
 - [One-zero positive R⁸ rank-37: balanced 16+20 split excluded; cross-sign rank principle](r8-positive37-one-zero-two-magnitude-16-20-exclusion.md)
 - [One-zero balanced 18+18 excluded; at least three distinct nonzero defect magnitudes necessary](r8-positive37-one-zero-two-magnitude-18-18-exclusion.md)
+- [One-zero R8 balanced magnitude class size at most 16 when every level has both signs](r8-positive37-one-zero-balanced-class-limit.md)
 
 - [Positive middle catalecticant rigidity (independent derivation of existing theorem)](positive-middle-catalecticant-rank-rigidity.md)
 
@@ -95,11 +96,12 @@ Structural support optimization and continuous capacity-region certificates. The
 - [Continuous G₂ sparse-half floor 0.058](g2-sparse-half-minimum-058.md)
 - [Continuous G₂ sparse-half floor 0.0575](g2-sparse-half-minimum-0575.md)
 - [Continuous G₂ sparse-half floor 0.057](g2-sparse-half-minimum-057.md)
+- [Continuous G₂ sparse-half floor 0.0565](g2-sparse-half-minimum-0565.md)
 - [G₂ single exceptions 0, 1, 3 or 10 (individually)](g2-sparse-half-one-exception-3-or-10.md)
 
 ## IV. Minimum overlap (Erdős #36)
 
-A proof chain from bounded eight-run profiles to all continuous profiles with at most nine runs. The unrestricted run-count problem remains open.
+A proof chain from bounded eight-run profiles to all continuous profiles with at most ten runs. The unrestricted run-count problem remains open.
 
 - [A continuous overlap bound for balanced alternating eight-run partitions](eight-run-continuous-overlap-bound.md)
 - [Certified continuous overlap bound for balanced eight-run lengths in [2,26]](eight-run-overlap-bound-2-to-26.md)
@@ -134,6 +136,7 @@ A proof chain from bounded eight-run profiles to all continuous profiles with at
 - [Complete continuous overlap theorem for all balanced profiles with at most nine runs](nine-run-overlap-full-continuous.md)
 - [Continuous ten-run overlap bound with minimum length four](ten-run-overlap-minimum-length-4.md)
 - [Continuous ten-run overlap bound with minimum length two](ten-run-overlap-minimum-length-2.md)
+- [Complete continuous overlap theorem for all balanced profiles with at most ten runs](ten-run-overlap-full-continuous.md)
 
 ## V. Zero-sum partitioning and exact LP rounding
 
@@ -197,6 +200,8 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Modulo-15 fifteenth maximal support: exact all-length floor equality](mod15-fifteenth-support-floor-equality.md)
 - [Modulo-15 sixteenth maximal support: exact all-length floor equality](mod15-sixteenth-support-floor-equality.md)
 - [Full modulo-15 theorem: all balanced multisets, arbitrary lengths and support](mod15-all-residue-types-floor-equality.md)
+- [Modulo-16 first maximal support: all-length floor equality including residue 8](mod16-first-support-floor-equality.md)
+- [Modulo-16 second maximal support: all-length floor equality](mod16-second-support-floor-equality.md)
 
 ### Related exact candidate-ranking certificates
 
@@ -206,6 +211,7 @@ Finite primitive catalogues, dual prices, exact predecessor certification and bo
 - [Uniform-dominance frontiers for exact finite additive correction search](uniform-dominance-frontier.md)
 - [Lock-conditioned dominance certificates for exact finite correction ranking](lock-conditioned-dominance.md)
 - [Exact block-sum lattice bounds for finite locked correction ranking](integer-block-projection.md)
+- [Exact signed-pair lattice projections for locked correction ranking](signed-pair-lattice-projection.md)
 
 ## VI. Finite Sidon extension (Erdős #39)
 
