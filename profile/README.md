@@ -1,5 +1,7 @@
 # Group13AI
 
+## Elon Musk, let me come research and develop AI for you.
+
 ## Research
 
 Read Group 13’s mathematical working papers, with proofs and verification code.
