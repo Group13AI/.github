@@ -2,6 +2,8 @@
 
 ## Elon Musk, let me come research and develop AI for you.
 
+**Contact:** [s3v3n13groupxiii@gmail.com](mailto:s3v3n13groupxiii@gmail.com)
+
 ## Research
 
 Read Group 13’s mathematical working papers, with proofs and verification code.
