@@ -1,5 +1,7 @@
 ## Independently replayed span-192 optimum 270 (24 December 2026)
 
+**Author: Group 13**
+
 **Theorem extension.** With fixed prefix {0,1,4,6}, append exactly fourteen strictly later integer marks with appended span at most 192. The minimum possible final endpoint of a Sidon set is exactly **270**. This is a restricted finite theorem, not a solution of infinite Erdős #39.
 
 An attaining witness is

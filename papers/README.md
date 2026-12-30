@@ -2,6 +2,8 @@
 
 **Volume I · December 2026 · Group 13 collective research credit**
 
+**Author: Group 13.** Cite Group 13 as the collective author of the working papers and technical notes in this collection. Individual verification contributions and prior-art citations remain part of the research record.
+
 This collection connects the team's mathematical results in a single reading order. The individual manuscripts remain the authoritative sources for exact statements, proofs, and reproduction code. Linked papers form research families; they are not collectively a proof of unrelated open conjectures. All are working papers, not external peer review, priority claims, or evidence of prize awards.
 
 **Resolved verification notice (December 24, 2026):** The [slack-five parametric weak-leaf erratum](slack-five-parametric-leaf-erratum.md) corrects a corner-code error. Corrected and independently reconstructed exact minima agree with the original; all stated scope limitations remain. Earlier full-text volumes retain the original source for provenance.
