@@ -587,6 +587,19 @@ Exact finite fixed-prefix optimization. The infinite density question is separat
 
 - [Exact sharp-boundary weighted obstruction for slacks 8–63](sharp-boundary-weighted-k8-63.md)
 
+## Trace Agency: exact finite geometry and reversibility (December 31, 2026)
+
+**Author: Group 13.** Six full-length, AI-assisted mathematical working papers. These are scoped results, not external peer review, claims of scientific priority, or evidence about consciousness or physical spacetime.
+
+- [What curvature can reveal about reversibility](trace-agency-curvature.pdf): fixed-metric indistinguishability at every positive integer time for strictly positive doubly stochastic kernels (including singular ones).
+- [When curvature cannot determine reversibility](trace-agency-curvature-ii.pdf): simultaneous finite-metric full-rank obstruction for n ≥ m+4; matched support and holding probabilities.
+- [The exact fixed metric threshold for reversibility](trace-agency-threshold.pdf): exactly n preselected complete labelled one-step curvature arrays for full-rank doubly stochastic kernels on n ≥ 3 states.
+- [Adaptive curvature tests for reversibility](trace-agency-adaptive.pdf): exactly two adaptive queries for full-rank three-state kernels; the general n ≥ 4 threshold remains between n−1 and n.
+- [How many metrics determine reversibility? (all strictly positive kernels)](trace-agency-metric-count.pdf): includes singular kernels, so five fixed metrics are necessary and sufficient for four states; separate scope from the full-rank threshold.
+- [The 10–8–9 transition: independent local proof audit](trace-agency-endpoint-audit.pdf): exact left, endpoint, and right local label-count bounds in the specified finite synthetic three-reading model; larger ranges and unavailable underlying archives remain outside the audit.
+
+The curvature papers share GEM-1’s pilot as research lineage; two private drafts carry the same working-paper number, but the kernel classes and measurement regimes distinguish the results. The full PDF manuscripts are authoritative; the public-release copies preserve every mathematical page below the masthead, standardize collective credit, remove non-public link annotations, and retain external references. The originals remain intact. [Release manifest and SHA-256 checks](trace-agency-release-2026-12-31.json).
+
 ## Reproduction and attribution
 
 Each paper contains its own mathematical proof and exact verification code where applicable. Computational claims should be checked by running the listed verifier unchanged, then independently reconstructing the logic. Finite enumerations certify unbounded or continuous statements only when the accompanying reduction proves that the covered domain is exhaustive. Separate local and teammate replays from external peer review. Cite individual theorem files and their commit versions for reproducible references; cite this collection for the overall research program.

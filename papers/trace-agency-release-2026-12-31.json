@@ -1,0 +1,75 @@
+{
+  "release": "2026-12-31",
+  "author": "Group 13",
+  "type": "Public working-paper derivatives",
+  "scope": "Six full PDFs, finite mathematical models only; manuscript claims and internal audits not independent external peer review; not a count of solved general conjectures.",
+  "provenance": "Original private PDFs preserved. Public copies changed masthead and collective author metadata only, removed nonpublic URI annotations, and omitted the original Content Credentials attachments because they describe the original bytes rather than these edited copies. The mathematical body was verified identical in extracted text and rendered pixels for all 39 pages. Public references retained. Source and release digests below identify distinct versions.",
+  "papers": [
+    {
+      "name": "trace-agency-adaptive.pdf",
+      "title": "Adaptive curvature tests for reversibility",
+      "pages": 9,
+      "source_size": 340678,
+      "source_sha256": "04a685e229e03789e92efbe275f04f4187c9288c9205af0ceaaec3b5518ecd9e",
+      "release_bytes": 319840,
+      "release_sha256": "226c7732b1dc28f49219ac665c01a50e6176be40d25529ca3ae17adf47cbc191",
+      "private_link_annotations_removed": 0,
+      "body_text_and_pixels_identical": true
+    },
+    {
+      "name": "trace-agency-curvature-ii.pdf",
+      "title": "When curvature cannot determine reversibility",
+      "pages": 9,
+      "source_size": 354082,
+      "source_sha256": "44efa4047d7455f94dbf0ac6f86cee4519774b037707492f0991f685f013c0b0",
+      "release_bytes": 332660,
+      "release_sha256": "8f5ea509619407900ea18d7c9d74afbefc5434696ff180f1c03c7fe41c97a63c",
+      "private_link_annotations_removed": 2,
+      "body_text_and_pixels_identical": true
+    },
+    {
+      "name": "trace-agency-curvature.pdf",
+      "title": "What curvature can reveal about reversibility",
+      "pages": 6,
+      "source_size": 350145,
+      "source_sha256": "6d4606d7cf0b85fac58823fb858a956b7bad50753b948493e6e2cce986c1d17a",
+      "release_bytes": 328088,
+      "release_sha256": "1a3bd58041b2644fc6bdaf5de58f60e032d6a822ca6a53e02edd0421b9590911",
+      "private_link_annotations_removed": 2,
+      "body_text_and_pixels_identical": true
+    },
+    {
+      "name": "trace-agency-endpoint-audit.pdf",
+      "title": "Trace Agency | The 10-8-9 transition",
+      "pages": 7,
+      "source_size": 328235,
+      "source_sha256": "7e950987cd25c413138b9d7fb30d17f394c0d40e1e502c470406b1272dd4c852",
+      "release_bytes": 305969,
+      "release_sha256": "db3391f501a86433a62180c00153afc41aaf432fdf94860e91d49bad8028c351",
+      "private_link_annotations_removed": 3,
+      "body_text_and_pixels_identical": true
+    },
+    {
+      "name": "trace-agency-metric-count.pdf",
+      "title": "How many metrics determine reversibility?",
+      "pages": 3,
+      "source_size": 296430,
+      "source_sha256": "8a7470e37bdd346befd43ee2e03e909731e0c5954616914fa07bc95cce3d9735",
+      "release_bytes": 274032,
+      "release_sha256": "a85f7ee369d5a050b825e37fd4afd485f80de5882b8ae00fda9716712087384a",
+      "private_link_annotations_removed": 0,
+      "body_text_and_pixels_identical": true
+    },
+    {
+      "name": "trace-agency-threshold.pdf",
+      "title": "The exact fixed metric threshold for reversibility",
+      "pages": 5,
+      "source_size": 350970,
+      "source_sha256": "bc608b37b16e1d9bfd2b4974bf75bde0beb4e0944167f3ad6b74cf744c2329d2",
+      "release_bytes": 329172,
+      "release_sha256": "a487db1d422c0e3ebf5ed535946c779f10aebd8cb2a554758df4e49a74ed5601",
+      "private_link_annotations_removed": 0,
+      "body_text_and_pixels_identical": true
+    }
+  ]
+}
